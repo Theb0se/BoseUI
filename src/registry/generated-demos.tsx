@@ -94,6 +94,7 @@ import { RevealCardGrid } from "@/components/ui/RevealCardGrid";
 import { RippleBurstButton } from "@/components/ui/RippleBurstButton";
 import { RollingNumberTicker } from "@/components/ui/RollingNumberTicker";
 import { ScrubbableNumberInput } from "@/components/ui/ScrubbableNumberInput";
+import { SectionNav } from "@/components/ui/SectionNav";
 import { ShootingStars } from "@/components/ui/ShootingStars";
 import { Sidebar } from "@/components/ui/Sidebar";
 import { Snowfall } from "@/components/ui/Snowfall";
@@ -211,6 +212,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "ripple-burst-button": createComponentDemo("ripple-burst-button", RippleBurstButton),
   "rolling-number-ticker": createComponentDemo("rolling-number-ticker", RollingNumberTicker),
   "scrubbable-number-input": createComponentDemo("scrubbable-number-input", ScrubbableNumberInput),
+  "section-nav": createComponentDemo("section-nav", SectionNav),
   "shooting-stars": createComponentDemo("shooting-stars", ShootingStars),
   "sidebar": createComponentDemo("sidebar", Sidebar),
   "snowfall": createComponentDemo("snowfall", Snowfall),

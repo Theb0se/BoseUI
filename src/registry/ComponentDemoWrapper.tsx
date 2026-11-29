@@ -45,6 +45,50 @@ export function createComponentDemo(
           </div>
         );
 
+      case "section-nav": {
+        const demoSections = [
+          { name: "Home", id: "demo-home" },
+          { name: "About", id: "demo-about" },
+          { name: "Features", id: "demo-features" },
+          { name: "Pricing", id: "demo-pricing" },
+          { name: "Reviews", id: "demo-reviews" },
+          { name: "FAQ", id: "demo-faq" },
+        ];
+
+        return (
+          <div className="relative w-full max-w-2xl space-y-6 p-4">
+            <Component
+              sections={demoSections}
+              position="right"
+              offset={96}
+              updateHash={true}
+            />
+            <p className="text-center font-mono text-xs text-stone-500 dark:text-stone-400">
+              Hover the vertical dash indicator on the right edge of your screen or scroll through the 6 sections below.
+            </p>
+            <div className="space-y-6">
+              {demoSections.map((sec, idx) => (
+                <section
+                  key={sec.id}
+                  id={sec.id}
+                  className="flex min-h-[220px] flex-col items-center justify-center rounded-2xl border border-stone-200 bg-stone-50/70 p-8 text-center dark:border-stone-800 dark:bg-stone-900/50"
+                >
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="mt-1 text-xl font-bold text-stone-900 dark:text-stone-100">
+                    {sec.name}
+                  </h3>
+                  <p className="mt-1.5 max-w-sm text-xs text-stone-500 dark:text-stone-400">
+                    Scroll spy tracks #{sec.id} automatically and glides the active amber indicator.
+                  </p>
+                </section>
+              ))}
+            </div>
+          </div>
+        );
+      }
+
       case "loader": {
         const variants = [
           { variant: "spinner", name: "Spinner", category: "Classic", size: 30 },

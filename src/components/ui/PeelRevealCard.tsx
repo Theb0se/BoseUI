@@ -31,7 +31,7 @@ export function PeelRevealCard({
   const handleCopy = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(secretValue).catch(() => {});
+      navigator.clipboard.writeText(secretValue).catch(() => { });
     }
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
@@ -96,7 +96,7 @@ export function PeelRevealCard({
           }
         }}
         animate={{
-          y: isPeeled ? "-76%" : "0%",
+          y: isPeeled ? "-98%" : "0%",
           rotateX: isPeeled && !shouldReduceMotion ? 14 : 0,
         }}
         transition={

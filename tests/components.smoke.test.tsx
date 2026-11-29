@@ -26,6 +26,7 @@ import { MovingTextBorder } from "@/components/ui/MovingTextBorder";
 import { SplitPane } from "@/components/ui/SplitPane";
 import { ExpandingArrowButton } from "@/components/ui/ExpandingArrowButton";
 import { Loader, type LoaderVariant } from "@/components/ui/Loader";
+import { SectionNav } from "@/components/ui/SectionNav";
 
 describe("Component Smoke Tests", () => {
   it("renders MagneticButton without throwing", () => {
@@ -194,5 +195,18 @@ describe("Component Smoke Tests", () => {
       const { container } = render(<Loader variant={v} />);
       expect(container).toBeTruthy();
     }
+  });
+
+  it("renders SectionNav without throwing", () => {
+    const { container } = render(
+      <SectionNav
+        sections={[
+          { name: "Home", id: "home" },
+          { name: "About", id: "about" },
+          { name: "Features", id: "features" },
+        ]}
+      />
+    );
+    expect(container).toBeTruthy();
   });
 });

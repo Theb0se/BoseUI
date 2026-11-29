@@ -2109,6 +2109,34 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "section-nav",
+    "slug": "section-nav",
+    "componentName": "SectionNav",
+    "title": "Section Nav",
+    "description": "A fixed vertical section-indicator navigation with IntersectionObserver scroll spy, shared-layout spring indicator, staggered pill label reveals, and subtle dock-style cursor magnification.",
+    "tagline": "Fixed vertical section-indicator nav with scroll spy, layoutId spring dash, and staggered pill labels.",
+    "category": "Navigation",
+    "badges": [
+      "New",
+      "Navigation",
+      "Scroll Spy",
+      "Spring Physics",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-11-29",
+    "featured": true,
+    "keywords": [
+      "section nav",
+      "scroll spy",
+      "table of contents",
+      "vertical nav",
+      "dot nav",
+      "dash nav",
+      "framer motion",
+      "intersection observer"
+    ]
+  },
+  {
     "id": "shooting-stars",
     "slug": "shooting-stars",
     "componentName": "ShootingStars",
