@@ -1,204 +1,225 @@
 <div align="center">
 
-# ⚡ BoseUI
+<img src="public/boseui-logo.png" width="64" height="64" alt="BoseUI Logo" />
 
-### Kinetic React Components Engineered to Make Interfaces Feel Alive
+# BoseUI
 
-[![Next.js](https://img.shields.io/badge/Next.js-14.2_App_Router-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+### Kinetic React Components & Zero-Dependency Hooks Built to Make Interfaces Feel Alive
+
+[![Next.js](https://img.shields.io/badge/Next.js-14.2_App_Router-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7_Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-11.15-black?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion/)
-[![shadcn/ui compatible](https://img.shields.io/badge/shadcn%2Fui-Registry_Compatible-black?style=for-the-badge&logo=shadcnui&logoColor=white)](https://ui.shadcn.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-11.15-000000?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion/)
+[![shadcn/ui compatible](https://img.shields.io/badge/shadcn%2Fui-Registry_Compatible-18181B?style=for-the-badge&logo=shadcnui&logoColor=white)](https://ui.shadcn.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
 
 <br />
 
-**[Explore Documentation & Live Demos →](https://boseui.site)** · **[Component Catalog →](https://boseui.site/components)** · **[Report Bug](https://github.com/Theb0se/bose-ui/issues)** · **[Request Component](https://github.com/Theb0se/bose-ui/issues)**
+**[Explore Live Site →](https://boseui.site)** &nbsp;·&nbsp; **[116 Components →](https://boseui.site/components)** &nbsp;·&nbsp; **[73 React Hooks →](https://boseui.site/hooks)** &nbsp;·&nbsp; **[Docs & CLI →](https://boseui.site/docs)** &nbsp;·&nbsp; **[Report Bug](https://github.com/Theb0se/bose-ui/issues)**
 
 <br />
 
-### 🌊 See it in action
-
-| [Magnetic Button](https://boseui.site/components/magnetic-button) | [Spotlight Card](https://boseui.site/components/spotlight-card) | [Ocean Waves](https://boseui.site/components/ocean-waves) |
-|:---:|:---:|:---:|
-| <a href="https://boseui.site/components/magnetic-button"><img src="/showcase/button.gif" width="280" alt="Magnetic Button Demo" /></a> | <a href="https://boseui.site/components/spotlight-card"><img src="/showcase/card.gif" width="280" alt="Spotlight Card Demo" /></a> | <a href="https://boseui.site/components/ocean-waves"><img src="/showcase/waves.gif" width="280" alt="Ocean Waves WebGL Demo" /></a> |
-| *Smooth hover physics that pull toward the cursor* | *Interactive 3D tilt with cursor-following spotlight* | *60fps WebGL fluid simulation* |
-
+<a href="https://boseui.site">
+  <img src="public/OG.png" width="840" alt="BoseUI — Kinetic React Components & Hooks" />
+</a>
 
 </div>
 
 ---
 
-## 💡 What is BoseUI?
+## ✨ Why BoseUI?
 
-**BoseUI** is an open-source, animation-first component library and design system for modern React applications. Built for developers and product designers who demand tactile feedback, fluid spring mechanics, and micro-interactions that elevate standard UI into unforgettable software.
+**BoseUI** is an open-source, motion-first UI library and hooks collection for modern React & Next.js applications. Every primitive is crafted for tactile feedback, spring physics, and production accessibility—with zero npm package lock-in.
 
-- 🚀 **104+ Production-Grade Primitives**: Buttons, cards, docks, menus, text effects, inputs, and WebGL / Canvas physics simulations.
-- 🧩 **26 Pre-Engineered Application Blocks**: Curated heroes, pricing calculators, feature bentos, command docks, and authentication shells.
-- ⚡ **Zero Runtime Lock-In**: Copy-paste individual components or install via the native `shadcn` CLI directly into your project.
-- 🎯 **Strictly Typed & Accessible**: 100% TypeScript coverage with `useReducedMotion()` fallbacks and WCAG-compliant contrast.
-- 🎛️ **Centralized Preview Architecture**: Decoupled component primitives from preview harnesses via `src/components/docs/preview.tsx`.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>⚡ 116 UI Primitives</h3>
+      <p>Buttons, cards, docks, menus, text effects, loaders, inputs, and 60fps WebGL / Canvas simulations—each with interactive previews, props tables, and <code>prefers-reduced-motion</code> support.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🪝 73 Zero-Dependency Hooks</h3>
+      <p>SSR-safe, strictly typed React hooks across Timing, State, DOM &amp; Events, Data &amp; Async, and Browser Sensors—complete with live demos, API tables, and edge-case notes.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📦 Native shadcn Registry</h3>
+      <p>Install any component directly into your codebase via <code>npx shadcn@latest add</code> or copy-paste the source. Only the peer dependencies that component uses are installed.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🤖 AI &amp; SEO Ready</h3>
+      <p>Automated registry validation, canonical <code>sitemap.xml</code>, <code>robots.txt</code>, and <code>llms.txt</code> context index verified to a <strong>100/100 SEO Health Score</strong>.</p>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 📦 Installation via `shadcn` CLI
+## 🚀 Quick Install via `shadcn` CLI
 
-BoseUI is fully compatible with the official **shadcn registry protocol**. You do not need to install an npm package that bloats your bundle. Simply add the component directly to your repository:
+Add any BoseUI primitive directly into your project's `@/components/ui` directory:
 
 ```bash
-# Add tactile interactive buttons
-npx shadcn@latest add "https://boseui.site/r/magnetic-button.json"
-npx shadcn@latest add "https://boseui.site/r/hold-to-confirm-button.json"
-npx shadcn@latest add "https://boseui.site/r/kinetic-swipe-button.json"
-
-# Add dynamic cards & surfaces
-npx shadcn@latest add "https://boseui.site/r/tilt-credit-card3-d.json"
-npx shadcn@latest add "https://boseui.site/r/glow-border-card.json"
-npx shadcn@latest add "https://boseui.site/r/liquid-glass-card.json"
-
-# Add navigation & overlays
-npx shadcn@latest add "https://boseui.site/r/morphing-mega-menu.json"
-npx shadcn@latest add "https://boseui.site/r/dock-magnification.json"
+# Navigation & Scroll Spy
+npx shadcn@latest add "https://boseui.site/r/section-nav.json"
+npx shadcn@latest add "https://boseui.site/r/elastic-dock.json"
 npx shadcn@latest add "https://boseui.site/r/command-menu.json"
 
-# Add high-performance cosmic & fluid backgrounds
+# Motion, Loaders & Buttons
+npx shadcn@latest add "https://boseui.site/r/loader.json"
+npx shadcn@latest add "https://boseui.site/r/expanding-arrow-button.json"
+npx shadcn@latest add "https://boseui.site/r/magnetic-button.json"
+
+# Cards, Layout & Text
+npx shadcn@latest add "https://boseui.site/r/spotlight-card.json"
+npx shadcn@latest add "https://boseui.site/r/split-pane.json"
+npx shadcn@latest add "https://boseui.site/r/text-hover-lens.json"
+
+# WebGL & Canvas Backgrounds
 npx shadcn@latest add "https://boseui.site/r/black-hole.json"
 npx shadcn@latest add "https://boseui.site/r/ocean-waves.json"
-npx shadcn@latest add "https://boseui.site/r/matrix-rain.json"
 ```
-
-The CLI automatically places the source code in your `@/components/ui` directory and installs required peer dependencies (`framer-motion`, `lucide-react`, `clsx`, `tailwind-merge`).
 
 ---
 
-## 🎨 Component Library Showcase
-
-BoseUI organizes components into distinct functional disciplines:
+## 🎨 Component Showcase (`116` Primitives)
 
 | Category | Highlights |
 | :--- | :--- |
-| **Buttons** | `MagneticButton`, `RippleBurstButton`, `HoldToConfirmButton`, `KineticSwipeButton`, `SplitButton` |
-| **Cards & Bentos** | `TiltCreditCard3D`, `GlowBorderCard`, `PlusGridBorder`, `LiquidGlassCard`, `ExpandableBentoCard`, `SpotlightCard` |
-| **Navigation & Docks** | `MorphingMegaMenu`, `DockMagnification`, `ElasticDock`, `ExpandingSearchPill`, `StickySubNav`, `SegmentedRangePicker` |
-| **Inputs & Forms** | `LiveCardForm`, `ColorFinishPicker`, `SpringPinInput`, `ScrubbableNumberInput`, `ElasticTagInput`, `SlashCommandMenu` |
-| **Fintech & Metrics** | `RollingNumberTicker`, `ScrubbableSparkline`, `PricingCalculator`, `KineticRollingCounter` |
-| **Typography & Text** | `ShimmerText`, `SplitFlapText`, `CipherScrambleText`, `VariableProximityText` |
-| **Cosmic & Simulations** | `BlackHole`, `PlanetHorizon`, `WormholeTunnel`, `SolarFlare`, `AsteroidField`, `ConstellationMap` |
-| **Water & Nature** | `Waterfall`, `OceanWaves`, `UnderwaterCaustics`, `WaterRipples`, `LavaLamp`, `Fireflies`, `Thunderstorm` |
-| **DevTools & Blueprints** | `TabbedCodeBlock`, `DiffViewer`, `DeploymentTimeline`, `KeycapChips`, `MultiplayerCursors` |
+| **Buttons** | `MagneticButton`, `ExpandingArrowButton`, `RippleBurstButton`, `HoldToConfirmButton`, `KineticSwipeButton`, `SplitButton` |
+| **Cards & Bentos** | `SpotlightCard`, `TiltCreditCard3D`, `ExpandableBentoCard`, `HolographicFlipCard`, `PeelRevealCard`, `SplitPane` |
+| **Navigation & Docks** | `SectionNav`, `ElasticDock`, `GlideDock`, `CommandMenu`, `MegaMenu`, `AnnouncementBanner`, `Navbar`, `Sidebar` |
+| **Motion & Loaders** | `Loader` *(17 variants: Dither, Morph, Metaballs, Helix, Newton, ASCII)*, `CursorFollower`, `ToastStack`, `DynamicIslandToast` |
+| **Inputs & Forms** | `SpringPinInput`, `ScrubbableNumberInput`, `ElasticTagInput`, `GooeyInput`, `MultiSelectTagInput`, `FileDropZone` |
+| **Typography & Text** | `TextHoverLens`, `SplitFlapText`, `CipherScrambleText`, `VariableProximityText`, `ChromaticAberrationGlitchText` |
+| **Backgrounds & Canvas** | `BlackHole`, `OceanWaves`, `UnderwaterCaustics`, `SolarFlare`, `StarryNight`, `ParticleNetwork`, `FlickeringGrid` |
 
 ---
 
-## 🏗️ Architecture & Project Structure
+## 🪝 React Hooks Library (`73` Zero-Dependency Hooks)
 
-BoseUI is engineered around a **Single Source of Truth** registry pattern:
+Every hook in `src/hooks-lib/hooks/` uses **only React**, guards against SSR (`window` / `document` / `localStorage` / `navigator`), cleans up listeners/timers/observers on unmount, and avoids stale closures via refs.
+
+| Category | Included Hooks |
+| :--- | :--- |
+| **Timing & Timers** | `useDebounce`, `useDebouncedCallback`, `useThrottle`, `useThrottledCallback`, `useInterval`, `useTimeout`, `useCountdown`, `useStopwatch`, `useIdle`, `useRafState` |
+| **State & Storage** | `useLocalStorage`, `useSessionStorage`, `useCounter`, `useUndoRedo`, `useStateHistory`, `useMap`, `useSet`, `useList`, `useToggle`, `usePrevious`, `useDisclosure`, `useDeferredValue` |
+| **DOM & Events** | `useMediaQuery`, `useBreakpoint`, `useClickOutside`, `useEventListener`, `useIntersectionObserver`, `useInView`, `useResizeObserver`, `useMutationObserver`, `useElementSize`, `useHover`, `useFocusWithin`, `useFocusTrap`, `useScrollPosition`, `useScrollLock`, `useScrollDirection`, `useLockBodyScroll`, `useKeyPress`, `useHotkeys`, `useFullscreen`, `useTextSelection`, `useLongPress`, `useSwipe`, `useMousePosition`, `useWindowSize` |
+| **Data & Async** | `useFetch`, `useAsync`, `useMutation`, `useInfiniteScroll`, `usePagination`, `usePolling`, `useOptimistic`, `useWebSocket`, `useEventSource`, `useSearch`, `useQueue` |
+| **Browser & Utilities** | `useCopyToClipboard`, `useClipboard`, `useCookie`, `useQueryState`, `useOnlineStatus`, `usePageVisibility`, `useDocumentTitle`, `useFavicon`, `useGeolocation`, `useBattery`, `useNetworkStatus`, `useOrientation`, `usePreferredColorScheme`, `usePrefersReducedMotion`, `useSpeechRecognition`, `useSpeechSynthesis` |
+
+---
+
+## 🏗️ Project Structure
 
 ```text
-bose-ui/
+boseui/
 ├── public/
-│   ├── r/                      # Generated shadcn JSON manifests (127+ components)
-│   ├── registry.json           # Comprehensive machine-readable registry index
-│   ├── sitemap.xml             # Auto-generated canonical sitemap (100/100 SEO score)
-│   └── llms.txt                # Curated context index for LLM agents & coding assistants
+│   ├── r/                           # Auto-generated shadcn JSON manifests (116 components)
+│   ├── registry.json                # Machine-readable component registry index
+│   ├── sitemap.xml                  # Canonical sitemap (100/100 SEO score)
+│   └── llms.txt                     # Context index for AI coding assistants
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx          # Root layout, Inter & JetBrains Mono typography, providers
-│   │   ├── page.tsx            # BoseUI showcase home page
-│   │   ├── docs/page.tsx       # Documentation guide & CLI manual
-│   │   ├── components/         # Component directory and dynamic [slug] routes
-│   │   └── blocks/             # Composed full-page application blocks
+│   │   ├── components/              # Component directory & /components/[slug] pages
+│   │   ├── hooks/                   # Hooks directory & /hooks/[slug] pages
+│   │   ├── blocks/                  # Pre-built full-section application blocks
+│   │   └── docs/                    # Documentation & CLI guide
 │   ├── components/
-│   │   ├── ui/                 # 127 pure, production-grade UI primitives (.tsx + .meta.ts)
-│   │   ├── blocks/             # 26 composite section & application blocks
-│   │   ├── docs/               # ComponentPreviewStage, CodeViewer, PropsTable, preview.tsx
-│   │   └── layout/             # Navbar, Footer, CommandPalette (⌘K)
+│   │   ├── ui/                      # 116 UI primitives (.tsx + companion .meta.ts)
+│   │   ├── blocks/                  # Composite section blocks
+│   │   ├── docs/                    # CodeViewer, InstallTabs, PropsTable, ComponentPreviewStage
+│   │   └── layout/                  # Navbar, Sidebar, Footer, CommandPalette (⌘K)
+│   ├── hooks-lib/
+│   │   ├── hooks/                   # 73 zero-dependency React hooks
+│   │   ├── demos/                   # 73 interactive hook demos
+│   │   ├── registry.ts              # Single source of truth for hooks metadata & API tables
+│   │   └── types.ts                 # HookMeta, HookCategory, Param/Return contracts
 │   ├── registry/
-│   │   ├── generated-catalog.tsx # Auto-generated catalog consumed by documentation
-│   │   └── generated-demos.tsx   # Auto-generated demo index
-│   ├── types/
-│   │   └── component.ts        # Type contracts (PulseComponentMeta, ComponentPropMeta)
+│   │   ├── ComponentDemoWrapper.tsx # Interactive demo bindings
+│   │   ├── generated-catalog.tsx    # Auto-generated component catalog
+│   │   └── generated-demos.tsx      # Auto-generated demo map
 │   └── lib/
-│       └── utils.ts            # cn() utility, copy helpers, site configuration
+│       └── utils.ts                 # cn(), copyToClipboard(), SITE_CONFIG
 └── scripts/
-    ├── component-new.ts        # CLI scaffolding generator
-    ├── generate-registry.ts    # Registry builder & dependency graph analyzer
-    ├── generate-seo.ts         # Sitemap, robots.txt, and llms.txt generator
-    └── validate-registry.ts    # JSON schema and component contract validator
+    ├── component-new.ts             # Component scaffolding CLI
+    ├── generate-registry.ts         # Registry & dependency analyzer
+    ├── generate-seo.ts              # Sitemap, robots.txt, and llms.txt generator
+    ├── validate-registry.ts         # Contract & schema validator
+    └── seo-audit.ts                 # 100-point SEO health check
 ```
 
 ---
 
 ## 🛠️ Local Development
 
-### 1. Prerequisites
+### Prerequisites
 
-- **Node.js**: `v18.17.0` or higher (Node 20+ recommended)
-- **Package Manager**: `npm`, `pnpm`, or `bun`
+- **Node.js** `18.17+` (Node `20+` recommended)
+- **npm**, **pnpm**, or **bun**
 
-### 2. Setup
+### Setup
 
 ```bash
-# Clone the repository
 git clone https://github.com/Theb0se/bose-ui.git
-
-# Navigate into the project
 cd bose-ui
-
-# Install dependencies
 npm install
-
-# Start the development server
 npm run dev
 ```
 
-Visit `http://localhost:3000` to preview the component library locally.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## 🚀 Available NPM Scripts
+## 📜 NPM Scripts
 
 | Command | Description |
 | :--- | :--- |
-| `npm run dev` | Starts the Next.js local development server with Turbopack / HMR |
-| `npm run build` | Runs full registry sync, SEO generation, typecheck, and Next.js static build |
+| `npm run dev` | Starts the Next.js development server with HMR |
+| `npm run build` | Syncs registry/SEO artifacts and creates a production Next.js build |
 | `npm run typecheck` | Runs strict TypeScript verification (`tsc --noEmit`) |
-| `npm run lint` | Runs Next.js ESLint verification rules |
-| `npm test` | Runs Vitest unit and component smoke test suite |
-| `npm run sync` | Runs registry generator, SEO generator, registry validator, and SEO audit |
-| `npm run component:new <Name>` | Scaffolds a new UI primitive, meta configuration, and registers it |
-| `npm run registry:generate` | Compiles raw `.tsx` primitives into public shadcn JSON manifests |
-| `npm run registry:validate` | Validates props, metadata integrity, and dependency graphs |
-| `npm run seo:generate` | Generates sitemap, robots.txt, and llms.txt |
+| `npm run lint` | Runs Next.js ESLint checks |
+| `npm test` | Runs Vitest unit, registry, sidebar, and component smoke tests |
+| `npm run sync` | Regenerates `public/r/*.json`, SEO files, and validates all component pairs |
+| `npm run component:new <Name>` | Scaffolds a new UI primitive + `.meta.ts` companion and syncs |
 
 ---
 
-## 🪄 Creating a New Component
+## 🪄 Extending BoseUI
 
-To add a new component to BoseUI:
+<details>
+<summary><strong>Add a New UI Component</strong></summary>
 
 ```bash
 npm run component:new MagneticToggle
 ```
 
-This creates:
-1. `src/components/ui/MagneticToggle.tsx` (the pure UI primitive)
-2. `src/components/ui/MagneticToggle.meta.ts` (metadata, features, badges, props schema)
-3. Registers the preview case inside `src/components/docs/preview.tsx`
-4. Automatically runs `npm run sync` to generate the shadcn JSON registry manifest in `public/r/magnetic-toggle.json`.
+1. Implement the component in `src/components/ui/MagneticToggle.tsx`.
+2. Document props, category, and usage in `src/components/ui/MagneticToggle.meta.ts`.
+3. Add a preview case in `src/registry/ComponentDemoWrapper.tsx`.
+4. Run `npm run sync` to generate `public/r/magnetic-toggle.json` and update SEO artifacts.
+
+</details>
+
+<details>
+<summary><strong>Add a New React Hook</strong></summary>
+
+1. Create `src/hooks-lib/hooks/use-example.ts` (`"use client"`, zero external deps, SSR-safe, JSDoc).
+2. Create an interactive demo in `src/hooks-lib/demos/use-example.demo.tsx` and register it in `src/hooks-lib/demos/index.tsx`.
+3. Append its `HookMeta` entry to `HOOKS_REGISTRY` in `src/hooks-lib/registry.ts`.
+
+</details>
 
 ---
 
-## 🤝 Contributing
+## 🤝 Contributing & License
 
-We welcome community contributions! Please read our [**Contributing Guide (CONTRIBUTING.md)**](CONTRIBUTING.md) for details on code style, commit conventions, component standards, and the pull request review process.
-
----
-
-## 📄 License
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on code style, accessibility standards, and pull requests.
 
 BoseUI is open-source software licensed under the [MIT License](LICENSE).
 
----
+<br />
 
 <div align="center">
 
