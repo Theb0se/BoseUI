@@ -95,9 +95,8 @@ export const semanticColors = {
 export const typography = {
   fontFamily: {
     sans: [
-      "var(--font-inter)",
-      "Inter Tight",
-      "Inter",
+      "var(--font-geist-sans)",
+      "Geist",
       "-apple-system",
       "BlinkMacSystemFont",
       "Segoe UI",
@@ -107,8 +106,8 @@ export const typography = {
       "sans-serif",
     ],
     mono: [
-      "var(--font-jetbrains-mono)",
-      "JetBrains Mono",
+      "var(--font-geist-mono)",
+      "Geist Mono",
       "ui-monospace",
       "SFMono-Regular",
       "Menlo",

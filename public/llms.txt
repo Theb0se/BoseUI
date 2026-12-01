@@ -33,7 +33,7 @@ Our latest research on frontend engineering and UI/UX:
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables) - Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui) - How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Available Kinetic Components (116)
+## Available Kinetic Components (117)
 
 ### AI Voice Orb (`AIVoiceOrb`)
 - **Slug**: `ai-voice-orb`
@@ -2466,6 +2466,56 @@ export function Example() {
       completedLabel="Deployment Triggered"
       threshold={0.78}
     />
+  );
+}
+```
+
+---
+
+### Link Preview (`LinkPreview`)
+- **Slug**: `link-preview`
+- **Category**: Overlays
+- **Tagline**: Hover-triggered mini browser window preview for inline links.
+- **Description**: Interactive inline link component that renders a label from `name` and `url`, opening a spring-animated mini browser window popup on hover or focus to preview the destination URL.
+- **Docs URL**: https://boseui.site/components/link-preview
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/link-preview.json`
+- **Registry Manifest**: https://boseui.site/r/link-preview.json
+- **Key Features**:
+  - Takes `name` and `url` props and renders an accessible inline anchor link.
+  - Opens a floating mini browser window popup with domain chrome bar on hover or keyboard focus.
+  - Automatically fetches a live webpage screenshot preview or accepts a custom static `imageSrc`.
+  - Supports optional scaled `iframe` preview mode for embeddable URLs.
+  - Includes subtle cursor-follow spring physics, hover-intent open/close delays, and an automatic favicon fallback card if a preview image fails to load.
+- **Accessibility**:
+  - Opens on keyboard focus as well as pointer hover, and closes immediately on Escape.
+  - Uses `role='tooltip'` on the floating preview and keeps the primary anchor cleanly focusable.
+  - Respects `prefers-reduced-motion` by disabling spring transitions and horizontal cursor tracking.
+- **Props**:
+  - `name` (string, default: "BoseUI"): Display text rendered inline as the clickable link.
+  - `url` (string, default: "https://boseui.com"): Destination URL to navigate to and preview in the popup window.
+  - `children` (React.ReactNode): Optional custom link content overriding `name`.
+  - `imageSrc` (string): Optional static screenshot or image URL to display instead of fetching an automatic URL preview.
+  - `previewMode` ("screenshot" | "iframe", default: "screenshot"): How the preview viewport renders the URL: automatic screenshot or scaled live iframe.
+  - `width` (number, default: 248): Width of the preview viewport in pixels.
+  - `height` (number, default: 148): Height of the preview viewport in pixels.
+  - `side` ("top" | "bottom", default: "top"): Whether the preview window opens above or below the link.
+  - `openDelay` (number, default: 100): Hover delay in milliseconds before opening the preview popup.
+  - `closeDelay` (number, default: 160): Delay in milliseconds before closing after the pointer leaves.
+  - `showChrome` (boolean, default: true): Shows the mini browser window header with traffic-light dots and domain.
+  - `target` ("_blank" | "_self" | "_parent" | "_top", default: "_blank"): Anchor target attribute when the link is clicked.
+  - `className` (string): Additional Tailwind CSS classes for the link trigger.
+  - `popupClassName` (string): Additional Tailwind CSS classes for the floating preview window.
+- **Usage Example**:
+```tsx
+import { LinkPreview } from "@/components/ui/link-preview";
+
+export function Example() {
+  return (
+    <p className="text-sm text-neutral-600 dark:text-neutral-300">
+      Build kinetic interfaces with{" "}
+      <LinkPreview name="Vercel" url="https://vercel.com" /> and{" "}
+      <LinkPreview name="Framer Motion" url="https://www.framer.com/motion" />.
+    </p>
   );
 }
 ```

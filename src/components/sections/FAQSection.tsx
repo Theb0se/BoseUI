@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
 interface FAQItem {
@@ -12,7 +13,7 @@ const FAQS: FAQItem[] = [
   {
     question: "What is BoseUI?",
     answer:
-      "BoseUI is a collection of React components with spring animations built using Framer Motion, Tailwind CSS, and TypeScript. You can copy and paste code directly or install components via the shadcn CLI.",
+      "BoseUI is a collection of React components with spring animations and zero-dependency hooks built using Framer Motion, Tailwind CSS, and TypeScript.",
   },
   {
     question: "Is BoseUI free to use?",
@@ -38,6 +39,7 @@ const FAQS: FAQItem[] = [
 
 export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const reduceMotion = useReducedMotion();
 
   const toggle = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
@@ -45,22 +47,22 @@ export function FAQSection() {
 
   return (
     <section>
-      <div className="border-b border-neutral-200 pb-3 dark:border-neutral-800">
+      <div className="border-b border-neutral-200/80 pb-3.5 dark:border-neutral-800">
         <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
           Frequently asked questions
         </h2>
       </div>
 
-      <div className="mt-4 divide-y divide-neutral-200 border-b border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+      <div className="mt-4 divide-y divide-neutral-200/80 border-b border-neutral-200/80 dark:divide-neutral-800 dark:border-neutral-800">
         {FAQS.map((faq, idx) => {
           const isOpen = openIndex === idx;
           return (
-            <div key={faq.question} className="py-3">
+            <div key={faq.question} className="py-3.5">
               <button
                 type="button"
                 onClick={() => toggle(idx)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between py-1 text-left text-sm font-medium text-neutral-950 transition-colors hover:text-neutral-600 dark:text-white dark:hover:text-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+                className="flex w-full cursor-pointer items-center justify-between rounded py-1 text-left text-sm font-medium text-neutral-950 transition-colors hover:text-neutral-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:text-white dark:hover:text-neutral-300 dark:focus-visible:ring-white"
               >
                 <span>{faq.question}</span>
                 <ChevronDown
@@ -70,11 +72,21 @@ export function FAQSection() {
                 />
               </button>
 
-              {isOpen && (
-                <div className="pt-2 pb-1 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  {faq.answer}
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                    animate={reduceMotion ? { opacity: 1 } : { opacity: 1, height: "auto" }}
+                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <p className="pt-2 pb-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-sm">
+                      {faq.answer}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           );
         })}

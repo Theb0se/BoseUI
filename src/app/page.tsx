@@ -77,15 +77,14 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="mx-auto max-w-[1100px] px-4 sm:px-6">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden max-h-screen">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,#000_60%,transparent_100%)]" />
-          <div className="absolute -top-40 left-1/2 -translate-x-1/2 h-[450px] w-[850px] rounded-full bg-gradient-to-tr from-blue-500/10 via-indigo-500/5 to-transparent blur-3xl" />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden max-h-[85vh]">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800d_1px,transparent_1px),linear-gradient(to_bottom,#8080800d_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_65%_50%_at_50%_25%,#000_55%,transparent_100%)]" />
         </div>
-        {/* 100vh Hero Section */}
+        {/* Hero Section */}
         <HeroSection />
 
         {/* Subsequent content sections */}
-        <div className="space-y-20 sm:space-y-28 py-12 sm:py-20">
+        <div className="space-y-24 sm:space-y-32 py-14 sm:py-24">
           <div id="featured-components" className="scroll-mt-16">
             <span id="recently-added" className="sr-only" />
             <FeaturedComponentsSection />

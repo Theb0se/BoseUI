@@ -190,17 +190,23 @@ function SectionNavItem({
 
 /* ---------- Nav ---------- */
 export function SectionNav({
-  sections,
+  sections: rawSections,
   position = "right",
   offset = 96,
   updateHash = true,
   className,
 }: SectionNavProps) {
+  const sections = React.useMemo(
+    () => rawSections.map((s) => ({ ...s, id: s.id.replace(/^#+/, "") })),
+    [rawSections]
+  );
   const [activeId, setActiveId] = useState(sections[0]?.id ?? "");
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
 
   const navRef = useRef<HTMLElement>(null);
+  const activeIdRef = useRef<string>(activeId);
+  activeIdRef.current = activeId;
   const lockRef = useRef<number | null>(null); // pauses scroll-spy during click-scroll
   const reduceMotion = useReducedMotion() ?? false;
   const layoutId = `section-nav-dash-${useId().replace(/:/g, "")}`;
@@ -247,12 +253,13 @@ export function SectionNav({
       }
       if (atBottom) current = sections[sections.length - 1].id;
 
-      setActiveId((prev) => {
-        if (prev !== current && updateHash) {
+      if (activeIdRef.current !== current) {
+        activeIdRef.current = current;
+        setActiveId(current);
+        if (updateHash && window.location.hash !== `#${current}`) {
           window.history.replaceState(null, "", `#${current}`);
         }
-        return current;
-      });
+      }
     };
 
     const onScroll = () => {

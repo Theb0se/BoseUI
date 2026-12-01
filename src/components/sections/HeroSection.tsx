@@ -5,15 +5,12 @@ import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
-  Check,
-  Copy,
   Sparkles,
   Sliders,
   MousePointer,
   Activity,
   KeyRound,
 } from "lucide-react";
-import { copyToClipboard } from "@/lib/utils";
 
 // Real BoseUI components for the live interactive sandbox
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -21,14 +18,7 @@ import { PermissionSwitch } from "@/components/ui/PermissionSwitch";
 import { AgentStatusBadge, type AgentStatus } from "@/components/ui/AgentStatusBadge";
 import { SpringPinInput } from "@/components/ui/SpringPinInput";
 
-type PackageManager = "npm" | "pnpm" | "bun";
 type DemoTab = "button" | "switch" | "badge" | "pin";
-
-const INSTALL_COMMANDS: Record<PackageManager, string> = {
-  npm: "npx shadcn@latest add https://boseui.site/r/magnetic-button.json",
-  pnpm: "pnpm dlx shadcn@latest add https://boseui.site/r/magnetic-button.json",
-  bun: "bunx --bun shadcn@latest add https://boseui.site/r/magnetic-button.json",
-};
 
 const DEMO_TABS: { id: DemoTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: "button", label: "Magnetic", icon: MousePointer },
@@ -44,22 +34,12 @@ const SPRING_PRESETS = [
 ] as const;
 
 export function HeroSection() {
-  const [pkg, setPkg] = useState<PackageManager>("npm");
-  const [copied, setCopied] = useState(false);
   const [activeDemo, setActiveDemo] = useState<DemoTab>("button");
   const [badgeStatus, setBadgeStatus] = useState<AgentStatus>("analyzing");
   const [stiffness, setStiffness] = useState(380);
   const [damping, setDamping] = useState(24);
   const [selectedPreset, setSelectedPreset] = useState<string>("Snappy");
   const shouldReduceMotion = useReducedMotion();
-
-  const handleCopy = async () => {
-    const success = await copyToClipboard(INSTALL_COMMANDS[pkg]);
-    if (success) {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
 
   const applyPreset = (p: (typeof SPRING_PRESETS)[number]) => {
     setStiffness(p.stiffness);
@@ -88,72 +68,81 @@ export function HeroSection() {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="mb-4 inline-flex items-center gap-2 rounded-full border border-neutral-200/90 bg-neutral-50 px-3 py-1 text-xs font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400"
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-200/90 bg-white/80 px-3 py-1 text-xs font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-500" />
-            </span>
-            <span>Motion you can feel.</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span>Motion you can feel</span>
           </motion.div>
 
-          {/* Headline (one line, plain) */}
+          {/* Headline */}
           <motion.h1
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 320, damping: 28, delay: 0.05 }}
-            className="text-4xl font-semibold tracking-[-0.03em] text-neutral-950 dark:text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+            className="text-4xl font-semibold tracking-[-0.035em] text-neutral-950 dark:text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]"
           >
-            Open-Source React UI Library with  <span className="text-neutral-600 dark:text-neutral-300">Tunable Spring Physics.</span>
+            Open-Source React UI Library with{" "}
+            <span className="text-neutral-500 dark:text-neutral-400">
+              Tunable Spring Physics.
+            </span>
           </motion.h1>
 
-          {/* Subtext (one sentence) */}
+          {/* Subtext */}
           <motion.p
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 320, damping: 28, delay: 0.12 }}
-            className="mt-4 max-w-xl text-base text-neutral-600 dark:text-neutral-400 sm:text-lg leading-relaxed font-normal"
+            className="mt-5 max-w-lg text-base leading-relaxed font-normal text-neutral-600 dark:text-neutral-400 sm:text-[17px]"
           >
-            Copy-paste into your project. Built with Framer Motion, Tailwind and
-            TypeScript. Free and open source.
+            Copy-paste components and zero-dependency hooks built with Framer
+            Motion, Tailwind CSS, and TypeScript.
           </motion.p>
 
-          {/* Two Actions Only: [Browse components] & install chip */}
+          {/* Two Clean Actions */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 320, damping: 28, delay: 0.18 }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            {/* Primary Action Button */}
             <motion.div
               whileHover={shouldReduceMotion ? {} : { y: -1 }}
               whileTap={shouldReduceMotion ? {} : { scale: 0.98 }}
             >
               <Link
                 href="/components"
-                className="group inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-neutral-950 px-5 text-xs sm:text-sm font-medium text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200"
+                className="group inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-neutral-950 px-5 text-xs font-medium text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 sm:text-sm"
               >
                 <span>Browse components</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
               </Link>
             </motion.div>
 
-
+            <motion.div
+              whileHover={shouldReduceMotion ? {} : { y: -1 }}
+              whileTap={shouldReduceMotion ? {} : { scale: 0.98 }}
+            >
+              <Link
+                href="/hooks"
+                className="inline-flex h-10 items-center justify-center rounded-xl border border-neutral-200 bg-white px-5 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:border-neutral-700 dark:hover:text-white sm:text-sm"
+              >
+                Explore 73 hooks
+              </Link>
+            </motion.div>
           </motion.div>
 
-          {/* Small text line below */}
+          {/* Minimal metadata line */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.24, duration: 0.4 }}
-            className="mt-5 flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-500"
+            className="mt-5 flex items-center gap-3 font-mono text-[11px] text-neutral-500 dark:text-neutral-500"
           >
-            <span>Open-source </span>
+            <span>Open-source</span>
             <span>·</span>
             <span>MIT license</span>
             <span>·</span>
-            <span>Next.js ready</span>
+            <span>Next.js App Router</span>
           </motion.div>
         </div>
 
@@ -164,12 +153,10 @@ export function HeroSection() {
           transition={{ type: "spring", stiffness: 280, damping: 26, delay: 0.15 }}
           className="lg:col-span-5"
         >
-          <div className="rounded-2xl border border-neutral-200/90 bg-neutral-100/60 p-1.5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900/40">
-            <div className="rounded-xl border border-neutral-200/90 bg-white dark:border-neutral-800 dark:bg-neutral-950 overflow-hidden">
-              {/* Top Header: window controls, lab title & segmented tabs */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200/80 bg-neutral-50/80 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900/60">
-                {/* Tab Switcher */}
-                <div className="inline-flex items-center rounded-lg border border-neutral-200/80 bg-neutral-100/80 p-0.5 text-xs dark:border-neutral-800 dark:bg-neutral-900">
+          <div className="overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-2xs dark:border-neutral-800 dark:bg-[#0A0A0A]">
+              {/* Top Header: segmented tabs */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200/80 bg-neutral-50/70 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900/50">
+                <div className="inline-flex items-center rounded-xl border border-neutral-200/80 bg-neutral-100/80 p-0.5 text-xs dark:border-neutral-800 dark:bg-neutral-900">
                   {DEMO_TABS.map((tab) => {
                     const isActive = activeDemo === tab.id;
                     const Icon = tab.icon;
@@ -178,7 +165,7 @@ export function HeroSection() {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveDemo(tab.id)}
-                        className={`relative flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors z-10 ${isActive
+                        className={`relative z-10 flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors ${isActive
                           ? "text-neutral-950 dark:text-white"
                           : "text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200"
                           }`}
@@ -187,7 +174,7 @@ export function HeroSection() {
                           <motion.div
                             layoutId="hero-demo-pill"
                             transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                            className="absolute inset-0 rounded-md bg-white shadow-2xs dark:bg-neutral-800 -z-10"
+                            className="absolute inset-0 -z-10 rounded-lg bg-white shadow-2xs dark:bg-neutral-800"
                           />
                         )}
                         <Icon className="h-3 w-3" />
@@ -199,20 +186,7 @@ export function HeroSection() {
               </div>
 
               {/* Main Interactive Stage */}
-              <div className="relative flex min-h-[250px] flex-col items-center justify-center p-6 sm:p-8 bg-gradient-to-b from-white to-neutral-50/40 dark:from-neutral-950 dark:to-neutral-900/30">
-                {/* Subtle corner crosshairs for precision physics feel */}
-                <div className="pointer-events-none absolute left-3 top-3 font-mono text-[9px] text-neutral-300 dark:text-neutral-700 select-none">
-                  +
-                </div>
-                <div className="pointer-events-none absolute right-3 top-3 font-mono text-[9px] text-neutral-300 dark:text-neutral-700 select-none">
-                  +
-                </div>
-                <div className="pointer-events-none absolute left-3 bottom-3 font-mono text-[9px] text-neutral-300 dark:text-neutral-700 select-none">
-                  +
-                </div>
-                <div className="pointer-events-none absolute right-3 bottom-3 font-mono text-[9px] text-neutral-300 dark:text-neutral-700 select-none">
-                  +
-                </div>
+              <div className="relative flex min-h-[260px] flex-col items-center justify-center bg-white p-6 sm:p-8 dark:bg-[#0A0A0A]">
 
                 <AnimatePresence mode="wait">
                   {activeDemo === "button" && (
@@ -358,7 +332,6 @@ export function HeroSection() {
 
               </div>
             </div>
-          </div>
         </motion.div>
       </div>
 

@@ -60,6 +60,7 @@ import { IsometricCity } from "@/components/ui/IsometricCity";
 import { KineticRollingCounter } from "@/components/ui/KineticRollingCounter";
 import { KineticStepIndicator } from "@/components/ui/KineticStepIndicator";
 import { KineticSwipeButton } from "@/components/ui/KineticSwipeButton";
+import { LinkPreview } from "@/components/ui/LinkPreview";
 import { LiquidPillTabs } from "@/components/ui/LiquidPillTabs";
 import { Loader } from "@/components/ui/Loader";
 import { MagneticAvatarStack } from "@/components/ui/MagneticAvatarStack";
@@ -178,6 +179,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "kinetic-rolling-counter": createComponentDemo("kinetic-rolling-counter", KineticRollingCounter),
   "kinetic-step-indicator": createComponentDemo("kinetic-step-indicator", KineticStepIndicator),
   "kinetic-swipe-button": createComponentDemo("kinetic-swipe-button", KineticSwipeButton),
+  "link-preview": createComponentDemo("link-preview", LinkPreview),
   "liquid-pill-tabs": createComponentDemo("liquid-pill-tabs", LiquidPillTabs),
   "loader": createComponentDemo("loader", Loader),
   "magnetic-avatar-stack": createComponentDemo("magnetic-avatar-stack", MagneticAvatarStack),

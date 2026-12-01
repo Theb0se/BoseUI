@@ -574,6 +574,33 @@ export function createComponentDemo(
           </div>
         );
 
+      case "link-preview":
+        return (
+          <div className="flex min-h-[260px] w-full items-center justify-center p-8 text-center">
+            <p className="max-w-md text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+              Explore modern frontend tools like{" "}
+              <Component
+                name="Vercel"
+                url="https://vercel.com"
+                side="top"
+              />
+              ,{" "}
+              <Component
+                name="Tailwind CSS"
+                url="https://tailwindcss.com"
+                side="top"
+              />{" "}
+              and{" "}
+              <Component
+                name="GitHub"
+                url="https://github.com"
+                side="bottom"
+              />{" "}
+              to ship faster interfaces.
+            </p>
+          </div>
+        );
+
       default:
         return <Component className={className} />;
     }

@@ -29,6 +29,18 @@ export function Footer() {
         {/* Right: Links + Made by attribution */}
         <div className="flex flex-wrap items-center gap-4">
           <Link
+            href="/components"
+            className="transition-colors hover:text-neutral-950 dark:hover:text-white"
+          >
+            Components
+          </Link>
+          <Link
+            href="/hooks"
+            className="transition-colors hover:text-neutral-950 dark:hover:text-white"
+          >
+            Hooks
+          </Link>
+          <Link
             href="/docs"
             className="transition-colors hover:text-neutral-950 dark:hover:text-white"
           >

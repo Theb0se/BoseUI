@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -10,36 +11,6 @@ import { AnnouncementBanner, type AnnouncementMessage } from "@/components/ui/An
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SITE_CONFIG } from "@/lib/utils";
-
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-  fallback: [
-    "Inter Tight",
-    "Inter",
-    "-apple-system",
-    "BlinkMacSystemFont",
-    "Segoe UI",
-    "Roboto",
-    "sans-serif",
-  ],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-  fallback: [
-    "JetBrains Mono",
-    "ui-monospace",
-    "SFMono-Regular",
-    "Menlo",
-    "Monaco",
-    "Consolas",
-    "monospace",
-  ],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
@@ -125,7 +96,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${interTight.variable} ${jetbrainsMono.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <head>
         <script
@@ -135,7 +106,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${interTight.className} ${interTight.variable} ${jetbrainsMono.variable} min-h-screen bg-white font-sans text-neutral-950 antialiased selection:bg-neutral-950 selection:text-white dark:bg-black dark:text-neutral-100 dark:selection:bg-white dark:selection:text-black`}
+        className={`${GeistSans.className} ${GeistSans.variable} ${GeistMono.variable} min-h-screen bg-white font-sans text-neutral-950 antialiased selection:bg-neutral-950 selection:text-white dark:bg-black dark:text-neutral-100 dark:selection:bg-white dark:selection:text-black`}
       >
         <ThemeProvider>
           <CommandPaletteProvider>

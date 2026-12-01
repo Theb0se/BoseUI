@@ -27,6 +27,7 @@ import { SplitPane } from "@/components/ui/SplitPane";
 import { ExpandingArrowButton } from "@/components/ui/ExpandingArrowButton";
 import { Loader, type LoaderVariant } from "@/components/ui/Loader";
 import { SectionNav } from "@/components/ui/SectionNav";
+import { LinkPreview } from "@/components/ui/LinkPreview";
 
 describe("Component Smoke Tests", () => {
   it("renders MagneticButton without throwing", () => {
@@ -208,5 +209,14 @@ describe("Component Smoke Tests", () => {
       />
     );
     expect(container).toBeTruthy();
+  });
+
+  it("renders LinkPreview without throwing", () => {
+    const { getByRole } = render(
+      <LinkPreview name="Vercel" url="https://vercel.com" />
+    );
+    const link = getByRole("link", { name: "Vercel" });
+    expect(link).toBeTruthy();
+    expect(link.getAttribute("href")).toBe("https://vercel.com");
   });
 });

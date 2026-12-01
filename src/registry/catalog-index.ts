@@ -1287,6 +1287,32 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "link-preview",
+    "slug": "link-preview",
+    "componentName": "LinkPreview",
+    "title": "Link Preview",
+    "description": "Interactive inline link component that renders a label from `name` and `url`, opening a spring-animated mini browser window popup on hover or focus to preview the destination URL.",
+    "tagline": "Hover-triggered mini browser window preview for inline links.",
+    "category": "Overlays",
+    "badges": [
+      "New",
+      "Hover",
+      "Popover",
+      "Spring"
+    ],
+    "createdAt": "2026-12-01",
+    "featured": true,
+    "keywords": [
+      "link preview",
+      "url preview",
+      "hover card",
+      "website preview",
+      "tooltip preview",
+      "mini browser",
+      "link popover"
+    ]
+  },
+  {
     "id": "liquid-pill-tabs",
     "slug": "liquid-pill-tabs",
     "componentName": "LiquidPillTabs",

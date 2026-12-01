@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { CATALOG_INDEX } from "@/registry/catalog-index";
 
 const CATEGORIES = [
@@ -14,7 +15,6 @@ const CATEGORIES = [
 ] as const;
 
 export function BrowseCategorySection() {
-  // Compute real component counts for each category
   const categoryCounts = React.useMemo(() => {
     const counts: Record<string, number> = {};
     for (const comp of CATALOG_INDEX) {
@@ -27,27 +27,36 @@ export function BrowseCategorySection() {
 
   return (
     <section>
-      <div className="border-b border-neutral-200 pb-3 dark:border-neutral-800">
+      <div className="flex items-baseline justify-between border-b border-neutral-200/80 pb-3.5 dark:border-neutral-800">
         <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
           Browse by category
         </h2>
+        <Link
+          href="/components"
+          className="text-xs font-medium text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+        >
+          View all →
+        </Link>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-4">
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
         {CATEGORIES.map((cat) => {
           const count = categoryCounts[cat] || 0;
           return (
             <Link
               key={cat}
               href={`/components?category=${encodeURIComponent(cat)}`}
-              className="group flex items-center justify-between rounded-md border border-neutral-200 bg-white p-3 text-xs transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-950 dark:hover:border-neutral-700"
+              className="group flex items-center justify-between rounded-xl border border-neutral-200/90 bg-white px-4 py-3.5 text-xs transition-all duration-200 hover:border-neutral-400 hover:shadow-2xs dark:border-neutral-800 dark:bg-[#0A0A0A] dark:hover:border-neutral-700"
             >
-              <span className="font-medium text-neutral-950 group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400 transition-colors">
-                {cat}
-              </span>
-              <span className="text-neutral-500 dark:text-neutral-500">
-                {count} {count === 1 ? "component" : "components"}
-              </span>
+              <div>
+                <span className="block font-medium text-neutral-950 dark:text-white">
+                  {cat}
+                </span>
+                <span className="mt-0.5 block font-mono text-[11px] tabular-nums text-neutral-400 dark:text-neutral-500">
+                  {count} {count === 1 ? "item" : "items"}
+                </span>
+              </div>
+              <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950 dark:group-hover:text-white" />
             </Link>
           );
         })}
