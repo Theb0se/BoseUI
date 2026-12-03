@@ -33,7 +33,67 @@ Our latest research on frontend engineering and UI/UX:
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables) - Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui) - How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Available Kinetic Components (117)
+## Available Kinetic Components (119)
+
+### AI Image Spark (`AIImageSpark`)
+- **Slug**: `ai-image-spark`
+- **Category**: Motion
+- **Tagline**: Twinkling starfield that ignites in a flickering color wave to reveal AI images.
+- **Description**: Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.
+- **Docs URL**: https://boseui.site/components/ai-image-spark
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/ai-image-spark.json`
+- **Registry Manifest**: https://boseui.site/r/ai-image-spark.json
+- **Key Features**:
+  - Typed-array-backed particle engine with zero per-frame object allocations.
+  - Direct Uint32Array ImageData rendering with integer pixel snapping and pixelated crispness.
+  - Object-fit cover cell sampling with Rec. 709 contrast stretch and CORS synthetic fallback.
+  - Organic reveal wave (70% radial/focal distance + 30% seeded noise) with per-particle 3–5 blink ignition.
+  - Automatic IntersectionObserver and document.hidden pausing with zero-jump delta-time clamping.
+- **Accessibility**:
+  - Canvas is marked aria-hidden while the revealed <img> carries alt text once visible.
+  - Exposes aria-busy during generation/reveal and a polite aria-live status region.
+  - Honors prefers-reduced-motion with a calm pulse and 300ms crossfade.
+  - Provides an accessible role="alert" error state with a Try again button.
+- **Props**:
+  - `src` (string | null, default: null): Image URL to reveal. Empty or null keeps the particle field in the idle twinkle state.
+  - `alt` (string): Accessible alt text applied to the image once visible.
+  - `generating` (boolean, default: false): Explicitly indicates model generation is in progress (keeps the Generating pill visible).
+  - `aspectRatio` (number, default: 1): Container aspect ratio (width / height).
+  - `prompt` (string): Optional prompt caption displayed beneath the frame.
+  - `cellSize` (number, default: auto (4–6)): Grid cell size in CSS pixels. Automatically chosen from container size if omitted.
+  - `density` (number, default: 1): Idle particle density multiplier (0.5 to 2).
+  - `origin` ("center" | "top-left" | "random" | { x: number; y: number }, default: "center"): Focus point for the reveal wave.
+  - `duration` (number, default: 3): Full reveal duration in seconds.
+  - `twinkle` (number, default: 0.85): Idle twinkle intensity from 0 to 1.
+  - `colors` (string[]): Optional hex color palette for idle particles; defaults to monochrome (white in dark mode, black in light mode).
+  - `crossOrigin` ("" | "anonymous" | "use-credentials", default: "anonymous"): CORS mode for image pixel sampling.
+  - `seed` (number, default: 1337): Deterministic PRNG seed for SSR-safe particle layout.
+  - `onReveal` (() => void): Callback fired once the final sharp image has resolved.
+  - `onImageError` ((error: Error) => void): Callback fired when the image fails to load.
+- **Usage Example**:
+```tsx
+import { useRef, useState } from "react";
+import { AIImageSpark, type AIImageSparkHandle } from "@/components/ui/AIImageSpark";
+
+export function Example() {
+  const ref = useRef<AIImageSparkHandle>(null);
+  const [src, setSrc] = useState<string | null>(null);
+
+  return (
+    <AIImageSpark
+      ref={ref}
+      src={src}
+      alt="Iridescent abstract waves"
+      generating={!src}
+      prompt="iridescent liquid glass waves, studio rim light"
+      origin="center"
+      duration={3}
+    />
+  );
+}
+```
+
+---
 
 ### AI Voice Orb (`AIVoiceOrb`)
 - **Slug**: `ai-voice-orb`
@@ -192,6 +252,72 @@ export function AgentWorkflowDemo() {
         <AgentStatusBadge status="success" />
       </div>
     </div>
+  );
+}
+```
+
+---
+
+### Animated Gallery (`AnimatedGallery`)
+- **Slug**: `animated-gallery`
+- **Category**: Gallery
+- **Tagline**: Multi-layout scroll gallery with physical shared-element lightbox transitions.
+- **Description**: Scroll-triggered multi-layout gallery (Masonry, Bento, Uniform Grid, Justified Rows) with shared-element lightbox, gesture navigation, zoom/pan, and full keyboard accessibility.
+- **Docs URL**: https://boseui.site/components/animated-gallery
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/animated-gallery.json`
+- **Registry Manifest**: https://boseui.site/r/animated-gallery.json
+- **Key Features**:
+  - Four runtime-switchable layouts (Masonry, Bento, Uniform Grid, Justified Rows) with spring-animated tile glides.
+  - Scroll-triggered entrance with viewport stagger, blur-up decode transition, and optional scroll parallax.
+  - Shared-element lightbox (LayoutGroup-scoped layoutId) with direction-aware cross-slide, horizontal swipe, drag-to-dismiss, double-tap/wheel zoom, and optional filmstrip.
+  - SSR-safe deterministic initial render with ResizeObserver layout memoization and IntersectionObserver infinite scroll sentinel.
+- **Accessibility**:
+  - Every tile is a native <button> with descriptive aria-label ('Open image: {alt}').
+  - Lightbox implements role='dialog', aria-modal='true', focus trap, initial focus on close, and focus restoration to the originating tile.
+  - Includes an aria-live='polite' region announcing 'Image X of Y: {alt}' and full keyboard navigation (ArrowLeft, ArrowRight, Home, End, Escape).
+  - Respects prefers-reduced-motion by disabling stagger, parallax, and spring flights in favor of a 200ms crossfade.
+- **Props**:
+  - `items` (GalleryItem[]): Array of gallery items. Requires id, src, alt, width, and height; supports optional thumbSrc, title, caption, and blurDataURL.
+  - `layout` ("masonry" | "bento" | "uniform" | "justified", default: "masonry"): Controlled grid layout mode. Omit to use the built-in switcher state.
+  - `columns` (number | { base?: number; sm?: number; md?: number; lg?: number }, default: { base: 2, sm: 2, md: 3, lg: 4 }): Column count or responsive breakpoint map for Masonry, Bento, and Uniform layouts.
+  - `gap` (number, default: 12): Spacing in pixels between gallery tiles.
+  - `radius` (number, default: 16): Border radius in pixels applied to each tile.
+  - `showCaptions` ("hover" | "always" | "never", default: "hover"): Controls when tile titles and captions are displayed.
+  - `parallax` (boolean, default: false): Enables subtle vertical scroll parallax (±6%) inside each tile.
+  - `filmstrip` (boolean, default: false): Displays an auto-scrolling thumbnail strip at the bottom of the lightbox.
+  - `defaultOpenId` (string): Item ID to open immediately in the lightbox on mount.
+  - `onOpen` ((item: GalleryItem) => void): Callback fired when a tile is opened in the lightbox.
+  - `onClose` (() => void): Callback fired when the lightbox closes.
+  - `onLoadMore` (() => void): Callback triggered by an IntersectionObserver sentinel near the bottom for pagination.
+  - `showLayoutSwitcher` (boolean, default: true): Shows or hides the segmented layout switcher bar above the grid.
+  - `onLayoutChange` ((layout: GalleryLayoutMode) => void): Callback fired when the user switches layout modes.
+  - `className` (string): Optional class name applied to the outer gallery container.
+- **Usage Example**:
+```tsx
+import { AnimatedGallery, type GalleryItem } from "@/components/ui/animated-gallery";
+
+const items: GalleryItem[] = [
+  {
+    id: "alpine",
+    src: "/images/alpine-full.jpg",
+    thumbSrc: "/images/alpine-thumb.jpg",
+    alt: "Alpine ridge at dawn",
+    width: 1600,
+    height: 1067,
+    title: "Alpine Ridge",
+    caption: "First light above 3,000m",
+  },
+];
+
+export function Example() {
+  return (
+    <AnimatedGallery
+      items={items}
+      layout="masonry"
+      gap={12}
+      radius={16}
+      filmstrip
+    />
   );
 }
 ```

@@ -9,7 +9,8 @@ export type ComponentCategory =
   | "Backgrounds"
   | "Overlays"
   | "Inputs"
-  | "Mockups";
+  | "Mockups"
+  | "Gallery";
 
 export const COMPONENT_CATEGORIES: ComponentCategory[] = [
   "Motion",
@@ -21,6 +22,7 @@ export const COMPONENT_CATEGORIES: ComponentCategory[] = [
   "Overlays",
   "Inputs",
   "Mockups",
+  "Gallery",
 ];
 
 export interface ComponentPropMeta {

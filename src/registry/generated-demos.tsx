@@ -7,10 +7,12 @@
 
 import type React from "react";
 import { createComponentDemo } from "@/registry/ComponentDemoWrapper";
+import { AIImageSpark } from "@/components/ui/AIImageSpark";
 import { AIVoiceOrb } from "@/components/ui/AIVoiceOrb";
 import { Accordion } from "@/components/ui/Accordion";
 import { AccordionStackCards } from "@/components/ui/AccordionStackCards";
 import { AgentStatusBadge } from "@/components/ui/AgentStatusBadge";
+import { AnimatedGallery } from "@/components/ui/AnimatedGallery";
 import { AnimatedTabs } from "@/components/ui/AnimatedTabs";
 import { AnimatedThemeToggler } from "@/components/ui/AnimatedThemeToggler";
 import { AnnouncementBanner } from "@/components/ui/AnnouncementBanner";
@@ -126,10 +128,12 @@ import { WaterRipples } from "@/components/ui/WaterRipples";
 import { WeatherCard } from "@/components/ui/WeatherCard";
 
 export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
+  "ai-image-spark": createComponentDemo("ai-image-spark", AIImageSpark),
   "ai-voice-orb": createComponentDemo("ai-voice-orb", AIVoiceOrb),
   "accordion": createComponentDemo("accordion", Accordion),
   "accordion-stack-cards": createComponentDemo("accordion-stack-cards", AccordionStackCards),
   "agent-status-badge": createComponentDemo("agent-status-badge", AgentStatusBadge),
+  "animated-gallery": createComponentDemo("animated-gallery", AnimatedGallery),
   "animated-tabs": createComponentDemo("animated-tabs", AnimatedTabs),
   "animated-theme-toggler": createComponentDemo("animated-theme-toggler", AnimatedThemeToggler),
   "announcement-banner": createComponentDemo("announcement-banner", AnnouncementBanner),

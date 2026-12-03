@@ -2,6 +2,8 @@
 
 import React from "react";
 import { Sparkles } from "lucide-react";
+import { AIImageSparkDemo } from "@/components/ui/AIImageSpark";
+import { AnimatedGalleryDemo } from "@/components/ui/AnimatedGallery";
 
 export function createComponentDemo(
   slug: string,
@@ -600,6 +602,12 @@ export function createComponentDemo(
             </p>
           </div>
         );
+
+      case "ai-image-spark":
+        return <AIImageSparkDemo className={className} />;
+
+      case "animated-gallery":
+        return <AnimatedGalleryDemo className={className} />;
 
       default:
         return <Component className={className} />;

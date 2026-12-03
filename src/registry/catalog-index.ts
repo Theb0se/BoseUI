@@ -8,6 +8,31 @@ import type { CatalogIndexEntry } from "@/types/component";
 
 export const CATALOG_INDEX: CatalogIndexEntry[] = [
   {
+    "id": "ai-image-spark",
+    "slug": "ai-image-spark",
+    "componentName": "AIImageSpark",
+    "title": "AI Image Spark",
+    "description": "Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.",
+    "tagline": "Twinkling starfield that ignites in a flickering color wave to reveal AI images.",
+    "category": "Motion",
+    "badges": [
+      "New",
+      "AI",
+      "Canvas",
+      "Image"
+    ],
+    "createdAt": "2026-12-02",
+    "featured": true,
+    "keywords": [
+      "ai image spark",
+      "ai image generation",
+      "particle reveal",
+      "image loader",
+      "canvas 2d",
+      "flicker reveal"
+    ]
+  },
+  {
     "id": "ai-voice-orb",
     "slug": "ai-voice-orb",
     "componentName": "AIVoiceOrb",
@@ -102,6 +127,32 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "ai status indicator",
       "framer motion badge",
       "reading docs analyzing debugging success"
+    ]
+  },
+  {
+    "id": "animated-gallery",
+    "slug": "animated-gallery",
+    "componentName": "AnimatedGallery",
+    "title": "Animated Gallery",
+    "description": "Scroll-triggered multi-layout gallery (Masonry, Bento, Uniform Grid, Justified Rows) with shared-element lightbox, gesture navigation, zoom/pan, and full keyboard accessibility.",
+    "tagline": "Multi-layout scroll gallery with physical shared-element lightbox transitions.",
+    "category": "Gallery",
+    "badges": [
+      "Shared Layout",
+      "Lightbox",
+      "Masonry",
+      "Gestures"
+    ],
+    "createdAt": "2026-12-03",
+    "featured": true,
+    "keywords": [
+      "animated gallery",
+      "masonry gallery",
+      "bento grid",
+      "justified gallery",
+      "lightbox",
+      "framer motion layoutId",
+      "scroll reveal gallery"
     ]
   },
   {
