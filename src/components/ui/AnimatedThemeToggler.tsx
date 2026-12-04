@@ -30,6 +30,7 @@ export type TransitionVariant =
   | "fluid-curtain"
   | "whirlpool"
   | "circle"
+  | "rain-drops"
   // Geometric & Directional (Legacy)
   | "diamond"
   | "hexagon"
@@ -51,9 +52,9 @@ export interface AnimatedThemeTogglerProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Transition geometry variant. Default: "liquid-blob" */
   variant?: TransitionVariant;
-  /** Transition duration in milliseconds. Default: 520 */
+  /** Transition duration in milliseconds. Default: 850 */
   duration?: number;
-  /** Custom CSS easing timing function. Default: "cubic-bezier(0.22, 1, 0.36, 1)" (fluid deceleration) */
+  /** Custom CSS easing timing function. Default: "cubic-bezier(0.4, 0, 0.2, 1)" (smooth even glide) */
   easing?: string;
   /** When true, transition expands outward from viewport center instead of button center */
   fromCenter?: boolean;
@@ -560,7 +561,8 @@ export function getThemeTransitionClipPaths(
     /* ─────────────────────────────────────────────────────────────
      * 13. CIRCLE: Smooth radial curve
      * ───────────────────────────────────────────────────────────── */
-    case "circle": {
+    case "circle":
+    case "rain-drops": {
       return [
         `circle(0% at ${point(cx, cy)})`,
         `circle(${toRadius(maxRadius * 0.58)} at ${point(cx, cy)})`,
@@ -834,8 +836,8 @@ export function MorphingThemeIcon({ isDark, className }: MorphingThemeIconProps)
       }}
       transition={{
         type: "spring",
-        stiffness: 260,
-        damping: 20,
+        stiffness: 170,
+        damping: 22,
       }}
     >
       <defs>
@@ -850,8 +852,8 @@ export function MorphingThemeIcon({ isDark, className }: MorphingThemeIconProps)
             }}
             transition={{
               type: "spring",
-              stiffness: 300,
-              damping: 24,
+              stiffness: 170,
+              damping: 22,
             }}
             fill="black"
           />
@@ -869,7 +871,7 @@ export function MorphingThemeIcon({ isDark, className }: MorphingThemeIconProps)
         }}
         transition={{
           type: "spring",
-          stiffness: 320,
+          stiffness: 180,
           damping: 22,
         }}
       />
@@ -883,7 +885,7 @@ export function MorphingThemeIcon({ isDark, className }: MorphingThemeIconProps)
         }}
         transition={{
           type: "spring",
-          stiffness: 340,
+          stiffness: 180,
           damping: 20,
         }}
         style={{ originX: "12px", originY: "12px" }}
@@ -933,8 +935,8 @@ export function MorphingThemeIcon({ isDark, className }: MorphingThemeIconProps)
 
 export const AnimatedThemeToggler = ({
   className,
-  duration = 520,
-  easing = "cubic-bezier(0.22, 1, 0.36, 1)",
+  duration = 850,
+  easing = "cubic-bezier(0.4, 0, 0.2, 1)",
   variant = "liquid-blob",
   fromCenter = false,
   theme,
@@ -949,7 +951,17 @@ export const AnimatedThemeToggler = ({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const isTransitioningRef = useRef(false);
   const activeAnimRef = useRef<Animation | null>(null);
+  const rainRafRef = useRef<number | null>(null);
+  const rainTimerRef = useRef<number | null>(null);
+  const rainEllipsesRef = useRef<Array<SVGEllipseElement | null>>([]);
+  const rawId = useId();
+  const rainClipId = `boseui-rain-clip-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const shouldReduceMotion = useReducedMotion();
+
+  const [rainOverlay, setRainOverlay] = useState<{
+    drops: Array<{ nx: number; ny: number; delayMs: number }>;
+    toDark: boolean;
+  } | null>(null);
 
   // Internal tactile liquid ripples inside button
   const [internalRipples, setInternalRipples] = useState<
@@ -959,6 +971,14 @@ export const AnimatedThemeToggler = ({
   const cancelAnim = useCallback(() => {
     activeAnimRef.current?.cancel();
     activeAnimRef.current = null;
+    if (rainRafRef.current !== null) {
+      window.cancelAnimationFrame(rainRafRef.current);
+      rainRafRef.current = null;
+    }
+    if (rainTimerRef.current !== null) {
+      window.clearTimeout(rainTimerRef.current);
+      rainTimerRef.current = null;
+    }
   }, []);
 
   // Ensure View Transition clean clipping rules are injected in DOM
@@ -977,12 +997,25 @@ export const AnimatedThemeToggler = ({
       document.head.appendChild(style);
     }
 
+    const RAIN_STYLE_ID = `boseui-vt-rain-${rainClipId}`;
+    if (typeof document !== "undefined" && !document.getElementById(RAIN_STYLE_ID)) {
+      const style = document.createElement("style");
+      style.id = RAIN_STYLE_ID;
+      style.innerHTML = `
+        html[data-boseui-theme-vt="rain-${rainClipId}"]::view-transition-new(root) {
+          clip-path: url(#${rainClipId});
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
     return () => {
       cancelAnim();
       const root = document.documentElement;
       delete root.dataset.boseuiThemeVt;
+      document.getElementById(RAIN_STYLE_ID)?.remove();
     };
-  }, [cancelAnim]);
+  }, [cancelAnim, rainClipId]);
 
   // Synchronize internal state with document dark class for uncontrolled usage
   useEffect(() => {
@@ -1072,6 +1105,104 @@ export const AnimatedThemeToggler = ({
         return;
       }
 
+      // Rain-drops variant: first drip onto multiple positions, then expand pools
+      if (variant === "rain-drops") {
+        const anchors = [
+          [0.14, 0.18],
+          [0.42, 0.14],
+          [0.72, 0.2],
+          [0.9, 0.16],
+          [0.08, 0.48],
+          [0.32, 0.44],
+          [0.58, 0.46],
+          [0.84, 0.5],
+          [0.18, 0.8],
+          [0.46, 0.78],
+          [0.7, 0.84],
+          [0.92, 0.76],
+        ];
+        const drops = anchors.map(([ax, ay], i) => ({
+          nx: Math.min(0.95, Math.max(0.05, ax + (Math.random() - 0.5) * 0.08)),
+          ny: Math.min(0.95, Math.max(0.05, ay + (Math.random() - 0.5) * 0.08)),
+          delayMs: (i % 4) * 55 + Math.round(Math.random() * 35),
+        }));
+
+        const root = document.documentElement;
+        isTransitioningRef.current = true;
+        setRainOverlay({ drops, toDark: !isDark });
+
+        // Reset clipPath ellipses to zero before View Transition starts
+        rainEllipsesRef.current.forEach((el) => {
+          if (el) {
+            el.setAttribute("rx", "0");
+            el.setAttribute("ry", "0");
+          }
+        });
+
+        const DRIP_PHASE_MS = 260;
+        rainTimerRef.current = window.setTimeout(() => {
+          root.dataset.boseuiThemeVt = `rain-${rainClipId}`;
+          const transition = document.startViewTransition(() => {
+            flushSync(applyTheme);
+          });
+
+          const cleanupRain = () => {
+            isTransitioningRef.current = false;
+            delete root.dataset.boseuiThemeVt;
+            setRainOverlay(null);
+            cancelAnim();
+          };
+
+          if (typeof transition?.finished?.finally === "function") {
+            transition.finished.finally(cleanupRain).catch(() => {});
+          } else {
+            cleanupRain();
+          }
+
+          if (transition?.ready && typeof transition.ready.then === "function") {
+            transition.ready
+              .then(() => {
+                const startTime = performance.now();
+                const expandMs = Math.max(700, duration);
+                const aspect = viewportWidth / Math.max(1, viewportHeight);
+                const maxR = 0.34;
+
+                const tick = (now: number) => {
+                  const elapsed = now - startTime;
+                  let allDone = true;
+
+                  drops.forEach((drop, idx) => {
+                    const el = rainEllipsesRef.current[idx];
+                    if (!el) return;
+                    const localElapsed = Math.max(0, elapsed - drop.delayMs * 0.85);
+                    const t = Math.min(1, localElapsed / expandMs);
+                    if (t < 1) allDone = false;
+                    // Smooth ease-in-out so pools bloom gently and merge without snapping
+                    const eased =
+                      t < 0.5
+                        ? 2 * t * t
+                        : 1 - Math.pow(-2 * t + 2, 2) / 2;
+                    const rx = eased * maxR;
+                    const ry = rx * aspect;
+                    el.setAttribute("rx", rx.toFixed(4));
+                    el.setAttribute("ry", ry.toFixed(4));
+                  });
+
+                  if (!allDone) {
+                    rainRafRef.current = window.requestAnimationFrame(tick);
+                  } else {
+                    rainRafRef.current = null;
+                  }
+                };
+
+                rainRafRef.current = window.requestAnimationFrame(tick);
+              })
+              .catch(() => {});
+          }
+        }, DRIP_PHASE_MS);
+        return;
+      }
+
       const clipPath = getThemeTransitionClipPaths(
         variant,
         x,
@@ -1131,6 +1262,7 @@ export const AnimatedThemeToggler = ({
       onThemeChange,
       cancelAnim,
       shouldReduceMotion,
+      rainClipId,
     ]
   );
 
@@ -1145,12 +1277,12 @@ export const AnimatedThemeToggler = ({
       type="button"
       ref={buttonRef}
       onClick={toggleTheme}
-      whileHover={{ scale: 1.06 }}
-      whileTap={{ scale: 0.90, rotate: isDark ? -8 : 8 }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.92, rotate: isDark ? -6 : 6 }}
       transition={{
         type: "spring",
-        stiffness: 450,
-        damping: 16,
+        stiffness: 280,
+        damping: 22,
       }}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       title={`Switch to ${isDark ? "light" : "dark"} mode (${variant} transition)`}
@@ -1182,7 +1314,7 @@ export const AnimatedThemeToggler = ({
             key={rip.id}
             initial={{ scale: 0, opacity: 0.55 }}
             animate={{ scale: 3.2, opacity: 0 }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
+            transition={{ duration: 0.72, ease: "easeOut" }}
             style={{ left: rip.x, top: rip.y }}
             className={cn(
               "absolute h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full blur-xs",
@@ -1194,6 +1326,82 @@ export const AnimatedThemeToggler = ({
 
       <MorphingThemeIcon isDark={isDark} />
       <span className="sr-only">Toggle theme</span>
+
+      {/* Hidden SVG ClipPath for multi-drop rain expansion */}
+      <svg
+        width="0"
+        height="0"
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 h-0 w-0 overflow-hidden"
+      >
+        <defs>
+          <clipPath id={rainClipId} clipPathUnits="objectBoundingBox">
+            {(rainOverlay?.drops ?? Array.from({ length: 12 }, () => ({ nx: 0.5, ny: 0.5 }))).map(
+              (drop, idx) => (
+                <ellipse
+                  key={idx}
+                  ref={(el) => {
+                    rainEllipsesRef.current[idx] = el;
+                  }}
+                  cx={drop.nx}
+                  cy={drop.ny}
+                  rx="0"
+                  ry="0"
+                />
+              )
+            )}
+          </clipPath>
+        </defs>
+      </svg>
+
+      {/* Pre-expansion rain drip streaks & impact ripples */}
+      {rainOverlay && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
+        >
+          {rainOverlay.drops.map((drop, idx) => (
+            <React.Fragment key={idx}>
+              {/* Falling rain streak */}
+              <motion.span
+                initial={{ opacity: 0, y: -38, scaleY: 0.5 }}
+                animate={{ opacity: [0, 0.85, 0], y: 0, scaleY: [0.5, 1.1, 0.3] }}
+                transition={{
+                  duration: 0.3,
+                  delay: drop.delayMs / 1000,
+                  ease: "easeInOut",
+                }}
+                style={{
+                  left: `${drop.nx * 100}%`,
+                  top: `${drop.ny * 100}%`,
+                }}
+                className={cn(
+                  "absolute h-8 w-[1.5px] -translate-x-1/2 -translate-y-full rounded-full",
+                  rainOverlay.toDark ? "bg-neutral-900/70" : "bg-white/80"
+                )}
+              />
+              {/* Impact droplet ripple */}
+              <motion.span
+                initial={{ opacity: 0, scale: 0.2 }}
+                animate={{ opacity: [0, 0.7, 0], scale: [0.2, 2.2, 3.4] }}
+                transition={{
+                  duration: 0.48,
+                  delay: (drop.delayMs + 140) / 1000,
+                  ease: "easeOut",
+                }}
+                style={{
+                  left: `${drop.nx * 100}%`,
+                  top: `${drop.ny * 100}%`,
+                }}
+                className={cn(
+                  "absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border",
+                  rainOverlay.toDark ? "border-neutral-900/60" : "border-white/70"
+                )}
+              />
+            </React.Fragment>
+          ))}
+        </div>
+      )}
     </motion.button>
   );
 };

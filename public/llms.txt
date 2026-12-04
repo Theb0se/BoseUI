@@ -33,7 +33,7 @@ Our latest research on frontend engineering and UI/UX:
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables) - Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui) - How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Available Kinetic Components (119)
+## Available Kinetic Components (122)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -996,6 +996,37 @@ export function Example() {
       onSelect={(item) => console.log("Executed:", item.label)}
     />
   );
+}
+```
+
+---
+
+### Comparison Loupe Gallery (`ComparisonLoupeGallery`)
+- **Slug**: `comparison-loupe-gallery`
+- **Category**: Gallery
+- **Tagline**: Before/after split slider and spring optical loupe magnifier.
+- **Description**: Dual-mode image inspection gallery combining a draggable before/after split divider with a spring-following optical magnifier loupe.
+- **Docs URL**: https://boseui.site/components/comparison-loupe-gallery
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/comparison-loupe-gallery.json`
+- **Registry Manifest**: https://boseui.site/r/comparison-loupe-gallery.json
+- **Key Features**:
+  - Split mode with pointer-scrubbable clip-path divider and customizable before/after labels.
+  - Loupe mode with a spring-tracked circular magnifier and selectable 1.75x / 2.25x / 3x zoom.
+  - Thumbnail pair selector strip with sliding mode pill indicator.
+- **Accessibility**:
+  - Split divider implements role='slider' with aria-valuemin, aria-valuemax, aria-valuenow, and ArrowLeft/ArrowRight/Home/End keyboard control.
+  - Respects prefers-reduced-motion by disabling spring smoothing on the loupe and mode pill.
+- **Props**:
+  - `items` (ComparisonItem[]): Array of comparison pairs with beforeSrc, afterSrc, alt, and optional labels/title/caption.
+  - `defaultMode` ("split" | "loupe", default: "split"): Initial inspection mode.
+  - `defaultSplit` (number, default: 50): Initial split divider percentage (0–100).
+  - `className` (string): Optional container class name.
+- **Usage Example**:
+```tsx
+import { ComparisonLoupeGallery } from "@/components/ui/comparison-loupe-gallery";
+
+export function Example() {
+  return <ComparisonLoupeGallery items={items} defaultMode="split" />;
 }
 ```
 
@@ -4357,6 +4388,41 @@ export function SolarFlareDemo() {
 
 ---
 
+### Spatial Canvas Gallery (`SpatialCanvasGallery`)
+- **Slug**: `spatial-canvas-gallery`
+- **Category**: Gallery
+- **Tagline**: Draggable 2D moodboard canvas with spring camera focus and minimap.
+- **Description**: Infinite 2D pan-and-zoom moodboard canvas with deterministic spatial placement, spring camera focus, and a live corner minimap.
+- **Docs URL**: https://boseui.site/components/spatial-canvas-gallery
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/spatial-canvas-gallery.json`
+- **Registry Manifest**: https://boseui.site/r/spatial-canvas-gallery.json
+- **Key Features**:
+  - Pointer-driven 2D panning and wheel/button zoom from 45% to 220%.
+  - Click any frame to smoothly animate the camera to center it with spring physics.
+  - Live corner minimap showing frame positions and the current viewport frame.
+  - Deterministic fallback layout when explicit x/y coordinates are omitted.
+- **Accessibility**:
+  - Keyboard shortcuts for zooming (+ / -), resetting view (0), and clearing focus (Escape).
+  - Every frame is a native <button> with descriptive aria-label.
+  - Respects prefers-reduced-motion by disabling spring camera flights.
+- **Props**:
+  - `items` (SpatialCanvasItem[]): Array of frames with src, alt, width, height, and optional x/y coordinates.
+  - `height` (number, default: 540): Height of the canvas viewport in pixels.
+  - `initialZoom` (number, default: 0.85): Initial zoom scale on mount and reset.
+  - `showMinimap` (boolean, default: true): Shows or hides the corner minimap overlay.
+  - `onSelect` ((item: SpatialCanvasItem | null) => void): Callback fired when a frame is focused or cleared.
+  - `className` (string): Optional class name applied to the canvas container.
+- **Usage Example**:
+```tsx
+import { SpatialCanvasGallery } from "@/components/ui/spatial-canvas-gallery";
+
+export function Example() {
+  return <SpatialCanvasGallery items={items} height={520} />;
+}
+```
+
+---
+
 ### Split Button (`SplitButton`)
 - **Slug**: `split-button`
 - **Category**: Buttons
@@ -4696,6 +4762,38 @@ export function Example() {
       tableName="public.users"
     />
   );
+}
+```
+
+---
+
+### Stack Deck Gallery (`StackDeckGallery`)
+- **Slug**: `stack-deck-gallery`
+- **Category**: Gallery
+- **Tagline**: Flickable photo stack with spring physics and spread-grid morphing.
+- **Description**: Tactile overlapping photo pile with velocity-based flick gestures, natural tilt offsets, and a shared-layout Spread Grid toggle.
+- **Docs URL**: https://boseui.site/components/stack-deck-gallery
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/stack-deck-gallery.json`
+- **Registry Manifest**: https://boseui.site/r/stack-deck-gallery.json
+- **Key Features**:
+  - Drag or flick the top card left/right with velocity thresholds to cycle through the deck.
+  - Layered depth scaling and deterministic rotation offsets on underlying cards.
+  - One-click Spread toggle morphs cards smoothly into a responsive grid via LayoutGroup.
+- **Accessibility**:
+  - Supports ArrowLeft / ArrowRight keyboard navigation.
+  - Includes an aria-live='polite' region announcing the active card index and alt text.
+  - Respects prefers-reduced-motion by disabling tilt and spring flights.
+- **Props**:
+  - `items` (StackDeckItem[]): Array of cards with id, src, alt, width, height, and optional title/caption.
+  - `defaultView` ("deck" | "spread", default: "deck"): Initial presentation mode.
+  - `onActiveChange` ((item: StackDeckItem, index: number) => void): Callback fired when the active top card changes.
+  - `className` (string): Optional container class name.
+- **Usage Example**:
+```tsx
+import { StackDeckGallery } from "@/components/ui/stack-deck-gallery";
+
+export function Example() {
+  return <StackDeckGallery items={items} />;
 }
 ```
 

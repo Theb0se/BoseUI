@@ -28,6 +28,7 @@ import { CarouselWithDots } from "@/components/ui/CarouselWithDots";
 import { ChromaticAberrationGlitchText } from "@/components/ui/ChromaticAberrationGlitchText";
 import { CipherScrambleText } from "@/components/ui/CipherScrambleText";
 import { CommandMenu } from "@/components/ui/CommandMenu";
+import { ComparisonLoupeGallery } from "@/components/ui/ComparisonLoupeGallery";
 import { CursorFollower } from "@/components/ui/CursorFollower";
 import { CylinderCarousel } from "@/components/ui/CylinderCarousel";
 import { DotTextHero } from "@/components/ui/DotTextHero";
@@ -102,6 +103,7 @@ import { ShootingStars } from "@/components/ui/ShootingStars";
 import { Sidebar } from "@/components/ui/Sidebar";
 import { Snowfall } from "@/components/ui/Snowfall";
 import { SolarFlare } from "@/components/ui/SolarFlare";
+import { SpatialCanvasGallery } from "@/components/ui/SpatialCanvasGallery";
 import { SplitButton } from "@/components/ui/SplitButton";
 import { SplitFlapText } from "@/components/ui/SplitFlapText";
 import { SplitPane } from "@/components/ui/SplitPane";
@@ -110,6 +112,7 @@ import { SpotlightGlowRevealText } from "@/components/ui/SpotlightGlowRevealText
 import { SpringBadgePill } from "@/components/ui/SpringBadgePill";
 import { SpringPinInput } from "@/components/ui/SpringPinInput";
 import { SqlDataGrid } from "@/components/ui/SqlDataGrid";
+import { StackDeckGallery } from "@/components/ui/StackDeckGallery";
 import { StarryNight } from "@/components/ui/StarryNight";
 import { StickyScrollStory } from "@/components/ui/StickyScrollStory";
 import { StoryCards } from "@/components/ui/StoryCards";
@@ -149,6 +152,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "chromatic-aberration-glitch-text": createComponentDemo("chromatic-aberration-glitch-text", ChromaticAberrationGlitchText),
   "cipher-scramble-text": createComponentDemo("cipher-scramble-text", CipherScrambleText),
   "command-menu": createComponentDemo("command-menu", CommandMenu),
+  "comparison-loupe-gallery": createComponentDemo("comparison-loupe-gallery", ComparisonLoupeGallery),
   "cursor-follower": createComponentDemo("cursor-follower", CursorFollower),
   "cylinder-carousel": createComponentDemo("cylinder-carousel", CylinderCarousel),
   "dot-text-hero": createComponentDemo("dot-text-hero", DotTextHero),
@@ -223,6 +227,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "sidebar": createComponentDemo("sidebar", Sidebar),
   "snowfall": createComponentDemo("snowfall", Snowfall),
   "solar-flare": createComponentDemo("solar-flare", SolarFlare),
+  "spatial-canvas-gallery": createComponentDemo("spatial-canvas-gallery", SpatialCanvasGallery),
   "split-button": createComponentDemo("split-button", SplitButton),
   "split-flap-text": createComponentDemo("split-flap-text", SplitFlapText),
   "split-pane": createComponentDemo("split-pane", SplitPane),
@@ -231,6 +236,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "spring-badge-pill": createComponentDemo("spring-badge-pill", SpringBadgePill),
   "spring-pin-input": createComponentDemo("spring-pin-input", SpringPinInput),
   "sql-data-grid": createComponentDemo("sql-data-grid", SqlDataGrid),
+  "stack-deck-gallery": createComponentDemo("stack-deck-gallery", StackDeckGallery),
   "starry-night": createComponentDemo("starry-night", StarryNight),
   "sticky-scroll-story": createComponentDemo("sticky-scroll-story", StickyScrollStory),
   "story-cards": createComponentDemo("story-cards", StoryCards),

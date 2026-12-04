@@ -4,6 +4,9 @@ import React from "react";
 import { Sparkles } from "lucide-react";
 import { AIImageSparkDemo } from "@/components/ui/AIImageSpark";
 import { AnimatedGalleryDemo } from "@/components/ui/AnimatedGallery";
+import { SpatialCanvasGalleryDemo } from "@/components/ui/SpatialCanvasGallery";
+import { StackDeckGalleryDemo } from "@/components/ui/StackDeckGallery";
+import { ComparisonLoupeGalleryDemo } from "@/components/ui/ComparisonLoupeGallery";
 
 export function createComponentDemo(
   slug: string,
@@ -608,6 +611,15 @@ export function createComponentDemo(
 
       case "animated-gallery":
         return <AnimatedGalleryDemo className={className} />;
+
+      case "spatial-canvas-gallery":
+        return <SpatialCanvasGalleryDemo className={className} />;
+
+      case "stack-deck-gallery":
+        return <StackDeckGalleryDemo className={className} />;
+
+      case "comparison-loupe-gallery":
+        return <ComparisonLoupeGalleryDemo className={className} />;
 
       default:
         return <Component className={className} />;

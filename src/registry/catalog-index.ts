@@ -527,6 +527,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "comparison-loupe-gallery",
+    "slug": "comparison-loupe-gallery",
+    "componentName": "ComparisonLoupeGallery",
+    "title": "Comparison Loupe Gallery",
+    "description": "Dual-mode image inspection gallery combining a draggable before/after split divider with a spring-following optical magnifier loupe.",
+    "tagline": "Before/after split slider and spring optical loupe magnifier.",
+    "category": "Gallery",
+    "badges": [
+      "Comparison",
+      "Loupe",
+      "Slider",
+      "Spring"
+    ],
+    "createdAt": "2026-12-04",
+    "featured": false,
+    "keywords": [
+      "comparison gallery",
+      "before after slider",
+      "image loupe",
+      "magnifier gallery",
+      "split view react"
+    ]
+  },
+  {
     "id": "cursor-follower",
     "slug": "cursor-follower",
     "componentName": "CursorFollower",
@@ -2312,6 +2336,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "spatial-canvas-gallery",
+    "slug": "spatial-canvas-gallery",
+    "componentName": "SpatialCanvasGallery",
+    "title": "Spatial Canvas Gallery",
+    "description": "Infinite 2D pan-and-zoom moodboard canvas with deterministic spatial placement, spring camera focus, and a live corner minimap.",
+    "tagline": "Draggable 2D moodboard canvas with spring camera focus and minimap.",
+    "category": "Gallery",
+    "badges": [
+      "Canvas",
+      "Pan & Zoom",
+      "Minimap",
+      "Spring"
+    ],
+    "createdAt": "2026-12-04",
+    "featured": true,
+    "keywords": [
+      "spatial canvas gallery",
+      "infinite moodboard",
+      "pan and zoom gallery",
+      "framer motion canvas",
+      "minimap gallery"
+    ]
+  },
+  {
     "id": "split-button",
     "slug": "split-button",
     "componentName": "SplitButton",
@@ -2493,6 +2541,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "inline cell editor",
       "sql export",
       "data table"
+    ]
+  },
+  {
+    "id": "stack-deck-gallery",
+    "slug": "stack-deck-gallery",
+    "componentName": "StackDeckGallery",
+    "title": "Stack Deck Gallery",
+    "description": "Tactile overlapping photo pile with velocity-based flick gestures, natural tilt offsets, and a shared-layout Spread Grid toggle.",
+    "tagline": "Flickable photo stack with spring physics and spread-grid morphing.",
+    "category": "Gallery",
+    "badges": [
+      "Stack",
+      "Drag Gestures",
+      "Shared Layout",
+      "Spring"
+    ],
+    "createdAt": "2026-12-04",
+    "featured": false,
+    "keywords": [
+      "stack deck gallery",
+      "photo pile",
+      "tinder card gallery",
+      "polaroid stack",
+      "framer motion stack"
     ]
   },
   {

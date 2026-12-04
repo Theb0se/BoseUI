@@ -4,9 +4,10 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Search, Github, Sun, Moon, Menu, X } from "lucide-react";
+import { Search, Github, Menu, X } from "lucide-react";
 import { useCommandPalette } from "@/components/layout/CommandPalette";
 import { useTheme } from "@/components/layout/ThemeProvider";
+import { AnimatedThemeToggler } from "@/components/ui/AnimatedThemeToggler";
 import { cn, SITE_CONFIG } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -22,7 +23,7 @@ const focusRing =
 export function Navbar() {
   const pathname = usePathname();
   const { openPalette } = useCommandPalette();
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [shortcut, setShortcut] = useState("⌘K");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -139,22 +140,20 @@ export function Navbar() {
           </a>
 
           {/* Theme Toggle */}
-          <button
-            type="button"
-            onClick={toggleTheme}
+          <AnimatedThemeToggler
+            theme={theme}
+            onThemeChange={setTheme}
+            variant="rain-drops"
+            duration={950}
+            size="sm"
+            glow={false}
             aria-label={`Switch to ${nextTheme} mode`}
             title={`Switch to ${nextTheme} mode`}
             className={cn(
-              "flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-600 hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-black dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white",
+              "rounded-md border-neutral-200 bg-white text-neutral-600 hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-black dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white",
               focusRing
             )}
-          >
-            {theme === "dark" ? (
-              <Sun className="h-3.5 w-3.5" />
-            ) : (
-              <Moon className="h-3.5 w-3.5" />
-            )}
-          </button>
+          />
 
 
           {/* Mobile Menu Button */}
