@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   ChevronRight,
-  Layers,
   CheckCircle2,
   ShieldCheck,
   FileCode2,
   Bug,
 } from "lucide-react";
-import { isBlock } from "@/lib/blocks";
 import {
   PULSE_COMPONENTS,
   getCatalogComponentBySlug,
@@ -21,15 +19,24 @@ import { ComponentPreviewStage } from "@/components/docs/ComponentPreviewStage";
 import { InstallTabs } from "@/components/docs/InstallTabs";
 import { PropsTable } from "@/components/docs/PropsTable";
 import { QuickCliCopyButton } from "@/components/docs/QuickCliCopyButton";
-import { SITE_CONFIG } from "@/lib/utils";
+import { SITE_CONFIG } from "@/config/site";
+import { buildMetadata } from "@/lib/seo";
+import {
+  buildSoftwareSourceCodeSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+} from "@/lib/schema";
+
+function toCategorySlug(category: string): string {
+  return category.toLowerCase().replace(/\s+/g, "-");
+}
 
 export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return PULSE_COMPONENTS.flatMap((comp) => [
-    { slug: comp.slug },
-    { slug: comp.componentName },
-  ]);
+  return PULSE_COMPONENTS.map((comp) => ({
+    slug: comp.slug,
+  }));
 }
 
 export async function generateMetadata(context: {
@@ -44,56 +51,21 @@ export async function generateMetadata(context: {
     };
   }
 
-  const canonicalUrl = `${SITE_CONFIG.url}/components/${component.slug}`;
-  const fullTitle = `${component.title} — React Tailwind Framer Motion Component | ${SITE_CONFIG.name}`;
-  const combinedKeywords = Array.from(
-    new Set([
+  return buildMetadata({
+    title: `${component.title} — React Component`,
+    description: component.description,
+    path: `/components/${component.slug}`,
+    markdownAlternate: `/components/${component.slug}.md`,
+    ogType: "article",
+    keywords: [
       ...component.badges,
       component.category,
       ...(component.keywords || []),
-      "React",
       "Tailwind CSS",
       "Framer Motion",
       "shadcn",
-      "BoseUI",
-      "Rishabh Bose",
-    ])
-  );
-
-  return {
-    title: {
-      absolute: fullTitle,
-    },
-    description: component.description,
-    keywords: combinedKeywords,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title: fullTitle,
-      description: component.description,
-      url: canonicalUrl,
-      siteName: SITE_CONFIG.name,
-      type: "article",
-      authors: [SITE_CONFIG.author.name],
-      images: [
-        {
-          url: SITE_CONFIG.ogImage,
-          width: 1200,
-          height: 630,
-          alt: `${component.title} — ${SITE_CONFIG.name}`,
-          type: "image/png",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: fullTitle,
-      description: component.description,
-      creator: "@Theb0se",
-      images: [SITE_CONFIG.ogImage],
-    },
-  };
+    ],
+  });
 }
 
 export default async function ComponentDetailPage(context: {
@@ -104,6 +76,9 @@ export default async function ComponentDetailPage(context: {
   if (!comp) {
     notFound();
   }
+  if (slug !== comp.slug) {
+    permanentRedirect(`/components/${comp.slug}`);
+  }
 
   const currentIndex = PULSE_COMPONENTS.findIndex((c) => c.slug === comp.slug);
   const prevComp = currentIndex > 0 ? PULSE_COMPONENTS[currentIndex - 1] : null;
@@ -112,56 +87,42 @@ export default async function ComponentDetailPage(context: {
       ? PULSE_COMPONENTS[currentIndex + 1]
       : null;
 
-  const canonicalUrl = `${SITE_CONFIG.url}/components/${comp.slug}`;
+  const categorySlug = toCategorySlug(comp.category);
+  const depsList = comp.dependencies.length > 0 ? comp.dependencies.join(", ") : "none beyond React and Tailwind CSS";
+  const componentFaqs = [
+    {
+      question: `How do I install ${comp.title} in React or Next.js?`,
+      answer: `Run npx shadcn@latest add ${SITE_CONFIG.url}/r/${comp.slug}.json or copy the TypeScript source from ${comp.filePath} directly into your project.`,
+    },
+    {
+      question: `What dependencies does ${comp.title} require?`,
+      answer: `Runtime packages declared by ${comp.componentName}: ${depsList}.`,
+    },
+    {
+      question: `Is ${comp.title} accessible and reduced-motion aware?`,
+      answer:
+        comp.accessibility && comp.accessibility.length > 0
+          ? comp.accessibility.join(" ")
+          : `${comp.title} is built with semantic HTML, keyboard focus handling, and Tailwind CSS for light and dark themes.`,
+    },
+  ];
 
   const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareSourceCode",
+    buildSoftwareSourceCodeSchema({
       name: comp.title,
       description: comp.description,
-      url: canonicalUrl,
-      codeRepository: SITE_CONFIG.author.repo,
-      programmingLanguage: ["TypeScript", "React", "JSX"],
-      runtimePlatform: "Next.js / React",
-      dateCreated: comp.createdAt,
-      keywords: [
-        ...comp.badges,
-        comp.category,
-        ...(comp.keywords || []),
-      ].join(", "),
-      author: {
-        "@type": "Person",
-        name: "Rishabh Bose",
-        url: SITE_CONFIG.author.portfolio,
-        sameAs: [SITE_CONFIG.author.github, SITE_CONFIG.author.linkedin],
-      },
-      license: "https://opensource.org/licenses/MIT",
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: SITE_CONFIG.name,
-          item: SITE_CONFIG.url,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Components",
-          item: `${SITE_CONFIG.url}/components`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: comp.title,
-          item: canonicalUrl,
-        },
-      ],
-    },
+      path: `/components/${comp.slug}`,
+      category: comp.category,
+      dateModified: comp.createdAt,
+      keywords: [...comp.badges, comp.category, ...(comp.keywords || [])],
+    }),
+    buildBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Components", path: "/components" },
+      { name: comp.category, path: `/components/category/${categorySlug}` },
+      { name: comp.title, path: `/components/${comp.slug}` },
+    ]),
+    buildFaqSchema(componentFaqs),
   ];
 
   const hasFeatures = comp.features && comp.features.length > 0;
@@ -207,7 +168,7 @@ export default async function ComponentDetailPage(context: {
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400 dark:text-neutral-600" />
             <Link
-              href={`/components?category=${encodeURIComponent(comp.category)}`}
+              href={`/components/category/${categorySlug}`}
               className="text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
             >
               {comp.category}
@@ -258,13 +219,24 @@ export default async function ComponentDetailPage(context: {
             <h1 className="text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
               {comp.title}
             </h1>
-            <span className="rounded-md border border-neutral-200 bg-neutral-50 px-2.5 py-0.5 font-mono text-xs font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+            <Link
+              href={`/components/category/${categorySlug}`}
+              className="rounded-md border border-neutral-200 bg-neutral-50 px-2.5 py-0.5 font-mono text-xs font-medium text-neutral-600 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400"
+            >
               {comp.category}
-            </span>
+            </Link>
+            {comp.createdAt && (
+              <time
+                dateTime={comp.createdAt}
+                className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400"
+              >
+                Updated {comp.createdAt}
+              </time>
+            )}
           </div>
 
           <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-[15px]">
-            {comp.description}
+            {comp.description} {comp.tagline}
           </p>
 
           <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
@@ -282,29 +254,13 @@ export default async function ComponentDetailPage(context: {
           <div className="mt-4 flex min-w-0 max-w-full flex-wrap items-center gap-2.5 pt-1">
             <QuickCliCopyButton slug={comp.slug} />
             <a
-              href={`/r/${comp.slug}.json`}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="View component registry JSON definition"
+              href={`/components/${comp.slug}.md`}
               className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200/90 bg-neutral-50/80 px-3 py-1.5 font-mono text-xs text-neutral-500 shadow-2xs backdrop-blur-sm transition-all hover:border-neutral-400 hover:bg-neutral-100/90 hover:text-neutral-950 dark:border-neutral-800/90 dark:bg-neutral-900/50 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:bg-neutral-900 dark:hover:text-white"
             >
-              <span>/r/{comp.slug}.json</span>
+              <span>Markdown</span>
               <ArrowUpRight className="h-3 w-3 opacity-60" />
             </a>
           </div>
-
-          {isBlock(comp.slug) && (
-            <div className="mt-4">
-              <Link
-                href={`/blocks/${comp.slug}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-amber-500/20 bg-amber-500/5 px-3 py-1.5 font-mono text-xs font-medium text-amber-800 transition-colors hover:border-amber-500/40 hover:bg-amber-500/10 dark:text-amber-300"
-              >
-                <Layers className="h-3.5 w-3.5 text-amber-500" />
-                <span>This item is a full-section Block · View in Dedicated Block Showcase</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
-              </Link>
-            </div>
-          )}
         </div>
 
         {/* Section 1: Interactive Preview & Code Stage */}
@@ -406,6 +362,45 @@ export default async function ComponentDetailPage(context: {
           </section>
         )}
 
+        {/* Section 4b: When to Use / When Not to Use */}
+        <section id="guidance" className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-neutral-200/90 bg-white p-5 shadow-2xs dark:border-neutral-800 dark:bg-neutral-950">
+            <h2 className="text-sm font-semibold text-neutral-950 dark:text-white">
+              When to use {comp.title}
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              Use {comp.title} in React or Next.js interfaces within the {comp.category} category when you need {comp.tagline.toLowerCase()} with copy-paste TypeScript ownership.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-neutral-200/90 bg-white p-5 shadow-2xs dark:border-neutral-800 dark:bg-neutral-950">
+            <h2 className="text-sm font-semibold text-neutral-950 dark:text-white">
+              When not to use {comp.title}
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              Avoid adding {comp.title} if your project forbids client-side motion dependencies ({depsList}) or requires a static zero-JS HTML element with no interactive transitions.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 4c: Component FAQ */}
+        <section id="faq" className="mt-10 space-y-3">
+          <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
+            Frequently Asked Questions
+          </h2>
+          <div className="divide-y divide-neutral-200/80 rounded-2xl border border-neutral-200/90 bg-white dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-950">
+            {componentFaqs.map((faq) => (
+              <div key={faq.question} className="p-4 sm:p-5">
+                <h3 className="text-xs font-semibold text-neutral-950 dark:text-white sm:text-sm">
+                  {faq.question}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Section 5: Related Primitives */}
         {relatedComponents.length > 0 && (
           <section id="related" className="mt-14 scroll-mt-24 space-y-4">
@@ -419,7 +414,7 @@ export default async function ComponentDetailPage(context: {
                 </p>
               </div>
               <Link
-                href={`/components?category=${encodeURIComponent(comp.category)}`}
+                href={`/components/category/${categorySlug}`}
                 className="group inline-flex items-center gap-1 text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
               >
                 <span>View all {comp.category}</span>

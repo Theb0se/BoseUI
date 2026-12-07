@@ -76,8 +76,8 @@ export const GitHubContributionGraphMeta: PulseComponentMeta = {
     {
       name: "cellRadius",
       type: "number",
-      default: "2.5",
-      description: "Border radius of each day cell in pixels.",
+      default: "9999",
+      description: "Border radius of each day cell in pixels (defaults to circular cells).",
     },
     {
       name: "showMonthLabels",

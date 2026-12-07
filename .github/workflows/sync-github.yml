@@ -1,0 +1,34 @@
+name: Sync GitHub Repository Metadata
+
+# Kept manual-only (workflow_dispatch) until GITHUB_SYNC_TOKEN is added.
+# Required fine-grained PAT permission on Theb0se/BoseUI:
+#   Repository permissions -> Administration: Read and write (Metadata: Read-only).
+# Note: The default GITHUB_TOKEN cannot edit repository description/homepage/topics.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Set to true to apply changes (false = dry run)"
+        required: false
+        default: "false"
+        type: boolean
+
+jobs:
+  sync-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - name: Sync GitHub metadata from src/config/site.ts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_SYNC_TOKEN }}
+        run: |
+          if [ "${{ github.event.inputs.apply }}" = "true" ]; then
+            npm run sync:github -- --apply
+          else
+            npm run sync:github
+          fi

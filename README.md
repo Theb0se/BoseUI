@@ -15,7 +15,7 @@
 
 <br />
 
-**[Explore Live Site →](https://boseui.site)** &nbsp;·&nbsp; **[116 Components →](https://boseui.site/components)** &nbsp;·&nbsp; **[73 React Hooks →](https://boseui.site/hooks)** &nbsp;·&nbsp; **[Docs & CLI →](https://boseui.site/docs)** &nbsp;·&nbsp; **[Report Bug](https://github.com/Theb0se/bose-ui/issues)**
+**[Explore Live Site →](https://boseui.site)** &nbsp;·&nbsp; **[123 Components →](https://boseui.site/components)** &nbsp;·&nbsp; **[73 React Hooks →](https://boseui.site/hooks)** &nbsp;·&nbsp; **[Docs & CLI →](https://boseui.site/docs)** &nbsp;·&nbsp; **[Report Bug](https://github.com/Theb0se/BoseUI/issues)**
 
 <br />
 
@@ -34,7 +34,7 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>⚡ 116 UI Primitives</h3>
+      <h3>⚡ 123 UI Primitives</h3>
       <p>Buttons, cards, docks, menus, text effects, loaders, inputs, and 60fps WebGL / Canvas simulations—each with interactive previews, props tables, and <code>prefers-reduced-motion</code> support.</p>
     </td>
     <td width="50%" valign="top">
@@ -83,7 +83,7 @@ npx shadcn@latest add "https://boseui.site/r/ocean-waves.json"
 
 ---
 
-## 🎨 Component Showcase (`116` Primitives)
+## 🎨 Component Showcase (`123` Primitives)
 
 | Category | Highlights |
 | :--- | :--- |
@@ -225,6 +225,6 @@ BoseUI is open-source software licensed under the [MIT License](LICENSE).
 
 Crafted with care by **[Rishabh Bose](https://theb0se.vercel.app/)**
 
-[Website](https://boseui.site) · [GitHub](https://github.com/Theb0se) · [LinkedIn](https://www.linkedin.com/in/rishabhbose3107/) · [X (Twitter)](https://x.com/theb0se)
+[Website](https://boseui.site) · [GitHub](https://github.com/Theb0se) · [LinkedIn](https://www.linkedin.com/in/rishabhbose3107/) · [X (Twitter)](https://x.com/RishabhBose31)
 
 </div>

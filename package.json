@@ -2,14 +2,17 @@
   "name": "bose-ui",
   "version": "2.0.0",
   "private": false,
-  "description": "BoseUI — Kinetic UI components that make modern web interfaces feel alive. Crafted by Rishabh Bose.",
+  "license": "MIT",
+  "homepage": "https://boseui.site",
+  "description": "BoseUI — Open-Source React Library with motion. Crafted by Rishabh Bose.",
   "author": {
     "name": "Rishabh Bose",
+    "email": "theb0se.dev@gmail.com",
     "url": "https://theb0se.vercel.app/"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Theb0se/bose-ui.git"
+    "url": "https://github.com/Theb0se/BoseUI.git"
   },
   "scripts": {
     "dev": "next dev",
@@ -24,6 +27,8 @@
     "registry:validate": "tsx scripts/validate-registry.ts",
     "seo:generate": "tsx scripts/generate-seo.ts",
     "seo:audit": "tsx scripts/seo-audit.ts",
+    "sync:github": "tsx scripts/sync-github.ts",
+    "crosspost": "tsx scripts/crosspost/cli.ts",
     "sync": "tsx scripts/generate-registry.ts && tsx scripts/generate-seo.ts && tsx scripts/validate-registry.ts && tsx scripts/seo-audit.ts"
   },
   "dependencies": {

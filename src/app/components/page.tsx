@@ -15,13 +15,15 @@ import {
   RotateCcw,
   SlidersHorizontal,
 } from "lucide-react";
-import { PULSE_COMPONENTS } from "@/registry/generated-catalog";
+import { CATALOG_INDEX } from "@/registry/catalog-index";
 import {
   COMPONENT_CATEGORIES,
   type ComponentCategory,
 } from "@/types/component";
 import { isBlock } from "@/lib/blocks";
 import { cn, copyToClipboard } from "@/lib/utils";
+import { buildCollectionPageSchema, buildBreadcrumbSchema } from "@/lib/schema";
+import { SITE_CONFIG } from "@/config/site";
 
 type SortOption = "featured" | "name-asc" | "newest" | "props-desc";
 
@@ -56,7 +58,7 @@ export default function ComponentsDirectoryPage() {
 
   // Filter out composite blocks while keeping all kinetic primitives
   const uiComponents = useMemo(() => {
-    return PULSE_COMPONENTS.filter((comp) => !isBlock(comp.slug));
+    return CATALOG_INDEX.filter((comp) => !isBlock(comp.slug));
   }, []);
 
   // Visible categories for UI components
@@ -105,7 +107,7 @@ export default function ComponentsDirectoryPage() {
         return (b.createdAt || "").localeCompare(a.createdAt || "");
       }
       if (sortBy === "props-desc") {
-        return b.props.length - a.props.length;
+        return b.badges.length - a.badges.length;
       }
       return 0;
     });
@@ -124,8 +126,29 @@ export default function ComponentsDirectoryPage() {
     []
   );
 
+  const jsonLd = useMemo(
+    () => [
+      buildCollectionPageSchema({
+        name: "Components Directory",
+        description:
+          "Copy-paste animated React UI components built with Framer Motion, Tailwind CSS, and TypeScript.",
+        path: "/components",
+        numberOfItems: uiComponents.length,
+      }),
+      buildBreadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Components", path: "/components" },
+      ]),
+    ],
+    [uiComponents.length]
+  );
+
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-8 sm:px-6 lg:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Page Header */}
       <div className="flex flex-col justify-between gap-6 pb-6 dark:border-neutral-800 lg:flex-row lg:items-end">
         <div>
@@ -379,12 +402,18 @@ export default function ComponentsDirectoryPage() {
 
                 <div className="mt-5 flex items-center justify-between border-t border-neutral-100 pt-3.5 dark:border-neutral-900">
                   <span className="font-mono text-[11px] text-neutral-400">
-                    {comp.props.length} props
+                    {comp.badges[0] || comp.category}
                   </span>
 
                   <button
                     type="button"
-                    onClick={(e) => handleCopyCli(e, comp.slug, comp.cliCommand)}
+                    onClick={(e) =>
+                      handleCopyCli(
+                        e,
+                        comp.slug,
+                        `npx shadcn@latest add ${SITE_CONFIG.url}/r/${comp.slug}.json`
+                      )
+                    }
                     title="Copy shadcn CLI command"
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors",
@@ -470,14 +499,18 @@ export default function ComponentsDirectoryPage() {
                       </td>
 
                       <td className="hidden px-4 py-3.5 font-mono text-[11px] text-neutral-500 dark:text-neutral-400 sm:table-cell">
-                        {comp.props.length}
+                        {comp.badges.length}
                       </td>
 
                       <td className="px-4 py-3.5 text-right">
                         <button
                           type="button"
                           onClick={(e) =>
-                            handleCopyCli(e, comp.slug, comp.cliCommand)
+                            handleCopyCli(
+                              e,
+                              comp.slug,
+                              `npx shadcn@latest add ${SITE_CONFIG.url}/r/${comp.slug}.json`
+                            )
                           }
                           className={cn(
                             "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors",

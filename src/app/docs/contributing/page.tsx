@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Terminal,
@@ -16,41 +15,17 @@ import {
   HeartHandshake,
 } from "lucide-react";
 import { CodeViewer } from "@/components/docs/CodeViewer";
-import { SITE_CONFIG } from "@/lib/utils";
+import { SITE_CONFIG } from "@/config/site";
+import { buildMetadata } from "@/lib/seo";
+import { buildTechArticleSchema, buildBreadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Contributing Guide",
-  description:
-    "How to design, build, test, and contribute kinetic components and features to BoseUI.",
-  alternates: {
-    canonical: `${SITE_CONFIG.url}/docs/contributing`,
-  },
-  openGraph: {
-    title: `Contributing Guide · ${SITE_CONFIG.name}`,
-    description:
-      "How to design, build, test, and contribute kinetic components and features to BoseUI.",
-    url: `${SITE_CONFIG.url}/docs/contributing`,
-    siteName: SITE_CONFIG.name,
-    type: "article",
-    images: [
-      {
-        url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 630,
-        alt: `${SITE_CONFIG.name} Contributing Guide`,
-        type: "image/png",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Contributing Guide · ${SITE_CONFIG.name}`,
-    description:
-      "How to design, build, test, and contribute kinetic components and features to BoseUI.",
-    creator: "@Theb0se",
-    images: [SITE_CONFIG.ogImage],
-  },
-};
+export const metadata = buildMetadata({
+  title: `Contributing to ${SITE_CONFIG.name} — Component Guide`,
+  description: `Learn how to scaffold, build, test, and submit React Framer Motion components and TypeScript hooks to the open-source ${SITE_CONFIG.name} registry.`,
+  path: "/docs/contributing",
+  ogType: "article",
+  keywords: ["contributing", "boseui", "open source react components"],
+});
 
 const CLONE_CODE = `# 1. Fork the repo on GitHub, then clone your fork
 git clone https://github.com/<your-username>/bose-ui.git
@@ -213,8 +188,26 @@ npm run sync
 npm run build`;
 
 export default function ContributingPage() {
+  const jsonLd = [
+    buildTechArticleSchema({
+      headline: `Contributing to ${SITE_CONFIG.name}`,
+      description: `How to design, build, test, and submit React components and TypeScript hooks to ${SITE_CONFIG.name}.`,
+      path: "/docs/contributing",
+      dateModified: "2026-12-07",
+    }),
+    buildBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Docs", path: "/docs" },
+      { name: "Contributing", path: "/docs/contributing" },
+    ]),
+  ];
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-8 lg:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Header */}
       <div className="border-b border-neutral-200 pb-8 dark:border-neutral-900">
         <div className="flex flex-wrap items-center gap-2">

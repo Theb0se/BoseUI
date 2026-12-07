@@ -16,6 +16,7 @@ import {
 import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
 import { HOOK_CATEGORIES, type HookCategory } from "@/hooks-lib/types";
 import { cn } from "@/lib/utils";
+import { buildCollectionPageSchema, buildBreadcrumbSchema } from "@/lib/schema";
 
 type SortOption = "default" | "name-asc" | "size-asc";
 
@@ -74,8 +75,29 @@ export default function HooksDirectoryPage() {
     return matches;
   }, [selectedCategory, searchQuery, sortBy]);
 
+  const jsonLd = useMemo(
+    () => [
+      buildCollectionPageSchema({
+        name: "React Hooks Directory",
+        description:
+          "Zero-dependency, SSR-safe React hooks written in strict TypeScript.",
+        path: "/hooks",
+        numberOfItems: HOOKS_REGISTRY.length,
+      }),
+      buildBreadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Hooks", path: "/hooks" },
+      ]),
+    ],
+    []
+  );
+
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-8 sm:px-6 lg:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Page Header */}
       <div className="flex flex-col justify-between gap-6 pb-6 dark:border-neutral-800 lg:flex-row lg:items-end">
         <div>

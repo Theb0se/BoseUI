@@ -351,6 +351,6 @@ Before submitting your PR, ensure:
 
 Need help with animation physics, shaders, or component design?
 - Open an [Issue on GitHub](https://github.com/Theb0se/bose-ui/issues).
-- Connect with creator **Rishabh Bose** on [LinkedIn](https://www.linkedin.com/in/rishabhbose3107/) or [Twitter / X](https://x.com/theb0se).
+- Connect with creator **Rishabh Bose** on [LinkedIn](https://www.linkedin.com/in/rishabhbose3107/) or [Twitter / X](https://x.com/RishabhBose31).
 
 Thank you for helping make the web feel alive with **BoseUI**! ⚡

@@ -10,19 +10,19 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { AnnouncementBanner, type AnnouncementMessage } from "@/components/ui/AnnouncementBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { SITE_CONFIG } from "@/lib/utils";
+import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    default: SITE_CONFIG.brandTitle,
     template: `%s · ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
   keywords: [
-    "BoseUI",
+    SITE_CONFIG.name,
     "Bose UI",
-    "Rishabh Bose",
+    SITE_CONFIG.author.name,
     "React component library",
     "Framer Motion components",
     "Tailwind CSS components",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "kinetic UI components",
     "animated React components",
     "Next.js UI library",
-    "accessible React design system",
+    "zero dependency React hooks",
     "open source UI components",
     "React animations",
   ],
@@ -47,14 +47,11 @@ export const metadata: Metadata = {
     shortcut: "/favicon.svg",
     apple: "/favicon.svg",
   },
-  alternates: {
-    canonical: SITE_CONFIG.url,
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_CONFIG.url,
-    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    title: SITE_CONFIG.brandTitle,
     description: SITE_CONFIG.description,
     siteName: SITE_CONFIG.name,
     images: [
@@ -62,16 +59,16 @@ export const metadata: Metadata = {
         url: SITE_CONFIG.ogImage,
         width: 1200,
         height: 630,
-        alt: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+        alt: SITE_CONFIG.brandTitle,
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    title: SITE_CONFIG.brandTitle,
     description: SITE_CONFIG.description,
-    creator: "@Theb0se",
+    creator: SITE_CONFIG.author.xHandle,
     images: [SITE_CONFIG.ogImage],
   },
 };

@@ -4,69 +4,62 @@ import { FeaturedComponentsSection } from "@/components/sections/RecentlyAddedSe
 import { BrowseCategorySection } from "@/components/sections/BrowseCategorySection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { FAQSection } from "@/components/sections/FAQSection";
+import { SITE_CONFIG } from "@/config/site";
+import { buildMetadata } from "@/lib/seo";
+import {
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  buildFaqSchema,
+} from "@/lib/schema";
 
+export const metadata = buildMetadata({
+  title: SITE_CONFIG.brandTitle,
+  description: SITE_CONFIG.description,
+  path: "/",
+  absoluteTitle: true,
+});
 
 const jsonLd = [
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "BoseUI",
-    "operatingSystem": "Any",
-    "applicationCategory": "DeveloperApplication",
-    "offers": {
+    name: SITE_CONFIG.brandTitle,
+    operatingSystem: "Any",
+    applicationCategory: "DeveloperApplication",
+    url: SITE_CONFIG.url,
+    offers: {
       "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD",
+      price: "0",
+      priceCurrency: "USD",
     },
-    "author": {
+    author: {
       "@type": "Person",
-      "name": "Rishabh Bose",
+      name: SITE_CONFIG.author.name,
+      url: SITE_CONFIG.author.portfolio,
     },
-    "description":
-      "React components with spring animations. Copy-paste into your project. Built with Framer Motion, Tailwind and TypeScript. Free and open source.",
+    description: SITE_CONFIG.description,
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is BoseUI?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text":
-            "BoseUI is a collection of React components with spring animations built using Framer Motion, Tailwind CSS, and TypeScript. You can copy and paste code directly or install components via the shadcn CLI.",
-        },
-      },
-      {
-        "@type": "Question",
-        "name": "Is BoseUI free to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text":
-            "Yes. BoseUI is open source under the MIT license. You can use it in personal and commercial projects for free.",
-        },
-      },
-      {
-        "@type": "Question",
-        "name": "How do I install BoseUI components?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text":
-            "Run npx shadcn@latest add https://boseui.site/r/<component>.json with npm, pnpm, or bun. The source file is copied directly into your project.",
-        },
-      },
-      {
-        "@type": "Question",
-        "name": "Does BoseUI support Next.js App Router?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text":
-            "Yes. All components work with the Next.js 14+ App Router, React Server Components, and client transitions.",
-        },
-      },
-    ],
-  },
+  buildFaqSchema([
+    {
+      question: `What is ${SITE_CONFIG.name}?`,
+      answer: `${SITE_CONFIG.name} is an open-source React library with motion built using Framer Motion, Tailwind CSS, and TypeScript. You can copy and paste code directly or install components via the shadcn CLI.`,
+    },
+    {
+      question: `Is ${SITE_CONFIG.name} free to use?`,
+      answer: `Yes. ${SITE_CONFIG.name} is open source under the MIT license. You can use it in personal and commercial projects for free.`,
+    },
+    {
+      question: `How do I install ${SITE_CONFIG.name} components?`,
+      answer: `Run npx shadcn@latest add ${SITE_CONFIG.url}/r/<component>.json with npm, pnpm, or bun. The source file is copied directly into your project.`,
+    },
+    {
+      question: `Does ${SITE_CONFIG.name} support Next.js App Router?`,
+      answer:
+        "Yes. All components work with the Next.js 14+ App Router, React Server Components, and client transitions.",
+    },
+  ]),
 ];
 
 export default function HomePage() {

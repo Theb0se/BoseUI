@@ -111,7 +111,7 @@ export interface GitHubContributionGraphProps {
   cellSize?: number;
   /** Gap between cells in pixels. Default: 3. */
   cellGap?: number;
-  /** Border radius of each cell in pixels. Default: 2.5. */
+  /** Border radius of each cell in pixels. Default: 9999 (circle). */
   cellRadius?: number;
   /** Show month labels above the grid. Default: true. */
   showMonthLabels?: boolean;
@@ -318,7 +318,7 @@ export function GitHubContributionGraph({
   colors: customColors,
   cellSize = 11,
   cellGap = 3,
-  cellRadius = 2.5,
+  cellRadius = 9999,
   showMonthLabels = true,
   showWeekdayLabels = true,
   showTooltip = true,
@@ -330,6 +330,7 @@ export function GitHubContributionGraph({
 }: GitHubContributionGraphProps) {
   const prefersReduced = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const cellRefs = useRef<Map<string, HTMLButtonElement | null>>(new Map());
 
@@ -361,6 +362,18 @@ export function GitHubContributionGraph({
   );
 
   const colors = customColors ?? PALETTE_CLASSES[palette];
+
+  // Always keep the matrix scrolled to the right (most recent weeks) on mount and data/year updates
+  useEffect(() => {
+    const scrollToRight = () => {
+      const el = scrollContainerRef.current;
+      if (!el) return;
+      el.scrollLeft = el.scrollWidth - el.clientWidth;
+    };
+    scrollToRight();
+    const rafId = requestAnimationFrame(scrollToRight);
+    return () => cancelAnimationFrame(rafId);
+  }, [weeks.length, year, startDate, endDate, cellSize, cellGap]);
 
   const handleCellHover = useCallback(
     (cell: GridCell, el: HTMLButtonElement | null) => {
@@ -442,7 +455,10 @@ export function GitHubContributionGraph({
       )}
 
       {/* Scrollable Matrix */}
-      <div className="relative overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <div
+        ref={scrollContainerRef}
+        className="relative overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+      >
         <div
           ref={gridRef}
           className="relative inline-block min-w-full"
@@ -658,7 +674,8 @@ export function GitHubContributionGraph({
                                 animate={{ scale: 2.5, opacity: 0 }}
                                 exit={{ opacity: 0 }}
                                 transition={{ duration: 0.42, ease: "easeOut" }}
-                                className="pointer-events-none absolute inset-0 rounded-[3px] ring-2 ring-neutral-900 dark:ring-white"
+                                style={{ borderRadius: cellRadius }}
+                                className="pointer-events-none absolute inset-0 ring-2 ring-neutral-900 dark:ring-white"
                               />
                             )}
                           </AnimatePresence>
@@ -726,8 +743,9 @@ export function GitHubContributionGraph({
                   onMouseLeave={() => setActiveLevelFilter(null)}
                   aria-label={`Filter level ${lvl} contributions`}
                   aria-pressed={active}
+                  style={{ borderRadius: cellRadius }}
                   className={cx(
-                    "h-[11px] w-[11px] rounded-[2.5px] ring-1 ring-inset ring-black/[0.06] transition-transform duration-150 hover:scale-125 dark:ring-white/[0.08]",
+                    "h-[11px] w-[11px] ring-1 ring-inset ring-black/[0.06] transition-transform duration-150 hover:scale-125 dark:ring-white/[0.08]",
                     colors[lvl],
                     active && "ring-2 ring-neutral-900 dark:ring-white"
                   )}

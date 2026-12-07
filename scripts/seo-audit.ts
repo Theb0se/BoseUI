@@ -15,11 +15,14 @@ export async function runSeoAudit() {
     .filter((f) => f.endsWith(".tsx") && !f.endsWith(".meta.tsx"))
     .sort();
 
-  const sitemapContent = await fs
-    .readFile(path.join(publicDir, "sitemap.xml"), "utf-8")
-    .catch(() => "");
   const llmsContent = await fs
     .readFile(path.join(publicDir, "llms.txt"), "utf-8")
+    .catch(() => "");
+  const llmsFullContent = await fs
+    .readFile(path.join(publicDir, "llms-full.txt"), "utf-8")
+    .catch(() => "");
+  const catalogIndexContent = await fs
+    .readFile(path.join(rootDir, "src", "registry", "catalog-index.ts"), "utf-8")
     .catch(() => "");
 
   const issues: string[] = [];
@@ -79,15 +82,17 @@ export async function runSeoAudit() {
       issues.push(`[${slug}] Accessibility notes array must not be empty.`);
     }
 
-    // 5. Check sitemap.xml and llms.txt presence
-    const inSitemap = sitemapContent.includes(`/components/${slug}</loc>`);
-    const inLlms = llmsContent.includes(`/r/${slug}.json`);
+    // 5. Check catalog-index (feeds app/sitemap.ts), llms.txt, and llms-full.txt presence
+    const inSitemap = catalogIndexContent.includes(`"slug": "${slug}"`);
+    const inLlms =
+      llmsContent.includes(`/components/${slug}.md`) &&
+      llmsFullContent.includes(`/r/${slug}.json`);
 
     if (!inSitemap) {
-      issues.push(`[${slug}] Missing entry in public/sitemap.xml.`);
+      issues.push(`[${slug}] Missing entry in src/registry/catalog-index.ts (sitemap).`);
     }
     if (!inLlms) {
-      issues.push(`[${slug}] Missing entry in public/llms.txt.`);
+      issues.push(`[${slug}] Missing entry in public/llms.txt or public/llms-full.txt.`);
     }
 
     componentReportRows.push({

@@ -3,9 +3,10 @@ import fs from "fs/promises";
 import path from "path";
 import { pathToFileURL } from "url";
 import type { PulseComponentMeta } from "../src/types/component";
-import { SITE_CONFIG } from "../src/lib/utils";
+import { SITE_CONFIG } from "../src/config/site";
 import { resolveMetaFilePath, toKebabCase } from "./generate-registry";
 import { BLOG_POSTS } from "../src/lib/blog";
+import { HOOKS_REGISTRY } from "../src/hooks-lib/registry";
 
 export async function generateSeo() {
   const rootDir = process.cwd();
@@ -55,61 +56,54 @@ export async function generateSeo() {
     discovered.push({ slug, componentName, meta });
   }
 
-  const today = new Date().toISOString().slice(0, 10);
+  // 1. Generate concise public/llms.txt (llmstxt.org index)
+  const componentIndexLinks = discovered
+    .map(
+      ({ slug, meta }) =>
+        `- [${meta.title}](${SITE_CONFIG.url}/components/${slug}.md): ${meta.description}`
+    )
+    .join("\n");
 
-  // 1. Generate public/sitemap.xml
-  const staticUrls = [
-    { loc: `${SITE_CONFIG.url}/`, lastmod: today, priority: "1.0" },
-    { loc: `${SITE_CONFIG.url}/components`, lastmod: today, priority: "0.9" },
-    { loc: `${SITE_CONFIG.url}/docs`, lastmod: today, priority: "0.8" },
-    { loc: `${SITE_CONFIG.url}/blog`, lastmod: today, priority: "0.8" },
-  ];
+  const hookIndexLinks = HOOKS_REGISTRY.map(
+    (hook) =>
+      `- [${hook.name}](${SITE_CONFIG.url}/hooks/${hook.slug}.md): ${hook.description}`
+  ).join("\n");
 
-  const componentUrls = discovered.map(({ slug, meta }) => ({
-    loc: `${SITE_CONFIG.url}/components/${slug}`,
-    lastmod: meta.createdAt || today,
-    priority: meta.featured ? "0.9" : "0.8",
-  }));
-  
-  const blogUrls = BLOG_POSTS.map((post) => ({
-    loc: `${SITE_CONFIG.url}/blog/${post.slug}`,
-    lastmod: post.date,
-    priority: "0.7",
-  }));
+  const blogSections = BLOG_POSTS.map(
+    (post) => `- [${post.title}](${SITE_CONFIG.url}/blog/${post.slug}): ${post.description}`
+  ).join("\n");
 
-  const allUrls = [...staticUrls, ...componentUrls, ...blogUrls];
+  const llmsTxt = `# ${SITE_CONFIG.brandTitle}
 
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allUrls
-  .map(
-    (u) => `  <url>
-    <loc>${u.loc}</loc>
-    <lastmod>${u.lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${u.priority}</priority>
-  </url>`,
-  )
-  .join("\n")}
-</urlset>
+> ${SITE_CONFIG.description}
+
+- Full Documentation Bundle: ${SITE_CONFIG.url}/llms-full.txt
+- Registry JSON Index: ${SITE_CONFIG.url}/registry.json
+- Author: ${SITE_CONFIG.author.name} (${SITE_CONFIG.author.portfolio})
+- GitHub: ${SITE_CONFIG.author.repo}
+
+## Docs & Info
+
+- [Documentation & CLI Guide](${SITE_CONFIG.url}/docs): Install components with the shadcn CLI or manual TypeScript copy-paste.
+- [About ${SITE_CONFIG.name}](${SITE_CONFIG.url}/about): Project overview, author, and entity disambiguation.
+- [Changelog](${SITE_CONFIG.url}/changelog): Dated release notes and version history.
+
+## Components (${discovered.length})
+
+${componentIndexLinks}
+
+## Zero-Dependency React Hooks (${HOOKS_REGISTRY.length})
+
+${hookIndexLinks}
+
+## Engineering Blog (${BLOG_POSTS.length})
+
+${blogSections}
 `;
 
-  await writeWithRetry(path.join(publicDir, "sitemap.xml"), sitemapXml);
+  await writeWithRetry(path.join(publicDir, "llms.txt"), llmsTxt);
 
-  // 2. Generate public/robots.txt
-  const robotsTxt = `# BoseUI Search Crawler Directives
-User-agent: *
-Allow: /
-Allow: /components/
-Allow: /docs
-Allow: /r/
-
-Sitemap: ${SITE_CONFIG.url}/sitemap.xml
-`;
-
-  await writeWithRetry(path.join(publicDir, "robots.txt"), robotsTxt);
-
-  // 3. Generate public/llms.txt (AI/LLM-friendly index)
+  // 2. Generate complete public/llms-full.txt
   const llmsSections = discovered
     .map(({ slug, componentName, meta }) => {
       const propsMarkdown = (meta.props || [])
@@ -125,6 +119,7 @@ Sitemap: ${SITE_CONFIG.url}/sitemap.xml
 - **Tagline**: ${meta.tagline}
 - **Description**: ${meta.description}
 - **Docs URL**: ${SITE_CONFIG.url}/components/${slug}
+- **Markdown**: ${SITE_CONFIG.url}/components/${slug}.md
 - **shadcn CLI Install**: \`npx shadcn@latest add ${SITE_CONFIG.url}/r/${slug}.json\`
 - **Registry Manifest**: ${SITE_CONFIG.url}/r/${slug}.json
 - **Key Features**:
@@ -140,40 +135,55 @@ ${meta.usageCode}
     })
     .join("\n\n---\n\n");
 
-  const blogSections = BLOG_POSTS.map(
-    (post) => `- [${post.title}](${SITE_CONFIG.url}/blog/${post.slug}) - ${post.description}`
-  ).join("\n");
+  const hookFullSections = HOOKS_REGISTRY.map((hook) => {
+    const paramsMd = hook.params
+      .map((p) => `  - \`${p.name}\` (${p.type}${p.default ? `, default: ${p.default}` : ""}): ${p.description}`)
+      .join("\n");
+    const example = hook.examples[0]?.code ?? "";
+    return `### ${hook.name} (\`${hook.slug}\`)
+- **Category**: ${hook.category}
+- **SSR Safe**: ${hook.ssrSafe ? "Yes" : "Client only"}
+- **Size**: ${hook.sizeBytes} bytes
+- **Description**: ${hook.description}
+- **Docs URL**: ${SITE_CONFIG.url}/hooks/${hook.slug}
+- **Markdown**: ${SITE_CONFIG.url}/hooks/${hook.slug}.md
+- **Parameters**:
+${paramsMd}
+${example ? `- **Usage Example**:\n\`\`\`tsx\n${example}\n\`\`\`` : ""}`;
+  }).join("\n\n---\n\n");
 
-  const llmsTxt = `# ${SITE_CONFIG.name} — LLM & AI Assistant Documentation Index
+  const llmsFullTxt = `# ${SITE_CONFIG.brandTitle} — Full Documentation Bundle
 
-> ${SITE_CONFIG.tagline}
+> ${SITE_CONFIG.description}
 > Crafted by ${SITE_CONFIG.author.name} (${SITE_CONFIG.author.portfolio})
 
 ## Overview
 - **Library**: ${SITE_CONFIG.name}
 - **Website**: ${SITE_CONFIG.url}
-- **Author**: ${SITE_CONFIG.author.name} — GitHub: ${SITE_CONFIG.author.github} | LinkedIn: ${SITE_CONFIG.author.linkedin}
+- **Author**: ${SITE_CONFIG.author.name} — GitHub: ${SITE_CONFIG.author.github} | X: ${SITE_CONFIG.author.xUrl} | Email: ${SITE_CONFIG.author.email}
 - **Stack**: Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion
 - **Registry Index**: ${SITE_CONFIG.url}/registry.json
 
-## Blog & Articles
-Our latest research on frontend engineering and UI/UX:
+## Blog & Articles (${BLOG_POSTS.length})
 ${blogSections}
 
-## Available Kinetic Components (${discovered.length})
+## Kinetic Components (${discovered.length})
 
 ${llmsSections}
+
+## Zero-Dependency React Hooks (${HOOKS_REGISTRY.length})
+
+${hookFullSections}
 `;
 
-  await writeWithRetry(path.join(publicDir, "llms.txt"), llmsTxt);
+  await writeWithRetry(path.join(publicDir, "llms-full.txt"), llmsFullTxt);
 
-  console.log(`\x1b[32m✔ SEO Artifacts Generated:\x1b[0m`);
+  console.log(`\x1b[32m✔ SEO/AEO Artifacts Generated:\x1b[0m`);
   console.log(
-    `  ├─ \x1b[36mpublic/sitemap.xml\x1b[0m (${allUrls.length} canonical URLs)`,
+    `  ├─ \x1b[36mpublic/llms.txt\x1b[0m (concise index: ${discovered.length} components, ${HOOKS_REGISTRY.length} hooks)`,
   );
-  console.log(`  ├─ \x1b[36mpublic/robots.txt\x1b[0m`);
   console.log(
-    `  └─ \x1b[36mpublic/llms.txt\x1b[0m (AI assistant context index for ${discovered.length} components)\n`,
+    `  └─ \x1b[36mpublic/llms-full.txt\x1b[0m (full AEO documentation bundle)\n`,
   );
 }
 

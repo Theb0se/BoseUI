@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,15 +14,24 @@ import {
 import { HOOKS_REGISTRY, getHookBySlug } from "@/hooks-lib/registry";
 import { HookDemoRenderer } from "@/hooks-lib/demos";
 import { CodeViewer } from "@/components/docs/CodeViewer";
-import { SITE_CONFIG } from "@/lib/utils";
+import { SITE_CONFIG } from "@/config/site";
+import { buildMetadata } from "@/lib/seo";
+import {
+  buildSoftwareSourceCodeSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+} from "@/lib/schema";
+
+function toCategorySlug(category: string): string {
+  return category.toLowerCase().replace(/\s+/g, "-");
+}
 
 export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return HOOKS_REGISTRY.flatMap((hook) => [
-    { slug: hook.slug },
-    { slug: hook.name },
-  ]);
+  return HOOKS_REGISTRY.map((hook) => ({
+    slug: hook.slug,
+  }));
 }
 
 export async function generateMetadata(context: {
@@ -37,37 +46,14 @@ export async function generateMetadata(context: {
     };
   }
 
-  const canonicalUrl = `${SITE_CONFIG.url}/hooks/${hook.slug}`;
-  const fullTitle = `${hook.name} — Zero-Dependency React Hook | ${SITE_CONFIG.name}`;
-
-  return {
-    title: {
-      absolute: fullTitle,
-    },
+  return buildMetadata({
+    title: `${hook.name} — React Hook`,
     description: hook.description,
-    keywords: Array.from(
-      new Set([...hook.tags, hook.category, "React Hook", "TypeScript", "BoseUI"])
-    ),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title: fullTitle,
-      description: hook.description,
-      url: canonicalUrl,
-      siteName: SITE_CONFIG.name,
-      type: "article",
-      images: [
-        {
-          url: SITE_CONFIG.ogImage,
-          width: 1200,
-          height: 630,
-          alt: `${hook.name} — ${SITE_CONFIG.name}`,
-          type: "image/png",
-        },
-      ],
-    },
-  };
+    path: `/hooks/${hook.slug}`,
+    markdownAlternate: `/hooks/${hook.slug}.md`,
+    ogType: "article",
+    keywords: [...hook.tags, hook.category, "React Hook", "Zero Dependency"],
+  });
 }
 
 function readHookSource(filePath: string): string {
@@ -88,6 +74,51 @@ export default async function HookDetailPage(context: {
   if (!hook) {
     notFound();
   }
+  if (slug !== hook.slug) {
+    permanentRedirect(`/hooks/${hook.slug}`);
+  }
+
+  const categorySlug = toCategorySlug(hook.category);
+  const relatedHooks = HOOKS_REGISTRY.filter(
+    (h) => h.category === hook.category && h.slug !== hook.slug
+  ).slice(0, 3);
+  const hookFaqs = [
+    {
+      question: `Is ${hook.name} safe for Next.js SSR and React Server Components?`,
+      answer: hook.ssrSafe
+        ? `Yes. ${hook.name} is SSR-safe and guards browser-only APIs until client hydration.`
+        : `${hook.name} interacts with browser APIs and should be used inside Client Components ("use client").`,
+    },
+    {
+      question: `Does ${hook.name} have any external npm dependencies?`,
+      answer:
+        hook.dependencies.length === 0
+          ? `No. ${hook.name} has zero external dependencies (${hook.sizeBytes} bytes) and only requires React.`
+          : `${hook.name} depends on: ${hook.dependencies.join(", ")}.`,
+    },
+    {
+      question: `How do I add ${hook.name} to my TypeScript project?`,
+      answer: `Copy the source code from ${hook.filePath} into your hooks directory and import ${hook.name} directly.`,
+    },
+  ];
+
+  const jsonLd = [
+    buildSoftwareSourceCodeSchema({
+      name: hook.name,
+      description: hook.description,
+      path: `/hooks/${hook.slug}`,
+      category: hook.category,
+      dateModified: "2026-12-07",
+      keywords: [...hook.tags, hook.category, "React Hook"],
+    }),
+    buildBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Hooks", path: "/hooks" },
+      { name: hook.category, path: `/hooks/category/${categorySlug}` },
+      { name: hook.name, path: `/hooks/${hook.slug}` },
+    ]),
+    buildFaqSchema(hookFaqs),
+  ];
 
   const sourceCode = readHookSource(hook.filePath);
   const currentIndex = HOOKS_REGISTRY.findIndex((h) => h.slug === hook.slug);
@@ -99,6 +130,10 @@ export default async function HookDetailPage(context: {
 
   return (
     <div className="mx-auto flex max-w-[1140px] gap-10 px-4 py-8 sm:px-8 lg:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Main Content Column */}
       <div className="min-w-0 flex-1">
         {/* Top Bar: Breadcrumb + Quick Prev/Next */}
@@ -114,9 +149,12 @@ export default async function HookDetailPage(context: {
               Hooks
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400 dark:text-neutral-600" />
-            <span className="text-neutral-500 dark:text-neutral-400">
+            <Link
+              href={`/hooks/category/${categorySlug}`}
+              className="transition-colors hover:text-neutral-950 dark:hover:text-white"
+            >
               {hook.category}
-            </span>
+            </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400 dark:text-neutral-600" />
             <span className="font-mono font-semibold text-neutral-950 dark:text-white">
               {hook.name}
@@ -389,6 +427,76 @@ export default async function HookDetailPage(context: {
                   </li>
                 ))}
               </ul>
+            </div>
+          </section>
+        )}
+
+        {/* f2. When to Use / When Not to Use & FAQ & Related Hooks */}
+        <section id="guidance" className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-neutral-200/90 bg-white p-5 shadow-2xs dark:border-neutral-800 dark:bg-neutral-950">
+            <h2 className="text-sm font-semibold text-neutral-950 dark:text-white">
+              When to use {hook.name}
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              Use {hook.name} in React Client Components when you need {hook.category.toLowerCase()} logic without adding a third-party runtime package ({hook.sizeBytes} bytes).
+            </p>
+          </div>
+          <div className="rounded-2xl border border-neutral-200/90 bg-white p-5 shadow-2xs dark:border-neutral-800 dark:bg-neutral-950">
+            <h2 className="text-sm font-semibold text-neutral-950 dark:text-white">
+              When not to use {hook.name}
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              Do not call {hook.name} inside React Server Components, or if your codebase already standardizes on a full utility suite for the same {hook.category.toLowerCase()} primitive.
+            </p>
+          </div>
+        </section>
+
+        <section id="faq" className="mt-10 space-y-3">
+          <h2 className="text-base font-semibold tracking-tight text-neutral-950 dark:text-white">
+            Frequently Asked Questions
+          </h2>
+          <div className="divide-y divide-neutral-200/80 rounded-2xl border border-neutral-200/90 bg-white dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-950">
+            {hookFaqs.map((faq) => (
+              <div key={faq.question} className="p-4 sm:p-5">
+                <h3 className="text-xs font-semibold text-neutral-950 dark:text-white sm:text-sm">
+                  {faq.question}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {relatedHooks.length > 0 && (
+          <section id="related-hooks" className="mt-10 space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-semibold tracking-tight text-neutral-950 dark:text-white">
+                Related {hook.category} Hooks
+              </h2>
+              <Link
+                href={`/hooks/category/${categorySlug}`}
+                className="text-xs font-medium text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+              >
+                View all {hook.category} →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {relatedHooks.map((rel) => (
+                <Link
+                  key={rel.slug}
+                  href={`/hooks/${rel.slug}`}
+                  className="rounded-xl border border-neutral-200 bg-white p-4 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:hover:border-neutral-600"
+                >
+                  <div className="font-mono text-xs font-semibold text-neutral-950 dark:text-white">
+                    {rel.name}
+                  </div>
+                  <p className="mt-1 line-clamp-2 text-[11px] text-neutral-600 dark:text-neutral-400">
+                    {rel.description}
+                  </p>
+                </Link>
+              ))}
             </div>
           </section>
         )}

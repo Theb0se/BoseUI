@@ -329,18 +329,23 @@ export async function copyToClipboard(text: string): Promise<boolean> {
     demoDynamicEntries.push({ slug, componentName });
   }
 
-  // Write root public/registry.json
+  // Write root public/registry.json (without "content" inside files[] per shadcn directory spec)
+  const indexItems = registryItems.map((item) => ({
+    ...item,
+    files: Array.isArray(item.files)
+      ? item.files.map(({ content: _content, ...rest }: Record<string, unknown>) => rest)
+      : [],
+  }));
+
   const rootRegistry = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
-    name: "bose-ui",
+    name: SITE_CONFIG.namespace,
     homepage: SITE_CONFIG.url,
     author: `${SITE_CONFIG.author.name} (${SITE_CONFIG.author.portfolio})`,
-    items: registryItems,
+    items: indexItems,
   };
-  await writeWithRetry(
-    publicRegistryPath,
-    JSON.stringify(rootRegistry, null, 2) + "\n"
-  );
+  const rootRegistryJson = JSON.stringify(rootRegistry, null, 2) + "\n";
+  await writeWithRetry(publicRegistryPath, rootRegistryJson);
 
   // Generate src/registry/generated-demos.tsx ("use client" boundary for all interactive previews)
   const demosOutputPath = path.join(

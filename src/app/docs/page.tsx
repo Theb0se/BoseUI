@@ -1,42 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Terminal, Layers, Cpu, ArrowRight } from "lucide-react";
 import { CodeViewer } from "@/components/docs/CodeViewer";
-import { SITE_CONFIG } from "@/lib/utils";
+import { SITE_CONFIG } from "@/config/site";
+import { buildMetadata } from "@/lib/seo";
+import { buildTechArticleSchema, buildBreadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Documentation & CLI Guide",
-  description:
-    "How to install and use BoseUI components with the shadcn CLI or manual copy-paste.",
-  alternates: {
-    canonical: `${SITE_CONFIG.url}/docs`,
-  },
-  openGraph: {
-    title: `Documentation & CLI Guide · ${SITE_CONFIG.name}`,
-    description:
-      "How to install and use BoseUI components with the shadcn CLI or manual copy-paste.",
-    url: `${SITE_CONFIG.url}/docs`,
-    siteName: SITE_CONFIG.name,
-    type: "article",
-    images: [
-      {
-        url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 630,
-        alt: `${SITE_CONFIG.name} Documentation & CLI Guide`,
-        type: "image/png",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Documentation & CLI Guide · ${SITE_CONFIG.name}`,
-    description:
-      "How to install and use BoseUI components with the shadcn CLI or manual copy-paste.",
-    creator: "@Theb0se",
-    images: [SITE_CONFIG.ogImage],
-  },
-};
+export const metadata = buildMetadata({
+  title: `${SITE_CONFIG.name} Docs — shadcn CLI & Manual Install`,
+  description: `Step-by-step guide to installing ${SITE_CONFIG.name} React components and zero-dependency hooks via the shadcn CLI or manual TypeScript copy-paste.`,
+  path: "/docs",
+  ogType: "article",
+  keywords: ["shadcn cli install", "boseui documentation", "react tailwind setup"],
+});
 
 const SHADCN_INSTALL_SNIPPET = `# Install any BoseUI component directly via the official shadcn CLI:
 npx shadcn@latest add "${SITE_CONFIG.url}/r/magnetic-button.json"
@@ -61,8 +36,25 @@ export function cn(...inputs: ClassValue[]) {
 }`;
 
 export default function DocsPage() {
+  const jsonLd = [
+    buildTechArticleSchema({
+      headline: `${SITE_CONFIG.name} Documentation & CLI Guide`,
+      description: `How to install and use ${SITE_CONFIG.name} React components via shadcn CLI or manual copy-paste.`,
+      path: "/docs",
+      dateModified: "2026-12-07",
+    }),
+    buildBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Docs", path: "/docs" },
+    ]),
+  ];
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-8 lg:py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Header */}
       <div className="border-b border-neutral-200/80 pb-8 dark:border-neutral-800">
         <h1 className="text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl">

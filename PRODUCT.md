@@ -33,7 +33,7 @@ Unlike traditional static component libraries or heavy monolithic animated packa
 
 ## Brand Commitments
 
-- **Name**: BoseUI (author: Rishabh Bose, `@Theb0se`).
+- **Name**: BoseUI (author: Rishabh Bose, `@RishabhBose31`).
 - **Tagline**: Kinetic React Components Engineered to Make Interfaces Feel Alive.
 - **Tone & Voice**: Technical precision, craftsmanship, fluid energy, and developer-first clarity.
 - **Visual Assets**: Canonical logo/wordmark, OG images (`/OG.png`), animated showcase previews (`/showcase/*.gif`).

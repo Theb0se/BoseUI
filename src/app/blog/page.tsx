@@ -1,29 +1,39 @@
 import React from "react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { BLOG_POSTS } from "@/lib/blog";
 import { ArrowUpRight } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/utils";
+import { buildMetadata } from "@/lib/seo";
+import { buildCollectionPageSchema, buildBreadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Blog · Frontend Engineering & Kinetic UI",
+export const metadata = buildMetadata({
+  title: "Frontend Engineering & Kinetic UI Blog",
   description:
-    "Articles and insights on frontend engineering, Framer Motion spring physics, React design systems, and accessible micro-interactions.",
-  alternates: {
-    canonical: `${SITE_CONFIG.url}/blog`,
-  },
-  openGraph: {
-    title: `Blog · ${SITE_CONFIG.name}`,
-    description:
-      "Articles and insights on frontend engineering, spring physics, and Kinetic UI.",
-    url: `${SITE_CONFIG.url}/blog`,
-    type: "website",
-  },
-};
+    "Articles and deep-dives on React, Framer Motion spring physics, Tailwind CSS design systems, and accessible micro-interactions.",
+  path: "/blog",
+  keywords: ["kinetic ui blog", "framer motion engineering", "react animations"],
+});
 
 export default function BlogIndexPage() {
+  const jsonLd = [
+    buildCollectionPageSchema({
+      name: "BoseUI Engineering Blog",
+      description:
+        "Technical articles on React, Framer Motion spring physics, and accessible UI engineering.",
+      path: "/blog",
+      numberOfItems: BLOG_POSTS.length,
+    }),
+    buildBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+    ]),
+  ];
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <header className="mb-12 border-b border-neutral-200/80 pb-8 dark:border-neutral-800">
         <h1 className="text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
           Writing

@@ -36,20 +36,5 @@ export async function copyToClipboard(text: string): Promise<boolean> {
   }
 }
 
-export const SITE_CONFIG = {
-  name: "BoseUI",
-  version: "2.0.0",
-  tagline: "React components with spring animations",
-  description:
-    "React components with spring animations. Copy-paste into your project. Built with Framer Motion, Tailwind and TypeScript. Free and open source.",
-  url: "https://boseui.site",
-  ogImage: "/OG.png",
-  author: {
-    name: "Rishabh Bose",
-    portfolio: "https://theb0se.vercel.app/",
-    github: "https://github.com/Theb0se",
-    linkedin: "https://www.linkedin.com/in/rishabhbose3107/",
-    repo: "https://github.com/Theb0se/BoseUI",
-  },
-} as const;
+export { SITE_CONFIG } from "@/config/site";
 

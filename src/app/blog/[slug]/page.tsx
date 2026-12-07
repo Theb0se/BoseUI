@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getBlogPost, BLOG_POSTS } from "@/lib/blog";
-import { SITE_CONFIG } from "@/lib/utils";
+import { SITE_CONFIG } from "@/config/site";
+import { buildMetadata } from "@/lib/seo";
+import { buildBlogPostingSchema, buildBreadcrumbSchema } from "@/lib/schema";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -18,33 +20,17 @@ export async function generateMetadata({
   params: { slug: string };
 }): Promise<Metadata> {
   const post = getBlogPost(params.slug);
+  if (!post) return {};
 
-  if (!post) {
-    return {};
-  }
-
-  return {
-    title: `${post.title} · ${SITE_CONFIG.name}`,
+  return buildMetadata({
+    title: post.title,
     description: post.description,
+    path: `/blog/${post.slug}`,
     keywords: post.keywords,
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/blog/${post.slug}`,
-    },
-    authors: [{ name: post.author }],
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      url: `${SITE_CONFIG.url}/blog/${post.slug}`,
-      type: "article",
-      publishedTime: post.date,
-      authors: [post.author],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-    },
-  };
+    ogType: "article",
+    publishedTime: post.date,
+    authors: [post.author],
+  });
 }
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
@@ -54,22 +40,21 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     notFound();
   }
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    author: {
-      "@type": "Person",
-      name: post.author,
-      url: SITE_CONFIG.author.portfolio,
-    },
-    datePublished: post.date,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${SITE_CONFIG.url}/blog/${post.slug}`,
-    },
-  };
+  const jsonLd = [
+    buildBlogPostingSchema({
+      headline: post.title,
+      description: post.description,
+      path: `/blog/${post.slug}`,
+      datePublished: post.date,
+      authorName: post.author,
+      keywords: post.keywords,
+    }),
+    buildBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ]),
+  ];
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
