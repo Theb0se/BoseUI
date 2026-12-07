@@ -260,6 +260,13 @@ export async function copyToClipboard(text: string): Promise<boolean> {
       knownDeps
     );
 
+    const usesUtils = localFiles.some(
+      (lf) => lf.importSpecifier === "@/lib/utils"
+    );
+    const nonUtilsLocalFiles = localFiles.filter(
+      (lf) => lf.importSpecifier !== "@/lib/utils"
+    );
+
     const filesPayload = [
       {
         path: `components/ui/${slug}.tsx`,
@@ -267,7 +274,7 @@ export async function copyToClipboard(text: string): Promise<boolean> {
         type: "registry:ui",
         target: `components/ui/${slug}.tsx`,
       },
-      ...localFiles.map((lf) => ({
+      ...nonUtilsLocalFiles.map((lf) => ({
         path: lf.registryTarget,
         content: utilsMinimalContent,
         type: lf.registryType,
@@ -275,7 +282,7 @@ export async function copyToClipboard(text: string): Promise<boolean> {
       })),
     ];
 
-    const shadcnItem = {
+    const shadcnItem: Record<string, unknown> = {
       $schema: "https://ui.shadcn.com/schema/registry-item.json",
       name: slug,
       type: "registry:ui",
@@ -283,6 +290,7 @@ export async function copyToClipboard(text: string): Promise<boolean> {
       author: `${SITE_CONFIG.author.name} <${SITE_CONFIG.author.portfolio}>`,
       description: meta.description,
       dependencies: externalDependencies,
+      ...(usesUtils ? { registryDependencies: ["utils"] } : {}),
       files: filesPayload,
     };
 

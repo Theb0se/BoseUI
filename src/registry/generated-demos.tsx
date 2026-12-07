@@ -47,6 +47,7 @@ import { FlickeringGrid } from "@/components/ui/FlickeringGrid";
 import { FloatingLabelInput } from "@/components/ui/FloatingLabelInput";
 import { Footer } from "@/components/ui/Footer";
 import { GalaxyNebula } from "@/components/ui/GalaxyNebula";
+import { GitHubContributionGraph } from "@/components/ui/GitHubContributionGraph";
 import { GlideDock } from "@/components/ui/GlideDock";
 import { GlyphTrail } from "@/components/ui/GlyphTrail";
 import { GooeyInput } from "@/components/ui/GooeyInput";
@@ -171,6 +172,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "floating-label-input": createComponentDemo("floating-label-input", FloatingLabelInput),
   "footer": createComponentDemo("footer", Footer),
   "galaxy-nebula": createComponentDemo("galaxy-nebula", GalaxyNebula),
+  "git-hub-contribution-graph": createComponentDemo("git-hub-contribution-graph", GitHubContributionGraph),
   "glide-dock": createComponentDemo("glide-dock", GlideDock),
   "glyph-trail": createComponentDemo("glyph-trail", GlyphTrail),
   "gooey-input": createComponentDemo("gooey-input", GooeyInput),

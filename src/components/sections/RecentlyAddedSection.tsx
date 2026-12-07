@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
-import { ArrowRight, Rocket, Sparkles, Plus, Check } from "lucide-react";
+import { ArrowRight, Rocket, Sparkles, Copy, Check } from "lucide-react";
 import { CATALOG_INDEX } from "@/registry/catalog-index";
 import type { CatalogIndexEntry } from "@/types/component";
 import { cn, copyToClipboard, SITE_CONFIG } from "@/lib/utils";
@@ -342,14 +342,15 @@ function ComponentCard({ component, reducedMotion }: ComponentCardProps) {
     return () => observer.disconnect();
   }, []);
 
+  const cliCommand = `npx shadcn@latest add ${SITE_CONFIG.url}/r/${component.slug}.json`;
+
   const handleCopyAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    const cli = `npx shadcn@latest add ${SITE_CONFIG.url}/r/${component.slug}.json`;
-    const ok = await copyToClipboard(cli);
+    const ok = await copyToClipboard(cliCommand);
     if (ok) {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 2400);
     }
   };
 
@@ -406,18 +407,20 @@ function ComponentCard({ component, reducedMotion }: ComponentCardProps) {
           <button
             type="button"
             onClick={handleCopyAdd}
-            className="z-20 inline-flex items-center gap-1 rounded border border-neutral-200 bg-neutral-100/90 px-2 py-0.5 text-[11px] font-medium text-neutral-800 transition-colors hover:border-neutral-300 hover:bg-neutral-200 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-neutral-400"
-            title={`Copy shadcn add command for ${component.title}`}
+            className="z-20 inline-flex max-w-[210px] items-center gap-1 rounded border border-neutral-200 bg-neutral-100/90 px-2 py-0.5 text-[11px] font-medium text-neutral-800 transition-colors hover:border-neutral-300 hover:bg-neutral-200 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+            title={`Copy install command: ${cliCommand}`}
           >
             {copied ? (
               <>
-                <Check className="h-3 w-3 text-emerald-500" />
-                <span className="text-emerald-600 dark:text-emerald-400 font-medium">Added</span>
+                <Check className="h-3 w-3 shrink-0 text-emerald-500" />
+                <span className="truncate font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
+                  Copied: {cliCommand}
+                </span>
               </>
             ) : (
               <>
-                <Plus className="h-3 w-3 text-neutral-500 dark:text-neutral-400" />
-                <span>Add</span>
+                <Copy className="h-3 w-3 shrink-0 text-neutral-500 dark:text-neutral-400" />
+                <span>Copy install</span>
               </>
             )}
           </button>

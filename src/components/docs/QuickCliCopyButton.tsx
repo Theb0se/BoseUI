@@ -67,7 +67,7 @@ export function QuickCliCopyButton({
   return (
     <div
       className={cn(
-        "group inline-flex items-center rounded-xl border border-neutral-200/90 bg-neutral-50/80 shadow-2xs backdrop-blur-sm transition-all hover:border-neutral-300 dark:border-neutral-800/90 dark:bg-neutral-900/60 dark:hover:border-neutral-700",
+        "group inline-flex max-w-full overflow-x-auto items-center rounded-xl border border-neutral-200/90 bg-neutral-50/80 shadow-2xs backdrop-blur-sm transition-all hover:border-neutral-300 dark:border-neutral-800/90 dark:bg-neutral-900/60 dark:hover:border-neutral-700",
         className
       )}
     >
@@ -98,15 +98,15 @@ export function QuickCliCopyButton({
         onClick={handleCopy}
         aria-label={`Copy command: ${activeCommand}`}
         title={`Click to copy: ${activeCommand}`}
-        className="flex items-center gap-2 px-3 py-1.5 font-mono text-xs text-neutral-700 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+        className="flex min-w-0 items-center gap-2 px-3 py-1.5 font-mono text-xs text-neutral-700 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
       >
-        <span className="flex items-center gap-1.5 text-neutral-400 dark:text-neutral-500">
+        <span className="flex shrink-0 items-center gap-1.5 text-neutral-400 dark:text-neutral-500">
           <Terminal className="h-3.5 w-3.5 shrink-0" />
           <span className="select-none font-semibold text-neutral-400 dark:text-neutral-600">
             $
           </span>
         </span>
-        <span className="truncate font-mono text-[11.5px] tracking-tight">
+        <span className="whitespace-nowrap font-mono text-[11.5px] tracking-tight">
           {activeCommand}
         </span>
         <span

@@ -24,8 +24,10 @@ import {
   User,
   SunMoon,
   HeartHandshake,
+  Webhook,
 } from "lucide-react";
 import { CATALOG_INDEX } from "@/registry/catalog-index";
+import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
 import { useTheme } from "@/components/layout/ThemeProvider";
 import { copyToClipboard, SITE_CONFIG } from "@/lib/utils";
 
@@ -49,7 +51,7 @@ export function useCommandPalette() {
 
 interface CommandActionItem {
   id: string;
-  group: "Components" | "Navigation" | "CLI Registry" | "Creator";
+  group: "Components" | "Hooks" | "Navigation" | "CLI Registry" | "Creator";
   title: string;
   subtitle: string;
   badge?: string;
@@ -127,6 +129,20 @@ export function CommandPaletteProvider({
       keywords: `${comp.title} ${comp.slug} ${comp.category} ${comp.badges.join(" ")} ${(comp.keywords || []).join(" ")}`,
       onSelect: () => {
         router.push(`/components/${comp.slug}`);
+        closePalette();
+      },
+    }));
+
+    const hookItems: CommandActionItem[] = HOOKS_REGISTRY.map((hook) => ({
+      id: `hook-${hook.slug}`,
+      group: "Hooks",
+      title: hook.name,
+      subtitle: hook.description,
+      badge: hook.category,
+      icon: <Webhook className="h-4 w-4" />,
+      keywords: `${hook.name} ${hook.slug} ${hook.category} ${hook.tags.join(" ")} hook hooks`,
+      onSelect: () => {
+        router.push(`/hooks/${hook.slug}`);
         closePalette();
       },
     }));
@@ -254,7 +270,7 @@ export function CommandPaletteProvider({
       },
     ];
 
-    return [...componentItems, ...navItems, ...cliItems, ...creatorItems];
+    return [...componentItems, ...hookItems, ...navItems, ...cliItems, ...creatorItems];
   }, [router, closePalette, theme, toggleTheme]);
 
   const filteredActions = useMemo(() => {
@@ -335,7 +351,7 @@ export function CommandPaletteProvider({
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Type a command or search components..."
+                  placeholder="Type a command or search components, hooks..."
                   className="w-full bg-transparent text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none dark:text-white dark:placeholder:text-neutral-500"
                 />
                 <button

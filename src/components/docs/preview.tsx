@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useSpringPreview } from "@/components/docs/SpringPreviewContext";
 import { COMPONENT_DEMOS } from "@/registry/generated-demos";
 import { BLOCK_COMPONENTS } from "@/components/blocks/registry";
 
@@ -1019,6 +1020,7 @@ export function ComponentPreview({
   slug: string;
   className?: string;
 }) {
+  const springProps = useSpringPreview();
   switch (slug) {
     // ── Space & Cosmic Backgrounds ──
     case "black-hole":
@@ -1441,11 +1443,11 @@ export function ComponentPreview({
     case "magnetic-button":
       return (
         <div className="flex flex-wrap items-center justify-center gap-4 py-12">
-          <MagneticButton variant="primary" size="md">
+          <MagneticButton variant="primary" size="md" {...(springProps ?? {})}>
             <Sparkles className="h-4 w-4" />
             <span>Magnetic Primary</span>
           </MagneticButton>
-          <MagneticButton variant="outline" size="md">
+          <MagneticButton variant="outline" size="md" {...(springProps ?? {})}>
             <span>Outline Button</span>
           </MagneticButton>
         </div>
@@ -1488,6 +1490,7 @@ export function ComponentPreview({
             confirmedLabel="Cache Purged"
             holdDuration={1400}
             className={className}
+            {...(springProps ?? {})}
           />
         </div>
       );

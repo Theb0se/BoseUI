@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -19,9 +19,17 @@ import {
   Grid3X3,
   CircleDot,
   Square,
+  SlidersHorizontal,
 } from "lucide-react";
 import { ComponentPreview } from "@/components/docs/preview";
 import { CodeViewer } from "@/components/docs/CodeViewer";
+import {
+  SpringPreviewProvider,
+  extractSpringConfigs,
+  rewriteUsageWithSpringProps,
+  type SpringPhysicsValues,
+} from "@/components/docs/SpringPreviewContext";
+import type { ComponentPropMeta } from "@/types/component";
 import { cn, copyToClipboard } from "@/lib/utils";
 
 export interface ComponentPreviewStageProps {
@@ -29,7 +37,14 @@ export interface ComponentPreviewStageProps {
   sourceCode: string;
   usageCode?: string;
   filePath: string;
+  componentProps?: ComponentPropMeta[];
 }
+
+const SPRING_PRESETS: Array<{ label: string; values: SpringPhysicsValues }> = [
+  { label: "Snappy", values: { stiffness: 420, damping: 28, mass: 0.6 } },
+  { label: "Bouncy", values: { stiffness: 260, damping: 10, mass: 0.8 } },
+  { label: "Gentle", values: { stiffness: 120, damping: 20, mass: 1.2 } },
+];
 
 type TabId = "preview" | "usage" | "code";
 type BackgroundPattern = "dots" | "grid" | "clean";
@@ -46,6 +61,7 @@ export function ComponentPreviewStage({
   sourceCode,
   usageCode,
   filePath,
+  componentProps,
 }: ComponentPreviewStageProps) {
   const [activeTab, setActiveTab] = useState<TabId>("preview");
   const [replayKey, setReplayKey] = useState(0);
@@ -56,6 +72,35 @@ export function ComponentPreviewStage({
   const [bgPattern, setBgPattern] = useState<BackgroundPattern>("dots");
   const [mounted, setMounted] = useState(false);
   const [isRotating, setIsRotating] = useState(false);
+
+  const springConfigs = useMemo(
+    () => extractSpringConfigs(componentProps),
+    [componentProps]
+  );
+
+  const springDefaults = useMemo<SpringPhysicsValues>(() => {
+    const map: SpringPhysicsValues = {};
+    for (const cfg of springConfigs) {
+      map[cfg.key] = cfg.defaultValue;
+    }
+    return map;
+  }, [springConfigs]);
+
+  const [springValues, setSpringValues] = useState<SpringPhysicsValues>(springDefaults);
+
+  useEffect(() => {
+    setSpringValues(springDefaults);
+  }, [slug, springDefaults]);
+
+  const isSpringModified = useMemo(
+    () => springConfigs.some((cfg) => springValues[cfg.key] !== cfg.defaultValue),
+    [springConfigs, springValues]
+  );
+
+  const effectiveUsageCode = useMemo(() => {
+    if (!usageCode || springConfigs.length === 0) return usageCode;
+    return rewriteUsageWithSpringProps(usageCode, springValues, springDefaults);
+  }, [usageCode, springConfigs.length, springValues, springDefaults]);
 
   useEffect(() => {
     setMounted(true);
@@ -88,7 +133,7 @@ export function ComponentPreviewStage({
 
   const handleQuickCopy = async () => {
     const targetCode =
-      activeTab === "usage" && usageCode ? usageCode : sourceCode;
+      activeTab === "usage" && effectiveUsageCode ? effectiveUsageCode : sourceCode;
     const ok = await copyToClipboard(targetCode);
     if (ok) {
       setCopiedSource(true);
@@ -97,7 +142,7 @@ export function ComponentPreviewStage({
   };
 
   const handleCopyAiPrompt = async () => {
-    const promptText = `I want to integrate the BoseUI "${slug}" component into my React project with Tailwind CSS and Framer Motion.\n\nHere is the component source code:\n\`\`\`tsx\n// ${filePath}\n${sourceCode}\n\`\`\`\n\n${usageCode ? `Here is the usage example:\n\`\`\`tsx\n${usageCode}\n\`\`\`\n\n` : ""}Please help me customize and wire this component with proper TypeScript types, accessible attributes, and responsive layout.`;
+    const promptText = `I want to integrate the BoseUI "${slug}" component into my React project with Tailwind CSS and Framer Motion.\n\nHere is the component source code:\n\`\`\`tsx\n// ${filePath}\n${sourceCode}\n\`\`\`\n\n${effectiveUsageCode ? `Here is the usage example:\n\`\`\`tsx\n${effectiveUsageCode}\n\`\`\`\n\n` : ""}Please help me customize and wire this component with proper TypeScript types, accessible attributes, and responsive layout.`;
     const ok = await copyToClipboard(promptText);
     if (ok) {
       setCopiedAiPrompt(true);
@@ -149,10 +194,12 @@ export function ComponentPreviewStage({
           "max-w-[390px] rounded-3xl border border-dashed border-neutral-300 bg-white/90 p-6 shadow-sm backdrop-blur-xs dark:border-neutral-800 dark:bg-black/90"
         )}
       >
-        <ComponentPreview
-          slug={slug}
-          className={viewportSize === "desktop" ? "max-w-none" : undefined}
-        />
+        <SpringPreviewProvider value={springConfigs.length > 0 ? springValues : undefined}>
+          <ComponentPreview
+            slug={slug}
+            className={viewportSize === "desktop" ? "max-w-none" : undefined}
+          />
+        </SpringPreviewProvider>
       </div>
 
       {/* Subtle responsive indicator badge when scaled down */}
@@ -203,6 +250,12 @@ export function ComponentPreviewStage({
                   <span className="relative z-10 flex items-center gap-1.5">
                     <Icon className="h-3.5 w-3.5" />
                     <span>{label}</span>
+                    {tabId === "usage" && isSpringModified && (
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+                        title="Usage snippet updated with live spring values"
+                      />
+                    )}
                   </span>
                 </button>
               );
@@ -401,10 +454,121 @@ export function ComponentPreviewStage({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.16 }}
+              className={cn(
+                springConfigs.length > 0 &&
+                  "grid grid-cols-1 lg:grid-cols-[1fr_272px]"
+              )}
             >
               {renderStageCanvas(false)}
+
+              {springConfigs.length > 0 && (
+                <aside
+                  aria-label="Spring physics controls"
+                  className="flex flex-col justify-between gap-4 border-t border-neutral-200/80 bg-neutral-50/60 p-4 dark:border-neutral-800 dark:bg-[#0B0B0B] lg:border-l lg:border-t-0"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500 dark:text-neutral-400" />
+                        <span className="text-xs font-semibold tracking-tight text-neutral-900 dark:text-white">
+                          Spring Physics
+                        </span>
+                      </div>
+                      {isSpringModified && (
+                        <button
+                          type="button"
+                          onClick={() => setSpringValues(springDefaults)}
+                          className="font-mono text-[10px] text-neutral-500 underline-offset-2 hover:text-neutral-950 hover:underline dark:text-neutral-400 dark:hover:text-white"
+                        >
+                          Reset
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Quick Presets */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {SPRING_PRESETS.map((preset) => (
+                        <button
+                          key={preset.label}
+                          type="button"
+                          onClick={() => {
+                            setSpringValues((prev) => {
+                              const next = { ...prev };
+                              for (const cfg of springConfigs) {
+                                const val = preset.values[cfg.key];
+                                if (val !== undefined) {
+                                  next[cfg.key] = val;
+                                }
+                              }
+                              return next;
+                            });
+                          }}
+                          className="rounded-md border border-neutral-200 bg-white px-2 py-1 font-mono text-[10px] font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Parameter Sliders */}
+                    <div className="space-y-3.5">
+                      {springConfigs.map((cfg) => {
+                        const value = springValues[cfg.key] ?? cfg.defaultValue;
+                        return (
+                          <div key={cfg.key} className="space-y-1.5">
+                            <div className="flex items-center justify-between text-xs">
+                              <label
+                                htmlFor={`spring-slider-${slug}-${cfg.key}`}
+                                className="font-mono text-[11px] text-neutral-600 dark:text-neutral-400"
+                              >
+                                {cfg.key}
+                              </label>
+                              <span className="font-mono text-[11px] font-semibold tabular-nums text-neutral-950 dark:text-white">
+                                {value}
+                              </span>
+                            </div>
+                            <input
+                              id={`spring-slider-${slug}-${cfg.key}`}
+                              type="range"
+                              min={cfg.min}
+                              max={cfg.max}
+                              step={cfg.step}
+                              value={value}
+                              onChange={(e) => {
+                                const nextVal = Number(e.target.value);
+                                setSpringValues((prev) => ({
+                                  ...prev,
+                                  [cfg.key]: nextVal,
+                                }));
+                              }}
+                              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-neutral-200 accent-neutral-900 dark:bg-neutral-800 dark:accent-white"
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {effectiveUsageCode && (
+                    <div className="flex items-center justify-between border-t border-neutral-200/80 pt-3 dark:border-neutral-800">
+                      <span className="font-mono text-[10px] text-neutral-500 dark:text-neutral-400">
+                        {isSpringModified
+                          ? "Usage snippet synced"
+                          : "Default spring values"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab("usage")}
+                        className="font-mono text-[10px] font-semibold text-neutral-900 underline-offset-2 hover:underline dark:text-white"
+                      >
+                        View Usage →
+                      </button>
+                    </div>
+                  )}
+                </aside>
+              )}
             </motion.div>
-          ) : activeTab === "usage" && usageCode ? (
+          ) : activeTab === "usage" && effectiveUsageCode ? (
             <motion.div
               key="usage-tab"
               initial={{ opacity: 0 }}
@@ -414,7 +578,7 @@ export function ComponentPreviewStage({
               className="p-3 sm:p-4"
             >
               <CodeViewer
-                code={usageCode}
+                code={effectiveUsageCode}
                 filename="example.tsx"
                 language="tsx"
                 maxHeight="460px"

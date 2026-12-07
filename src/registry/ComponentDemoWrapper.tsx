@@ -7,21 +7,24 @@ import { AnimatedGalleryDemo } from "@/components/ui/AnimatedGallery";
 import { SpatialCanvasGalleryDemo } from "@/components/ui/SpatialCanvasGallery";
 import { StackDeckGalleryDemo } from "@/components/ui/StackDeckGallery";
 import { ComparisonLoupeGalleryDemo } from "@/components/ui/ComparisonLoupeGallery";
+import { GitHubContributionGraphDemo } from "@/components/ui/GitHubContributionGraph";
+import { useSpringPreview } from "@/components/docs/SpringPreviewContext";
 
 export function createComponentDemo(
   slug: string,
   Component: React.ComponentType<any>
 ): React.ComponentType<{ className?: string }> {
   return function AutoComponentDemo({ className }: { className?: string }) {
+    const springProps = useSpringPreview();
     switch (slug) {
       case "magnetic-button":
         return (
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Component variant="primary" size="md">
+            <Component variant="primary" size="md" {...(springProps ?? {})}>
               <Sparkles className="h-4 w-4" />
               <span>Magnetic Primary</span>
             </Component>
-            <Component variant="outline" size="md">
+            <Component variant="outline" size="md" {...(springProps ?? {})}>
               <span>Outline</span>
             </Component>
           </div>
@@ -43,8 +46,8 @@ export function createComponentDemo(
       case "expanding-arrow-button":
         return (
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 p-6">
-            <Component>Explore Components</Component>
-            <Component accentClassName="bg-teal-400 text-neutral-950">
+            <Component {...(springProps ?? {})}>Explore Components</Component>
+            <Component accentClassName="bg-teal-400 text-neutral-950" {...(springProps ?? {})}>
               Get Started
             </Component>
           </div>
@@ -621,8 +624,11 @@ export function createComponentDemo(
       case "comparison-loupe-gallery":
         return <ComparisonLoupeGalleryDemo className={className} />;
 
+      case "git-hub-contribution-graph":
+        return <GitHubContributionGraphDemo className={className} />;
+
       default:
-        return <Component className={className} />;
+        return <Component className={className} {...(springProps ?? {})} />;
     }
   };
 }

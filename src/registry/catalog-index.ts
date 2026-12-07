@@ -980,6 +980,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "git-hub-contribution-graph",
+    "slug": "git-hub-contribution-graph",
+    "componentName": "GitHubContributionGraph",
+    "title": "GitHub Contribution Graph",
+    "description": "Kinetic 53-week GitHub contribution heatmap with column-wave entrance, spring-tracked tooltip, interactive intensity legend filtering, streak metrics, and arrow-key grid navigation.",
+    "tagline": "Interactive 53-week contribution heatmap with spring tooltips and streak stats.",
+    "category": "Cards",
+    "badges": [
+      "Heatmap",
+      "GitHub",
+      "Tooltips",
+      "Keyboard Nav"
+    ],
+    "createdAt": "2026-12-04",
+    "featured": true,
+    "keywords": [
+      "github contribution graph",
+      "contribution heatmap",
+      "activity calendar react",
+      "commit graph tailwind",
+      "framer motion heatmap"
+    ]
+  },
+  {
     "id": "glide-dock",
     "slug": "glide-dock",
     "componentName": "GlideDock",
@@ -2291,11 +2315,11 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     "slug": "snowfall",
     "componentName": "Snowfall",
     "title": "Snowfall",
-    "description": "Depth-sorted Canvas 2D snowfall simulation where larger foreground particles fall faster with higher opacity while drifting horizontally on sine waves.",
-    "tagline": "Depth-sorted snowfall with horizontal sine drift.",
+    "description": "HiDPI Canvas 2D snowfall simulation with fine micro-flakes, pitch-black or transparent backdrop support, and a multi-layered snow ground accumulation drift along the bottom edge.",
+    "tagline": "Crisp micro-flake snowfall with black/transparent backdrop and snow ground.",
     "category": "Backgrounds",
     "badges": [
-      "New",
+      "Updated",
       "Weather UI",
       "Canvas 2D"
     ],
@@ -2305,7 +2329,8 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "snowfall background",
       "winter snow canvas",
       "falling snow animation",
-      "depth parallax snow",
+      "snow ground",
+      "transparent snowfall",
       "weather effect"
     ]
   },

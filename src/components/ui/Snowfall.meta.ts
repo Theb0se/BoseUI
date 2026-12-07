@@ -3,28 +3,30 @@ import type { PulseComponentMeta } from "../../types/component";
 export const SnowfallMeta: PulseComponentMeta = {
   title: "Snowfall",
   description:
-    "Depth-sorted Canvas 2D snowfall simulation where larger foreground particles fall faster with higher opacity while drifting horizontally on sine waves.",
-  tagline: "Depth-sorted snowfall with horizontal sine drift.",
+    "HiDPI Canvas 2D snowfall simulation with fine micro-flakes, pitch-black or transparent backdrop support, and a multi-layered snow ground accumulation drift along the bottom edge.",
+  tagline: "Crisp micro-flake snowfall with black/transparent backdrop and snow ground.",
   category: "Backgrounds",
-  badges: ["New", "Weather UI", "Canvas 2D"],
+  badges: ["Updated", "Weather UI", "Canvas 2D"],
   createdAt: "2026-10-08",
   featured: false,
   keywords: [
     "snowfall background",
     "winter snow canvas",
     "falling snow animation",
-    "depth parallax snow",
+    "snow ground",
+    "transparent snowfall",
     "weather effect",
   ],
   features: [
-    "Couples particle radius, opacity, and fall velocity to a depth factor (`0.2..1.0`) for natural 3D depth perception.",
-    "Horizontal sine-wave oscillation (`Math.sin`) combined with configurable wind slant.",
-    "Includes a Gentle Flurry / Winter Gale toggle in the default preview.",
+    "Crisp HiDPI micro-flakes (0.45px to 2.2px default radius) coupled to Z-depth velocity and opacity.",
+    "Pitch-black default backdrop with optional transparent mode for overlaying on any hero or page.",
+    "Multi-layered organic snow ground drift along the bottom edge where falling flakes settle.",
+    "Respects prefers-reduced-motion and adapts cleanly with ResizeObserver.",
   ],
   accessibility: [
-    "Marks the `<canvas>` layer with `aria-hidden='true'`.",
-    "High-contrast typography over the winter night backdrop.",
-    "Interactive mode toggle button supports keyboard focus.",
+    "Marks the <canvas> layer with aria-hidden='true'.",
+    "Renders no intrusive overlay text by default unless children are provided.",
+    "Respects prefers-reduced-motion by rendering a static snowfall frame.",
   ],
   props: [
     {
@@ -48,8 +50,26 @@ export const SnowfallMeta: PulseComponentMeta = {
     {
       name: "maxSize",
       type: "number",
-      default: "4.2",
+      default: "2.2",
       description: "Maximum snowflake radius in pixels.",
+    },
+    {
+      name: "transparent",
+      type: "boolean",
+      default: "false",
+      description: "Use a transparent background instead of solid black.",
+    },
+    {
+      name: "showGround",
+      type: "boolean",
+      default: "true",
+      description: "Render the layered snow ground drift along the bottom.",
+    },
+    {
+      name: "groundHeight",
+      type: "number",
+      default: "44",
+      description: "Base height in pixels of the bottom snow ground.",
     },
     {
       name: "children",
@@ -68,8 +88,9 @@ export function Example() {
   return (
     <Snowfall
       flakeCount={140}
-      speed={1}
-      wind={0.3}
+      maxSize={2.2}
+      showGround
+      transparent={false}
     />
   );
 }`,

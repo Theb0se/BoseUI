@@ -279,7 +279,7 @@ export default async function ComponentDetailPage(context: {
           </div>
 
           {/* Quick CLI 1-Click Install Bar */}
-          <div className="mt-4 flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="mt-4 flex min-w-0 max-w-full flex-wrap items-center gap-2.5 pt-1">
             <QuickCliCopyButton slug={comp.slug} />
             <a
               href={`/r/${comp.slug}.json`}
@@ -314,6 +314,7 @@ export default async function ComponentDetailPage(context: {
             sourceCode={comp.sourceCode}
             usageCode={comp.usageCode}
             filePath={comp.filePath}
+            componentProps={comp.props}
           />
         </section>
 

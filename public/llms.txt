@@ -33,7 +33,7 @@ Our latest research on frontend engineering and UI/UX:
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables) - Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui) - How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Available Kinetic Components (122)
+## Available Kinetic Components (123)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -1893,6 +1893,52 @@ export function Example() {
       secondaryColor="#06B6D4"
     />
   );
+}
+```
+
+---
+
+### GitHub Contribution Graph (`GitHubContributionGraph`)
+- **Slug**: `git-hub-contribution-graph`
+- **Category**: Cards
+- **Tagline**: Interactive 53-week contribution heatmap with spring tooltips and streak stats.
+- **Description**: Kinetic 53-week GitHub contribution heatmap with column-wave entrance, spring-tracked tooltip, interactive intensity legend filtering, streak metrics, and arrow-key grid navigation.
+- **Docs URL**: https://boseui.site/components/git-hub-contribution-graph
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/git-hub-contribution-graph.json`
+- **Registry Manifest**: https://boseui.site/r/git-hub-contribution-graph.json
+- **Key Features**:
+  - Column-wave staggered entrance animation triggered on viewport entry.
+  - Spring-animated floating tooltip showing exact daily count and formatted UTC date.
+  - Interactive Less/More legend to highlight and filter cells by intensity level.
+  - Computes total contributions, current streak, longest streak, and active days.
+- **Accessibility**:
+  - Uses role='grid', role='row', and role='gridcell' with descriptive aria-labels per day.
+  - Full ArrowLeft/ArrowRight/ArrowUp/ArrowDown keyboard navigation across weeks and days.
+  - Respects prefers-reduced-motion by disabling wave stagger and hover scale pops.
+- **Props**:
+  - `data` (ContributionDay[]): Array of daily entries containing ISO date (YYYY-MM-DD), count, and optional level (0–4).
+  - `year` (number): Optional year framing Jan 1 – Dec 31 when startDate/endDate are omitted.
+  - `startDate` (string): Optional explicit ISO start date (YYYY-MM-DD).
+  - `endDate` (string): Optional explicit ISO end date (YYYY-MM-DD).
+  - `palette` ("emerald" | "amber" | "violet" | "monochrome", default: "emerald"): Color scale used for the 5 contribution intensity levels.
+  - `colors` (Record<0 | 1 | 2 | 3 | 4, string>): Custom Tailwind class map overriding the palette per intensity level.
+  - `cellSize` (number, default: 11): Size of each day cell in pixels.
+  - `cellGap` (number, default: 3): Gap between day cells in pixels.
+  - `cellRadius` (number, default: 2.5): Border radius of each day cell in pixels.
+  - `showMonthLabels` (boolean, default: true): Shows or hides month labels above the grid.
+  - `showWeekdayLabels` (boolean, default: true): Shows or hides Mon/Wed/Fri labels to the left.
+  - `showTooltip` (boolean, default: true): Shows or hides the floating spring tooltip.
+  - `showStats` (boolean, default: false): Optional summary stats header (graph-only by default).
+  - `showLegend` (boolean, default: false): Optional interactive Less–More intensity filter legend.
+  - `formatTooltip` ((day: ContributionDay) => React.ReactNode): Optional custom tooltip renderer.
+  - `onSelectDay` ((day: ContributionDay) => void): Callback fired when a day cell is clicked.
+  - `className` (string): Optional container class name.
+- **Usage Example**:
+```tsx
+import { GitHubContributionGraph } from "@/components/ui/git-hub-contribution-graph";
+
+export function Example() {
+  return <GitHubContributionGraph data={data} year={2026} palette="emerald" />;
 }
 ```
 
@@ -4308,24 +4354,28 @@ export function Example() {
 ### Snowfall (`Snowfall`)
 - **Slug**: `snowfall`
 - **Category**: Backgrounds
-- **Tagline**: Depth-sorted snowfall with horizontal sine drift.
-- **Description**: Depth-sorted Canvas 2D snowfall simulation where larger foreground particles fall faster with higher opacity while drifting horizontally on sine waves.
+- **Tagline**: Crisp micro-flake snowfall with black/transparent backdrop and snow ground.
+- **Description**: HiDPI Canvas 2D snowfall simulation with fine micro-flakes, pitch-black or transparent backdrop support, and a multi-layered snow ground accumulation drift along the bottom edge.
 - **Docs URL**: https://boseui.site/components/snowfall
 - **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/snowfall.json`
 - **Registry Manifest**: https://boseui.site/r/snowfall.json
 - **Key Features**:
-  - Couples particle radius, opacity, and fall velocity to a depth factor (`0.2..1.0`) for natural 3D depth perception.
-  - Horizontal sine-wave oscillation (`Math.sin`) combined with configurable wind slant.
-  - Includes a Gentle Flurry / Winter Gale toggle in the default preview.
+  - Crisp HiDPI micro-flakes (0.45px to 2.2px default radius) coupled to Z-depth velocity and opacity.
+  - Pitch-black default backdrop with optional transparent mode for overlaying on any hero or page.
+  - Multi-layered organic snow ground drift along the bottom edge where falling flakes settle.
+  - Respects prefers-reduced-motion and adapts cleanly with ResizeObserver.
 - **Accessibility**:
-  - Marks the `<canvas>` layer with `aria-hidden='true'`.
-  - High-contrast typography over the winter night backdrop.
-  - Interactive mode toggle button supports keyboard focus.
+  - Marks the <canvas> layer with aria-hidden='true'.
+  - Renders no intrusive overlay text by default unless children are provided.
+  - Respects prefers-reduced-motion by rendering a static snowfall frame.
 - **Props**:
   - `flakeCount` (number, default: 140): Number of snowflakes rendered on the canvas.
   - `speed` (number, default: 1): Vertical fall speed multiplier.
   - `wind` (number, default: 0.3): Horizontal wind velocity factor (-2 to 2).
-  - `maxSize` (number, default: 4.2): Maximum snowflake radius in pixels.
+  - `maxSize` (number, default: 2.2): Maximum snowflake radius in pixels.
+  - `transparent` (boolean, default: false): Use a transparent background instead of solid black.
+  - `showGround` (boolean, default: true): Render the layered snow ground drift along the bottom.
+  - `groundHeight` (number, default: 44): Base height in pixels of the bottom snow ground.
   - `children` (React.ReactNode): Optional foreground content rendered above the snowfall.
   - `className` (string): Additional Tailwind CSS classes for the container.
 - **Usage Example**:
@@ -4336,8 +4386,9 @@ export function Example() {
   return (
     <Snowfall
       flakeCount={140}
-      speed={1}
-      wind={0.3}
+      maxSize={2.2}
+      showGround
+      transparent={false}
     />
   );
 }
