@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/boseui-logo.png" width="64" height="64" alt="BoseUI Logo" />
+<img src="public\favicon.svg" width="64" height="64" alt="BoseUI Logo" />
 
 # BoseUI
 
