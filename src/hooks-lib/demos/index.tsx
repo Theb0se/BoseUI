@@ -80,6 +80,8 @@ import { UseStreamingTextDemo } from "./use-streaming-text.demo";
 import { UseBroadcastChannelDemo } from "./use-broadcast-channel.demo";
 import { UseWakeLockDemo } from "./use-wake-lock.demo";
 import { UseShareDemo } from "./use-share.demo";
+import { UseLocaleTimeDemo } from "./use-locale-time.demo";
+import { UseRelativeTimeDemo } from "./use-relative-time.demo";
 
 export const HOOK_DEMOS: Record<string, React.ComponentType> = {
   "use-debounce": UseDebounceDemo,
@@ -161,6 +163,8 @@ export const HOOK_DEMOS: Record<string, React.ComponentType> = {
   "use-broadcast-channel": UseBroadcastChannelDemo,
   "use-wake-lock": UseWakeLockDemo,
   "use-share": UseShareDemo,
+  "use-locale-time": UseLocaleTimeDemo,
+  "use-relative-time": UseRelativeTimeDemo,
 };
 
 export function HookDemoRenderer({ slug }: { slug: string }) {

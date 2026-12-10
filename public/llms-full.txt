@@ -6030,7 +6030,7 @@ export function WeatherDemo() {
 }
 ```
 
-## Zero-Dependency React Hooks (79)
+## Zero-Dependency React Hooks (81)
 
 ### useDebounce (`use-debounce`)
 - **Category**: Timing
@@ -7910,5 +7910,48 @@ import { useShare } from "@/hooks/use-share";
 export function ShareButton() {
   const { share, status } = useShare();
   return <button onClick={() => share({ title: "BoseUI", url: "https://boseui.site" })}>{status ?? "Share"}</button>;
+}
+```
+
+---
+
+### useLocaleTime (`use-locale-time`)
+- **Category**: Timing
+- **SSR Safe**: Yes
+- **Size**: 2450 bytes
+- **Description**: Automatically returns a live-updating formatted time and date based on the resolved or custom IANA time zone and BCP 47 locale.
+- **Docs URL**: https://boseui.site/hooks/use-locale-time
+- **Markdown**: https://boseui.site/hooks/use-locale-time.md
+- **Parameters**:
+  - `options` (UseLocaleTimeOptions, default: {}): { timeZone?, locale?, hour12?, includeSeconds?, intervalMs? }.
+- **Usage Example**:
+```tsx
+import { useLocaleTime } from "@/hooks/use-locale-time";
+
+export function TokyoClock() {
+  const { formatted, timeZone } = useLocaleTime({ timeZone: "Asia/Tokyo", locale: "ja-JP" });
+  return <span>{formatted} ({timeZone})</span>;
+}
+```
+
+---
+
+### useRelativeTime (`use-relative-time`)
+- **Category**: Timing
+- **SSR Safe**: Yes
+- **Size**: 2290 bytes
+- **Description**: Formats a Date, timestamp, or ISO string into an auto-updating localized relative time string using native Intl.RelativeTimeFormat.
+- **Docs URL**: https://boseui.site/hooks/use-relative-time
+- **Markdown**: https://boseui.site/hooks/use-relative-time.md
+- **Parameters**:
+  - `target` (Date | number | string): Target Date, timestamp, or ISO date string.
+  - `options` (UseRelativeTimeOptions, default: {}): { locale?, style?, numeric?, updateIntervalMs? }.
+- **Usage Example**:
+```tsx
+import { useRelativeTime } from "@/hooks/use-relative-time";
+
+export function UpdatedAgo({ timestamp }: { timestamp: string }) {
+  const { formatted, isReady } = useRelativeTime(timestamp);
+  return <span>{isReady ? formatted : "recently"}</span>;
 }
 ```

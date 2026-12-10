@@ -148,7 +148,7 @@
 - [Water Ripples](https://boseui.site/components/water-ripples.md): Interactive water surface ripple simulation combining a real-time 2D finite-difference wave-equation height-map buffer with expanding specular caustic refraction rings triggered by cursor wakes, clicks, and ambient droplets.
 - [Weather Card](https://boseui.site/components/weather-card.md): Dark-themed weather card featuring interactive metric tabs, a custom Catmull-Rom smooth SVG area chart with hover cursor guides, and an 8-day forecast selector with sliding selection physics.
 
-## Zero-Dependency React Hooks (79)
+## Zero-Dependency React Hooks (81)
 
 - [useDebounce](https://boseui.site/hooks/use-debounce.md): Delays updating a reactive value until a specified wait time has elapsed since the last change. Ideal for search inputs, API filtering, and expensive derived computations.
 - [useDebouncedCallback](https://boseui.site/hooks/use-debounced-callback.md): Creates a debounced callback with .cancel() and .flush() controls. Uses a ref for the latest callback so changing dependencies never reset an active timer or cause stale closures.
@@ -229,6 +229,8 @@
 - [useBroadcastChannel](https://boseui.site/hooks/use-broadcast-channel.md): Syncs messages and state across same-origin browser tabs using the native BroadcastChannel API with SSR-safe fallbacks.
 - [useWakeLock](https://boseui.site/hooks/use-wake-lock.md): Prevents the screen from dimming or locking via the Screen Wake Lock API and re-acquires the lock when returning to a visible tab.
 - [useShare](https://boseui.site/hooks/use-share.md): Triggers the native Web Share sheet when supported, falling back automatically to copying the URL or text to the clipboard.
+- [useLocaleTime](https://boseui.site/hooks/use-locale-time.md): Automatically returns a live-updating formatted time and date based on the resolved or custom IANA time zone and BCP 47 locale.
+- [useRelativeTime](https://boseui.site/hooks/use-relative-time.md): Formats a Date, timestamp, or ISO string into an auto-updating localized relative time string using native Intl.RelativeTimeFormat.
 
 ## Engineering Blog (20)
 

@@ -3036,6 +3036,76 @@ export function ShareButton() {
     ],
     notes: ["Silently ignores user-cancelled AbortError from the native share sheet."],
   },
+  {
+    slug: "use-locale-time",
+    name: "useLocaleTime",
+    description:
+      "Automatically returns a live-updating formatted time and date based on the resolved or custom IANA time zone and BCP 47 locale.",
+    category: "Timing",
+    tags: ["time", "timezone", "locale", "intl", "clock"],
+    isNew: true,
+    ssrSafe: true,
+    sizeBytes: 2450,
+    dependencies: [],
+    filePath: "src/hooks-lib/hooks/use-locale-time.ts",
+    params: [
+      { name: "options", type: "UseLocaleTimeOptions", default: "{}", description: "{ timeZone?, locale?, hour12?, includeSeconds?, intervalMs? }." },
+    ],
+    returns: [
+      { name: "date", type: "Date | null", description: "Current Date instance (null until client hydration)." },
+      { name: "formatted", type: "string", description: "Locale- and timezone-formatted time string." },
+      { name: "dateFormatted", type: "string", description: "Formatted calendar date string." },
+      { name: "timeZone", type: "string", description: "Active IANA time zone identifier." },
+      { name: "locale", type: "string", description: "Active BCP 47 locale tag." },
+      { name: "isReady", type: "boolean", description: "True once hydrated on the client." },
+    ],
+    examples: [
+      {
+        title: "Live Timezone Clock",
+        code: `import { useLocaleTime } from "@/hooks/use-locale-time";
+
+export function TokyoClock() {
+  const { formatted, timeZone } = useLocaleTime({ timeZone: "Asia/Tokyo", locale: "ja-JP" });
+  return <span>{formatted} ({timeZone})</span>;
+}`,
+      },
+    ],
+    notes: ["Uses native Intl.DateTimeFormat with zero external dependencies and defers initial timestamp to useEffect for hydration safety."],
+  },
+  {
+    slug: "use-relative-time",
+    name: "useRelativeTime",
+    description:
+      "Formats a Date, timestamp, or ISO string into an auto-updating localized relative time string using native Intl.RelativeTimeFormat.",
+    category: "Timing",
+    tags: ["relative-time", "time-ago", "intl", "locale", "formatting"],
+    isNew: true,
+    ssrSafe: true,
+    sizeBytes: 2290,
+    dependencies: [],
+    filePath: "src/hooks-lib/hooks/use-relative-time.ts",
+    params: [
+      { name: "target", type: "Date | number | string", required: true, description: "Target Date, timestamp, or ISO date string." },
+      { name: "options", type: "UseRelativeTimeOptions", default: "{}", description: "{ locale?, style?, numeric?, updateIntervalMs? }." },
+    ],
+    returns: [
+      { name: "formatted", type: "string", description: "Localized relative time string (e.g. '2 minutes ago')." },
+      { name: "locale", type: "string", description: "Resolved BCP 47 locale tag." },
+      { name: "isReady", type: "boolean", description: "True once hydrated on the client." },
+    ],
+    examples: [
+      {
+        title: "Auto-Updating Timestamp",
+        code: `import { useRelativeTime } from "@/hooks/use-relative-time";
+
+export function UpdatedAgo({ timestamp }: { timestamp: string }) {
+  const { formatted, isReady } = useRelativeTime(timestamp);
+  return <span>{isReady ? formatted : "recently"}</span>;
+}`,
+      },
+    ],
+    notes: ["Uses native Intl.RelativeTimeFormat with zero external dependencies and adjusts refresh rate automatically for sub-minute timestamps."],
+  },
 ];
 
 export function getHookBySlug(slug: string): HookMeta | undefined {
