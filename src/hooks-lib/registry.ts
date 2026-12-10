@@ -2842,6 +2842,200 @@ export function UploadQueue() {
     ],
     notes: ["Guarantees at most one task runs at a time even when enqueue() is called in rapid bursts."],
   },
+  {
+    slug: "use-latest",
+    name: "useLatest",
+    description:
+      "Returns a mutable ref whose .current value always stays synced with the latest value, preventing stale closures inside effects and timers.",
+    category: "Utilities",
+    tags: ["ref", "closure", "performance", "effect"],
+    isNew: true,
+    ssrSafe: true,
+    sizeBytes: 340,
+    dependencies: [],
+    filePath: "src/hooks-lib/hooks/use-latest.ts",
+    params: [
+      { name: "value", type: "T", required: true, description: "The latest value or callback to track." },
+    ],
+    returns: [
+      { name: "ref", type: "Readonly<MutableRefObject<T>>", description: "Ref object holding the newest value." },
+    ],
+    examples: [
+      {
+        title: "Avoid Stale Interval Closures",
+        code: `import { useLatest } from "@/hooks/use-latest";
+
+export function Ticker({ onTick }: { onTick: () => void }) {
+  const latestOnTick = useLatest(onTick);
+  return null;
+}`,
+      },
+    ],
+    notes: ["Updates ref.current in useEffect after render without causing extra re-renders."],
+  },
+  {
+    slug: "use-controllable-state",
+    name: "useControllableState",
+    description:
+      "Supports both controlled (value + onChange) and uncontrolled (defaultValue) React component state patterns with a unified API.",
+    category: "State",
+    tags: ["controlled", "uncontrolled", "design-system", "state"],
+    isNew: true,
+    ssrSafe: true,
+    sizeBytes: 860,
+    dependencies: [],
+    filePath: "src/hooks-lib/hooks/use-controllable-state.ts",
+    params: [
+      { name: "options", type: "UseControllableStateOptions<T>", required: true, description: "{ value?, defaultValue, onChange? }." },
+    ],
+    returns: [
+      { name: "[0] state", type: "T", description: "Current controlled or uncontrolled value." },
+      { name: "[1] setState", type: "(next: T | ((prev: T) => T)) => void", description: "Updates internal state when uncontrolled and calls onChange." },
+    ],
+    examples: [
+      {
+        title: "Controlled & Uncontrolled Toggle",
+        code: `import { useControllableState } from "@/hooks/use-controllable-state";
+
+export function Switch({ checked, onCheckedChange }: { checked?: boolean; onCheckedChange?: (v: boolean) => void }) {
+  const [isOn, setIsOn] = useControllableState({ value: checked, defaultValue: false, onChange: onCheckedChange });
+  return <button onClick={() => setIsOn((v) => !v)}>{String(isOn)}</button>;
+}`,
+      },
+    ],
+    notes: ["Matches the state pattern used by Radix UI and shadcn primitives."],
+  },
+  {
+    slug: "use-streaming-text",
+    name: "useStreamingText",
+    description:
+      "Progressively reveals incoming AI or dynamic text at a configurable cadence, automatically flushing immediately under prefers-reduced-motion.",
+    category: "Data & Async",
+    tags: ["ai", "streaming", "typewriter", "a11y"],
+    isNew: true,
+    ssrSafe: true,
+    sizeBytes: 1780,
+    dependencies: [],
+    filePath: "src/hooks-lib/hooks/use-streaming-text.ts",
+    params: [
+      { name: "options", type: "UseStreamingTextOptions", required: true, description: "{ text, intervalMs?, stepSize?, autoStart? }." },
+    ],
+    returns: [
+      { name: "displayed", type: "string", description: "Currently revealed substring." },
+      { name: "isStreaming", type: "boolean", description: "True while characters remain." },
+      { name: "flush", type: "() => void", description: "Immediately reveals all remaining text." },
+      { name: "replay", type: "() => void", description: "Restarts streaming from index 0." },
+    ],
+    examples: [
+      {
+        title: "Streaming AI Response",
+        code: `import { useStreamingText } from "@/hooks/use-streaming-text";
+
+export function StreamBox({ text }: { text: string }) {
+  const { displayed, flush } = useStreamingText({ text });
+  return <p onClick={flush}>{displayed}</p>;
+}`,
+      },
+    ],
+    notes: ["Flushes full text immediately when prefers-reduced-motion: reduce is active."],
+  },
+  {
+    slug: "use-broadcast-channel",
+    name: "useBroadcastChannel",
+    description:
+      "Syncs messages and state across same-origin browser tabs using the native BroadcastChannel API with SSR-safe fallbacks.",
+    category: "DOM & Events",
+    tags: ["tabs", "sync", "broadcast-channel", "browser"],
+    isNew: true,
+    ssrSafe: true,
+    sizeBytes: 1120,
+    dependencies: [],
+    filePath: "src/hooks-lib/hooks/use-broadcast-channel.ts",
+    params: [
+      { name: "channelName", type: "string", required: true, description: "Shared channel identifier across tabs." },
+    ],
+    returns: [
+      { name: "lastMessage", type: "T | null", description: "Latest message received from another tab." },
+      { name: "isSupported", type: "boolean", description: "True if BroadcastChannel is supported." },
+      { name: "postMessage", type: "(data: T) => void", description: "Sends data to all other open tabs." },
+    ],
+    examples: [
+      {
+        title: "Cross-Tab Auth Sync",
+        code: `import { useBroadcastChannel } from "@/hooks/use-broadcast-channel";
+
+export function TabSync() {
+  const { lastMessage, postMessage } = useBroadcastChannel<string>("auth");
+  return <button onClick={() => postMessage("logout")}>{lastMessage ?? "Sync"}</button>;
+}`,
+      },
+    ],
+    notes: ["Automatically closes the BroadcastChannel on unmount."],
+  },
+  {
+    slug: "use-wake-lock",
+    name: "useWakeLock",
+    description:
+      "Prevents the screen from dimming or locking via the Screen Wake Lock API and re-acquires the lock when returning to a visible tab.",
+    category: "Utilities",
+    tags: ["wake-lock", "screen", "mobile", "browser"],
+    isNew: true,
+    ssrSafe: true,
+    sizeBytes: 1640,
+    dependencies: [],
+    filePath: "src/hooks-lib/hooks/use-wake-lock.ts",
+    params: [],
+    returns: [
+      { name: "isSupported", type: "boolean", description: "True when navigator.wakeLock is available." },
+      { name: "isActive", type: "boolean", description: "True while a screen wake lock is held." },
+      { name: "error", type: "string | null", description: "Error message if request failed." },
+      { name: "request", type: "() => Promise<boolean>", description: "Requests a screen wake lock." },
+      { name: "release", type: "() => Promise<void>", description: "Releases the active wake lock." },
+    ],
+    examples: [
+      {
+        title: "Keep Screen Awake",
+        code: `import { useWakeLock } from "@/hooks/use-wake-lock";
+
+export function StayAwake() {
+  const { isActive, request, release } = useWakeLock();
+  return <button onClick={() => (isActive ? release() : request())}>{isActive ? "On" : "Off"}</button>;
+}`,
+      },
+    ],
+    notes: ["Requires a user gesture and HTTPS in production browsers."],
+  },
+  {
+    slug: "use-share",
+    name: "useShare",
+    description:
+      "Triggers the native Web Share sheet when supported, falling back automatically to copying the URL or text to the clipboard.",
+    category: "Utilities",
+    tags: ["share", "web-share", "clipboard", "mobile"],
+    isNew: true,
+    ssrSafe: true,
+    sizeBytes: 1240,
+    dependencies: [],
+    filePath: "src/hooks-lib/hooks/use-share.ts",
+    params: [],
+    returns: [
+      { name: "isSupported", type: "boolean", description: "True when navigator.share is available." },
+      { name: "status", type: '"shared" | "copied" | "error" | null', description: "Outcome of the latest share call." },
+      { name: "share", type: "(payload: UseSharePayload) => Promise<boolean>", description: "Opens native share or copies fallback." },
+    ],
+    examples: [
+      {
+        title: "Share With Clipboard Fallback",
+        code: `import { useShare } from "@/hooks/use-share";
+
+export function ShareButton() {
+  const { share, status } = useShare();
+  return <button onClick={() => share({ title: "BoseUI", url: "https://boseui.site" })}>{status ?? "Share"}</button>;
+}`,
+      },
+    ],
+    notes: ["Silently ignores user-cancelled AbortError from the native share sheet."],
+  },
 ];
 
 export function getHookBySlug(slug: string): HookMeta | undefined {

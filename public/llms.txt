@@ -148,7 +148,7 @@
 - [Water Ripples](https://boseui.site/components/water-ripples.md): Interactive water surface ripple simulation combining a real-time 2D finite-difference wave-equation height-map buffer with expanding specular caustic refraction rings triggered by cursor wakes, clicks, and ambient droplets.
 - [Weather Card](https://boseui.site/components/weather-card.md): Dark-themed weather card featuring interactive metric tabs, a custom Catmull-Rom smooth SVG area chart with hover cursor guides, and an 8-day forecast selector with sliding selection physics.
 
-## Zero-Dependency React Hooks (73)
+## Zero-Dependency React Hooks (79)
 
 - [useDebounce](https://boseui.site/hooks/use-debounce.md): Delays updating a reactive value until a specified wait time has elapsed since the last change. Ideal for search inputs, API filtering, and expensive derived computations.
 - [useDebouncedCallback](https://boseui.site/hooks/use-debounced-callback.md): Creates a debounced callback with .cancel() and .flush() controls. Uses a ref for the latest callback so changing dependencies never reset an active timer or cause stale closures.
@@ -223,6 +223,12 @@
 - [useEventSource](https://boseui.site/hooks/use-event-source.md): Subscribes to Server-Sent Events (SSE) using the native EventSource API with automatic cleanup on unmount.
 - [useSearch](https://boseui.site/hooks/use-search.md): Combines controlled query state, debouncing, race-condition guarding, and async search results into one hook.
 - [useQueue](https://boseui.site/hooks/use-queue.md): Executes asynchronous tasks sequentially in strict FIFO order, tracking pending count, processing state, and results.
+- [useLatest](https://boseui.site/hooks/use-latest.md): Returns a mutable ref whose .current value always stays synced with the latest value, preventing stale closures inside effects and timers.
+- [useControllableState](https://boseui.site/hooks/use-controllable-state.md): Supports both controlled (value + onChange) and uncontrolled (defaultValue) React component state patterns with a unified API.
+- [useStreamingText](https://boseui.site/hooks/use-streaming-text.md): Progressively reveals incoming AI or dynamic text at a configurable cadence, automatically flushing immediately under prefers-reduced-motion.
+- [useBroadcastChannel](https://boseui.site/hooks/use-broadcast-channel.md): Syncs messages and state across same-origin browser tabs using the native BroadcastChannel API with SSR-safe fallbacks.
+- [useWakeLock](https://boseui.site/hooks/use-wake-lock.md): Prevents the screen from dimming or locking via the Screen Wake Lock API and re-acquires the lock when returning to a visible tab.
+- [useShare](https://boseui.site/hooks/use-share.md): Triggers the native Web Share sheet when supported, falling back automatically to copying the URL or text to the clipboard.
 
 ## Engineering Blog (20)
 

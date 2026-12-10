@@ -6030,7 +6030,7 @@ export function WeatherDemo() {
 }
 ```
 
-## Zero-Dependency React Hooks (73)
+## Zero-Dependency React Hooks (79)
 
 ### useDebounce (`use-debounce`)
 - **Category**: Timing
@@ -7784,5 +7784,131 @@ export function UploadQueue() {
       {isProcessing ? `Processing (${pending} waiting)` : "Queue Job"}
     </button>
   );
+}
+```
+
+---
+
+### useLatest (`use-latest`)
+- **Category**: Utilities
+- **SSR Safe**: Yes
+- **Size**: 340 bytes
+- **Description**: Returns a mutable ref whose .current value always stays synced with the latest value, preventing stale closures inside effects and timers.
+- **Docs URL**: https://boseui.site/hooks/use-latest
+- **Markdown**: https://boseui.site/hooks/use-latest.md
+- **Parameters**:
+  - `value` (T): The latest value or callback to track.
+- **Usage Example**:
+```tsx
+import { useLatest } from "@/hooks/use-latest";
+
+export function Ticker({ onTick }: { onTick: () => void }) {
+  const latestOnTick = useLatest(onTick);
+  return null;
+}
+```
+
+---
+
+### useControllableState (`use-controllable-state`)
+- **Category**: State
+- **SSR Safe**: Yes
+- **Size**: 860 bytes
+- **Description**: Supports both controlled (value + onChange) and uncontrolled (defaultValue) React component state patterns with a unified API.
+- **Docs URL**: https://boseui.site/hooks/use-controllable-state
+- **Markdown**: https://boseui.site/hooks/use-controllable-state.md
+- **Parameters**:
+  - `options` (UseControllableStateOptions<T>): { value?, defaultValue, onChange? }.
+- **Usage Example**:
+```tsx
+import { useControllableState } from "@/hooks/use-controllable-state";
+
+export function Switch({ checked, onCheckedChange }: { checked?: boolean; onCheckedChange?: (v: boolean) => void }) {
+  const [isOn, setIsOn] = useControllableState({ value: checked, defaultValue: false, onChange: onCheckedChange });
+  return <button onClick={() => setIsOn((v) => !v)}>{String(isOn)}</button>;
+}
+```
+
+---
+
+### useStreamingText (`use-streaming-text`)
+- **Category**: Data & Async
+- **SSR Safe**: Yes
+- **Size**: 1780 bytes
+- **Description**: Progressively reveals incoming AI or dynamic text at a configurable cadence, automatically flushing immediately under prefers-reduced-motion.
+- **Docs URL**: https://boseui.site/hooks/use-streaming-text
+- **Markdown**: https://boseui.site/hooks/use-streaming-text.md
+- **Parameters**:
+  - `options` (UseStreamingTextOptions): { text, intervalMs?, stepSize?, autoStart? }.
+- **Usage Example**:
+```tsx
+import { useStreamingText } from "@/hooks/use-streaming-text";
+
+export function StreamBox({ text }: { text: string }) {
+  const { displayed, flush } = useStreamingText({ text });
+  return <p onClick={flush}>{displayed}</p>;
+}
+```
+
+---
+
+### useBroadcastChannel (`use-broadcast-channel`)
+- **Category**: DOM & Events
+- **SSR Safe**: Yes
+- **Size**: 1120 bytes
+- **Description**: Syncs messages and state across same-origin browser tabs using the native BroadcastChannel API with SSR-safe fallbacks.
+- **Docs URL**: https://boseui.site/hooks/use-broadcast-channel
+- **Markdown**: https://boseui.site/hooks/use-broadcast-channel.md
+- **Parameters**:
+  - `channelName` (string): Shared channel identifier across tabs.
+- **Usage Example**:
+```tsx
+import { useBroadcastChannel } from "@/hooks/use-broadcast-channel";
+
+export function TabSync() {
+  const { lastMessage, postMessage } = useBroadcastChannel<string>("auth");
+  return <button onClick={() => postMessage("logout")}>{lastMessage ?? "Sync"}</button>;
+}
+```
+
+---
+
+### useWakeLock (`use-wake-lock`)
+- **Category**: Utilities
+- **SSR Safe**: Yes
+- **Size**: 1640 bytes
+- **Description**: Prevents the screen from dimming or locking via the Screen Wake Lock API and re-acquires the lock when returning to a visible tab.
+- **Docs URL**: https://boseui.site/hooks/use-wake-lock
+- **Markdown**: https://boseui.site/hooks/use-wake-lock.md
+- **Parameters**:
+
+- **Usage Example**:
+```tsx
+import { useWakeLock } from "@/hooks/use-wake-lock";
+
+export function StayAwake() {
+  const { isActive, request, release } = useWakeLock();
+  return <button onClick={() => (isActive ? release() : request())}>{isActive ? "On" : "Off"}</button>;
+}
+```
+
+---
+
+### useShare (`use-share`)
+- **Category**: Utilities
+- **SSR Safe**: Yes
+- **Size**: 1240 bytes
+- **Description**: Triggers the native Web Share sheet when supported, falling back automatically to copying the URL or text to the clipboard.
+- **Docs URL**: https://boseui.site/hooks/use-share
+- **Markdown**: https://boseui.site/hooks/use-share.md
+- **Parameters**:
+
+- **Usage Example**:
+```tsx
+import { useShare } from "@/hooks/use-share";
+
+export function ShareButton() {
+  const { share, status } = useShare();
+  return <button onClick={() => share({ title: "BoseUI", url: "https://boseui.site" })}>{status ?? "Share"}</button>;
 }
 ```

@@ -74,6 +74,12 @@ import { UseWebSocketDemo } from "./use-web-socket.demo";
 import { UseEventSourceDemo } from "./use-event-source.demo";
 import { UseSearchDemo } from "./use-search.demo";
 import { UseQueueDemo } from "./use-queue.demo";
+import { UseLatestDemo } from "./use-latest.demo";
+import { UseControllableStateDemo } from "./use-controllable-state.demo";
+import { UseStreamingTextDemo } from "./use-streaming-text.demo";
+import { UseBroadcastChannelDemo } from "./use-broadcast-channel.demo";
+import { UseWakeLockDemo } from "./use-wake-lock.demo";
+import { UseShareDemo } from "./use-share.demo";
 
 export const HOOK_DEMOS: Record<string, React.ComponentType> = {
   "use-debounce": UseDebounceDemo,
@@ -149,6 +155,12 @@ export const HOOK_DEMOS: Record<string, React.ComponentType> = {
   "use-event-source": UseEventSourceDemo,
   "use-search": UseSearchDemo,
   "use-queue": UseQueueDemo,
+  "use-latest": UseLatestDemo,
+  "use-controllable-state": UseControllableStateDemo,
+  "use-streaming-text": UseStreamingTextDemo,
+  "use-broadcast-channel": UseBroadcastChannelDemo,
+  "use-wake-lock": UseWakeLockDemo,
+  "use-share": UseShareDemo,
 };
 
 export function HookDemoRenderer({ slug }: { slug: string }) {
