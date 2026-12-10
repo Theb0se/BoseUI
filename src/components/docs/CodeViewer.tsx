@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Check, Copy, FileCode2 } from "lucide-react";
+import posthog from "posthog-js";
 import { cn, copyToClipboard } from "@/lib/utils";
 
 export interface CodeViewerProps {
@@ -24,6 +25,7 @@ export function CodeViewer({
   const handleCopy = async () => {
     const ok = await copyToClipboard(code);
     if (ok) {
+      posthog.capture("code_snippet_copied", { filename, language });
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     }

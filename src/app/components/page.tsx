@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
+import posthog from "posthog-js";
 import {
   Search,
   ArrowUpRight,
@@ -119,6 +120,10 @@ export default function ComponentsDirectoryPage() {
       e.stopPropagation();
       const ok = await copyToClipboard(cliCommand);
       if (ok) {
+        posthog.capture("cli_command_copied", {
+          slug,
+          source: "ComponentsDirectoryPage",
+        });
         setCopiedSlug(slug);
         setTimeout(() => setCopiedSlug(null), 1800);
       }

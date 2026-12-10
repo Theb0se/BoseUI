@@ -10,6 +10,7 @@ import React, {
   useState,
 } from "react";
 import { useRouter } from "next/navigation";
+import posthog from "posthog-js";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Search,
@@ -77,6 +78,7 @@ export function CommandPaletteProvider({
   const selectedItemRef = useRef<HTMLButtonElement | null>(null);
 
   const openPalette = useCallback(() => {
+    posthog.capture("command_palette_opened", { trigger: "button" });
     setQuery("");
     setSelectedIndex(0);
     setIsOpen(true);
@@ -100,6 +102,9 @@ export function CommandPaletteProvider({
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        if (!isOpen) {
+          posthog.capture("command_palette_opened", { trigger: "keyboard_shortcut" });
+        }
         togglePalette();
       } else if (e.key === "Escape" && isOpen) {
         e.preventDefault();
@@ -298,6 +303,22 @@ export function CommandPaletteProvider({
     }
   }, [selectedIndex]);
 
+  const selectAction = (item: CommandActionItem) => {
+    posthog.capture("command_palette_item_selected", {
+      group: item.group,
+      item_id: item.id,
+      has_query: query.trim().length > 0,
+    });
+    if (item.group === "CLI Registry") {
+      posthog.capture("cli_command_copied", {
+        slug: item.id.replace(/^cli-/, ""),
+        source: "CommandPalette",
+        package_manager: "npx",
+      });
+    }
+    item.onSelect();
+  };
+
   const handleListKeyDown = (e: React.KeyboardEvent) => {
     if (filteredActions.length === 0) return;
 
@@ -311,7 +332,8 @@ export function CommandPaletteProvider({
       );
     } else if (e.key === "Enter") {
       e.preventDefault();
-      filteredActions[selectedIndex]?.onSelect();
+      const selected = filteredActions[selectedIndex];
+      if (selected) selectAction(selected);
     }
   };
 
@@ -389,7 +411,7 @@ export function CommandPaletteProvider({
                           ref={isSelected ? selectedItemRef : undefined}
                           type="button"
                           onMouseEnter={() => setSelectedIndex(idx)}
-                          onClick={item.onSelect}
+                          onClick={() => selectAction(item)}
                           className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors ${
                             isSelected
                               ? "bg-neutral-100 text-neutral-950 dark:bg-neutral-900 dark:text-white"
