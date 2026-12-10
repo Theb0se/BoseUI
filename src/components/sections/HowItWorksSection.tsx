@@ -42,10 +42,10 @@ export function HowItWorksSection() {
             </span>
             <div>
               <h3 className="text-sm font-semibold text-neutral-950 dark:text-white">
-                Run the install command.
+                Install with the shadcn CLI
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-                Add any component directly using the shadcn CLI with your preferred package manager.
+                Run npx shadcn@latest add with npm, pnpm, or bun. No extra UI library package to maintain.
               </p>
             </div>
           </div>
@@ -56,10 +56,10 @@ export function HowItWorksSection() {
             </span>
             <div>
               <h3 className="text-sm font-semibold text-neutral-950 dark:text-white">
-                The component file lands in your project.
+                Own the TypeScript source
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-                The full TypeScript source code and Tailwind classes are saved in your components directory.
+                The component file and Tailwind styles drop straight into your components folder.
               </p>
             </div>
           </div>
@@ -70,10 +70,10 @@ export function HowItWorksSection() {
             </span>
             <div>
               <h3 className="text-sm font-semibold text-neutral-950 dark:text-white">
-                Edit it however you like.
+                Tune springs and props
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-                Customize styles, animation springs, or props. You own the code with no runtime package dependency.
+                Adjust stiffness, damping, mass, or styles directly in your codebase.
               </p>
             </div>
           </div>

@@ -10,7 +10,14 @@ export const metadata = buildMetadata({
   description: `Step-by-step guide to installing ${SITE_CONFIG.name} React components and zero-dependency hooks via the shadcn CLI or manual TypeScript copy-paste.`,
   path: "/docs",
   ogType: "article",
-  keywords: ["shadcn cli install", "boseui documentation", "react tailwind setup"],
+  keywords: [
+    "shadcn cli install",
+    "install shadcn custom registry",
+    "npx shadcn add custom url",
+    "boseui documentation",
+    "react tailwind setup",
+    "copy paste framer motion setup",
+  ],
 });
 
 const SHADCN_INSTALL_SNIPPET = `# Install any BoseUI component directly via the official shadcn CLI:

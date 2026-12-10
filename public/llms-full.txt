@@ -1,6 +1,6 @@
-# BoseUI — Open-Source React Library with motion — Full Documentation Bundle
+# BoseUI — Open-Source React Components & Hooks — Full Documentation Bundle
 
-> BoseUI — Open-Source React Library with motion. Copy-paste components and zero-dependency hooks built with Framer Motion, Tailwind CSS, and TypeScript.
+> Open-source React components with tunable Framer Motion springs and zero-dependency TypeScript hooks. Install via shadcn CLI and own the code.
 > Crafted by Rishabh Bose (https://theb0se.vercel.app/)
 
 ## Overview
@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (123)
+## Kinetic Components (125)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -1174,6 +1174,53 @@ const customCards: CylinderCardItem[] = [
 export function Example() {
   return <CylinderCarousel cards={customCards} />;
 }
+```
+
+---
+
+### Dither Background (`DitherBackground`)
+- **Slug**: `dither-background`
+- **Category**: Backgrounds
+- **Tagline**: Four-tone ordered Bayer dither shader with drifting FBM light.
+- **Description**: Four-tone WebGL ordered Bayer dither background with drifting FBM light, crisp 3px pixelated cells, and optional SVG film grain.
+- **Docs URL**: https://boseui.site/components/dither-background
+- **Markdown**: https://boseui.site/components/dither-background.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/dither-background.json`
+- **Registry Manifest**: https://boseui.site/r/dither-background.json
+- **Key Features**:
+  - Real-time WebGL 8x8 ordered Bayer dither shader stepping smoothly across four flat tonal stops
+  - Stationary pixel-locked dither grid (image-rendering: pixelated) so texture stays crisp while only the FBM light field drifts
+  - Configurable cellSize, speed, grain, and four-stop color palette with smooth color interpolation
+  - Automatically pauses off-screen via IntersectionObserver, on hidden tabs, and holds still under prefers-reduced-motion
+- **Accessibility**:
+  - Respects prefers-reduced-motion: reduce by holding a single still frame instead of animating
+  - Canvas and SVG grain layers are marked aria-hidden so screen readers only announce foreground content
+- **Props**:
+  - `speed` ("still" | "slow" | "medium", default: "slow"): Controls light-drift velocity. Still draws a single frame and stops.
+  - `grain` (boolean, default: false): Adds a fine SVG fractalNoise film grain overlay over the dither.
+  - `cellSize` (number, default: 3): Size of each ordered dither cell in CSS pixels (1 to 12).
+  - `colors` ([string, string, string, string], default: ["#070709", "#18181b", "#52525b", "#e4e4e7"]): Four-stop flat tonal palette [deep, dark, accent, highlight] in any valid CSS color format.
+  - `children` (React.ReactNode): Optional foreground UI rendered centered above the WebGL canvas.
+  - `className` (string): Additional Tailwind CSS classes for the root container.
+- **Usage Example**:
+```tsx
+import { DitherBackground } from "@/components/ui/dither-background";
+
+export default function DitherBackgroundDemo() {
+  return (
+    <DitherBackground speed="slow" cellSize={3} className="min-h-[420px]">
+      <div className="max-w-md space-y-2 text-center">
+        <h2 className="text-3xl font-semibold tracking-tight text-white">
+          Ordered Dither
+        </h2>
+        <p className="text-sm text-white/70">
+          Four flat tones blended by a stationary 8x8 Bayer matrix.
+        </p>
+      </div>
+    </DitherBackground>
+  );
+}
+
 ```
 
 ---
@@ -4441,6 +4488,52 @@ export function Example() {
     </div>
   );
 }
+```
+
+---
+
+### Silk Background (`SilkBackground`)
+- **Slug**: `silk-background`
+- **Category**: Backgrounds
+- **Tagline**: Molten WebGL silk folds with ordered dithering and optional film grain.
+- **Description**: Molten WebGL silk shader background with domain-warped folds, upper-right directional lighting, ordered dithering to prevent banding, and optional SVG film grain.
+- **Docs URL**: https://boseui.site/components/silk-background
+- **Markdown**: https://boseui.site/components/silk-background.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/silk-background.json`
+- **Registry Manifest**: https://boseui.site/r/silk-background.json
+- **Key Features**:
+  - Real-time WebGL fragment shader rendering smooth domain-warped silk folds with upper-right lighting
+  - Per-pixel ordered dithering eliminates gradient banding across dark tonal ranges
+  - Smooth color interpolation when palette props or CSS variables (--silk-hue-deep, --silk-hue-800, --silk-accent, --silk-hue-200) change
+  - Automatically pauses off-screen via IntersectionObserver, on hidden tabs, and holds still under prefers-reduced-motion
+- **Accessibility**:
+  - Respects prefers-reduced-motion: reduce by holding a single still frame instead of animating
+  - Canvas and SVG grain layers are marked aria-hidden so screen readers only announce foreground content
+- **Props**:
+  - `speed` ("still" | "slow" | "medium", default: "slow"): Controls animation velocity. Still draws a single frame and stops.
+  - `grain` (boolean, default: true): Adds a fine SVG fractalNoise film grain overlay over the silk.
+  - `colors` ([string, string, string, string], default: ["#070709", "#18181b", "#52525b", "#e4e4e7"]): Four-stop palette [deep, mid, accent, highlight] in any valid CSS color format.
+  - `children` (React.ReactNode): Optional foreground UI rendered centered above the WebGL canvas.
+  - `className` (string): Additional Tailwind CSS classes for the root container.
+- **Usage Example**:
+```tsx
+import { SilkBackground } from "@/components/ui/silk-background";
+
+export default function SilkBackgroundDemo() {
+  return (
+    <SilkBackground speed="slow" grain className="min-h-[420px]">
+      <div className="max-w-md space-y-2 text-center">
+        <h2 className="text-3xl font-semibold tracking-tight text-white">
+          Molten Silk
+        </h2>
+        <p className="text-sm text-white/70">
+          Hardware-accelerated WebGL folds with zero gradient banding.
+        </p>
+      </div>
+    </SilkBackground>
+  );
+}
+
 ```
 
 ---

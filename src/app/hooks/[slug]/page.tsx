@@ -52,7 +52,17 @@ export async function generateMetadata(context: {
     path: `/hooks/${hook.slug}`,
     markdownAlternate: `/hooks/${hook.slug}.md`,
     ogType: "article",
-    keywords: [...hook.tags, hook.category, "React Hook", "Zero Dependency"],
+    keywords: [
+      `${hook.name} hook typescript`,
+      `${hook.name} react hook`,
+      "zero dependency react hook",
+      "ssr safe react hook",
+      "copy paste react hook",
+      ...hook.tags,
+      hook.category,
+      "React Hook",
+      "Zero Dependency",
+    ],
   });
 }
 
@@ -208,6 +218,11 @@ export default async function HookDetailPage(context: {
           <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-[15px]">
             {hook.description}
           </p>
+          <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+            <code className="font-mono text-neutral-700 dark:text-neutral-300">{hook.name}</code> is a{" "}
+            {hook.sizeBytes}-byte, {hook.dependencies.length === 0 ? "zero-dependency" : `${hook.dependencies.length}-dependency`} TypeScript React hook
+            {hook.ssrSafe ? " that is safe to import in Next.js App Router and SSR environments" : ""}.
+          </p>
 
           <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
             {hook.ssrSafe && (
@@ -255,7 +270,7 @@ export default async function HookDetailPage(context: {
         <section id="install" className="mt-12 scroll-mt-24 space-y-3">
           <div>
             <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
-              Install
+              How to install {hook.name}
             </h2>
             <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
               Copy and paste the hook into{" "}
@@ -278,7 +293,7 @@ export default async function HookDetailPage(context: {
           <section id="usage" className="mt-12 scroll-mt-24 space-y-3">
             <div>
               <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
-                Usage Example
+                How to use {hook.name}
               </h2>
               <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
                 {hook.examples[0].title}
@@ -297,7 +312,7 @@ export default async function HookDetailPage(context: {
         <section id="api" className="mt-12 scroll-mt-24 space-y-6">
           <div>
             <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
-              API Reference
+              {hook.name} API Reference
             </h2>
             <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
               Parameters and return values for{" "}

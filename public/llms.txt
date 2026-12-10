@@ -1,6 +1,6 @@
-# BoseUI — Open-Source React Library with motion
+# BoseUI — Open-Source React Components & Hooks
 
-> BoseUI — Open-Source React Library with motion. Copy-paste components and zero-dependency hooks built with Framer Motion, Tailwind CSS, and TypeScript.
+> Open-source React components with tunable Framer Motion springs and zero-dependency TypeScript hooks. Install via shadcn CLI and own the code.
 
 - Full Documentation Bundle: https://boseui.site/llms-full.txt
 - Registry JSON Index: https://boseui.site/registry.json
@@ -13,7 +13,7 @@
 - [About BoseUI](https://boseui.site/about): Project overview, author, and entity disambiguation.
 - [Changelog](https://boseui.site/changelog): Dated release notes and version history.
 
-## Components (123)
+## Components (125)
 
 - [AI Image Spark](https://boseui.site/components/ai-image-spark.md): Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.
 - [AI Voice Orb](https://boseui.site/components/ai-voice-orb.md): Siri and GPT-4o style dynamic chromatic voice visualizer orb built with Canvas 2D. Smoothly transitions across idle, listening, thinking, and speaking states with organic fluid harmonic blobs.
@@ -39,6 +39,7 @@
 - [Comparison Loupe Gallery](https://boseui.site/components/comparison-loupe-gallery.md): Dual-mode image inspection gallery combining a draggable before/after split divider with a spring-following optical magnifier loupe.
 - [Cursor Follower](https://boseui.site/components/cursor-follower.md): Dual-spring custom pointer stage with a high-stiffness inner core and morphing outer ring that expands into contextual HUD pills.
 - [Cylinder Carousel](https://boseui.site/components/cylinder-carousel.md): Interactive 3D cylindrical carousel with real-time radial perspective transforms, inertia pan physics, depth blur, and active card path animations.
+- [Dither Background](https://boseui.site/components/dither-background.md): Four-tone WebGL ordered Bayer dither background with drifting FBM light, crisp 3px pixelated cells, and optional SVG film grain.
 - [Dot Text Hero](https://boseui.site/components/dot-text-hero.md): Interactive headline hero featuring HTML5 canvas text rasterization into hexagonal-packed dots with cursor repulsion, spring-back physics, and twinkling.
 - [Drawer](https://boseui.site/components/drawer.md): Slide-over panel and bottom sheet drawer with 4-direction support, drag-to-dismiss gestures, top-level portal rendering, and Escape dismissal.
 - [Dynamic Island Toast](https://boseui.site/components/dynamic-island-toast.md): Morphing top-edge status capsule that expands smoothly between compact badge, live telemetry pill, and actionable notification drawer.
@@ -110,6 +111,7 @@
 - [Section Nav](https://boseui.site/components/section-nav.md): A fixed vertical section-indicator navigation with IntersectionObserver scroll spy, shared-layout spring indicator, staggered pill label reveals, and subtle dock-style cursor magnification.
 - [Shooting Stars](https://boseui.site/components/shooting-stars.md): Atmospheric meteor shower background that spawns diagonal shooting stars with glowing heads and transparent gradient tails at configurable intervals.
 - [Sidebar](https://boseui.site/components/sidebar.md): Collapsible kinetic navigation sidebar with spring layout expansion, active selection capsule, popout hover tooltips, and nested sub-items.
+- [Silk Background](https://boseui.site/components/silk-background.md): Molten WebGL silk shader background with domain-warped folds, upper-right directional lighting, ordered dithering to prevent banding, and optional SVG film grain.
 - [Snowfall](https://boseui.site/components/snowfall.md): HiDPI Canvas 2D snowfall simulation with fine micro-flakes, pitch-black or transparent backdrop support, and a multi-layered snow ground accumulation drift along the bottom edge.
 - [Solar Flare](https://boseui.site/components/solar-flare.md): Churning solar photosphere and coronal flare background powered by a custom WebGL fragment shader with domain-warped FBM plasma convection cells, magnetic sunspots, and glowing coronal prominences.
 - [Spatial Canvas Gallery](https://boseui.site/components/spatial-canvas-gallery.md): Infinite 2D pan-and-zoom moodboard canvas with deterministic spatial placement, spring camera focus, and a live corner minimap.

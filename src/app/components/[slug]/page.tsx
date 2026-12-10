@@ -58,6 +58,10 @@ export async function generateMetadata(context: {
     markdownAlternate: `/components/${component.slug}.md`,
     ogType: "article",
     keywords: [
+      `react ${component.title.toLowerCase()} component`,
+      `${component.title.toLowerCase()} framer motion`,
+      `shadcn ${component.slug}`,
+      "copy paste react component",
       ...component.badges,
       component.category,
       ...(component.keywords || []),
@@ -278,7 +282,7 @@ export default async function ComponentDetailPage(context: {
         <section id="installation" className="mt-12 scroll-mt-24 space-y-3">
           <div>
             <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
-              Installation
+              How to install {comp.title}
             </h2>
             <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
               Install directly into your project using the shadcn CLI or copy the source code manually.
@@ -297,7 +301,7 @@ export default async function ComponentDetailPage(context: {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
-                Props
+                {comp.title} Props
               </h2>
               <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
                 TypeScript props supported by <code className="font-mono text-neutral-800 dark:text-neutral-200">&lt;{comp.componentName} /&gt;</code>.
@@ -407,7 +411,7 @@ export default async function ComponentDetailPage(context: {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
-                  Related Primitives
+                  Related Components
                 </h2>
                 <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
                   More components in {comp.category} or commonly paired together.

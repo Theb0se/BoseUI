@@ -17,6 +17,8 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { PermissionSwitch } from "@/components/ui/PermissionSwitch";
 import { AgentStatusBadge, type AgentStatus } from "@/components/ui/AgentStatusBadge";
 import { SpringPinInput } from "@/components/ui/SpringPinInput";
+import { CATALOG_INDEX } from "@/registry/catalog-index";
+import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
 
 type DemoTab = "button" | "switch" | "badge" | "pin";
 
@@ -71,7 +73,7 @@ export function HeroSection() {
             className="mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-200/90 bg-white/80 px-3 py-1 text-xs font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            <span>Motion you can feel</span>
+            <span>{CATALOG_INDEX.length} components · {HOOKS_REGISTRY.length} hooks</span>
           </motion.div>
 
           {/* Headline */}
@@ -81,9 +83,9 @@ export function HeroSection() {
             transition={{ type: "spring", stiffness: 320, damping: 28, delay: 0.05 }}
             className="text-4xl font-semibold tracking-[-0.035em] text-neutral-950 dark:text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]"
           >
-            Open-Source React UI Library with{" "}
+            Motion components you own,{" "}
             <span className="text-neutral-500 dark:text-neutral-400">
-              Tunable Spring Physics.
+              not another npm dependency.
             </span>
           </motion.h1>
 
@@ -94,8 +96,9 @@ export function HeroSection() {
             transition={{ type: "spring", stiffness: 320, damping: 28, delay: 0.12 }}
             className="mt-5 max-w-lg text-base leading-relaxed font-normal text-neutral-600 dark:text-neutral-400 sm:text-[17px]"
           >
-            Copy-paste components and zero-dependency hooks built with Framer
-            Motion, Tailwind CSS, and TypeScript.
+            Install Framer Motion components and zero-dependency TypeScript
+            hooks via the shadcn CLI. Dial in stiffness and damping live, then
+            own the source file in your repo.
           </motion.p>
 
           {/* Two Clean Actions */}
@@ -113,7 +116,7 @@ export function HeroSection() {
                 href="/components"
                 className="group inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-neutral-950 px-5 text-xs font-medium text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 sm:text-sm"
               >
-                <span>Browse components</span>
+                <span>Browse {CATALOG_INDEX.length} components</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
               </Link>
             </motion.div>
@@ -126,7 +129,7 @@ export function HeroSection() {
                 href="/hooks"
                 className="inline-flex h-10 items-center justify-center rounded-xl border border-neutral-200 bg-white px-5 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:border-neutral-700 dark:hover:text-white sm:text-sm"
               >
-                Explore 73 hooks
+                Browse {HOOKS_REGISTRY.length} hooks
               </Link>
             </motion.div>
           </motion.div>

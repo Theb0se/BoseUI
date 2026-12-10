@@ -243,3 +243,31 @@ One primary search query per canonical URL. No two pages target the same primary
 | `/blog/micro-frontends-with-module-federation` | Micro-frontends with Webpack Module Federation | `micro-frontends` |
 | `/blog/building-high-performance-data-tables` | Building High-Performance Data Tables | `virtualization` |
 | `/blog/state-of-webassembly-ui` | The State of WebAssembly in UI Development | `webassembly` |
+
+
+## AI Search & Query Fan-Out Clusters
+
+Target prompts across buyer-awareness stages for ChatGPT, Perplexity, Claude, and Google AI Overviews.
+
+| Awareness Stage | Sample AI Prompt / Fan-Out Query | Target Canonical URL |
+| --- | --- | --- |
+| **Problem-aware** | How do I add tunable spring animations in React without installing another bloated UI package? | `/` |
+| **Problem-aware** | How do I install custom shadcn registry components in Next.js App Router? | `/docs` |
+| **Problem-aware** | SSR-safe React hooks in TypeScript with zero dependencies | `/hooks` |
+| **Solution-aware** | Best copy-paste React animated component library for Framer Motion and Tailwind CSS | `/components` |
+| **Solution-aware** | React magnetic button / split pane / command menu / animated tabs with Framer Motion | `/components/[slug]` |
+| **Solution-aware** | Copy-paste `useDebounce` / `useLocalStorage` / `useMediaQuery` TypeScript hook | `/hooks/[slug]` |
+| **Product-aware** | What is BoseUI and is it affiliated with Bose audio? | `/about` |
+| **Most-aware** | BoseUI shadcn CLI install command and MIT license details | `/docs` |
+
+## Researched Keyword Taxonomy (By Search Intent)
+
+- **Core / Head (`/` & global layout):** `animated component library for react`, `react animated components`, `react animation library`, `animated ui library react`, `react motion components`, `react micro-interactions library`, `react animated ui kit`
+- **Tech-Stack & Ecosystem (`/` & `/components` & `/docs`):** `shadcn animated components`, `tailwind css animation library react`, `animated shadcn ui`, `copy paste react animated components`, `framer motion tailwind components`, `next.js animated components`, `react typescript animated ui library` *(note: `react native animation library` excluded — BoseUI targets web React only)*
+- **Component Long-Tail (`/components/[slug]` & `/components/category/[category]`):**
+  - *Text:* `react text animation component`, `react kinetic typography library`, `react split text reveal animation`, `react typewriter text shimmer component`
+  - *Backgrounds:* `react animated backgrounds`, `react particle background component`, `react shader webgl ui components`
+  - *Interactive UI:* `react bento grid animated`, `react 3d tilt card component`, `react smooth scroll parallax component`, `react animated tabs accordion dock`, `react cursor follower magnetic button`
+- **Use-Case & Persona (`/components` & `/`):** `react landing page animation components`, `saas website ui components react`, `portfolio animation components react`, `hero section animations react`, `ai ui components react animated`, `design engineer react components`
+- **Informational / Content (`/blog`):** `best react animation libraries`, `framer motion vs react spring vs gsap`, `how to add micro-interactions in react`, `lightweight react animation library`, `accessible react animations (prefers-reduced-motion)`, `hardware accelerated animations in react`
+- **Bottom-of-Funnel / Alternatives (for honest comparison pages or posts):** `aceternity ui alternative`, `magic ui alternative`, `motion primitives react`, `framer motion components`, `react spring ui components`, `gsap react components`

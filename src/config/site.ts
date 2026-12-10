@@ -2,10 +2,10 @@ export const SITE_CONFIG = {
   name: "BoseUI",
   namespace: "boseui",
   version: "2.0.0",
-  brandTitle: "BoseUI — Open-Source React Library with motion",
-  tagline: "React components with spring animations",
+  brandTitle: "BoseUI — Open-Source React Components & Hooks",
+  tagline: "React components with tunable spring physics",
   description:
-    "BoseUI — Open-Source React Library with motion. Copy-paste components and zero-dependency hooks built with Framer Motion, Tailwind CSS, and TypeScript.",
+    "Open-source React components with tunable Framer Motion springs and zero-dependency TypeScript hooks. Install via shadcn CLI and own the code.",
   url: "https://boseui.site",
   registryUrlTemplate: "https://boseui.site/r/{name}.json",
   ogImage: "/OG.png",

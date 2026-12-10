@@ -10,7 +10,17 @@ export const metadata = buildMetadata({
   description:
     "Articles and deep-dives on React, Framer Motion spring physics, Tailwind CSS design systems, and accessible micro-interactions.",
   path: "/blog",
-  keywords: ["kinetic ui blog", "framer motion engineering", "react animations"],
+  keywords: [
+    "best react animation libraries",
+    "framer motion vs react spring vs gsap",
+    "how to add micro-interactions in react",
+    "lightweight react animation library",
+    "accessible react animations prefers-reduced-motion",
+    "hardware accelerated animations in react",
+    "kinetic ui blog",
+    "framer motion engineering",
+    "react spring physics tutorials",
+  ],
 });
 
 export default function BlogIndexPage() {

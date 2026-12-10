@@ -1384,8 +1384,8 @@ export const AIImageSpark = forwardRef<AIImageSparkHandle, AIImageSparkProps>(
 
 const DEMO_SAMPLES = [
   {
-    src: "https://theb0se.vercel.app/_next/image?url=%2Fme.jpg&w=128&q=75",
-    alt: "Portrait of Rishabh Bose",
+    src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=960&q=80",
+    alt: "Editorial studio portrait with soft light",
     prompt: "editorial portrait, soft studio light",
   },
   {

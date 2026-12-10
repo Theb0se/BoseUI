@@ -55,9 +55,9 @@ export default function AboutPage() {
           What {SITE_CONFIG.name} Ships
         </h2>
         <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-          Every primitive is distributed as copy-paste TypeScript source code and via
+          Every component is distributed as copy-paste TypeScript source code and via
           the shadcn CLI registry (<code className="font-mono">/r/*.json</code>) under
-          the MIT license—so you own the code in your repository with zero runtime
+          the MIT license, so you own the code in your repository with zero runtime
           lock-in.
         </p>
         <ul className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
@@ -78,6 +78,49 @@ export default function AboutPage() {
             </div>
           </li>
         </ul>
+      </section>
+
+      <section className="mt-10 space-y-4">
+        <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
+          Copy-Paste Registry vs. npm UI Packages
+        </h2>
+        <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+          {SITE_CONFIG.name} follows the shadcn distribution model rather than shipping a
+          compiled component package. Here is how that trade-off works in practice:
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-neutral-200 bg-neutral-50 font-mono text-[11px] uppercase tracking-wider text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400">
+              <tr>
+                <th className="px-4 py-3">Dimension</th>
+                <th className="px-4 py-3">{SITE_CONFIG.name} (Copy-Paste Registry)</th>
+                <th className="px-4 py-3">Traditional npm UI Library</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-neutral-200 text-neutral-600 dark:divide-neutral-800 dark:text-neutral-400">
+              <tr>
+                <td className="px-4 py-3 font-medium text-neutral-950 dark:text-white">Source ownership</td>
+                <td className="px-4 py-3">Full TypeScript source lives in your repo</td>
+                <td className="px-4 py-3">Compiled inside node_modules</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-medium text-neutral-950 dark:text-white">Customization</td>
+                <td className="px-4 py-3">Edit Tailwind classes, props, and springs directly</td>
+                <td className="px-4 py-3">Limited to exposed props or CSS overrides</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-medium text-neutral-950 dark:text-white">Hook dependencies</td>
+                <td className="px-4 py-3">Zero external dependencies (React + Web APIs)</td>
+                <td className="px-4 py-3">Often bundled with transitive runtime packages</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-medium text-neutral-950 dark:text-white">Updates</td>
+                <td className="px-4 py-3">Opt-in per component when you want changes</td>
+                <td className="px-4 py-3">Version bumps apply across all components at once</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="mt-10 space-y-4">

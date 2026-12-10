@@ -548,6 +548,28 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dither-background",
+      "type": "registry:ui",
+      "title": "Dither Background",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Four-tone WebGL ordered Bayer dither background with drifting FBM light, crisp 3px pixelated cells, and optional SVG film grain.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dither-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dither-background.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "dot-text-hero",
       "type": "registry:ui",
       "title": "Dot Text Hero",
@@ -2207,6 +2229,28 @@
           "path": "components/ui/sidebar.tsx",
           "type": "registry:ui",
           "target": "components/ui/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "silk-background",
+      "type": "registry:ui",
+      "title": "Silk Background",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Molten WebGL silk shader background with domain-warped folds, upper-right directional lighting, ordered dithering to prevent banding, and optional SVG film grain.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/silk-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/silk-background.tsx"
         }
       ]
     },

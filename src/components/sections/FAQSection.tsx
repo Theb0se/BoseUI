@@ -13,12 +13,17 @@ const FAQS: FAQItem[] = [
   {
     question: "What is BoseUI?",
     answer:
-      "BoseUI is a collection of React components with spring animations and zero-dependency hooks built using Framer Motion, Tailwind CSS, and TypeScript.",
+      "BoseUI is an open-source React library of animated components with tunable spring physics and zero-dependency TypeScript hooks, built with Framer Motion and Tailwind CSS.",
   },
   {
-    question: "Is BoseUI free to use?",
+    question: "Why copy-paste components instead of installing an npm package?",
     answer:
-      "Yes. BoseUI is open source under the MIT license. You can use it in personal and commercial projects for free.",
+      "Copying the component file into your repository means zero runtime package lock-in, full TypeScript ownership, and no fighting library overrides when you customize styles or springs.",
+  },
+  {
+    question: "Can I tune the spring physics before copying?",
+    answer:
+      "Yes. Interactive component demos let you adjust spring settings such as stiffness, damping, and mass live, and the generated usage snippet updates to match.",
   },
   {
     question: "How do I install components?",
@@ -26,14 +31,19 @@ const FAQS: FAQItem[] = [
       "Run npx shadcn@latest add https://boseui.site/r/<component>.json with npm, pnpm, or bun. The source file is copied directly into your project's component directory.",
   },
   {
+    question: "Are the hooks really zero-dependency?",
+    answer:
+      "Yes. Every hook in the hooks directory uses only React and standard browser APIs with SSR safety guards, so you can paste a single TypeScript file with no extra packages.",
+  },
+  {
+    question: "Is BoseUI free to use?",
+    answer:
+      "Yes. BoseUI is open source under the MIT license. You can use it in personal and commercial projects for free.",
+  },
+  {
     question: "Does BoseUI support Next.js App Router?",
     answer:
       "Yes. All components work with the Next.js 14+ App Router, React Server Components, and standard client-side React frameworks.",
-  },
-  {
-    question: "Can I customize the components?",
-    answer:
-      "Yes. Because the component code lives in your project, you have complete control over the Tailwind classes, spring physics, and TypeScript props.",
   },
 ];
 

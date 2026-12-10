@@ -31,6 +31,7 @@ import { CommandMenu } from "@/components/ui/CommandMenu";
 import { ComparisonLoupeGallery } from "@/components/ui/ComparisonLoupeGallery";
 import { CursorFollower } from "@/components/ui/CursorFollower";
 import { CylinderCarousel } from "@/components/ui/CylinderCarousel";
+import { DitherBackground } from "@/components/ui/DitherBackground";
 import { DotTextHero } from "@/components/ui/DotTextHero";
 import { Drawer } from "@/components/ui/Drawer";
 import { DynamicIslandToast } from "@/components/ui/DynamicIslandToast";
@@ -102,6 +103,7 @@ import { ScrubbableNumberInput } from "@/components/ui/ScrubbableNumberInput";
 import { SectionNav } from "@/components/ui/SectionNav";
 import { ShootingStars } from "@/components/ui/ShootingStars";
 import { Sidebar } from "@/components/ui/Sidebar";
+import { SilkBackground } from "@/components/ui/SilkBackground";
 import { Snowfall } from "@/components/ui/Snowfall";
 import { SolarFlare } from "@/components/ui/SolarFlare";
 import { SpatialCanvasGallery } from "@/components/ui/SpatialCanvasGallery";
@@ -156,6 +158,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "comparison-loupe-gallery": createComponentDemo("comparison-loupe-gallery", ComparisonLoupeGallery),
   "cursor-follower": createComponentDemo("cursor-follower", CursorFollower),
   "cylinder-carousel": createComponentDemo("cylinder-carousel", CylinderCarousel),
+  "dither-background": createComponentDemo("dither-background", DitherBackground),
   "dot-text-hero": createComponentDemo("dot-text-hero", DotTextHero),
   "drawer": createComponentDemo("drawer", Drawer),
   "dynamic-island-toast": createComponentDemo("dynamic-island-toast", DynamicIslandToast),
@@ -227,6 +230,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "section-nav": createComponentDemo("section-nav", SectionNav),
   "shooting-stars": createComponentDemo("shooting-stars", ShootingStars),
   "sidebar": createComponentDemo("sidebar", Sidebar),
+  "silk-background": createComponentDemo("silk-background", SilkBackground),
   "snowfall": createComponentDemo("snowfall", Snowfall),
   "solar-flare": createComponentDemo("solar-flare", SolarFlare),
   "spatial-canvas-gallery": createComponentDemo("spatial-canvas-gallery", SpatialCanvasGallery),

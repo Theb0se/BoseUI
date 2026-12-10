@@ -53,7 +53,7 @@ export function BrowseCategorySection() {
                   {cat}
                 </span>
                 <span className="mt-0.5 block font-mono text-[11px] tabular-nums text-neutral-400 dark:text-neutral-500">
-                  {count} {count === 1 ? "item" : "items"}
+                  {count} {count === 1 ? "component" : "components"}
                 </span>
               </div>
               <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950 dark:group-hover:text-white" />

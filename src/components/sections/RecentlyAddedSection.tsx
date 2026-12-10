@@ -469,7 +469,7 @@ export function FeaturedComponentsSection() {
             Featured components
           </h2>
           <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-            Minimal interactive primitives with spring animations.
+            Interact with each component below, or copy its shadcn install command in one click.
           </p>
         </div>
         <Link

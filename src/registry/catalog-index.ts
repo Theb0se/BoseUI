@@ -599,6 +599,32 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "dither-background",
+    "slug": "dither-background",
+    "componentName": "DitherBackground",
+    "title": "Dither Background",
+    "description": "Four-tone WebGL ordered Bayer dither background with drifting FBM light, crisp 3px pixelated cells, and optional SVG film grain.",
+    "tagline": "Four-tone ordered Bayer dither shader with drifting FBM light.",
+    "category": "Backgrounds",
+    "badges": [
+      "WebGL",
+      "Shader",
+      "Bayer Dither",
+      "Reduced Motion"
+    ],
+    "createdAt": "2026-12-10",
+    "featured": false,
+    "keywords": [
+      "react dither background",
+      "bayer dither shader react",
+      "ordered dither webgl background",
+      "retro print gradient react",
+      "pixelated shader background",
+      "fbm dither component",
+      "tailwind webgl background"
+    ]
+  },
+  {
     "id": "dot-text-hero",
     "slug": "dot-text-hero",
     "componentName": "DotTextHero",
@@ -2308,6 +2334,32 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "dashboard navigation",
       "framer motion sidebar",
       "rail menu"
+    ]
+  },
+  {
+    "id": "silk-background",
+    "slug": "silk-background",
+    "componentName": "SilkBackground",
+    "title": "Silk Background",
+    "description": "Molten WebGL silk shader background with domain-warped folds, upper-right directional lighting, ordered dithering to prevent banding, and optional SVG film grain.",
+    "tagline": "Molten WebGL silk folds with ordered dithering and optional film grain.",
+    "category": "Backgrounds",
+    "badges": [
+      "WebGL",
+      "Shader",
+      "Background",
+      "Reduced Motion"
+    ],
+    "createdAt": "2026-12-10",
+    "featured": false,
+    "keywords": [
+      "react silk background",
+      "webgl silk shader",
+      "molten gradient background",
+      "animated webgl background",
+      "react shader component",
+      "film grain background",
+      "tailwind webgl background"
     ]
   },
   {

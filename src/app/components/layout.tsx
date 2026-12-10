@@ -1,41 +1,31 @@
 import React from "react";
 import type { Metadata } from "next";
 import { Sidebar } from "@/components/layout/Sidebar";
-import { SITE_CONFIG } from "@/lib/utils";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Components — React, Tailwind CSS & Framer Motion",
   description:
     "Browse open-source React components built with Framer Motion, Tailwind CSS, and TypeScript. Install with one CLI command or copy the code.",
-  alternates: {
-    canonical: `${SITE_CONFIG.url}/components`,
-  },
-  openGraph: {
-    title: `Components · ${SITE_CONFIG.name}`,
-    description:
-      "Browse open-source React components built with Framer Motion, Tailwind CSS, and TypeScript.",
-    url: `${SITE_CONFIG.url}/components`,
-    siteName: SITE_CONFIG.name,
-    type: "website",
-    images: [
-      {
-        url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 630,
-        alt: `${SITE_CONFIG.name} Components`,
-        type: "image/png",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Components · ${SITE_CONFIG.name}`,
-    description:
-      "Browse open-source React components built with Framer Motion, Tailwind CSS, and TypeScript.",
-    creator: "@Theb0se",
-    images: [SITE_CONFIG.ogImage],
-  },
-};
+  path: "/components",
+  keywords: [
+    "shadcn animated components",
+    "copy paste react animated components",
+    "framer motion tailwind components",
+    "tailwind css animation library react",
+    "react micro-interactions library",
+    "react landing page animation components",
+    "saas website ui components react",
+    "portfolio animation components react",
+    "hero section animations react",
+    "ai ui components react animated",
+    "react text animation component",
+    "react animated backgrounds",
+    "react bento grid animated",
+    "react 3d tilt card component",
+    "react cursor follower magnetic button",
+  ],
+});
 
 export default function ComponentsLayout({
   children,
