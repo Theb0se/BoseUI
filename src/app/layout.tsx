@@ -110,10 +110,8 @@ export default function RootLayout({
             <SmoothScroll>
               <div className="relative flex min-h-screen flex-col">
                 <AnnouncementBanner
-                  sticky
                   variant="outline"
                   messages={SITE_ANNOUNCEMENTS}
-                  showAlways
                 />
                 <Navbar />
                 <main className="flex-1">{children}</main>
