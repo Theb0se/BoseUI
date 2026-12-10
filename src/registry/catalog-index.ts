@@ -33,6 +33,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "ai-reasoning-trace",
+    "slug": "ai-reasoning-trace",
+    "componentName": "AIReasoningTrace",
+    "title": "AI Reasoning Trace",
+    "description": "Collapsible AI thinking timeline with live step streaming, elapsed duration counter, smooth Framer Motion height projection, and replay control.",
+    "tagline": "Collapsible AI thinking timeline with streaming steps and elapsed timer.",
+    "category": "Motion",
+    "badges": [
+      "AI UI",
+      "Framer Motion",
+      "Tailwind CSS",
+      "Reduced Motion"
+    ],
+    "createdAt": "2026-12-10",
+    "featured": false,
+    "keywords": [
+      "react ai thinking component",
+      "ai reasoning trace ui",
+      "llm chain of thought ui",
+      "streaming steps timeline react",
+      "ai chat reasoning accordion"
+    ]
+  },
+  {
     "id": "ai-voice-orb",
     "slug": "ai-voice-orb",
     "componentName": "AIVoiceOrb",
@@ -406,6 +430,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "crt-monitor-frame",
+    "slug": "crt-monitor-frame",
+    "componentName": "CRTMonitorFrame",
+    "title": "CRT Monitor Frame",
+    "description": "Retro CRT monitor bezel with scanline overlay, curved glass vignette, channel switching with static burst, and horizontal-line power collapse animation.",
+    "tagline": "Retro CRT display frame with scanlines, channel switching, and power collapse.",
+    "category": "Mockups",
+    "badges": [
+      "Framer Motion",
+      "Tailwind CSS",
+      "Retro",
+      "Reduced Motion"
+    ],
+    "createdAt": "2026-12-10",
+    "featured": false,
+    "keywords": [
+      "react crt monitor frame",
+      "retro tv frame react",
+      "scanline screen mockup",
+      "crt power off animation",
+      "framer motion monitor bezel"
+    ]
+  },
+  {
     "id": "cta-banner",
     "slug": "cta-banner",
     "componentName": "CTABanner",
@@ -548,6 +596,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "image loupe",
       "magnifier gallery",
       "split view react"
+    ]
+  },
+  {
+    "id": "contact-sheet-gallery",
+    "slug": "contact-sheet-gallery",
+    "componentName": "ContactSheetGallery",
+    "title": "Contact Sheet Gallery",
+    "description": "35mm photographer's contact sheet gallery with numbered film frames, animated red grease-pencil crop marks, and a keyboard-navigable lightbox loupe.",
+    "tagline": "35mm film contact sheet with animated grease-pencil picks and lightbox.",
+    "category": "Mockups",
+    "badges": [
+      "Framer Motion",
+      "Tailwind CSS",
+      "Gallery",
+      "Keyboard Nav"
+    ],
+    "createdAt": "2026-12-10",
+    "featured": false,
+    "keywords": [
+      "react contact sheet gallery",
+      "35mm film gallery react",
+      "photo selection grid react",
+      "lightbox gallery framer motion",
+      "photography portfolio react component"
     ]
   },
   {
@@ -1148,6 +1220,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "halftone-reveal",
+    "slug": "halftone-reveal",
+    "componentName": "HalftoneReveal",
+    "title": "Halftone Reveal",
+    "description": "Monochrome Canvas 2D halftone dot screen that samples an image into luminance-scaled dots with a diagonal reveal sweep and pointer-proximity magnification.",
+    "tagline": "Luminance-scaled halftone dot screen with diagonal reveal and hover magnification.",
+    "category": "Motion",
+    "badges": [
+      "Canvas 2D",
+      "Halftone",
+      "Interactive",
+      "Reduced Motion"
+    ],
+    "createdAt": "2026-12-10",
+    "featured": false,
+    "keywords": [
+      "react halftone image effect",
+      "halftone dot reveal canvas",
+      "monochrome dot screen react",
+      "stipple image animation",
+      "canvas halftone shader"
+    ]
+  },
+  {
     "id": "heart-burst-button",
     "slug": "heart-burst-button",
     "componentName": "HeartBurstButton",
@@ -1365,6 +1461,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "procedural buildings canvas",
       "night city background",
       "isometric grid"
+    ]
+  },
+  {
+    "id": "keycap-deck",
+    "slug": "keycap-deck",
+    "componentName": "KeycapDeck",
+    "title": "Keycap Deck",
+    "description": "Sculpted mechanical keycap shortcut deck with vertical press travel, Framer Motion spring rebound, and live physical keyboard press detection.",
+    "tagline": "Tactile mechanical keycaps with spring travel and live keyboard sync.",
+    "category": "Buttons",
+    "badges": [
+      "Framer Motion",
+      "Tailwind CSS",
+      "Keyboard",
+      "Tactile"
+    ],
+    "createdAt": "2026-12-10",
+    "featured": false,
+    "keywords": [
+      "react mechanical keycap button",
+      "keyboard shortcut badge react",
+      "3d keycap animation framer motion",
+      "interactive kbd component react",
+      "tactile key button tailwind"
     ]
   },
   {
@@ -2896,6 +3016,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "sonner toast",
       "viewport toast",
       "framer motion toast"
+    ]
+  },
+  {
+    "id": "topographic-background",
+    "slug": "topographic-background",
+    "componentName": "TopographicBackground",
+    "title": "Topographic Background",
+    "description": "Animated Canvas 2D topographic contour background rendered with marching-squares iso-lines, drifting elevation noise, and pointer-proximity deflection.",
+    "tagline": "Drifting topographic elevation contours with subtle pointer deflection.",
+    "category": "Backgrounds",
+    "badges": [
+      "Canvas 2D",
+      "Procedural",
+      "Interactive",
+      "Reduced Motion"
+    ],
+    "createdAt": "2026-12-10",
+    "featured": false,
+    "keywords": [
+      "react topographic background",
+      "contour line animation react",
+      "marching squares canvas background",
+      "elevation map background",
+      "animated terrain lines react"
     ]
   },
   {

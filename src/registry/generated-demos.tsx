@@ -8,6 +8,7 @@
 import type React from "react";
 import { createComponentDemo } from "@/registry/ComponentDemoWrapper";
 import { AIImageSpark } from "@/components/ui/AIImageSpark";
+import { AIReasoningTrace } from "@/components/ui/AIReasoningTrace";
 import { AIVoiceOrb } from "@/components/ui/AIVoiceOrb";
 import { Accordion } from "@/components/ui/Accordion";
 import { AccordionStackCards } from "@/components/ui/AccordionStackCards";
@@ -23,12 +24,14 @@ import { AuraMic } from "@/components/ui/AuraMic";
 import { Autocomplete } from "@/components/ui/Autocomplete";
 import { BlackHole } from "@/components/ui/BlackHole";
 import { BlurFadeInText } from "@/components/ui/BlurFadeInText";
+import { CRTMonitorFrame } from "@/components/ui/CRTMonitorFrame";
 import { CTABanner } from "@/components/ui/CTABanner";
 import { CarouselWithDots } from "@/components/ui/CarouselWithDots";
 import { ChromaticAberrationGlitchText } from "@/components/ui/ChromaticAberrationGlitchText";
 import { CipherScrambleText } from "@/components/ui/CipherScrambleText";
 import { CommandMenu } from "@/components/ui/CommandMenu";
 import { ComparisonLoupeGallery } from "@/components/ui/ComparisonLoupeGallery";
+import { ContactSheetGallery } from "@/components/ui/ContactSheetGallery";
 import { CursorFollower } from "@/components/ui/CursorFollower";
 import { CylinderCarousel } from "@/components/ui/CylinderCarousel";
 import { DitherBackground } from "@/components/ui/DitherBackground";
@@ -54,6 +57,7 @@ import { GlyphTrail } from "@/components/ui/GlyphTrail";
 import { GooeyInput } from "@/components/ui/GooeyInput";
 import { GridCard } from "@/components/ui/GridCard";
 import { GridHorizon } from "@/components/ui/GridHorizon";
+import { HalftoneReveal } from "@/components/ui/HalftoneReveal";
 import { HeartBurstButton } from "@/components/ui/HeartBurstButton";
 import { HoldToConfirmButton } from "@/components/ui/HoldToConfirmButton";
 import { HoldToEngageFAB } from "@/components/ui/HoldToEngageFAB";
@@ -63,6 +67,7 @@ import { ImageFrame } from "@/components/ui/ImageFrame";
 import { InteractiveApiEndpointBar } from "@/components/ui/InteractiveApiEndpointBar";
 import { InteractiveGridBeam } from "@/components/ui/InteractiveGridBeam";
 import { IsometricCity } from "@/components/ui/IsometricCity";
+import { KeycapDeck } from "@/components/ui/KeycapDeck";
 import { KineticRollingCounter } from "@/components/ui/KineticRollingCounter";
 import { KineticStepIndicator } from "@/components/ui/KineticStepIndicator";
 import { KineticSwipeButton } from "@/components/ui/KineticSwipeButton";
@@ -126,6 +131,7 @@ import { TextMaskGrid } from "@/components/ui/TextMaskGrid";
 import { Thunderstorm } from "@/components/ui/Thunderstorm";
 import { TiltCreditCard3D } from "@/components/ui/TiltCreditCard3D";
 import { ToastStack } from "@/components/ui/ToastStack";
+import { TopographicBackground } from "@/components/ui/TopographicBackground";
 import { TransactionReceipt } from "@/components/ui/TransactionReceipt";
 import { TypewriterCursorEffect } from "@/components/ui/TypewriterCursorEffect";
 import { UnderwaterCaustics } from "@/components/ui/UnderwaterCaustics";
@@ -136,6 +142,7 @@ import { WeatherCard } from "@/components/ui/WeatherCard";
 
 export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "ai-image-spark": createComponentDemo("ai-image-spark", AIImageSpark),
+  "ai-reasoning-trace": createComponentDemo("ai-reasoning-trace", AIReasoningTrace),
   "ai-voice-orb": createComponentDemo("ai-voice-orb", AIVoiceOrb),
   "accordion": createComponentDemo("accordion", Accordion),
   "accordion-stack-cards": createComponentDemo("accordion-stack-cards", AccordionStackCards),
@@ -151,12 +158,14 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "autocomplete": createComponentDemo("autocomplete", Autocomplete),
   "black-hole": createComponentDemo("black-hole", BlackHole),
   "blur-fade-in-text": createComponentDemo("blur-fade-in-text", BlurFadeInText),
+  "crt-monitor-frame": createComponentDemo("crt-monitor-frame", CRTMonitorFrame),
   "cta-banner": createComponentDemo("cta-banner", CTABanner),
   "carousel-with-dots": createComponentDemo("carousel-with-dots", CarouselWithDots),
   "chromatic-aberration-glitch-text": createComponentDemo("chromatic-aberration-glitch-text", ChromaticAberrationGlitchText),
   "cipher-scramble-text": createComponentDemo("cipher-scramble-text", CipherScrambleText),
   "command-menu": createComponentDemo("command-menu", CommandMenu),
   "comparison-loupe-gallery": createComponentDemo("comparison-loupe-gallery", ComparisonLoupeGallery),
+  "contact-sheet-gallery": createComponentDemo("contact-sheet-gallery", ContactSheetGallery),
   "cursor-follower": createComponentDemo("cursor-follower", CursorFollower),
   "cylinder-carousel": createComponentDemo("cylinder-carousel", CylinderCarousel),
   "dither-background": createComponentDemo("dither-background", DitherBackground),
@@ -182,6 +191,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "gooey-input": createComponentDemo("gooey-input", GooeyInput),
   "grid-card": createComponentDemo("grid-card", GridCard),
   "grid-horizon": createComponentDemo("grid-horizon", GridHorizon),
+  "halftone-reveal": createComponentDemo("halftone-reveal", HalftoneReveal),
   "heart-burst-button": createComponentDemo("heart-burst-button", HeartBurstButton),
   "hold-to-confirm-button": createComponentDemo("hold-to-confirm-button", HoldToConfirmButton),
   "hold-to-engage-fab": createComponentDemo("hold-to-engage-fab", HoldToEngageFAB),
@@ -191,6 +201,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "interactive-api-endpoint-bar": createComponentDemo("interactive-api-endpoint-bar", InteractiveApiEndpointBar),
   "interactive-grid-beam": createComponentDemo("interactive-grid-beam", InteractiveGridBeam),
   "isometric-city": createComponentDemo("isometric-city", IsometricCity),
+  "keycap-deck": createComponentDemo("keycap-deck", KeycapDeck),
   "kinetic-rolling-counter": createComponentDemo("kinetic-rolling-counter", KineticRollingCounter),
   "kinetic-step-indicator": createComponentDemo("kinetic-step-indicator", KineticStepIndicator),
   "kinetic-swipe-button": createComponentDemo("kinetic-swipe-button", KineticSwipeButton),
@@ -254,6 +265,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "thunderstorm": createComponentDemo("thunderstorm", Thunderstorm),
   "tilt-credit-card3-d": createComponentDemo("tilt-credit-card3-d", TiltCreditCard3D),
   "toast-stack": createComponentDemo("toast-stack", ToastStack),
+  "topographic-background": createComponentDemo("topographic-background", TopographicBackground),
   "transaction-receipt": createComponentDemo("transaction-receipt", TransactionReceipt),
   "typewriter-cursor-effect": createComponentDemo("typewriter-cursor-effect", TypewriterCursorEffect),
   "underwater-caustics": createComponentDemo("underwater-caustics", UnderwaterCaustics),

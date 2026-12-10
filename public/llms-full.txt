@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (126)
+## Kinetic Components (132)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -91,6 +91,40 @@ export function Example() {
     />
   );
 }
+```
+
+---
+
+### AI Reasoning Trace (`AIReasoningTrace`)
+- **Slug**: `ai-reasoning-trace`
+- **Category**: Motion
+- **Tagline**: Collapsible AI thinking timeline with streaming steps and elapsed timer.
+- **Description**: Collapsible AI thinking timeline with live step streaming, elapsed duration counter, smooth Framer Motion height projection, and replay control.
+- **Docs URL**: https://boseui.site/components/ai-reasoning-trace
+- **Markdown**: https://boseui.site/components/ai-reasoning-trace.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/ai-reasoning-trace.json`
+- **Registry Manifest**: https://boseui.site/r/ai-reasoning-trace.json
+- **Key Features**:
+  - Streaming step-by-step reveal with elapsed duration timer and completion summary
+  - Smooth collapsible height projection powered by Framer Motion AnimatePresence
+  - Built-in replay button to re-trigger the reasoning sequence
+  - Respects prefers-reduced-motion by showing the full trace immediately without pings
+- **Accessibility**:
+  - Toggle button exposes aria-expanded state and visible focus rings
+  - Uses semantic ordered list (<ol>) markup for sequential reasoning steps
+- **Props**:
+  - `steps` (ReasoningStep[]): Array of reasoning steps ({ id, label, detail }).
+  - `stepIntervalMs` (number, default: 650): Interval in milliseconds between simulated step reveals.
+  - `defaultOpen` (boolean, default: true): Controls whether the trace accordion starts expanded.
+  - `className` (string): Additional Tailwind CSS classes for the outer card.
+- **Usage Example**:
+```tsx
+import { AIReasoningTrace } from "@/components/ui/ai-reasoning-trace";
+
+export default function AIReasoningTraceDemo() {
+  return <AIReasoningTrace stepIntervalMs={650} defaultOpen />;
+}
+
 ```
 
 ---
@@ -802,6 +836,40 @@ export function Example() {
 
 ---
 
+### CRT Monitor Frame (`CRTMonitorFrame`)
+- **Slug**: `crt-monitor-frame`
+- **Category**: Mockups
+- **Tagline**: Retro CRT display frame with scanlines, channel switching, and power collapse.
+- **Description**: Retro CRT monitor bezel with scanline overlay, curved glass vignette, channel switching with static burst, and horizontal-line power collapse animation.
+- **Docs URL**: https://boseui.site/components/crt-monitor-frame
+- **Markdown**: https://boseui.site/components/crt-monitor-frame.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/crt-monitor-frame.json`
+- **Registry Manifest**: https://boseui.site/r/crt-monitor-frame.json
+- **Key Features**:
+  - Authentic CRT horizontal-line power collapse and expand animation
+  - Optional horizontal scanline overlay and curved tube vignette
+  - Interactive channel switcher with brief static interference flash
+  - Supports custom children or built-in channel presets with prefers-reduced-motion
+- **Accessibility**:
+  - Power button exposes aria-pressed state and descriptive aria-label
+  - Decorative scanlines, vignette, and static layers are marked aria-hidden
+- **Props**:
+  - `channels` (CRTMonitorChannel[]): Channel presets ({ id, label, title, subtitle, src }).
+  - `scanlines` (boolean, default: true): Toggles the horizontal CRT scanline overlay.
+  - `children` (React.ReactNode): Optional custom UI rendered inside the CRT viewport.
+  - `className` (string): Additional Tailwind CSS classes for the monitor bezel.
+- **Usage Example**:
+```tsx
+import { CRTMonitorFrame } from "@/components/ui/crt-monitor-frame";
+
+export default function CRTMonitorFrameDemo() {
+  return <CRTMonitorFrame scanlines />;
+}
+
+```
+
+---
+
 ### CTA Banner (`CTABanner`)
 - **Slug**: `cta-banner`
 - **Category**: Cards
@@ -1049,6 +1117,39 @@ import { ComparisonLoupeGallery } from "@/components/ui/comparison-loupe-gallery
 export function Example() {
   return <ComparisonLoupeGallery items={items} defaultMode="split" />;
 }
+```
+
+---
+
+### Contact Sheet Gallery (`ContactSheetGallery`)
+- **Slug**: `contact-sheet-gallery`
+- **Category**: Mockups
+- **Tagline**: 35mm film contact sheet with animated grease-pencil picks and lightbox.
+- **Description**: 35mm photographer's contact sheet gallery with numbered film frames, animated red grease-pencil crop marks, and a keyboard-navigable lightbox loupe.
+- **Docs URL**: https://boseui.site/components/contact-sheet-gallery
+- **Markdown**: https://boseui.site/components/contact-sheet-gallery.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/contact-sheet-gallery.json`
+- **Registry Manifest**: https://boseui.site/r/contact-sheet-gallery.json
+- **Key Features**:
+  - Numbered 35mm contact sheet grid with customizable film stock header
+  - Animated SVG grease-pencil selection border using Framer Motion pathLength
+  - Spring-animated lightbox modal with Escape, ArrowLeft, and ArrowRight keyboard navigation
+  - Respects prefers-reduced-motion across selection strokes and modal transitions
+- **Accessibility**:
+  - Lightbox uses role='dialog' and aria-modal='true' with keyboard navigation
+  - Selection buttons expose aria-pressed state and descriptive frame labels
+- **Props**:
+  - `frames` (ContactSheetFrame[]): Array of frames ({ id, frameNumber, src, alt, caption }).
+  - `filmStock` (string, default: "KODAK TRI-X 400 · ROLL 14"): Film stock identifier displayed in the top sheet header.
+  - `className` (string): Additional Tailwind CSS classes for the outer sheet.
+- **Usage Example**:
+```tsx
+import { ContactSheetGallery } from "@/components/ui/contact-sheet-gallery";
+
+export default function ContactSheetGalleryDemo() {
+  return <ContactSheetGallery filmStock="ILFORD HP5 · ROLL 08" />;
+}
+
 ```
 
 ---
@@ -2322,6 +2423,42 @@ export function Example() {
 
 ---
 
+### Halftone Reveal (`HalftoneReveal`)
+- **Slug**: `halftone-reveal`
+- **Category**: Motion
+- **Tagline**: Luminance-scaled halftone dot screen with diagonal reveal and hover magnification.
+- **Description**: Monochrome Canvas 2D halftone dot screen that samples an image into luminance-scaled dots with a diagonal reveal sweep and pointer-proximity magnification.
+- **Docs URL**: https://boseui.site/components/halftone-reveal
+- **Markdown**: https://boseui.site/components/halftone-reveal.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/halftone-reveal.json`
+- **Registry Manifest**: https://boseui.site/r/halftone-reveal.json
+- **Key Features**:
+  - Samples source image luminance into an evenly spaced halftone dot matrix
+  - Diagonal wave reveal on mount with a built-in replay control
+  - Pointer-proximity dot magnification that smoothly relaxes on leave
+  - CORS-safe fallback luminance gradient and instant static render under prefers-reduced-motion
+- **Accessibility**:
+  - Canvas exposes role='img' and aria-label from the alt prop
+  - Replay button includes aria-label and visible focus ring
+- **Props**:
+  - `src` (string): Image URL sampled into halftone dots.
+  - `alt` (string, default: "Editorial studio portrait rendered as halftone dots"): Accessible description for the halftone canvas.
+  - `dotSpacing` (number, default: 10): Grid spacing between dot centers in CSS pixels (6 to 18).
+  - `dotColor` (string, default: "#fafafa"): Fill color for the halftone dots.
+  - `backgroundColor` (string, default: "#09090b"): Background color behind the halftone grid.
+  - `className` (string): Additional Tailwind CSS classes for the container.
+- **Usage Example**:
+```tsx
+import { HalftoneReveal } from "@/components/ui/halftone-reveal";
+
+export default function HalftoneRevealDemo() {
+  return <HalftoneReveal dotSpacing={10} />;
+}
+
+```
+
+---
+
 ### Heart Burst Button (`HeartBurstButton`)
 - **Slug**: `heart-burst-button`
 - **Category**: Buttons
@@ -2710,6 +2847,50 @@ export function Example() {
     />
   );
 }
+```
+
+---
+
+### Keycap Deck (`KeycapDeck`)
+- **Slug**: `keycap-deck`
+- **Category**: Buttons
+- **Tagline**: Tactile mechanical keycaps with spring travel and live keyboard sync.
+- **Description**: Sculpted mechanical keycap shortcut deck with vertical press travel, Framer Motion spring rebound, and live physical keyboard press detection.
+- **Docs URL**: https://boseui.site/components/keycap-deck
+- **Markdown**: https://boseui.site/components/keycap-deck.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/keycap-deck.json`
+- **Registry Manifest**: https://boseui.site/r/keycap-deck.json
+- **Key Features**:
+  - Sculpted 3D keycap well with vertical press travel and spring rebound
+  - Listens to physical window keydown/keyup events to depress matching keys live
+  - Supports custom key clusters, widths (sm, md, lg), and tunable spring stiffness/damping
+  - Respects prefers-reduced-motion by snapping key states without spring travel
+- **Accessibility**:
+  - Each keycap is a semantic button with aria-pressed state and visible focus ring
+  - Supports both pointer interaction and Space/Enter keyboard activation
+- **Props**:
+  - `keys` (KeycapItem[]): Array of keycaps ({ label, matchKey, size }).
+  - `caption` (string, default: "Press keys on your keyboard or click to test"): Helper text displayed below the keycap row.
+  - `stiffness` (number, default: 520): Framer Motion spring stiffness for keycap rebound.
+  - `damping` (number, default: 26): Framer Motion spring damping for keycap rebound.
+  - `onTrigger` ((key: KeycapItem) => void): Callback fired when a keycap is pressed.
+  - `className` (string): Additional Tailwind CSS classes for the deck container.
+- **Usage Example**:
+```tsx
+import { KeycapDeck } from "@/components/ui/keycap-deck";
+
+export default function KeycapDeckDemo() {
+  return (
+    <KeycapDeck
+      keys={[
+        { label: "⌘", matchKey: "Meta", size: "md" },
+        { label: "K", matchKey: "k", size: "sm" },
+        { label: "↵", matchKey: "Enter", size: "md" },
+      ]}
+    />
+  );
+}
+
 ```
 
 ---
@@ -5502,6 +5683,53 @@ export function Example() {
     />
   );
 }
+```
+
+---
+
+### Topographic Background (`TopographicBackground`)
+- **Slug**: `topographic-background`
+- **Category**: Backgrounds
+- **Tagline**: Drifting topographic elevation contours with subtle pointer deflection.
+- **Description**: Animated Canvas 2D topographic contour background rendered with marching-squares iso-lines, drifting elevation noise, and pointer-proximity deflection.
+- **Docs URL**: https://boseui.site/components/topographic-background
+- **Markdown**: https://boseui.site/components/topographic-background.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/topographic-background.json`
+- **Registry Manifest**: https://boseui.site/r/topographic-background.json
+- **Key Features**:
+  - Real-time marching-squares iso-contour generator on HTML5 Canvas 2D
+  - Subtle pointer-proximity elevation ripple that bends contour lines near the cursor
+  - Configurable speed, contour band count, lineColor, and backgroundColor
+  - Automatically pauses off-screen and holds a single frame under prefers-reduced-motion
+- **Accessibility**:
+  - Respects prefers-reduced-motion: reduce by freezing drift velocity
+  - Canvas layer is marked aria-hidden so screen readers focus on foreground content
+- **Props**:
+  - `speed` ("still" | "slow" | "medium", default: "slow"): Controls contour drift speed. Still renders a single frame.
+  - `levels` (number, default: 9): Number of elevation contour bands (4 to 14).
+  - `lineColor` (string, default: "rgba(255, 255, 255, 0.16)"): Stroke color for the contour lines.
+  - `backgroundColor` (string, default: "#08080a"): Background color behind the contour field.
+  - `children` (React.ReactNode): Optional foreground UI rendered centered above the canvas.
+  - `className` (string): Additional Tailwind CSS classes for the root container.
+- **Usage Example**:
+```tsx
+import { TopographicBackground } from "@/components/ui/topographic-background";
+
+export default function TopographicBackgroundDemo() {
+  return (
+    <TopographicBackground speed="slow" levels={9}>
+      <div className="max-w-md space-y-2 text-center">
+        <h2 className="text-3xl font-semibold tracking-tight text-white">
+          Mapped in real time.
+        </h2>
+        <p className="text-sm text-white/70">
+          Procedural elevation contours with pointer deflection.
+        </p>
+      </div>
+    </TopographicBackground>
+  );
+}
+
 ```
 
 ---

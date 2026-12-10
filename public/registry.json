@@ -24,6 +24,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ai-reasoning-trace",
+      "type": "registry:ui",
+      "title": "AI Reasoning Trace",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Collapsible AI thinking timeline with live step streaming, elapsed duration counter, smooth Framer Motion height projection, and replay control.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ai-reasoning-trace.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/ai-reasoning-trace.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "ai-voice-orb",
       "type": "registry:ui",
       "title": "AI Voice Orb",
@@ -366,6 +390,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "crt-monitor-frame",
+      "type": "registry:ui",
+      "title": "CRT Monitor Frame",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Retro CRT monitor bezel with scanline overlay, curved glass vignette, channel switching with static burst, and horizontal-line power collapse animation.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/crt-monitor-frame.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/crt-monitor-frame.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "cta-banner",
       "type": "registry:ui",
       "title": "CTA Banner",
@@ -497,6 +545,30 @@
           "path": "components/ui/comparison-loupe-gallery.tsx",
           "type": "registry:ui",
           "target": "components/ui/comparison-loupe-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "contact-sheet-gallery",
+      "type": "registry:ui",
+      "title": "Contact Sheet Gallery",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "35mm photographer's contact sheet gallery with numbered film frames, animated red grease-pencil crop marks, and a keyboard-navigable lightbox loupe.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/contact-sheet-gallery.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/contact-sheet-gallery.tsx"
         }
       ]
     },
@@ -1078,6 +1150,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "halftone-reveal",
+      "type": "registry:ui",
+      "title": "Halftone Reveal",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Monochrome Canvas 2D halftone dot screen that samples an image into luminance-scaled dots with a diagonal reveal sweep and pointer-proximity magnification.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/halftone-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/halftone-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "heart-burst-button",
       "type": "registry:ui",
       "title": "Heart Burst Button",
@@ -1284,6 +1379,29 @@
           "path": "components/ui/isometric-city.tsx",
           "type": "registry:ui",
           "target": "components/ui/isometric-city.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "keycap-deck",
+      "type": "registry:ui",
+      "title": "Keycap Deck",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Sculpted mechanical keycap shortcut deck with vertical press travel, Framer Motion spring rebound, and live physical keyboard press detection.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/keycap-deck.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/keycap-deck.tsx"
         }
       ]
     },
@@ -2752,6 +2870,28 @@
           "path": "components/ui/toast-stack.tsx",
           "type": "registry:ui",
           "target": "components/ui/toast-stack.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "topographic-background",
+      "type": "registry:ui",
+      "title": "Topographic Background",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Animated Canvas 2D topographic contour background rendered with marching-squares iso-lines, drifting elevation noise, and pointer-proximity deflection.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/topographic-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/topographic-background.tsx"
         }
       ]
     },

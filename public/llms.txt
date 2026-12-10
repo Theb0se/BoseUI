@@ -13,9 +13,10 @@
 - [About BoseUI](https://boseui.site/about): Project overview, author, and entity disambiguation.
 - [Changelog](https://boseui.site/changelog): Dated release notes and version history.
 
-## Components (126)
+## Components (132)
 
 - [AI Image Spark](https://boseui.site/components/ai-image-spark.md): Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.
+- [AI Reasoning Trace](https://boseui.site/components/ai-reasoning-trace.md): Collapsible AI thinking timeline with live step streaming, elapsed duration counter, smooth Framer Motion height projection, and replay control.
 - [AI Voice Orb](https://boseui.site/components/ai-voice-orb.md): Siri and GPT-4o style dynamic chromatic voice visualizer orb built with Canvas 2D. Smoothly transitions across idle, listening, thinking, and speaking states with organic fluid harmonic blobs.
 - [Accordion](https://boseui.site/components/accordion.md): Smooth collapsible disclosure panels with spring-rotated chevron indicators, single or multiple expansion modes, and full keyboard accessibility.
 - [Accordion Stack Cards](https://boseui.site/components/accordion-stack-cards.md): Spatial 3D card deck that fans out into a vertical cascade on pointer hover or focus and cycles card order with spring layout projection.
@@ -31,12 +32,14 @@
 - [Autocomplete](https://boseui.site/components/autocomplete.md): Customizable search combobox with instant filtering, grouped categories, keyboard navigation, and spring-animated dropdown results.
 - [Black Hole](https://boseui.site/components/black-hole.md): Interstellar-inspired gravitational lensing black hole background powered by a WebGL relativistic ray-marching shader with a pitch-black event horizon, incandescent photon ring, bent upper and lower lensing arcs, and Doppler-beamed accretion plasma.
 - [Blur Fade In Text](https://boseui.site/components/blur-fade-in-text.md): Editorial typographic entrance animation that transitions words or characters from an optical Gaussian blur into razor-sharp focus.
+- [CRT Monitor Frame](https://boseui.site/components/crt-monitor-frame.md): Retro CRT monitor bezel with scanline overlay, curved glass vignette, channel switching with static burst, and horizontal-line power collapse animation.
 - [CTA Banner](https://boseui.site/components/cta-banner.md): Full-width call-to-action section with a self-contained flickering canvas grid background masked radially so the grid is denser at the edges and fades toward the center. Includes an email signup form with loading, success, and validation states animated via Framer Motion AnimatePresence.
 - [Carousel with Dots](https://boseui.site/components/carousel-with-dots.md): Horizontally snapping card carousel with swipe gesture physics, a pill-shaped morphing dot indicator, keyboard arrow support, and circular navigation buttons.
 - [Chromatic Aberration Glitch Text](https://boseui.site/components/chromatic-aberration-glitch-text.md): Sub-pixel RGB channel splitting and high-frequency twitch jitter triggered on hover or continuous loop.
 - [Cipher Scramble Text](https://boseui.site/components/cipher-scramble-text.md): Cryptographic matrix text decoder that permutes characters through a high-frequency glyph wave on pointer hover, focus, or click.
 - [Command Menu](https://boseui.site/components/command-menu.md): Spotlight-style Cmd+K command palette portaled above the viewport with grouped actions, live keyword filtering, and full keyboard navigation.
 - [Comparison Loupe Gallery](https://boseui.site/components/comparison-loupe-gallery.md): Dual-mode image inspection gallery combining a draggable before/after split divider with a spring-following optical magnifier loupe.
+- [Contact Sheet Gallery](https://boseui.site/components/contact-sheet-gallery.md): 35mm photographer's contact sheet gallery with numbered film frames, animated red grease-pencil crop marks, and a keyboard-navigable lightbox loupe.
 - [Cursor Follower](https://boseui.site/components/cursor-follower.md): Dual-spring custom pointer stage with a high-stiffness inner core and morphing outer ring that expands into contextual HUD pills.
 - [Cylinder Carousel](https://boseui.site/components/cylinder-carousel.md): Interactive 3D cylindrical carousel with real-time radial perspective transforms, inertia pan physics, depth blur, and active card path animations.
 - [Dither Background](https://boseui.site/components/dither-background.md): Four-tone WebGL ordered Bayer dither background with drifting FBM light, crisp 3px pixelated cells, and optional SVG film grain.
@@ -62,6 +65,7 @@
 - [Gooey Input](https://boseui.site/components/gooey-input.md): Liquid search input that dynamically detaches a viscous gooey bubble containing the search icon using an SVG feColorMatrix filter.
 - [Grid Card](https://boseui.site/components/grid-card.md): Interactive feature card and section featuring a top-right flickering canvas grid corner accent with diagonal mask fading, spring hover physics, icon scale/rotation variants, and dynamic hover-accelerated flicker rates.
 - [Grid Horizon](https://boseui.site/components/grid-horizon.md): Pure CSS 3D perspective synthwave horizon using `perspective(320px) rotateX(64deg)` and `background-position-y` animation for an endless wireframe road effect.
+- [Halftone Reveal](https://boseui.site/components/halftone-reveal.md): Monochrome Canvas 2D halftone dot screen that samples an image into luminance-scaled dots with a diagonal reveal sweep and pointer-proximity magnification.
 - [Heart Burst Button](https://boseui.site/components/heart-burst-button.md): Instagram and Twitter-style like button featuring an elastic scale-pop spring, expanding shockwave ring, radial multi-colored particle confetti sparks, and double-tap card preview.
 - [Hold To Confirm Button](https://boseui.site/components/hold-to-confirm-button.md): Press-and-hold safety action button with a spring-pressured progress fill that recoils elastically when released early.
 - [Hold To Engage FAB](https://boseui.site/components/hold-to-engage-fab.md): Floating action trigger with 45° spring rotational morphing and staggered satellite action pill expansion.
@@ -71,6 +75,7 @@
 - [Interactive API Endpoint Bar](https://boseui.site/components/interactive-api-endpoint-bar.md): Postman and Scalar inspired monospace live HTTP request runner with method pills (GET, POST, PUT, DELETE), endpoint path editing, status latency indicators, and expandable JSON response viewer.
 - [Interactive Grid Beam](https://boseui.site/components/interactive-grid-beam.md): Architectural matrix background surface with spring-smoothed radial cursor illumination and click-triggered orthogonal grid light beams.
 - [Isometric City](https://boseui.site/components/isometric-city.md): Procedural 3D-projected isometric night cityscape rendered on HTML5 Canvas 2D with depth-sorted skyscrapers, flickering office windows, rooftop aviation beacons, and avenue light-streak traffic.
+- [Keycap Deck](https://boseui.site/components/keycap-deck.md): Sculpted mechanical keycap shortcut deck with vertical press travel, Framer Motion spring rebound, and live physical keyboard press detection.
 - [Kinetic Rolling Counter](https://boseui.site/components/kinetic-rolling-counter.md): Mechanical odometer numeric ticker where each digit column spins independently along a vertical 0-9 reel using Hooke's Law springs.
 - [Kinetic Step Indicator](https://boseui.site/components/kinetic-step-indicator.md): Multi-step workflow progress bar with spring-filled liquid connector tubes, elastic checkmark badges, and direct step jumping.
 - [Kinetic Swipe Button](https://boseui.site/components/kinetic-swipe-button.md): Slide-to-execute actuator switch with a spring-tethered thumb that locks upon crossing the completion threshold or recoils elastically.
@@ -134,6 +139,7 @@
 - [Thunderstorm](https://boseui.site/components/thunderstorm.md): Dramatic thunderstorm background featuring recursive midpoint-displacement branching lightning bolts, dark rolling cloud banks, and wind-driven rain streaks on Canvas 2D.
 - [Tilt Credit Card 3D](https://boseui.site/components/tilt-credit-card3-d.md): Revolut and Apple Card-inspired premium 3D metal card with cursor-tilt gyroscope physics, rainbow holographic foil reflection, gold EMV chip, contactless RFID waves, and dual-side flip mechanics.
 - [Toast Stack](https://boseui.site/components/toast-stack.md): Stacked viewport notification toasts supporting 6 viewport positions (top/bottom + left/center/right), hover fan-out, and auto-dismiss.
+- [Topographic Background](https://boseui.site/components/topographic-background.md): Animated Canvas 2D topographic contour background rendered with marching-squares iso-lines, drifting elevation noise, and pointer-proximity deflection.
 - [Transaction Receipt](https://boseui.site/components/transaction-receipt.md): Perforated fintech digital receipt card inspired by Monzo and Stripe with an authentic zigzag bottom tear edge, itemized breakdown, barcode, and animated spring rubber stamps (PAID, SETTLED, REFUNDED).
 - [Typewriter Cursor Effect](https://boseui.site/components/typewriter-cursor-effect.md): Rotating multi-phrase typewriter effect with humanized typing rhythms, backspace cadence, and an animated blinking beam cursor.
 - [Underwater Caustics](https://boseui.site/components/underwater-caustics.md): Shimmering underwater caustic light network powered by a real-time WebGL fragment shader with subtle chromatic dispersion, diagonal volumetric God-ray sunbeams, and buoyant rising bubbles.
