@@ -406,14 +406,14 @@ export function DitherBackground({
         {children ?? (
           <div className="max-w-md space-y-2">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
-              Ordered 8×8 Bayer
+              Edition 04
             </p>
             <h3 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-              Dither Background
+              Built for quiet focus.
             </h3>
             <p className="text-xs leading-relaxed text-white/65 sm:text-sm">
-              Four flat tonal stops blended by a stationary ordered dither grid
-              while the light field drifts beneath.
+              Fast, keyboard-first tools designed to stay out of your way while
+              you work.
             </p>
           </div>
         )}

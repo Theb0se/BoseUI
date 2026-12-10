@@ -13,7 +13,7 @@
 - [About BoseUI](https://boseui.site/about): Project overview, author, and entity disambiguation.
 - [Changelog](https://boseui.site/changelog): Dated release notes and version history.
 
-## Components (125)
+## Components (126)
 
 - [AI Image Spark](https://boseui.site/components/ai-image-spark.md): Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.
 - [AI Voice Orb](https://boseui.site/components/ai-voice-orb.md): Siri and GPT-4o style dynamic chromatic voice visualizer orb built with Canvas 2D. Smoothly transitions across idle, listening, thinking, and speaking states with organic fluid harmonic blobs.
@@ -67,6 +67,7 @@
 - [Hold To Engage FAB](https://boseui.site/components/hold-to-engage-fab.md): Floating action trigger with 45° spring rotational morphing and staggered satellite action pill expansion.
 - [Holographic Flip Card](https://boseui.site/components/holographic-flip-card.md): Dual-sided 3D interactive card combining spring-damped perspective tilt, specular foil glare tracking, and a 180-degree Y-axis kinetic flip.
 - [Horizon Light](https://boseui.site/components/horizon-light.md): WebGL planetary horizon limb shader with a razor-sharp incandescent core, volumetric FBM atmospheric corona, interactive solar apex tracking, and 8-bit dithered bloom.
+- [Image Frame](https://boseui.site/components/image-frame.md): Animated image frame component with 6 distinct frame designs (Gallery, Polaroid, Browser, Viewfinder, Film Slide, and Floating) powered by Framer Motion springs and Tailwind CSS.
 - [Interactive API Endpoint Bar](https://boseui.site/components/interactive-api-endpoint-bar.md): Postman and Scalar inspired monospace live HTTP request runner with method pills (GET, POST, PUT, DELETE), endpoint path editing, status latency indicators, and expandable JSON response viewer.
 - [Interactive Grid Beam](https://boseui.site/components/interactive-grid-beam.md): Architectural matrix background surface with spring-smoothed radial cursor illumination and click-triggered orthogonal grid light beams.
 - [Isometric City](https://boseui.site/components/isometric-city.md): Procedural 3D-projected isometric night cityscape rendered on HTML5 Canvas 2D with depth-sorted skyscrapers, flickering office windows, rooftop aviation beacons, and avenue light-streak traffic.

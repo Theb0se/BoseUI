@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (125)
+## Kinetic Components (126)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -2542,6 +2542,53 @@ export default function HeroSection() {
     </HorizonLight>
   );
 }
+```
+
+---
+
+### Image Frame (`ImageFrame`)
+- **Slug**: `image-frame`
+- **Category**: Mockups
+- **Tagline**: Six animated photographic and UI image frames with spring hover physics.
+- **Description**: Animated image frame component with 6 distinct frame designs (Gallery, Polaroid, Browser, Viewfinder, Film Slide, and Floating) powered by Framer Motion springs and Tailwind CSS.
+- **Docs URL**: https://boseui.site/components/image-frame
+- **Markdown**: https://boseui.site/components/image-frame.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/image-frame.json`
+- **Registry Manifest**: https://boseui.site/r/image-frame.json
+- **Key Features**:
+  - Six curated frame designs: Gallery mat, Polaroid print, Browser window, Camera Viewfinder, 35mm Film Slide, and Floating depth frame
+  - Interactive variant switcher when rendered in showcase mode, or single-frame mode via variant prop
+  - Tunable spring stiffness and damping props for hover lift, straighten, bracket lock, and layer separation
+  - Respects prefers-reduced-motion by disabling spring transforms and entrance slides
+- **Accessibility**:
+  - Uses semantic figure and figcaption elements with required alt text support
+  - Decorative brackets, sprocket holes, and depth layers are marked aria-hidden
+- **Props**:
+  - `src` (string): Image URL rendered inside the frame.
+  - `alt` (string, default: "Golden hour alpine valley with mist over pine forest"): Accessible description for the framed image.
+  - `variant` ("gallery" | "polaroid" | "browser" | "viewfinder" | "slide" | "floating", default: "gallery"): Selects one of the six animated frame designs.
+  - `caption` (string): Primary caption or URL displayed in the frame.
+  - `subtitle` (string): Secondary metadata such as date, focal length, or frame number.
+  - `aspectRatio` ("4/3" | "16/9" | "1/1" | "3/4", default: "4/3"): Aspect ratio of the inner image viewport.
+  - `stiffness` (number, default: 340): Framer Motion spring stiffness for hover and reveal transitions.
+  - `damping` (number, default: 26): Framer Motion spring damping for hover and reveal transitions.
+  - `className` (string): Additional Tailwind CSS classes for the frame container.
+- **Usage Example**:
+```tsx
+import { ImageFrame } from "@/components/ui/image-frame";
+
+export default function ImageFrameDemo() {
+  return (
+    <ImageFrame
+      src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=960&q=80"
+      alt="Alpine valley at dawn"
+      variant="polaroid"
+      caption="First light over the ridge"
+      subtitle="OCT 2026 · 600 FILM"
+    />
+  );
+}
+
 ```
 
 ---

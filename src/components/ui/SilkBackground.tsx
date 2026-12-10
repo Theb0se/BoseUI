@@ -367,14 +367,14 @@ export function SilkBackground({
         {children ?? (
           <div className="max-w-md space-y-2">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
-              WebGL Shader
+              Release 2.4
             </p>
             <h3 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-              Silk Background
+              Crafted for teams that ship.
             </h3>
             <p className="text-xs leading-relaxed text-white/65 sm:text-sm">
-              Molten folds lit from the upper right with ordered dithering and
-              optional film grain.
+              A focused workspace where design, engineering, and docs stay in
+              sync without the noise.
             </p>
           </div>
         )}

@@ -1196,6 +1196,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "image-frame",
+      "type": "registry:ui",
+      "title": "Image Frame",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Animated image frame component with 6 distinct frame designs (Gallery, Polaroid, Browser, Viewfinder, Film Slide, and Floating) powered by Framer Motion springs and Tailwind CSS.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/image-frame.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/image-frame.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interactive-api-endpoint-bar",
       "type": "registry:ui",
       "title": "Interactive API Endpoint Bar",

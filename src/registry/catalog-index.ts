@@ -1272,6 +1272,31 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "image-frame",
+    "slug": "image-frame",
+    "componentName": "ImageFrame",
+    "title": "Image Frame",
+    "description": "Animated image frame component with 6 distinct frame designs (Gallery, Polaroid, Browser, Viewfinder, Film Slide, and Floating) powered by Framer Motion springs and Tailwind CSS.",
+    "tagline": "Six animated photographic and UI image frames with spring hover physics.",
+    "category": "Mockups",
+    "badges": [
+      "Framer Motion",
+      "Tailwind CSS",
+      "6 Variants",
+      "Reduced Motion"
+    ],
+    "createdAt": "2026-12-10",
+    "featured": false,
+    "keywords": [
+      "react image frame component",
+      "polaroid frame react",
+      "browser frame mockup react",
+      "camera viewfinder frame",
+      "35mm film slide frame",
+      "framer motion image card"
+    ]
+  },
+  {
     "id": "interactive-api-endpoint-bar",
     "slug": "interactive-api-endpoint-bar",
     "componentName": "InteractiveApiEndpointBar",
