@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import posthog from "posthog-js";
 import { useReducedMotion } from "framer-motion";
 import { ArrowRight, Rocket, Sparkles, Copy, Check } from "lucide-react";
 import { CATALOG_INDEX } from "@/registry/catalog-index";
@@ -349,6 +350,10 @@ function ComponentCard({ component, reducedMotion }: ComponentCardProps) {
     e.stopPropagation();
     const ok = await copyToClipboard(cliCommand);
     if (ok) {
+      posthog.capture("cli_command_copied", {
+        slug: component.slug,
+        source: "RecentlyAddedSection",
+      });
       setCopied(true);
       setTimeout(() => setCopied(false), 2400);
     }

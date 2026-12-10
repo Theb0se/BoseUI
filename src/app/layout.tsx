@@ -10,6 +10,7 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { AnnouncementBanner, type AnnouncementMessage } from "@/components/ui/AnnouncementBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { PostHogInit } from "@/components/layout/PostHogInit";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -120,6 +121,7 @@ export default function RootLayout({
             </SmoothScroll>
           </CommandPaletteProvider>
         </ThemeProvider>
+        <PostHogInit />
         <Analytics />
         <SpeedInsights />
       </body>

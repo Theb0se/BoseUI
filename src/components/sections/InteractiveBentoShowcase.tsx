@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import posthog from "posthog-js";
 import {
   ArrowUpRight,
   Check,
@@ -100,6 +101,10 @@ export function InteractiveBentoShowcase() {
     const cmd = `npx shadcn@latest add ${SITE_CONFIG.url}/r/${slug}.json`;
     const ok = await copyToClipboard(cmd);
     if (ok) {
+      posthog.capture("cli_command_copied", {
+        slug,
+        source: "InteractiveBentoShowcase",
+      });
       setCopiedSlug(slug);
       setTimeout(() => setCopiedSlug(null), 1800);
     }

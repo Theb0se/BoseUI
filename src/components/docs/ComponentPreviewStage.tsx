@@ -29,6 +29,7 @@ import {
   rewriteUsageWithSpringProps,
   type SpringPhysicsValues,
 } from "@/components/docs/SpringPreviewContext";
+import posthog from "posthog-js";
 import type { ComponentPropMeta } from "@/types/component";
 import { cn, copyToClipboard } from "@/lib/utils";
 
@@ -136,6 +137,10 @@ export function ComponentPreviewStage({
       activeTab === "usage" && effectiveUsageCode ? effectiveUsageCode : sourceCode;
     const ok = await copyToClipboard(targetCode);
     if (ok) {
+      posthog.capture("component_source_copied", {
+        slug,
+        tab: activeTab === "usage" && effectiveUsageCode ? "usage" : "code",
+      });
       setCopiedSource(true);
       setTimeout(() => setCopiedSource(false), 1800);
     }
@@ -145,6 +150,7 @@ export function ComponentPreviewStage({
     const promptText = `I want to integrate the BoseUI "${slug}" component into my React project with Tailwind CSS and Framer Motion.\n\nHere is the component source code:\n\`\`\`tsx\n// ${filePath}\n${sourceCode}\n\`\`\`\n\n${effectiveUsageCode ? `Here is the usage example:\n\`\`\`tsx\n${effectiveUsageCode}\n\`\`\`\n\n` : ""}Please help me customize and wire this component with proper TypeScript types, accessible attributes, and responsive layout.`;
     const ok = await copyToClipboard(promptText);
     if (ok) {
+      posthog.capture("ai_prompt_copied", { slug });
       setCopiedAiPrompt(true);
       setTimeout(() => setCopiedAiPrompt(false), 1800);
     }
