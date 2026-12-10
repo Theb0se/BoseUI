@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Check, Copy, Terminal } from "lucide-react";
 import { track } from "@vercel/analytics";
+import posthog from "posthog-js";
 import { copyToClipboard, SITE_CONFIG, cn } from "@/lib/utils";
 
 type PackageManager = "npm" | "pnpm" | "bun";
@@ -51,6 +52,11 @@ export function QuickCliCopyButton({
         command: activeCommand,
         source: "QuickCliCopyButton",
       });
+      posthog.capture("cli_command_copied", {
+        slug,
+        source: "QuickCliCopyButton",
+        package_manager: pm,
+      });
       setTimeout(() => setCopied(false), 1800);
     }
   };
@@ -59,6 +65,10 @@ export function QuickCliCopyButton({
     e.preventDefault();
     e.stopPropagation();
     setPm(newPm);
+    posthog.capture("package_manager_selected", {
+      package_manager: newPm,
+      source: "QuickCliCopyButton",
+    });
     try {
       localStorage.setItem("boseui-pm", newPm);
     } catch {}

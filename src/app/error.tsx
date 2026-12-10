@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import { RotateCcw } from "lucide-react";
+import posthog from "posthog-js";
 
 export default function ErrorBoundary({
   error,
@@ -12,6 +13,9 @@ export default function ErrorBoundary({
 }) {
   useEffect(() => {
     console.error(error);
+    if (posthog.__loaded) {
+      posthog.captureException(error);
+    }
   }, [error]);
 
   return (

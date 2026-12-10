@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Check, Copy, Terminal, Wrench, Package } from "lucide-react";
 import { track } from "@vercel/analytics";
+import posthog from "posthog-js";
 import { CodeViewer } from "@/components/docs/CodeViewer";
 import { cn, copyToClipboard, SITE_CONFIG } from "@/lib/utils";
 
@@ -44,6 +45,10 @@ export function InstallTabs({
 
   const handleSelectPm = (selectedPm: PackageManager) => {
     setPm(selectedPm);
+    posthog.capture("package_manager_selected", {
+      package_manager: selectedPm,
+      source: "InstallTabs",
+    });
     try {
       localStorage.setItem("boseui-pm", selectedPm);
     } catch {}
@@ -71,6 +76,11 @@ export function InstallTabs({
     if (ok) {
       setCopiedCli(true);
       track("Copy CLI Command", { command: cliCommands[pm], slug: slug, source: "InstallTabs" });
+      posthog.capture("cli_command_copied", {
+        slug,
+        source: "InstallTabs",
+        package_manager: pm,
+      });
       setTimeout(() => setCopiedCli(false), 1800);
     }
   };
@@ -88,7 +98,10 @@ export function InstallTabs({
             type="button"
             role="tab"
             aria-selected={mode === "cli"}
-            onClick={() => setMode("cli")}
+            onClick={() => {
+              setMode("cli");
+              posthog.capture("install_method_changed", { slug, method: "cli" });
+            }}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors",
               mode === "cli"
@@ -104,7 +117,10 @@ export function InstallTabs({
             type="button"
             role="tab"
             aria-selected={mode === "manual"}
-            onClick={() => setMode("manual")}
+            onClick={() => {
+              setMode("manual");
+              posthog.capture("install_method_changed", { slug, method: "manual" });
+            }}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors",
               mode === "manual"

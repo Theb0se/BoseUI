@@ -3,6 +3,7 @@ import path from "node:path";
 import { SITE_CONFIG } from "@/config/site";
 import { getCatalogComponentBySlug } from "@/registry/generated-catalog";
 import { getHookBySlug } from "@/hooks-lib/registry";
+import { flushPostHogLogs, postHogLog } from "@/lib/posthog-logger";
 
 export async function GET(
   _req: Request,
@@ -13,6 +14,8 @@ export async function GET(
   if (type === "components") {
     const comp = getCatalogComponentBySlug(slug);
     if (!comp) {
+      postHogLog("warn", "markdown_doc_not_found", { doc_type: type, slug });
+      await flushPostHogLogs();
       return new Response("Not Found", { status: 404 });
     }
 
@@ -54,6 +57,8 @@ ${comp.sourceCode}
 \`\`\`
 `;
 
+    postHogLog("info", "markdown_doc_served", { doc_type: type, slug });
+    await flushPostHogLogs();
     return new Response(md, {
       headers: {
         "Content-Type": "text/markdown; charset=utf-8",
@@ -65,6 +70,8 @@ ${comp.sourceCode}
   if (type === "hooks") {
     const hook = getHookBySlug(slug);
     if (!hook) {
+      postHogLog("warn", "markdown_doc_not_found", { doc_type: type, slug });
+      await flushPostHogLogs();
       return new Response("Not Found", { status: 404 });
     }
 
@@ -72,6 +79,7 @@ ${comp.sourceCode}
     try {
       sourceCode = fs.readFileSync(path.join(process.cwd(), hook.filePath), "utf-8");
     } catch {
+      postHogLog("error", "hook_source_read_failed", { slug });
       sourceCode = "// Source unavailable";
     }
 
@@ -119,6 +127,8 @@ ${sourceCode}
 \`\`\`
 `;
 
+    postHogLog("info", "markdown_doc_served", { doc_type: type, slug });
+    await flushPostHogLogs();
     return new Response(md, {
       headers: {
         "Content-Type": "text/markdown; charset=utf-8",
@@ -127,5 +137,7 @@ ${sourceCode}
     });
   }
 
+  postHogLog("warn", "markdown_doc_not_found", { doc_type: type, slug });
+  await flushPostHogLogs();
   return new Response("Not Found", { status: 404 });
 }
