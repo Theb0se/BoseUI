@@ -26,10 +26,16 @@ import {
   Clock,
   Wrench,
   Database,
+  Braces,
+  Globe,
+  Palette,
+  KeyRound,
 } from "lucide-react";
 import { PULSE_COMPONENTS } from "@/registry/generated-catalog";
 import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
 import { HOOK_CATEGORIES } from "@/hooks-lib/types";
+import { TOOLS_REGISTRY } from "@/tools-lib/registry";
+import { TOOL_CATEGORIES } from "@/tools-lib/types";
 import { isBlock } from "@/lib/blocks";
 import { cn } from "@/lib/utils";
 
@@ -78,10 +84,28 @@ const HOOK_CATEGORY_CONFIG: Record<
   Utilities: { name: "Browser & Utilities", icon: Wrench },
 };
 
+const TOOL_CATEGORY_CONFIG: Record<
+  string,
+  {
+    name: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }
+> = {
+  "Text and Encoding": { name: "Text and Encoding", icon: Type },
+  "JSON and Data": { name: "JSON and Data", icon: Braces },
+  "Web and URLs": { name: "Web and URLs", icon: Globe },
+  "Dev Utilities": { name: "Dev Utilities", icon: Wrench },
+  "Design and CSS": { name: "Design and CSS", icon: Palette },
+  "Security and IDs": { name: "Security and IDs", icon: KeyRound },
+  "Time and Numbers": { name: "Time and Numbers", icon: Clock },
+};
+
 export function Sidebar() {
   const pathname = usePathname();
   const isHooksRoute =
     pathname === "/hooks" || pathname.startsWith("/hooks/");
+  const isToolsRoute =
+    pathname === "/tools" || pathname.startsWith("/tools/");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [filter, setFilter] = useState("");
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -148,6 +172,32 @@ export function Sidebar() {
     }));
   }, []);
 
+  const categorizedTools = useMemo(() => {
+    const map = new Map<string, typeof TOOLS_REGISTRY>();
+
+    for (const tool of TOOLS_REGISTRY) {
+      const cat = tool.category;
+      if (!map.has(cat)) {
+        map.set(cat, []);
+      }
+      map.get(cat)!.push(tool);
+    }
+
+    return TOOL_CATEGORIES.filter((k) => map.has(k)).map((catKey) => ({
+      key: catKey,
+      name: TOOL_CATEGORY_CONFIG[catKey]?.name || catKey,
+      icon: TOOL_CATEGORY_CONFIG[catKey]?.icon || Wrench,
+      items: map.get(catKey) || [],
+    }));
+  }, []);
+
+  const activeToolInfo = useMemo(() => {
+    if (!pathname.startsWith("/tools/")) return null;
+    const slug = pathname.replace("/tools/", "").toLowerCase();
+    const found = TOOLS_REGISTRY.find((t) => t.slug.toLowerCase() === slug);
+    return found ? { slug: found.slug, category: found.category } : null;
+  }, [pathname]);
+
   const activeHookInfo = useMemo(() => {
     if (!pathname.startsWith("/hooks/")) return null;
     const slug = pathname.replace("/hooks/", "").toLowerCase();
@@ -179,6 +229,9 @@ export function Sidebar() {
     for (const cat of HOOK_CATEGORIES) {
       initial[`hook:${cat}`] = true;
     }
+    for (const cat of TOOL_CATEGORIES) {
+      initial[`tool:${cat}`] = true;
+    }
     return initial;
   });
 
@@ -196,7 +249,13 @@ export function Sidebar() {
         [`hook:${activeHookInfo.category}`]: true,
       }));
     }
-  }, [activeComponentInfo, activeHookInfo]);
+    if (activeToolInfo?.category) {
+      setOpenCategories((prev) => ({
+        ...prev,
+        [`tool:${activeToolInfo.category}`]: true,
+      }));
+    }
+  }, [activeComponentInfo, activeHookInfo, activeToolInfo]);
 
   // Automatically scroll active link into view
   useEffect(() => {
@@ -257,8 +316,11 @@ export function Sidebar() {
     if (isHooksRoute) {
       return categorizedHooks.every((c) => openCategories[`hook:${c.key}`] !== false);
     }
+    if (isToolsRoute) {
+      return categorizedTools.every((c) => openCategories[`tool:${c.key}`] !== false);
+    }
     return categorizedComponents.every((c) => openCategories[c.key] !== false);
-  }, [isHooksRoute, categorizedHooks, categorizedComponents, openCategories]);
+  }, [isHooksRoute, isToolsRoute, categorizedHooks, categorizedTools, categorizedComponents, openCategories]);
 
   const toggleAllCategories = useCallback(() => {
     const targetState = !allExpanded;
@@ -267,13 +329,17 @@ export function Sidebar() {
       for (const cat of categorizedHooks) {
         nextState[`hook:${cat.key}`] = targetState;
       }
+    } else if (isToolsRoute) {
+      for (const cat of categorizedTools) {
+        nextState[`tool:${cat.key}`] = targetState;
+      }
     } else {
       for (const cat of categorizedComponents) {
         nextState[cat.key] = targetState;
       }
     }
     setOpenCategories(nextState);
-  }, [allExpanded, isHooksRoute, categorizedHooks, categorizedComponents, openCategories]);
+  }, [allExpanded, isHooksRoute, isToolsRoute, categorizedHooks, categorizedTools, categorizedComponents, openCategories]);
 
   // Filtered categories when search query is entered
   const filteredCategories = useMemo(() => {
@@ -319,12 +385,37 @@ export function Sidebar() {
       .filter((cat) => cat.items.length > 0);
   }, [filter, categorizedHooks]);
 
+  const filteredToolCategories = useMemo(() => {
+    const q = filter.trim().toLowerCase();
+    if (!q) return categorizedTools;
+
+    return categorizedTools
+      .map((cat) => {
+        const matchingItems = cat.items.filter(
+          (t) =>
+            t.name.toLowerCase().includes(q) ||
+            t.slug.toLowerCase().includes(q) ||
+            t.category.toLowerCase().includes(q) ||
+            t.tags.some((tag) => tag.toLowerCase().includes(q)) ||
+            t.keywords.some((kw) => kw.toLowerCase().includes(q))
+        );
+        return {
+          ...cat,
+          items: matchingItems,
+        };
+      })
+      .filter((cat) => cat.items.length > 0);
+  }, [filter, categorizedTools]);
+
   const totalMatches = useMemo(() => {
     if (isHooksRoute) {
       return filteredHookCategories.reduce((sum, cat) => sum + cat.items.length, 0);
     }
+    if (isToolsRoute) {
+      return filteredToolCategories.reduce((sum, cat) => sum + cat.items.length, 0);
+    }
     return filteredCategories.reduce((sum, cat) => sum + cat.items.length, 0);
-  }, [isHooksRoute, filteredHookCategories, filteredCategories]);
+  }, [isHooksRoute, isToolsRoute, filteredHookCategories, filteredToolCategories, filteredCategories]);
 
   const shouldReduceMotion = useReducedMotion();
 
@@ -337,7 +428,13 @@ export function Sidebar() {
 
   const sidebarContent = (
     <nav
-      aria-label={isHooksRoute ? "Hooks navigation" : "Components navigation"}
+      aria-label={
+        isHooksRoute
+          ? "Hooks navigation"
+          : isToolsRoute
+            ? "Tools navigation"
+            : "Components navigation"
+      }
       className="flex min-h-full flex-col px-4 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] lg:pb-6"
     >
       {/* Quick Search / Filter Bar */}
@@ -351,9 +448,17 @@ export function Sidebar() {
           placeholder={
             isHooksRoute
               ? `Filter ${HOOKS_REGISTRY.length} hooks...`
-              : `Filter ${PULSE_COMPONENTS.length} components...`
+              : isToolsRoute
+                ? `Filter ${TOOLS_REGISTRY.length} tools...`
+                : `Filter ${PULSE_COMPONENTS.length} components...`
           }
-          aria-label={isHooksRoute ? "Filter hooks" : "Filter components"}
+          aria-label={
+            isHooksRoute
+              ? "Filter hooks"
+              : isToolsRoute
+                ? "Filter tools"
+                : "Filter components"
+          }
           className="h-9 w-full rounded-[10px] border border-black/10 bg-transparent pl-8 pr-10 text-xs text-black placeholder:text-black/50 transition-[border-color] duration-150 hover:border-black/20 focus-visible:border-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-white/10 dark:text-white dark:placeholder:text-white/50 dark:hover:border-white/20 dark:focus-visible:border-white/30 dark:focus-visible:ring-white/50"
         />
         <div className="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
@@ -462,6 +567,43 @@ export function Sidebar() {
               </li>
               <li>
                 <Link
+                  href="/tools"
+                  aria-current={isToolsRoute ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "relative flex h-11 items-center justify-between rounded-lg px-2.5 text-xs transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
+                    isToolsRoute
+                      ? "bg-black/[0.08] font-medium text-black dark:bg-white/[0.08] dark:text-white"
+                      : "text-black/60 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/60 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+                  )}
+                >
+                  {isToolsRoute && (
+                    <motion.span
+                      layoutId={
+                        shouldReduceMotion ? undefined : "sidebar-active-indicator"
+                      }
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 32 }
+                      }
+                      aria-hidden="true"
+                      className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-full bg-black dark:bg-white"
+                    />
+                  )}
+                  <div className="flex items-center gap-2.5 truncate">
+                    <Wrench className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate" title="Tools">
+                      Tools
+                    </span>
+                  </div>
+                  <span className="font-mono text-[10px] text-black/45 dark:text-white/45">
+                    {TOOLS_REGISTRY.length}
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/docs"
                   aria-current={pathname === "/docs" ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
@@ -552,10 +694,16 @@ export function Sidebar() {
           {/* Search with no results */}
           {(isHooksRoute
             ? filteredHookCategories.length === 0
-            : filteredCategories.length === 0) && (
+            : isToolsRoute
+              ? filteredToolCategories.length === 0
+              : filteredCategories.length === 0) && (
             <div className="px-3 py-8 text-center">
               <p className="text-xs font-medium text-black/80 dark:text-white/80">
-                {isHooksRoute ? "No hooks found" : "No components found"}
+                {isHooksRoute
+                  ? "No hooks found"
+                  : isToolsRoute
+                    ? "No tools found"
+                    : "No components found"}
               </p>
               <p className="mt-1 text-[11px] text-black/50 dark:text-white/50">
                 No matches for &ldquo;{filter}&rdquo;
@@ -664,8 +812,97 @@ export function Sidebar() {
               );
             })}
 
-          {/* Component Category Accordion Groups (when not on /hooks) */}
-          {!isHooksRoute &&
+          {/* Tools Category Accordion Groups (when on /tools or /tools/*) */}
+          {isToolsRoute &&
+            filteredToolCategories.map((category) => {
+              const Icon = category.icon;
+              const catStateKey = `tool:${category.key}`;
+              const isOpen = filter ? true : openCategories[catStateKey] !== false;
+              const categoryHasActive = activeToolInfo?.category === category.key;
+
+              return (
+                <div key={category.key} className="space-y-1">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => toggleCategory(catStateKey)}
+                    className={cn(
+                      "group flex h-11 w-full items-center justify-between rounded-lg px-2.5 text-xs font-medium transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
+                      categoryHasActive && !isOpen
+                        ? "text-black dark:text-white"
+                        : "text-black/70 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/70 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+                    )}
+                  >
+                    <div className="flex items-center gap-2 truncate">
+                      <Icon className="h-3.5 w-3.5 shrink-0 text-black/45 transition-colors duration-150 group-hover:text-black/80 dark:text-white/45 dark:group-hover:text-white/80" />
+                      <span className="truncate">{category.name}</span>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span className="font-mono text-[10px] text-black/40 dark:text-white/40">
+                        {category.items.length}
+                      </span>
+                      <ChevronRight
+                        className={cn(
+                          "h-3.5 w-3.5 text-black/40 transition-transform duration-150 dark:text-white/40",
+                          isOpen && "rotate-90 text-black/70 dark:text-white/70"
+                        )}
+                      />
+                    </div>
+                  </button>
+
+                  {isOpen && (
+                    <ul className="ml-3 space-y-0.5 border-l border-black/[0.08] pl-2.5 dark:border-white/[0.08]">
+                      {category.items.map((tool) => {
+                        const href = `/tools/${tool.slug}`;
+                        const isActive =
+                          pathname.toLowerCase() === href.toLowerCase();
+
+                        return (
+                          <li key={tool.slug}>
+                            <Link
+                              ref={isActive ? activeLinkRef : undefined}
+                              href={href}
+                              aria-current={isActive ? "page" : undefined}
+                              onClick={() => setMobileOpen(false)}
+                              className={cn(
+                                "group relative flex h-11 items-center justify-between rounded-lg px-2.5 text-xs transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
+                                isActive
+                                  ? "bg-black/[0.08] font-medium text-black dark:bg-white/[0.08] dark:text-white"
+                                  : "text-black/60 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/60 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+                              )}
+                            >
+                              {isActive && (
+                                <motion.span
+                                  layoutId={
+                                    shouldReduceMotion
+                                      ? undefined
+                                      : "sidebar-active-indicator"
+                                  }
+                                  transition={
+                                    shouldReduceMotion
+                                      ? { duration: 0 }
+                                      : { type: "spring", stiffness: 380, damping: 32 }
+                                  }
+                                  aria-hidden="true"
+                                  className="absolute bottom-1.5 -left-[11px] top-1.5 w-0.5 rounded-full bg-black dark:bg-white"
+                                />
+                              )}
+                              <span className="truncate" title={tool.name}>
+                                {tool.name}
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
+
+          {/* Component Category Accordion Groups (when not on /hooks or /tools) */}
+          {!isHooksRoute && !isToolsRoute &&
             filteredCategories.map((category) => {
             const Icon = category.icon;
             // When filtering, all matching categories remain expanded
@@ -791,13 +1028,21 @@ export function Sidebar() {
           ) : (
             <PanelLeftOpen className="h-3.5 w-3.5" />
           )}
-          <span>{isHooksRoute ? "Browse Hooks" : "Browse Components"}</span>
+          <span>
+            {isHooksRoute
+              ? "Browse Hooks"
+              : isToolsRoute
+                ? "Browse Tools"
+                : "Browse Components"}
+          </span>
         </button>
 
         <span className="font-mono text-[10px] text-black/45 dark:text-white/45">
           {isHooksRoute
             ? `${HOOKS_REGISTRY.length} Hooks`
-            : `${PULSE_COMPONENTS.length} Components`}
+            : isToolsRoute
+              ? `${TOOLS_REGISTRY.length} Tools`
+              : `${PULSE_COMPONENTS.length} Components`}
         </span>
       </div>
 

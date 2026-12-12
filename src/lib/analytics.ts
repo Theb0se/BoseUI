@@ -1,6 +1,29 @@
 "use client";
 
 import { track } from "@vercel/analytics";
+import posthog from "posthog-js";
+
+export type ToolAnalyticsEvent = "tool_used" | "copy_output" | "example_loaded";
+
+/**
+ * Emits privacy-safe tool usage telemetry containing only the event name and tool slug.
+ * Never transmits user inputs, outputs, secrets, or settings content.
+ */
+export function trackToolEvent(event: ToolAnalyticsEvent, slug: string) {
+  try {
+    track(event, { slug });
+  } catch {
+    // No-op when Vercel Analytics is unavailable
+  }
+
+  try {
+    if (typeof window !== "undefined" && posthog.__loaded) {
+      posthog.capture(event, { slug });
+    }
+  } catch {
+    // No-op when PostHog is unavailable
+  }
+}
 
 export function trackCopyEvent(
   kind: "cli" | "source" | "usage" | "ai_prompt",

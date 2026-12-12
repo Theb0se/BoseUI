@@ -26,9 +26,11 @@ import {
   SunMoon,
   HeartHandshake,
   Webhook,
+  Wrench,
 } from "lucide-react";
 import { CATALOG_INDEX } from "@/registry/catalog-index";
 import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
+import { TOOLS_REGISTRY } from "@/tools-lib/registry";
 import { useTheme } from "@/components/layout/ThemeProvider";
 import { copyToClipboard, SITE_CONFIG } from "@/lib/utils";
 
@@ -52,7 +54,7 @@ export function useCommandPalette() {
 
 interface CommandActionItem {
   id: string;
-  group: "Components" | "Hooks" | "Navigation" | "CLI Registry" | "Creator";
+  group: "Components" | "Hooks" | "Tools" | "Navigation" | "CLI Registry" | "Creator";
   title: string;
   subtitle: string;
   badge?: string;
@@ -152,6 +154,20 @@ export function CommandPaletteProvider({
       },
     }));
 
+    const toolItems: CommandActionItem[] = TOOLS_REGISTRY.map((tool) => ({
+      id: `tool-${tool.slug}`,
+      group: "Tools",
+      title: tool.name,
+      subtitle: tool.shortDescription,
+      badge: tool.category,
+      icon: <Wrench className="h-4 w-4" />,
+      keywords: `${tool.name} ${tool.slug} ${tool.category} ${tool.tags.join(" ")} ${tool.keywords.join(" ")} tool tools`,
+      onSelect: () => {
+        router.push(`/tools/${tool.slug}`);
+        closePalette();
+      },
+    }));
+
     const cliItems: CommandActionItem[] = CATALOG_INDEX.map((comp) => {
       const cliCommand = `npx shadcn@latest add "${SITE_CONFIG.url}/r/${comp.slug}.json"`;
       return {
@@ -208,6 +224,18 @@ export function CommandPaletteProvider({
         keywords: "components directory catalog browse grid table primitives",
         onSelect: () => {
           router.push("/components");
+          closePalette();
+        },
+      },
+      {
+        id: "nav-tools",
+        group: "Navigation",
+        title: "Developer Tools",
+        subtitle: "Browse browser-only developer utilities for JSON, Base64, regex, and JWTs",
+        icon: <Wrench className="h-4 w-4" />,
+        keywords: "tools utilities json base64 regex uuid jwt browser",
+        onSelect: () => {
+          router.push("/tools");
           closePalette();
         },
       },
@@ -275,7 +303,7 @@ export function CommandPaletteProvider({
       },
     ];
 
-    return [...componentItems, ...hookItems, ...navItems, ...cliItems, ...creatorItems];
+    return [...componentItems, ...hookItems, ...toolItems, ...navItems, ...cliItems, ...creatorItems];
   }, [router, closePalette, theme, toggleTheme]);
 
   const filteredActions = useMemo(() => {

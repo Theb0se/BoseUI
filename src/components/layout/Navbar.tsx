@@ -13,6 +13,7 @@ import { cn, SITE_CONFIG } from "@/lib/utils";
 const NAV_LINKS = [
   { href: "/components", label: "Components" },
   { href: "/hooks", label: "Hooks" },
+  { href: "/tools", label: "Tools" },
   { href: "/docs", label: "Docs" },
   { href: "/blog", label: "Blog" },
 ];

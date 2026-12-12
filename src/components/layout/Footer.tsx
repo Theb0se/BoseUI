@@ -34,6 +34,9 @@ export function Footer() {
           <Link href="/hooks" className="transition-colors hover:text-neutral-950 dark:hover:text-white">
             Hooks
           </Link>
+          <Link href="/tools" className="transition-colors hover:text-neutral-950 dark:hover:text-white">
+            Tools
+          </Link>
           <Link href="/docs" className="transition-colors hover:text-neutral-950 dark:hover:text-white">
             Docs
           </Link>

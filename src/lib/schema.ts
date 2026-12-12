@@ -211,3 +211,24 @@ export function buildFaqSchema(faqs: FaqEntry[]) {
     })),
   };
 }
+
+export function buildWebApplicationSchema(params: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: params.name,
+    description: params.description,
+    url: `${SITE_CONFIG.url}${params.path}`,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Any",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+  };
+}
