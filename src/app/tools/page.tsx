@@ -1,6 +1,7 @@
 import React from "react";
 import { TOOLS_REGISTRY } from "@/tools-lib/registry";
 import { buildBreadcrumbSchema, buildCollectionPageSchema } from "@/lib/schema";
+import { ToolCard } from "@/components/tools/ToolCard";
 import { ToolsDirectoryClient } from "@/components/tools/ToolsDirectoryClient";
 
 export default function ToolsDirectoryPage() {
@@ -18,13 +19,19 @@ export default function ToolsDirectoryPage() {
     ]),
   ];
 
+  // Render every ToolCard as a pure Server Component slot
+  const cardSlots: Record<string, React.ReactNode> = {};
+  for (const tool of TOOLS_REGISTRY) {
+    cardSlots[tool.slug] = <ToolCard key={tool.slug} tool={tool} />;
+  }
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ToolsDirectoryClient />
+      <ToolsDirectoryClient tools={TOOLS_REGISTRY} cardSlots={cardSlots} />
     </>
   );
 }

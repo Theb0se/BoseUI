@@ -289,13 +289,15 @@ export function Sidebar() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
 
-  // Keyboard shortcut: '/' focuses the filter input
+  // Keyboard shortcut: '/' focuses the sidebar filter input unless a page-level search input owns '/'
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (
         e.key === "/" &&
         document.activeElement?.tagName !== "INPUT" &&
-        document.activeElement?.tagName !== "TEXTAREA"
+        document.activeElement?.tagName !== "TEXTAREA" &&
+        document.activeElement?.tagName !== "SELECT" &&
+        !document.querySelector('[data-primary-search="true"]')
       ) {
         e.preventDefault();
         searchInputRef.current?.focus();

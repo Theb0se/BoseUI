@@ -35,6 +35,18 @@
   --dot-color:  rgba(0, 0, 0, 0.08);
   --grid-color: rgba(0, 0, 0, 0.04);
 
+  /* ── Tool Card Tokens (light) ───────────────────── */
+  --tool-card-bg:           #ffffff;
+  --tool-card-border:       rgba(0, 0, 0, 0.08);
+  --tool-card-border-hover: rgba(0, 0, 0, 0.18);
+  --tool-card-overlay:      rgba(255, 255, 255, 0.02);
+  --tool-icon-bg:           rgba(0, 0, 0, 0.06);
+  --tool-icon-fg:           hsl(var(--foreground));
+  --tool-badge-bg:          rgba(0, 0, 0, 0.05);
+  --tool-badge-fg:          hsl(var(--foreground) / 0.7);
+  --tool-title:             hsl(var(--foreground));
+  --tool-desc:              hsl(var(--foreground) / 0.6);
+
   /* ── Border Radius ──────────────────────────────── */
   --radius-sm:   0.25rem;
   --radius:      0.375rem;
@@ -101,6 +113,18 @@ html.dark {
 
   --dot-color:  rgba(255, 255, 255, 0.09);
   --grid-color: rgba(255, 255, 255, 0.035);
+
+  /* ── Tool Card Tokens (dark) ────────────────────── */
+  --tool-card-bg:           #171717;
+  --tool-card-border:       rgba(255, 255, 255, 0.08);
+  --tool-card-border-hover: rgba(255, 255, 255, 0.18);
+  --tool-card-overlay:      rgba(255, 255, 255, 0.02);
+  --tool-icon-bg:           rgba(255, 255, 255, 0.1);
+  --tool-icon-fg:           hsl(var(--foreground));
+  --tool-badge-bg:          rgba(0, 0, 0, 0.6);
+  --tool-badge-fg:          hsl(var(--foreground) / 0.7);
+  --tool-title:             hsl(var(--foreground));
+  --tool-desc:              hsl(var(--foreground) / 0.6);
 
   --shadow-xs:  0 1px 2px 0 rgb(0 0 0 / 0.3);
   --shadow-sm:  0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
@@ -214,3 +238,77 @@ code, kbd, samp, pre, .font-mono {
 ::-webkit-scrollbar-thumb:hover { background: rgba(150, 150, 150, 0.45); }
 html.dark ::-webkit-scrollbar-thumb       { background: rgba(255, 255, 255, 0.15); }
 html.dark ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
+
+/* ── Tool Directory Cards & Icon Presets ─────────── */
+[data-icon-preset="mono"] {
+  --tool-icon-bg: rgba(0, 0, 0, 0.06);
+  --tool-icon-fg: hsl(var(--foreground));
+}
+html.dark [data-icon-preset="mono"] {
+  --tool-icon-bg: rgba(255, 255, 255, 0.1);
+  --tool-icon-fg: hsl(var(--foreground));
+}
+html [data-icon-preset="soft"],
+[data-icon-preset="soft"] {
+  --tool-icon-bg: #a89bd4;
+  --tool-icon-fg: #1b1530;
+}
+
+@keyframes tool-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tool-card-enter {
+  animation: tool-card-enter 200ms ease-out both;
+}
+
+.tool-card {
+  background-color: var(--tool-card-bg);
+  border-color: var(--tool-card-border);
+  transition:
+    transform 150ms ease-out,
+    opacity 150ms ease-out,
+    border-color 150ms ease-out,
+    background-color 150ms ease-out;
+}
+.tool-card-arrow {
+  opacity: 0.7;
+  transition:
+    transform 150ms ease-out,
+    opacity 150ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tool-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--tool-card-border-hover);
+    background-image: linear-gradient(var(--tool-card-overlay), var(--tool-card-overlay));
+  }
+  .tool-card:hover .tool-card-arrow {
+    transform: translate(2px, -2px);
+    opacity: 1;
+  }
+}
+.tool-card:active {
+  transform: scale(0.99);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-card,
+  .tool-card-arrow {
+    transition: none;
+  }
+  .tool-card-enter {
+    animation: none;
+  }
+  .tool-card:hover,
+  .tool-card:active,
+  .tool-card:hover .tool-card-arrow {
+    transform: none;
+  }
+}

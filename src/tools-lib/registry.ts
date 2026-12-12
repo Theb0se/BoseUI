@@ -10,6 +10,8 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     shortDescription:
       "Format, validate, and minify JSON payloads with exact line and column error reporting, alphabetical key sorting, and an interactive tree view.",
     category: "JSON and Data",
+    icon: "json",
+    formats: ["JSON"],
     tags: ["json", "formatter", "validator", "minifier", "tree view"],
     keywords: [
       "json formatter",
@@ -72,6 +74,8 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     shortDescription:
       "Encode text or local files to standard or URL-safe Base64, decode Base64 back to UTF-8 text, and preview image data URLs without uploading anything.",
     category: "Text and Encoding",
+    icon: "base64",
+    formats: ["Text", "File"],
     tags: ["base64", "encode", "decode", "utf-8", "data-url", "file"],
     keywords: [
       "base64 encode",
@@ -131,6 +135,8 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     shortDescription:
       "Encode or decode URL components and full URIs while inspecting parsed query-string parameters in a structured key-value table.",
     category: "Web and URLs",
+    icon: "url",
+    formats: ["URL", "Query"],
     tags: ["url", "encode", "decode", "percent-encoding", "query-string"],
     keywords: [
       "url encoder",
@@ -191,6 +197,7 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     shortDescription:
       "Generate batches of cryptographically random UUID v4 or time-ordered RFC 9562 UUID v7 identifiers in your browser using Web Crypto.",
     category: "Security and IDs",
+    icon: "uuid",
     tags: ["uuid", "uuidv4", "uuidv7", "guid", "rfc-9562", "web-crypto"],
     keywords: [
       "uuid generator",
@@ -250,6 +257,7 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     shortDescription:
       "Convert between Unix epoch seconds, milliseconds, ISO 8601 strings, relative time, and any IANA time zone using built-in browser Intl APIs.",
     category: "Time and Numbers",
+    icon: "timestamp",
     tags: ["timestamp", "unix", "epoch", "iso-8601", "timezone", "intl"],
     keywords: [
       "unix timestamp converter",
@@ -309,6 +317,8 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     shortDescription:
       "Compute SHA-1, SHA-256, SHA-384, SHA-512, and HMAC digests for text or local files via Web Crypto and verify checksums side by side.",
     category: "Security and IDs",
+    icon: "hash",
+    formats: ["SHA", "HMAC"],
     tags: ["hash", "sha-256", "sha-512", "hmac", "checksum", "web-crypto"],
     keywords: [
       "sha256 hash generator",
@@ -368,6 +378,7 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     shortDescription:
       "Transform variable names, headings, and phrases between camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case, and clean URL slugs.",
     category: "Text and Encoding",
+    icon: "case",
     tags: ["case", "camelCase", "snake_case", "kebab-case", "slug", "text"],
     keywords: [
       "case converter",
@@ -427,6 +438,8 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     shortDescription:
       "Convert pixel measurements to rem or em with configurable root and parent sizes, a quick reference table, and bulk CSS stylesheet conversion.",
     category: "Design and CSS",
+    icon: "css",
+    formats: ["CSS"],
     tags: ["css", "px", "rem", "em", "typography", "responsive"],
     keywords: [
       "px to rem converter",
@@ -487,6 +500,8 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     shortDescription:
       "Convert between HEX, RGB, HSL, and OKLCH color formats, measure WCAG 2 contrast ratios for AA and AAA compliance, and compute the nearest passing shade.",
     category: "Design and CSS",
+    icon: "color",
+    formats: ["HEX", "OKLCH"],
     tags: ["color", "oklch", "hex", "rgb", "hsl", "wcag", "contrast"],
     keywords: [
       "color converter",
@@ -546,6 +561,8 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     shortDescription:
       "Test JavaScript regular expressions with live match highlighting, capture and named group tables, replace preview, and Web Worker timeout protection.",
     category: "Dev Utilities",
+    icon: "regex",
+    formats: ["JS", "RegExp"],
     tags: ["regex", "regexp", "javascript", "match", "replace", "worker"],
     keywords: [
       "regex tester",
@@ -607,6 +624,7 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     shortDescription:
       "Generate cryptographically random strings, tokens, and secret keys using crypto.getRandomValues with custom character sets and hex, Base64, or Base64URL encoding.",
     category: "Security and IDs",
+    icon: "chmod",
     tags: ["random", "secret", "key", "token", "csprng", "web-crypto"],
     keywords: [
       "random string generator",
@@ -666,6 +684,8 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     shortDescription:
       "Decode JSON Web Token headers and claims locally, inspect exp, iat, and nbf timestamps in readable time, and verify HMAC (HS256/384/512) signatures.",
     category: "Security and IDs",
+    icon: "jwt",
+    badge: "JWT",
     tags: ["jwt", "json-web-token", "decode", "hmac", "hs256", "auth"],
     keywords: [
       "jwt decoder",
@@ -723,4 +743,11 @@ export function getToolBySlug(slug: string): ToolMeta | undefined {
 
 export function toToolCategorySlug(category: ToolCategory | string): string {
   return category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export function getToolBadge(tool: Pick<ToolMeta, "formats" | "badge">): string | undefined {
+  if (tool.formats && tool.formats.length > 0) {
+    return tool.formats.join(" · ");
+  }
+  return tool.badge;
 }

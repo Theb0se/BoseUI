@@ -1,3 +1,5 @@
+import type { ToolIconKey } from "./icons";
+
 export const TOOL_CATEGORIES = [
   "Text and Encoding",
   "JSON and Data",
@@ -33,6 +35,9 @@ export interface ToolMeta {
   seoDescription: string;
   shortDescription: string;
   category: ToolCategory;
+  icon: ToolIconKey;
+  badge?: string;
+  formats?: string[];
   tags: string[];
   keywords: string[];
   related: string[];

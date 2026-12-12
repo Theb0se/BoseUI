@@ -76,6 +76,12 @@ export interface ToolShellProps<TSettings = Record<string, unknown>> {
   renderInput?: () => React.ReactNode;
   renderOutput?: () => React.ReactNode;
   customRunTrigger?: number;
+  largeInputThresholdBytes?: number;
+  extraStats?: string;
+  customCopyHandler?: () => Promise<boolean> | boolean;
+  copyLabel?: string;
+  customDownload?: () => void;
+  downloadLabel?: string;
 }
 
 function getUtf8ByteLength(text: string): number {
@@ -159,6 +165,12 @@ export function ToolShell<TSettings = Record<string, unknown>>({
   outputHeaderExtra,
   renderInput,
   renderOutput,
+  largeInputThresholdBytes = LARGE_INPUT_BYTE_LIMIT,
+  extraStats,
+  customCopyHandler,
+  copyLabel = "Copy output",
+  customDownload,
+  downloadLabel = "Download",
 }: ToolShellProps<TSettings>) {
   const inputId = useId();
   const outputId = useId();
@@ -183,7 +195,7 @@ export function ToolShell<TSettings = Record<string, unknown>>({
   const outputBytes = useMemo(() => getUtf8ByteLength(output), [output]);
   const inputLines = useMemo(() => countLines(input), [input]);
   const outputLines = useMemo(() => countLines(output), [output]);
-  const isLargeInput = inputBytes >= LARGE_INPUT_BYTE_LIMIT;
+  const isLargeInput = inputBytes >= largeInputThresholdBytes;
 
   // Restore saved "Remember my input" preference & hash state on mount
   useEffect(() => {
@@ -302,6 +314,16 @@ export function ToolShell<TSettings = Record<string, unknown>>({
   }, [isDraggingDivider]);
 
   const handleCopyOutput = useCallback(async () => {
+    if (customCopyHandler) {
+      const ok = await customCopyHandler();
+      if (ok) {
+        setCopiedOutput(true);
+        trackToolEvent("copy_output", slug);
+        setStatusMessage("Output copied to clipboard.");
+        setTimeout(() => setCopiedOutput(false), 1600);
+      }
+      return;
+    }
     if (!output) return;
     const ok = await copyToClipboard(output);
     if (ok) {
@@ -310,7 +332,7 @@ export function ToolShell<TSettings = Record<string, unknown>>({
       setStatusMessage("Output copied to clipboard.");
       setTimeout(() => setCopiedOutput(false), 1600);
     }
-  }, [output, slug]);
+  }, [customCopyHandler, output, slug]);
 
   const handlePaste = useCallback(async () => {
     try {
@@ -335,6 +357,11 @@ export function ToolShell<TSettings = Record<string, unknown>>({
   }, [onInputChange]);
 
   const handleDownload = useCallback(() => {
+    if (customDownload) {
+      customDownload();
+      setStatusMessage(`Downloaded ${downloadFilename}.`);
+      return;
+    }
     if (!output) return;
     const blob = new Blob([output], { type: downloadMimeType });
     const url = URL.createObjectURL(blob);
@@ -346,7 +373,7 @@ export function ToolShell<TSettings = Record<string, unknown>>({
     link.remove();
     URL.revokeObjectURL(url);
     setStatusMessage(`Downloaded ${downloadFilename}.`);
-  }, [output, downloadFilename, downloadMimeType]);
+  }, [customDownload, output, downloadFilename, downloadMimeType]);
 
   const handlePickExample = useCallback(
     (example: ToolExampleItem) => {
@@ -661,7 +688,7 @@ export function ToolShell<TSettings = Record<string, unknown>>({
           <button
             type="button"
             onClick={handleCopyOutput}
-            disabled={!output}
+            disabled={!output && !customCopyHandler}
             className={toolbarBtnClass}
             title="Copy output (Cmd/Ctrl+Shift+C)"
           >
@@ -673,7 +700,7 @@ export function ToolShell<TSettings = Record<string, unknown>>({
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" />
-                <span>Copy output</span>
+                <span>{copyLabel}</span>
               </>
             )}
           </button>
@@ -681,12 +708,12 @@ export function ToolShell<TSettings = Record<string, unknown>>({
           <button
             type="button"
             onClick={handleDownload}
-            disabled={!output}
+            disabled={!output && !customDownload}
             className={toolbarBtnClass}
             title="Download output as file"
           >
             <Download className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Download</span>
+            <span className="hidden sm:inline">{downloadLabel}</span>
           </button>
         </div>
       </div>
@@ -942,6 +969,7 @@ export function ToolShell<TSettings = Record<string, unknown>>({
           {durationMs !== null && (
             <span>Time: {durationMs < 0.1 ? "<0.1" : durationMs.toFixed(1)} ms</span>
           )}
+          {extraStats && <span>{extraStats}</span>}
         </div>
 
         <div className="flex items-center gap-3 text-[10px] text-neutral-400 dark:text-neutral-500">

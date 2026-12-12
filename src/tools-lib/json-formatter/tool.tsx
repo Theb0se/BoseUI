@@ -331,7 +331,7 @@ export default function JsonFormatterTool() {
       </button>
 
       {/* Valid / Minify savings badge */}
-      {result && input.trim() && result.ok && (
+      {result && input.trim() && result.ok && result.output && (
         <span className="ml-auto font-mono text-[11px] text-neutral-600 dark:text-neutral-300">
           {mode === "minify" && result.bytesSaved > 0
             ? `Valid JSON · Saved ${result.bytesSaved.toLocaleString()} B (${result.percentSaved}%)`
