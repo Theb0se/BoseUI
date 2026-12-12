@@ -21,7 +21,7 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
       "json syntax checker",
       "json tree viewer",
     ],
-    related: ["base64", "url-encoder", "jwt-decoder", "regex-tester"],
+    related: ["base64", "url-encoder", "json-to-typescript", "yaml-json", "diff-checker"],
     faq: [
       {
         q: "Does this JSON formatter send my payload to a server?",
@@ -84,7 +84,7 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
       "image to base64 data url",
       "utf8 base64 encoder",
     ],
-    related: ["url-encoder", "jwt-decoder", "hash-generator", "json-formatter"],
+    related: ["url-encoder", "html-encoder", "jwt-decoder", "hash-generator", "json-formatter"],
     faq: [
       {
         q: "Why does this tool use TextEncoder instead of bare btoa?",
@@ -145,7 +145,7 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
       "query string parser",
       "percent encoding tool",
     ],
-    related: ["base64", "json-formatter", "regex-tester", "case-converter"],
+    related: ["url-parser", "html-encoder", "base64", "json-formatter", "regex-tester"],
     faq: [
       {
         q: "When should I pick Component mode vs Full URL mode?",
@@ -266,7 +266,7 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
       "iso 8601 converter",
       "iana timezone converter",
     ],
-    related: ["uuid-generator", "jwt-decoder", "px-rem-converter", "json-formatter"],
+    related: ["uuid-generator", "cron-explainer", "jwt-decoder", "px-rem-converter"],
     faq: [
       {
         q: "How does automatic seconds vs milliseconds detection work?",
@@ -448,7 +448,7 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
       "em to px calculator",
       "root font size converter",
     ],
-    related: ["color-converter", "case-converter", "timestamp-converter", "regex-tester"],
+    related: ["css-clamp-generator", "color-converter", "case-converter", "regex-tester"],
     faq: [
       {
         q: "What is the difference between rem and em?",
@@ -510,7 +510,7 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
       "aa aaa contrast ratio",
       "accessible color finder",
     ],
-    related: ["px-rem-converter", "case-converter", "random-string-generator", "json-formatter"],
+    related: ["css-clamp-generator", "px-rem-converter", "og-image-generator", "case-converter"],
     faq: [
       {
         q: "How are OKLCH values calculated?",
@@ -694,7 +694,7 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
       "verify hs256 jwt",
       "jwt expiry checker",
     ],
-    related: ["base64", "hash-generator", "timestamp-converter", "json-formatter"],
+    related: ["url-encoder", "url-parser", "base64", "hash-generator", "json-formatter"],
     faq: [
       {
         q: "Is it safe to paste a production JWT here?",
@@ -731,6 +731,629 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     relatedResource: {
       label: "Explore InteractiveApiEndpointBar component",
       href: "/components/interactive-api-endpoint-bar",
+      kind: "component",
+    },
+  },
+  {
+    slug: "http-status-codes",
+    name: "HTTP Status Codes Reference",
+    seoTitle: "HTTP Status Codes Reference — Searchable 1xx to 5xx IANA Guide",
+    seoDescription:
+      "Search every standard IANA HTTP status code from 1xx to 5xx with plain-English meanings, usage guidance, common mistakes, and #code deep links.",
+    shortDescription:
+      "Browse and search every standard IANA HTTP status code (1xx through 5xx) with plain-English definitions, when-to-use notes, and common mistakes.",
+    category: "Web and URLs",
+    icon: "globe",
+    badge: "HTTP",
+    tags: ["http", "status-codes", "rest", "api", "iana", "rfc-9110"],
+    keywords: [
+      "http status codes",
+      "404 vs 410",
+      "401 vs 403",
+      "422 unprocessable content",
+      "iana http status registry",
+    ],
+    related: ["url-parser", "url-encoder", "json-formatter", "jwt-decoder"],
+    faq: [
+      {
+        q: "Which HTTP specification is this status code list aligned with?",
+        a: "The list follows the current IANA HTTP Status Code Registry, including RFC 9110 semantics such as 413 Content Too Large and 422 Unprocessable Content.",
+      },
+      {
+        q: "Why are codes like 306 and 418 omitted from active status codes?",
+        a: "IANA marks 306 and 418 as Unused/Reserved rather than active HTTP response codes.",
+      },
+      {
+        q: "Can I link directly to a specific status code?",
+        a: "Yes. Append #<code> (for example #404 or #429) to the URL or click the hash button on any expanded code to copy its deep link.",
+      },
+    ],
+    examples: [
+      { label: "404 Not Found", input: "404" },
+      { label: "429 Rate Limit", input: "429" },
+      { label: "Redirect Codes", input: "redirect" },
+    ],
+    howToUse: [
+      "Type a numeric code (like 422) or keyword (like timeout or redirect) into the search bar.",
+      "Filter by class (1xx through 5xx) or open a deep link such as #404.",
+      "Expand any row to review when to use it, common mistakes, and related codes.",
+    ],
+    isNew: true,
+    dependencies: [],
+    relatedResource: {
+      label: "Explore InteractiveApiEndpointBar component",
+      href: "/components/interactive-api-endpoint-bar",
+      kind: "component",
+    },
+  },
+  {
+    slug: "html-encoder",
+    name: "HTML Encoder & Decoder",
+    seoTitle: "HTML Entity Encoder & Decoder — Named, Decimal & Hex Entities",
+    seoDescription:
+      "Encode and decode HTML entities in your browser with named, decimal, or hex formats, non-ASCII escaping, and safe single-pass entity decoding.",
+    shortDescription:
+      "Escape required HTML characters or non-ASCII text into named, decimal, or hex entities, and decode HTML entities cleanly in a single pass.",
+    category: "Text and Encoding",
+    icon: "html",
+    formats: ["Text", "HTML"],
+    tags: ["html", "entities", "encode", "decode", "escape", "xss"],
+    keywords: [
+      "html encoder",
+      "html decoder",
+      "html entities converter",
+      "escape html characters",
+      "numeric html entities",
+    ],
+    related: ["base64", "url-encoder", "case-converter", "json-formatter"],
+    faq: [
+      {
+        q: "How does this handle double-escaped entities like &amp;amp;?",
+        a: "The decoder performs a single pass over the string, turning &amp;amp; into &amp; without accidentally double-decoding into &.",
+      },
+      {
+        q: "Does HTML encoding alone prevent all XSS vulnerabilities?",
+        a: "No. Escaping depends on context (HTML text, quoted attributes, URLs, or scripts). This tool converts entities and is not an HTML sanitizer.",
+      },
+      {
+        q: "What happens with missing semicolons or invalid numeric references?",
+        a: "Legacy HTML5 semicolon-less references such as &amp or &copy are decoded, while unknown names stay intact and out-of-range numeric codes map to U+FFFD.",
+      },
+    ],
+    examples: [
+      {
+        label: "Required HTML Chars",
+        input: '<button data-label="Save & Exit">5 < 10 & \'ok\'</button>',
+      },
+      {
+        label: "Unicode Symbols",
+        input: "BoseUI © 2026 — Zürich → Tokyo 🚀",
+      },
+      {
+        label: "Decode Edge Cases",
+        input: "&amp;amp; &lt;strong&gt;Hello&lt;/strong&gt; &copy &#65 &#x1F680;",
+      },
+    ],
+    howToUse: [
+      "Choose Encode or Decode mode (or click Swap to reverse direction).",
+      "In Encode mode, pick Required characters or + All non-ASCII and choose Named, Decimal, or Hex format.",
+      "Copy or download the escaped or decoded result.",
+    ],
+    isNew: true,
+    dependencies: [],
+  },
+  {
+    slug: "number-base-converter",
+    name: "Number Base Converter",
+    seoTitle: "Number Base Converter — BigInt Binary, Octal, Hex & Base 2–36",
+    seoDescription:
+      "Convert arbitrarily large BigInt integers across binary, octal, decimal, hex, and bases 2 to 36 with bit grouping and two's complement views.",
+    shortDescription:
+      "Convert arbitrarily large integers across binary, octal, decimal, hex, and any base 2–36 using BigInt with digit grouping and two's complement views.",
+    category: "Time and Numbers",
+    icon: "calculator",
+    formats: ["Bin", "Hex", "Dec"],
+    tags: ["binary", "hex", "octal", "decimal", "bigint", "twos-complement"],
+    keywords: [
+      "number base converter",
+      "binary to hex converter",
+      "bigint base converter",
+      "twos complement calculator",
+      "base 36 converter",
+    ],
+    related: ["chmod-calculator", "color-converter", "px-rem-converter", "timestamp-converter"],
+    faq: [
+      {
+        q: "Can this convert numbers larger than JavaScript's MAX_SAFE_INTEGER?",
+        a: "Yes. All parsing and formatting run on JavaScript BigInt rather than 64-bit floats, so 128-bit, 256-bit, and larger integers convert without precision loss.",
+      },
+      {
+        q: "How are negative numbers shown in the Two's Complement table?",
+        a: "Each fixed width (8, 16, 32, and 64 bits) wraps negative values modulo 2^width when inside signed range and displays 'Out of range' if the value overflows that bit width.",
+      },
+      {
+        q: "Which bases are supported?",
+        a: "Binary (2), Octal (8), Decimal (10), Hexadecimal (16), and any custom integer base from 2 to 36.",
+      },
+    ],
+    examples: [
+      { label: "Byte Value (255)", input: "255" },
+      { label: "Negative (-42)", input: "-42" },
+      { label: "128-bit Hex", input: "0xDEADBEEFCAFEBABE123456789ABCDEF0" },
+    ],
+    howToUse: [
+      "Click into and edit any base field (Binary, Octal, Decimal, Hex, or Custom Base 2–36).",
+      "Toggle 4-bit or byte spacing and 0b/0o/0x prefixes in the options bar.",
+      "Inspect the 8/16/32/64-bit two's complement panel or copy any formatted value.",
+    ],
+    isNew: true,
+    dependencies: [],
+  },
+  {
+    slug: "chmod-calculator",
+    name: "chmod & umask Calculator",
+    seoTitle: "chmod & umask Calculator — Octal & Symbolic Permissions",
+    seoDescription:
+      "Calculate Unix file permissions with interactive checkboxes, two-way octal and symbolic sync, setuid/setgid/sticky bits, presets, and umask defaults.",
+    shortDescription:
+      "Build Unix chmod permissions using checkboxes, octal numbers, or symbolic strings with special bits (setuid, setgid, sticky) and a umask calculator.",
+    category: "Security and IDs",
+    icon: "chmod",
+    tags: ["chmod", "umask", "unix", "linux", "permissions", "octal"],
+    keywords: [
+      "chmod calculator",
+      "chmod 755",
+      "chmod 644",
+      "umask calculator",
+      "symbolic to octal chmod",
+    ],
+    related: ["number-base-converter", "random-string-generator", "hash-generator", "uuid-generator"],
+    faq: [
+      {
+        q: "What do the setuid, setgid, and sticky bits do?",
+        a: "Setuid (4000) and setgid (2000) run executables with the owner's or group's privileges (or inherit group on directories), while sticky (1000) restricts file deletion in shared folders like /tmp.",
+      },
+      {
+        q: "How does the umask calculator determine default permissions?",
+        a: "Unix systems mask default creation modes with bitwise AND NOT: files start from 666 & ~umask (no execute bit) and directories start from 777 & ~umask.",
+      },
+      {
+        q: "Can I paste an ls -l permission string like -rwxr-xr-x?",
+        a: "Yes. Both 9-character strings (rwxr-xr-x) and 10-character ls -l strings (-rwxr-xr-x) sync automatically with the checkboxes and octal value.",
+      },
+    ],
+    examples: [
+      { label: "755 Executable", input: "755" },
+      { label: "600 Private Key", input: "600" },
+      { label: "1777 Sticky Temp", input: "rwxrwxrwt" },
+    ],
+    howToUse: [
+      "Toggle Read, Write, Execute, or special bits in the table, or type an octal/symbolic permission directly.",
+      "Pick common presets like 644, 755, 600, or 700 and copy the generated chmod command.",
+      "Test a umask value (such as 022 or 077) to preview default file and directory permissions.",
+    ],
+    isNew: true,
+    dependencies: [],
+  },
+  {
+    slug: "css-clamp-generator",
+    name: "CSS clamp() Fluid Generator",
+    seoTitle: "CSS clamp() Generator — Fluid Typography & Type Scale",
+    seoDescription:
+      "Generate accessible rem + vw CSS clamp() declarations and fluid type scales with a draggable viewport simulator slider and size curve chart.",
+    shortDescription:
+      "Compute CSS clamp(min, preferred, max) rules using accessible rem + vw math, simulate viewport resizing interactively, and generate fluid type scales.",
+    category: "Design and CSS",
+    icon: "css",
+    formats: ["CSS"],
+    tags: ["css", "clamp", "fluid-typography", "responsive", "rem", "vw"],
+    keywords: [
+      "css clamp generator",
+      "fluid typography calculator",
+      "responsive font size clamp",
+      "css type scale generator",
+    ],
+    related: ["px-rem-converter", "color-converter", "og-image-generator", "case-converter"],
+    faq: [
+      {
+        q: "Why does the preferred value combine rem and vw instead of using vw alone?",
+        a: "Pure vw units ignore user browser font-size preferences and fail WCAG 1.4.4 text zoom. Combining rem + vw keeps browser zoom working.",
+      },
+      {
+        q: "What happens if I switch input units between px and rem?",
+        a: "Your min and max bounds convert automatically using the configured root font size (default 16px), and the output always emits rem bounds.",
+      },
+      {
+        q: "How does Full Type Scale mode work?",
+        a: "It applies your min and max modular ratios around the base size across --text-sm through --text-4xl to emit a complete :root fluid scale.",
+      },
+    ],
+    examples: [
+      { label: "Hero Heading", input: "28,64,375,1280" },
+      { label: "Body Copy", input: "16,19,375,1280" },
+      { label: "Card Scale", input: "16,18,360,1440" },
+    ],
+    howToUse: [
+      "Set min/max sizes and min/max viewport widths in px or rem.",
+      "Drag the simulated viewport slider to inspect live text sizing and the clamp curve.",
+      "Copy the single clamp() declaration or toggle Full Type Scale for a complete :root block.",
+    ],
+    isNew: true,
+    dependencies: [],
+    relatedResource: {
+      label: "Explore ScrubbableNumberInput component",
+      href: "/components/scrubbable-number-input",
+      kind: "component",
+    },
+  },
+  {
+    slug: "semver-calculator",
+    name: "SemVer 2.0.0 Calculator",
+    seoTitle: "SemVer 2.0.0 Calculator — Parse, Bump, Compare & npm Ranges",
+    seoDescription:
+      "Parse Semantic Versioning 2.0.0 strings, bump releases, compare precedence including pre-releases, and test npm ranges (^, ~, ||, -, x) locally.",
+    shortDescription:
+      "Parse SemVer 2.0.0 versions, bump major/minor/patch/prerelease numbers, compare precedence, and test npm ranges with plain-English explanations.",
+    category: "Dev Utilities",
+    icon: "tag",
+    formats: ["SemVer", "npm"],
+    tags: ["semver", "versioning", "npm", "prerelease", "packages"],
+    keywords: [
+      "semver calculator",
+      "npm version range checker",
+      "semver precedence tester",
+      "caret vs tilde npm",
+    ],
+    related: ["diff-checker", "json-formatter", "regex-tester", "yaml-json"],
+    faq: [
+      {
+        q: "How does SemVer 2.0.0 treat build metadata (+build)?",
+        a: "Per SemVer 2.0.0 Section 10, build metadata is parsed for display but ignored when comparing version precedence.",
+      },
+      {
+        q: "Why does 1.0.0-alpha.beta sort after 1.0.0-alpha.1?",
+        a: "SemVer 2.0.0 Section 11 compares numeric identifiers numerically and gives non-numeric identifiers higher precedence than numeric ones.",
+      },
+      {
+        q: "Why didn't 2.0.0-alpha.1 match ^1.2.3 or >=1.0.0?",
+        a: "In npm range semantics, pre-release versions only match a comparator set if a comparator in that same set shares the exact major.minor.patch tuple and includes a pre-release tag.",
+      },
+    ],
+    examples: [
+      { label: "Prerelease & Caret", input: "1.4.2-beta.1+build.42 | ^1.4.0" },
+      { label: "0.x Caret Behavior", input: "0.2.5 | ^0.2.3" },
+      { label: "Union & Hyphen", input: "1.8.0 | 1.2.0 - 1.9.0 || >=3.0.0" },
+    ],
+    howToUse: [
+      "Enter a primary SemVer string or click Bump buttons (major, minor, patch, premajor, prerelease).",
+      "Enter a second version to check exact SemVer 2.0.0 precedence (<, >, ===).",
+      "Test any npm range expression to verify match status and read the plain-English breakdown.",
+    ],
+    isNew: true,
+    dependencies: [],
+  },
+  {
+    slug: "diff-checker",
+    name: "Diff Checker (Text & JSON)",
+    seoTitle: "Text & JSON Diff Checker — Side-by-Side, Inline & Unified Myers",
+    seoDescription:
+      "Compare text by line, word, or character—or diff JSON ignoring key order—with side-by-side, inline, and unified views powered by Myers diff.",
+    shortDescription:
+      "Compare two text or JSON inputs using a linear-space Myers diff with side-by-side, inline, and unified patch views, change navigation, and Worker offloading.",
+    category: "Dev Utilities",
+    icon: "diff",
+    formats: ["Text", "JSON"],
+    tags: ["diff", "myers", "json-diff", "patch", "compare", "worker"],
+    keywords: [
+      "diff checker",
+      "json diff tool",
+      "side by side text diff",
+      "unified diff generator",
+    ],
+    related: ["json-formatter", "yaml-json", "semver-calculator", "regex-tester"],
+    faq: [
+      {
+        q: "How does JSON diff mode differ from plain text diff?",
+        a: "JSON mode parses both inputs, recursively sorts all object keys alphabetically, formats them identically, and compares lines so formatting and key order do not create noise.",
+      },
+      {
+        q: "How are large files handled without freezing the browser?",
+        a: "When combined inputs exceed 200 KB, the linear-space Myers diff automatically pauses keystroke auto-run and executes in a background Web Worker.",
+      },
+      {
+        q: "Are any compared files or secrets uploaded?",
+        a: "No. Diff computation runs locally in your browser memory and Web Worker.",
+      },
+    ],
+    examples: [
+      {
+        label: "Config Text Diff",
+        input:
+          "port=3000\nmode=development\nlog_level=debug\ncache=false\n---\nport=8080\nmode=production\nlog_level=info\ncache=true\nworkers=4",
+      },
+      {
+        label: "JSON Key Order Ignored",
+        input:
+          '{"b":2,"a":1,"tags":["ui","ts"]}\n---\n{\n  "a": 1,\n  "tags": ["ui", "react"],\n  "b": 2\n}',
+      },
+    ],
+    howToUse: [
+      "Paste original and modified text or JSON into the two boxes on the left.",
+      "Pick Text (line, word, char) or JSON mode, and toggle Ignore whitespace or Ignore case.",
+      "Switch between Side-by-Side, Inline, or Unified views, jump between changes, or copy the unified diff.",
+    ],
+    isNew: true,
+    dependencies: [],
+  },
+  {
+    slug: "cron-explainer",
+    name: "Cron Expression Explainer",
+    seoTitle: "Cron Expression Explainer — Plain English, Builder & Next 10 Runs",
+    seoDescription:
+      "Decode 5-field and 6-field cron expressions into plain English with field validation, interactive builder, IANA time zones, and DST-aware next runs.",
+    shortDescription:
+      "Translate 5-field or 6-field cron expressions and macros into plain English, validate fields, build schedules visually, and preview the next 10 DST-aware runs.",
+    category: "Time and Numbers",
+    icon: "cron",
+    formats: ["Cron", "Intl"],
+    tags: ["cron", "schedule", "crontab", "timezone", "dst", "unix"],
+    keywords: [
+      "cron expression explainer",
+      "crontab parser",
+      "cron next run times",
+      "cron builder",
+      "6 field cron",
+    ],
+    related: ["timestamp-converter", "uuid-generator", "regex-tester", "url-parser"],
+    faq: [
+      {
+        q: "Which cron dialect does this explainer use?",
+        a: "Standard Vixie/Unix 5-field cron (minute, hour, day-of-month, month, day-of-week) with an optional 6-field mode adding leading seconds, plus @daily/@hourly/@weekly macros.",
+      },
+      {
+        q: "Why does setting both Day-of-Month and Day-of-Week say OR?",
+        a: "In standard Unix/Vixie cron, when both day-of-month and day-of-week are non-wildcard, a job triggers whenever EITHER field matches the date.",
+      },
+      {
+        q: "How are Daylight Saving Time (DST) transitions handled?",
+        a: "Next run times are evaluated directly against the selected IANA time zone using Intl.DateTimeFormat, skipping non-existent spring-forward hours and handling fall-back transitions.",
+      },
+    ],
+    examples: [
+      { label: "Business Hours", input: "*/15 9-17 * * 1-5" },
+      { label: "Monthly Macro", input: "@monthly" },
+      { label: "6-Field Seconds", input: "30 */5 * * * *" },
+    ],
+    howToUse: [
+      "Type a cron expression or macro (or use the quick schedule dropdown builder).",
+      "Choose 5-field standard or 6-field (+ seconds) and select an IANA time zone.",
+      "Review the plain-English summary, field breakdown table, and next 10 scheduled timestamps.",
+    ],
+    isNew: true,
+    dependencies: [],
+    relatedResource: {
+      label: "See useLocaleTime React hook",
+      href: "/hooks/use-locale-time",
+      kind: "hook",
+    },
+  },
+  {
+    slug: "url-parser",
+    name: "URL Parser & Query Builder",
+    seoTitle: "URL Parser & Query String Builder — Inspect Parts & UTM Tags",
+    seoDescription:
+      "Parse URLs into protocol, host, port, path, hash, and decoded query tables, or build encoded query strings with normalized UTM campaign parameters.",
+    shortDescription:
+      "Inspect every component of a URL with per-part copy buttons and decoded query tables, or compose encoded query strings with normalized UTM parameters.",
+    category: "Web and URLs",
+    icon: "url",
+    formats: ["URL", "UTM"],
+    tags: ["url-parser", "query-string", "utm", "builder", "web"],
+    keywords: [
+      "url parser online",
+      "query string builder",
+      "utm builder",
+      "parse url components",
+    ],
+    related: ["url-encoder", "http-status-codes", "base64", "regex-tester"],
+    faq: [
+      {
+        q: "How are relative URLs like /docs/tools?q=1 handled?",
+        a: "Relative paths are parsed using a temporary placeholder origin and flagged with a clear Relative URL warning so you know scheme and host were absent.",
+      },
+      {
+        q: "What does the UTM lowercase-normalize option do?",
+        a: "It lowercases UTM parameter values and replaces spaces with hyphens so campaign analytics stay consistent.",
+      },
+      {
+        q: "Does the builder properly percent-encode special characters?",
+        a: "Yes. Both query keys/values and UTM tags are encoded via the browser URLSearchParams API.",
+      },
+    ],
+    examples: [
+      {
+        label: "Full URL w/ Port",
+        input: "https://alice@boseui.site:8443/tools/url-parser?q=hello+world&tag=ui#builder",
+      },
+      {
+        label: "Relative Path",
+        input: "/components/magnetic-button?theme=dark&tab=code",
+      },
+    ],
+    howToUse: [
+      "In URL Parser mode, paste any URL to split protocol, host, port, path, hash, and query rows.",
+      "Switch to Query String Builder to add key/value pairs and UTM campaign fields.",
+      "Copy individual parts or the full encoded URL.",
+    ],
+    isNew: true,
+    dependencies: [],
+    relatedResource: {
+      label: "See useQueryState React hook",
+      href: "/hooks/use-query-state",
+      kind: "hook",
+    },
+  },
+  {
+    slug: "json-to-typescript",
+    name: "JSON to TypeScript Generator",
+    seoTitle: "JSON to TypeScript Generator — Interfaces, Unions & Optional Keys",
+    seoDescription:
+      "Infer TypeScript interfaces or type aliases from JSON samples locally, merging varying array object shapes, unions, readonly fields, and quoted keys.",
+    shortDescription:
+      "Generate TypeScript interfaces or type aliases from a JSON payload with nested object extraction, array shape merging, union types, and readonly/export toggles.",
+    category: "JSON and Data",
+    icon: "fileCode",
+    formats: ["JSON", "TS"],
+    tags: ["typescript", "json", "interface", "type", "codegen"],
+    keywords: [
+      "json to typescript",
+      "generate typescript interface from json",
+      "json schema to ts",
+      "infer typescript types",
+    ],
+    related: ["json-formatter", "yaml-json", "diff-checker", "case-converter"],
+    faq: [
+      {
+        q: "Why are ISO date strings typed as string instead of Date?",
+        a: "JSON has no native Date primitive—serialized JSON payloads deliver timestamps as strings until parsed, so keeping them as string matches runtime reality.",
+      },
+      {
+        q: "How are arrays containing objects with different keys handled?",
+        a: "The generator merges object shapes across every element in the array, marks keys missing from some elements as optional (?), and warns when shapes differ.",
+      },
+      {
+        q: "Are optional or missing union variants inferred automatically?",
+        a: "No. Types are inferred strictly from the provided JSON sample; fields or union variants absent from the sample will not appear.",
+      },
+    ],
+    examples: [
+      {
+        label: "Differing Array Shapes",
+        input:
+          '{"service":"boseui","createdAt":"2026-12-12T10:58:09Z","content-type":"application/json","items":[{"id":1,"role":"admin"},{"id":2,"nickname":null}]}',
+      },
+      {
+        label: "Nested Config",
+        input:
+          '{"meta":{"version":2,"strict":true},"routes":["/tools","/components"],"limits":{"maxBytes":1048576}}',
+      },
+    ],
+    howToUse: [
+      "Paste a JSON sample or drop a .json file into the left input pane.",
+      "Choose interface or type, set a root name, and toggle export, readonly, or all-optional modifiers.",
+      "Review any differing-array warning and copy or download the generated .ts definitions.",
+    ],
+    isNew: true,
+    dependencies: [],
+  },
+  {
+    slug: "yaml-json",
+    name: "YAML ⇄ JSON Converter",
+    seoTitle: "YAML to JSON & JSON to YAML Converter — Multi-Doc & Line Errors",
+    seoDescription:
+      "Convert YAML and JSON in both directions locally in your browser with line-column error reporting, key sorting, and multi-document YAML support.",
+    shortDescription:
+      "Convert between YAML and JSON locally with multi-document YAML support, key sorting, indentation options, and exact line/column parse errors.",
+    category: "JSON and Data",
+    icon: "yaml",
+    formats: ["YAML", "JSON"],
+    tags: ["yaml", "json", "yml", "converter", "kubernetes", "config"],
+    keywords: [
+      "yaml to json",
+      "json to yaml",
+      "yaml validator",
+      "multi document yaml to json",
+    ],
+    related: ["json-formatter", "json-to-typescript", "diff-checker", "base64"],
+    faq: [
+      {
+        q: "What happens to YAML comments and anchors when converting to JSON?",
+        a: "JSON has no native syntax for comments or aliases, so YAML comments are dropped and anchors/aliases are expanded into values during YAML-to-JSON conversion.",
+      },
+      {
+        q: "Are multi-document YAML files (separated by ---) supported?",
+        a: "Yes. Multi-document YAML inputs are parsed into an array of JSON values so no document is silently ignored.",
+      },
+      {
+        q: "Is the YAML parser loaded on other tool pages?",
+        a: "No. The yaml package is lazy-loaded via next/dynamic strictly on the YAML ⇄ JSON tool page.",
+      },
+    ],
+    examples: [
+      {
+        label: "Multi-Doc & Anchors",
+        input:
+          "# Base defaults\ndefaults: &base\n  replicas: 2\napp:\n  <<: *base\n  name: boseui\n---\nenv: staging\ndebug: false",
+      },
+      {
+        label: "JSON to YAML",
+        input:
+          '{"name":"boseui-tools","version":2,"routes":["/tools","/components"],"flags":{"strict":true}}',
+      },
+    ],
+    howToUse: [
+      "Pick YAML → JSON or JSON → YAML (or click Swap after converting).",
+      "Paste or drop a .yaml, .yml, or .json file and pick 2-space or 4-space indentation.",
+      "Inspect any line/column syntax errors or copy and download the converted output.",
+    ],
+    isNew: true,
+    dependencies: ["yaml"],
+  },
+  {
+    slug: "og-image-generator",
+    name: "Open Graph Image Generator",
+    seoTitle: "Open Graph Image Generator — 1200×630 & 1:1 Monochrome Canvas",
+    seoDescription:
+      "Design monochrome Open Graph and Twitter card images locally with Canvas, Geist typography, grid/dot/image backgrounds, PNG export, and meta tags.",
+    shortDescription:
+      "Design 1200×630 or 1:1 Open Graph images locally using HTML5 Canvas and loaded Geist fonts, with 4 monochrome templates, PNG export, and meta tags.",
+    category: "Design and CSS",
+    icon: "image",
+    formats: ["PNG", "HTML"],
+    tags: ["og-image", "open-graph", "canvas", "seo", "twitter-card", "png"],
+    keywords: [
+      "open graph image generator",
+      "og image maker 1200x630",
+      "monochrome og card generator",
+      "twitter card preview generator",
+    ],
+    related: ["color-converter", "css-clamp-generator", "px-rem-converter", "url-parser"],
+    faq: [
+      {
+        q: "How are exported PNGs rendered so they match the preview?",
+        a: "The generator draws directly onto a full-resolution 1200×630 or 1200×1200 HTML5 Canvas using the app's loaded Geist Sans and Geist Mono fonts.",
+      },
+      {
+        q: "Are uploaded background images sent to a server?",
+        a: "No. Local background images are read via FileReader and composited strictly inside your browser's Canvas.",
+      },
+      {
+        q: "What happens if my title or subtitle is very long?",
+        a: "Lines wrap automatically to fit the card width and truncate cleanly with an ellipsis once the maximum line count is reached.",
+      },
+    ],
+    examples: [
+      {
+        label: "Library Release",
+        input:
+          "BoseUI v2.0 | Open-source React components with tunable spring physics and browser tools. | boseui.site · @RishabhBose31",
+      },
+      {
+        label: "Engineering Post",
+        input:
+          "Linear-Space Myers Diff in Web Workers | Keeping browser text comparisons fast at 200 KB+ without blocking input. | boseui.site/blog",
+      },
+    ],
+    howToUse: [
+      "Enter a title, subtitle, and author/domain line, then choose 1200×630 or 1:1.",
+      "Pick a monochrome template, light or dark theme, and solid, grid, dots, or local image background.",
+      "Click Export PNG (or Copy PNG) and paste the generated Open Graph meta tags into your HTML head.",
+    ],
+    isNew: true,
+    dependencies: [],
+    relatedResource: {
+      label: "Explore AnimatedThemeToggler component",
+      href: "/components/animated-theme-toggler",
       kind: "component",
     },
   },

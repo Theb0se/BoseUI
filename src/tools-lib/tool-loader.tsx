@@ -61,6 +61,49 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   "jwt-decoder": dynamic(() => import("@/tools-lib/jwt-decoder/tool"), {
     loading: () => <ToolLoadingSkeleton />,
   }),
+  "http-status-codes": dynamic(
+    () => import("@/tools-lib/http-status-codes/tool"),
+    { loading: () => <ToolLoadingSkeleton /> }
+  ),
+  "html-encoder": dynamic(() => import("@/tools-lib/html-encoder/tool"), {
+    loading: () => <ToolLoadingSkeleton />,
+  }),
+  "number-base-converter": dynamic(
+    () => import("@/tools-lib/number-base-converter/tool"),
+    { loading: () => <ToolLoadingSkeleton /> }
+  ),
+  "chmod-calculator": dynamic(
+    () => import("@/tools-lib/chmod-calculator/tool"),
+    { loading: () => <ToolLoadingSkeleton /> }
+  ),
+  "css-clamp-generator": dynamic(
+    () => import("@/tools-lib/css-clamp-generator/tool"),
+    { loading: () => <ToolLoadingSkeleton /> }
+  ),
+  "semver-calculator": dynamic(
+    () => import("@/tools-lib/semver-calculator/tool"),
+    { loading: () => <ToolLoadingSkeleton /> }
+  ),
+  "diff-checker": dynamic(() => import("@/tools-lib/diff-checker/tool"), {
+    loading: () => <ToolLoadingSkeleton />,
+  }),
+  "cron-explainer": dynamic(() => import("@/tools-lib/cron-explainer/tool"), {
+    loading: () => <ToolLoadingSkeleton />,
+  }),
+  "url-parser": dynamic(() => import("@/tools-lib/url-parser/tool"), {
+    loading: () => <ToolLoadingSkeleton />,
+  }),
+  "json-to-typescript": dynamic(
+    () => import("@/tools-lib/json-to-typescript/tool"),
+    { loading: () => <ToolLoadingSkeleton /> }
+  ),
+  "yaml-json": dynamic(() => import("@/tools-lib/yaml-json/tool"), {
+    loading: () => <ToolLoadingSkeleton />,
+  }),
+  "og-image-generator": dynamic(
+    () => import("@/tools-lib/og-image-generator/tool"),
+    { loading: () => <ToolLoadingSkeleton /> }
+  ),
 };
 
 export function ToolRenderer({ slug }: { slug: string }) {

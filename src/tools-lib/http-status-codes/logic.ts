@@ -646,7 +646,7 @@ export function filterHttpStatusCodes(params: {
   category: HttpStatusCategory | "All";
 }): HttpStatusEntry[] {
   const q = params.query.trim().toLowerCase();
-  return HTTP_STATUS_CODES.filter((entry) => {
+  const matches = HTTP_STATUS_CODES.filter((entry) => {
     if (params.category !== "All" && entry.category !== params.category) {
       return false;
     }
@@ -659,6 +659,13 @@ export function filterHttpStatusCodes(params: {
       entry.commonMistake.toLowerCase().includes(q) ||
       entry.rfc.toLowerCase().includes(q)
     );
+  });
+
+  if (!q) return matches;
+  return matches.sort((a, b) => {
+    const aExact = String(a.code) === q ? 0 : String(a.code).startsWith(q) ? 1 : 2;
+    const bExact = String(b.code) === q ? 0 : String(b.code).startsWith(q) ? 1 : 2;
+    return aExact - bExact;
   });
 }
 

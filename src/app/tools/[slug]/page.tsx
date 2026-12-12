@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { TOOLS_REGISTRY, getToolBySlug } from "@/tools-lib/registry";
+import { HTTP_STATUS_CODES } from "@/tools-lib/http-status-codes/logic";
 import { ToolRenderer } from "@/tools-lib/tool-loader";
 import { ToolExampleButton } from "@/components/tools/ToolExampleButton";
 import { buildMetadata } from "@/lib/seo";
@@ -188,6 +189,43 @@ export default async function ToolDetailPage(context: {
 
       {/* Client Tool Workspace */}
       <ToolRenderer slug={tool.slug} />
+
+      {/* SEO Static Index per code for HTTP Status Codes */}
+      {tool.slug === "http-status-codes" && (
+        <section
+          aria-labelledby="status-codes-directory-heading"
+          className="mt-12 space-y-3"
+        >
+          <h2
+            id="status-codes-directory-heading"
+            className="text-base font-semibold tracking-tight text-neutral-950 dark:text-white"
+          >
+            Complete IANA HTTP Status Code Index
+          </h2>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {HTTP_STATUS_CODES.map((entry) => (
+              <article
+                key={entry.code}
+                id={String(entry.code)}
+                className="scroll-mt-24 rounded-xl border border-neutral-200/90 bg-white p-4 dark:border-neutral-800 dark:bg-[#0A0A0A]"
+              >
+                <h3 className="font-mono text-xs font-semibold text-neutral-950 dark:text-white">
+                  {entry.code} {entry.name} ({entry.rfc})
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {entry.meaning}
+                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
+                  <strong className="font-medium text-neutral-700 dark:text-neutral-300">
+                    When to use:
+                  </strong>{" "}
+                  {entry.whenToUse}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Below the tool: How to use (3 steps) */}
       <section aria-labelledby="how-to-use-heading" className="mt-12 space-y-3">
