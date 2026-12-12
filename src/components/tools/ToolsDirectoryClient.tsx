@@ -100,7 +100,7 @@ export function ToolsDirectoryClient({
           </span>
         </div>
 
-        <h1 className="text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl lg:text-5xl">
+        <h1 className="font-sans text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl lg:text-5xl">
           Developer Tools
         </h1>
 
@@ -115,7 +115,7 @@ export function ToolsDirectoryClient({
       {/* Search Bar (40px) + Result Count + Icon Preset Switcher */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:w-80">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-rose-500 dark:text-rose-400" />
           <input
             ref={searchInputRef}
             type="text"
@@ -124,7 +124,7 @@ export function ToolsDirectoryClient({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search tools..."
             aria-label="Search developer tools"
-            className="h-10 w-full rounded-xl border border-black/10 bg-white pl-10 pr-12 text-xs text-neutral-950 placeholder:text-neutral-400 transition-colors focus:border-neutral-950 focus:outline-none dark:border-white/10 dark:bg-[#171717] dark:text-white dark:placeholder:text-neutral-500 dark:focus:border-white"
+            className="h-10 w-full rounded-xl border border-neutral-200/80 bg-neutral-50/50 pl-10 pr-12 text-xs text-neutral-950 placeholder:text-neutral-400 transition-colors focus:border-neutral-400 focus:bg-white focus:outline-none dark:border-neutral-800 dark:bg-neutral-900/50 dark:text-white dark:placeholder:text-neutral-500 dark:focus:border-neutral-600 dark:focus:bg-neutral-900"
           />
           {searchQuery ? (
             <button

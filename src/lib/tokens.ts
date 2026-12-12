@@ -32,7 +32,21 @@ export const color = {
     950: "0 0% 5%",
     1000: "0 0% 0%",    // black
   },
-  // Brand blue — accent
+  // Brand rose — Crimson & Rose editorial accent
+  rose: {
+    50:  "356 100% 97%",
+    100: "356 100% 94%",
+    200: "353 96% 90%",
+    300: "353 96% 82%",
+    400: "351 95% 71%",  // #FB7185
+    500: "350 89% 60%",  // #F43F5E
+    600: "347 77% 50%",  // #E11D48
+    700: "345 83% 41%",
+    800: "343 80% 35%",
+    900: "341 75% 30%",
+    950: "343 88% 16%",
+  },
+  // Supporting blue (kept for legacy utility references)
   blue: {
     50:  "214 100% 97%",
     100: "214 95% 93%",
@@ -56,35 +70,35 @@ export const color = {
 export const semanticColors = {
   light: {
     background:        color.neutral[0],
-    backgroundSubtle:  color.neutral[50],
+    backgroundSubtle:  "0 0% 98%",
     surface:           color.neutral[0],
-    surfaceRaised:     color.neutral[50],
+    surfaceRaised:     "0 0% 98%",
     surfaceOverlay:    color.neutral[0],
     foreground:        color.neutral[900],
     foregroundMuted:   color.neutral[500],
     foregroundSubtle:  color.neutral[400],
     border:            color.neutral[200],
     borderStrong:      color.neutral[300],
-    ring:              color.neutral[900],
-    accent:            color.blue[600],
+    ring:              color.rose[500],
+    accent:            color.rose[500],
     accentForeground:  color.neutral[0],
-    accentMuted:       color.blue[50],
+    accentMuted:       color.rose[50],
   },
   dark: {
-    background:        color.neutral[950],
-    backgroundSubtle:  "0 0% 7%",
-    surface:           "0 0% 8%",
-    surfaceRaised:     "0 0% 11%",
-    surfaceOverlay:    "0 0% 13%",
+    background:        "0 0% 4%",
+    backgroundSubtle:  "0 0% 6.5%",
+    surface:           "0 0% 7%",
+    surfaceRaised:     "0 0% 10%",
+    surfaceOverlay:    "0 0% 12%",
     foreground:        color.neutral[50],
     foregroundMuted:   color.neutral[400],
     foregroundSubtle:  color.neutral[600],
     border:            color.neutral[800],
     borderStrong:      color.neutral[700],
-    ring:              color.neutral[300],
-    accent:            color.blue[500],
-    accentForeground:  color.neutral[0],
-    accentMuted:       color.blue[950],
+    ring:              color.rose[400],
+    accent:            color.rose[400],
+    accentForeground:  color.neutral[950],
+    accentMuted:       color.rose[950],
   },
 } as const;
 

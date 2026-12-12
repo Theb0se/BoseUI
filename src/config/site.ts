@@ -34,5 +34,6 @@ export const SITE_CONFIG = {
     linkedin: "https://www.linkedin.com/in/rishabhbose3107/",
     repo: "https://github.com/Theb0se/BoseUI",
     issues: "https://github.com/Theb0se/BoseUI/issues",
+    buyMeAChai: "https://buymeacoffee.com/theb0se",
   },
 } as const;

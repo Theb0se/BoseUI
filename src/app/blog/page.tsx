@@ -44,8 +44,11 @@ export default function BlogIndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className="mb-12 border-b border-neutral-200/80 pb-8 dark:border-neutral-800">
-        <h1 className="text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
+      <header className="mb-12 border-b border-neutral-100 pb-8 dark:border-neutral-800/80">
+        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
+          Engineering Journal
+        </div>
+        <h1 className="mt-2 font-sans text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
           Writing
         </h1>
         <p className="mt-3 text-base text-neutral-600 dark:text-neutral-400">

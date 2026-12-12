@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   Search,
   ArrowUpRight,
+  ChevronRight,
   List,
   X,
   ArrowUpDown,
@@ -12,13 +13,73 @@ import {
   RotateCcw,
   SlidersHorizontal,
   ShieldCheck,
+  Clock,
+  Layers,
+  MousePointerClick,
+  Database,
+  Wrench,
+  Timer,
+  Clipboard,
+  Monitor,
+  Keyboard,
+  Globe,
+  Wifi,
+  MapPin,
+  Mic,
+  Volume2,
+  Eye,
+  ScrollText,
+  Undo2,
+  Battery,
+  Lock,
+  Sparkles,
+  Webhook,
+  Activity,
 } from "lucide-react";
 import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
-import { HOOK_CATEGORIES, type HookCategory } from "@/hooks-lib/types";
+import { HOOK_CATEGORIES, type HookCategory, type HookMeta } from "@/hooks-lib/types";
 import { cn } from "@/lib/utils";
 import { buildCollectionPageSchema, buildBreadcrumbSchema } from "@/lib/schema";
 
 type SortOption = "default" | "name-asc" | "size-asc";
+
+const CATEGORY_ICON_MAP: Record<
+  HookCategory,
+  React.ComponentType<{ className?: string }>
+> = {
+  Timing: Clock,
+  State: Layers,
+  "DOM & Events": MousePointerClick,
+  "Data & Async": Database,
+  Utilities: Wrench,
+};
+
+function getHookIcon(
+  hook: HookMeta
+): React.ComponentType<{ className?: string }> {
+  const s = hook.slug.toLowerCase();
+  if (s.includes("debounce") || s.includes("throttle") || s.includes("timer") || s.includes("stopwatch") || s.includes("countdown")) return Timer;
+  if (s.includes("interval") || s.includes("timeout") || s.includes("time") || s.includes("raf")) return Clock;
+  if (s.includes("clipboard") || s.includes("copy")) return Clipboard;
+  if (s.includes("key") || s.includes("hotkey")) return Keyboard;
+  if (s.includes("media") || s.includes("window") || s.includes("screen") || s.includes("orientation") || s.includes("viewport")) return Monitor;
+  if (s.includes("scroll")) return ScrollText;
+  if (s.includes("undo") || s.includes("history")) return Undo2;
+  if (s.includes("storage") || s.includes("cookie") || s.includes("map") || s.includes("set") || s.includes("queue") || s.includes("stack")) return Database;
+  if (s.includes("fetch") || s.includes("async") || s.includes("socket") || s.includes("stream")) return Activity;
+  if (s.includes("network") || s.includes("online")) return Wifi;
+  if (s.includes("geo")) return MapPin;
+  if (s.includes("speech-recognition")) return Mic;
+  if (s.includes("speech") || s.includes("audio")) return Volume2;
+  if (s.includes("visibility") || s.includes("intersection") || s.includes("eye") || s.includes("in-view")) return Eye;
+  if (s.includes("battery")) return Battery;
+  if (s.includes("lock") || s.includes("wake")) return Lock;
+  if (s.includes("share") || s.includes("url") || s.includes("search")) return Globe;
+  if (s.includes("hover") || s.includes("click") || s.includes("press") || s.includes("swipe") || s.includes("focus")) return MousePointerClick;
+  if (s.includes("previous") || s.includes("toggle") || s.includes("counter") || s.includes("state")) return Layers;
+  if (s.includes("permission") || s.includes("idle")) return Sparkles;
+  return CATEGORY_ICON_MAP[hook.category] || Webhook;
+}
 
 export default function HooksDirectoryPage() {
   const [selectedCategory, setSelectedCategory] = useState<
@@ -26,7 +87,7 @@ export default function HooksDirectoryPage() {
   >("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("default");
-  const [viewMode, setViewMode] = useState<"compact" | "table">("compact");
+  const [viewMode, setViewMode] = useState<"list" | "table">("list");
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -103,7 +164,7 @@ export default function HooksDirectoryPage() {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-1 font-mono text-[11px] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-500 dark:bg-rose-400" />
               <span>Zero Dependencies</span>
             </span>
 
@@ -116,7 +177,7 @@ export default function HooksDirectoryPage() {
             </span>
           </div>
 
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl lg:text-5xl">
+          <h1 className="mt-4 font-sans text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl lg:text-5xl">
             React Hooks
           </h1>
 
@@ -129,9 +190,9 @@ export default function HooksDirectoryPage() {
       </div>
 
       {/* Control Bar: Search + Sort + View */}
-      <div className="flex flex-col gap-2.5 border-b border-neutral-200/80 pb-6 dark:border-neutral-800 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-2.5 border-b border-neutral-100 pb-6 dark:border-neutral-800/80 sm:flex-row sm:items-center">
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-rose-500 dark:text-rose-400" />
           <input
             ref={searchInputRef}
             type="text"
@@ -139,7 +200,7 @@ export default function HooksDirectoryPage() {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search hooks or tags..."
             aria-label="Search hooks"
-            className="h-10 w-full rounded-xl border border-neutral-200 bg-white pl-10 pr-14 text-xs text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-neutral-900 focus:outline-none dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:placeholder:text-neutral-500 dark:focus:border-white"
+            className="h-10 w-full rounded-xl border border-neutral-200/80 bg-neutral-50/50 pl-10 pr-14 text-xs text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-neutral-400 focus:bg-white focus:outline-none dark:border-neutral-800 dark:bg-neutral-900/50 dark:text-white dark:placeholder:text-neutral-500 dark:focus:border-neutral-600 dark:focus:bg-neutral-900"
           />
           {searchQuery ? (
             <button
@@ -174,42 +235,6 @@ export default function HooksDirectoryPage() {
           <ArrowUpDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
         </div>
 
-        <div
-          role="group"
-          aria-label="View mode"
-          className="inline-flex h-10 shrink-0 items-center rounded-xl border border-neutral-200 bg-neutral-100/80 p-1 dark:border-neutral-800 dark:bg-neutral-900/70"
-        >
-          <button
-            type="button"
-            onClick={() => setViewMode("compact")}
-            title="Compact cards index"
-            aria-pressed={viewMode === "compact"}
-            className={cn(
-              "inline-flex h-full items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors",
-              viewMode === "compact"
-                ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-950 dark:text-white"
-                : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-            )}
-          >
-            <List className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Cards</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode("table")}
-            title="Dense developer table index"
-            aria-pressed={viewMode === "table"}
-            className={cn(
-              "inline-flex h-full items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors",
-              viewMode === "table"
-                ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-950 dark:text-white"
-                : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-            )}
-          >
-            <Table className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Index</span>
-          </button>
-        </div>
       </div>
 
       {/* Category Filter Pills Bar */}
@@ -219,13 +244,14 @@ export default function HooksDirectoryPage() {
             type="button"
             onClick={() => setSelectedCategory("All")}
             className={cn(
-              "rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors",
+              "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors",
               selectedCategory === "All"
                 ? "border-neutral-900 bg-neutral-900 font-semibold text-white dark:border-white dark:bg-white dark:text-black"
                 : "border-neutral-200 bg-white text-neutral-600 hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
             )}
           >
-            All ({HOOKS_REGISTRY.length})
+            <Webhook className="h-3 w-3 opacity-75" />
+            <span>All ({HOOKS_REGISTRY.length})</span>
           </button>
 
           {HOOK_CATEGORIES.map((category) => {
@@ -234,6 +260,7 @@ export default function HooksDirectoryPage() {
             ).length;
             if (count === 0) return null;
             const isSelected = selectedCategory === category;
+            const CatIcon = CATEGORY_ICON_MAP[category];
 
             return (
               <button
@@ -241,13 +268,16 @@ export default function HooksDirectoryPage() {
                 type="button"
                 onClick={() => setSelectedCategory(category)}
                 className={cn(
-                  "rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors",
+                  "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors",
                   isSelected
                     ? "border-neutral-900 bg-neutral-900 font-semibold text-white dark:border-white dark:bg-white dark:text-black"
                     : "border-neutral-200 bg-white text-neutral-600 hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
                 )}
               >
-                {category} ({count})
+                <CatIcon className="h-3 w-3 opacity-75" />
+                <span>
+                  {category} ({count})
+                </span>
               </button>
             );
           })}
@@ -279,56 +309,78 @@ export default function HooksDirectoryPage() {
             </button>
           </div>
         </div>
-      ) : viewMode === "compact" ? (
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredHooks.map((hook) => (
-            <Link
-              key={hook.slug}
-              href={`/hooks/${hook.slug}`}
-              className="group flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-5 transition-all hover:border-neutral-400 hover:shadow-2xs dark:border-neutral-800 dark:bg-[#0A0A0A] dark:hover:border-neutral-700"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <span className="font-mono text-sm font-semibold text-neutral-950 transition-colors group-hover:underline dark:text-white">
-                    {hook.name}
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950 dark:group-hover:text-white" />
+      ) : viewMode === "list" ? (
+        <div className="mt-8 overflow-hidden rounded-xl border border-neutral-200/80 bg-white divide-y divide-neutral-100 dark:border-neutral-800 dark:bg-[#0d0d0f] dark:divide-neutral-800/80">
+          {filteredHooks.map((hook) => {
+            const HookIcon = getHookIcon(hook);
+            return (
+              <Link
+                key={hook.slug}
+                href={`/hooks/${hook.slug}`}
+                className="group flex items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-neutral-50/80 dark:hover:bg-neutral-900/50 sm:px-5"
+              >
+                <div className="flex min-w-0 flex-1 items-center gap-3.5">
+                  {/* Icon Tile */}
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200/80 bg-neutral-50/80 text-neutral-600 transition-colors group-hover:border-rose-200 group-hover:bg-rose-50 group-hover:text-rose-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:group-hover:border-rose-500/30 dark:group-hover:bg-rose-500/10 dark:group-hover:text-rose-400">
+                    <HookIcon className="h-4 w-4" />
+                  </div>
+
+                  {/* Hook Name, Category & Description */}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-sm font-semibold text-neutral-950 transition-colors group-hover:text-rose-600 dark:text-white dark:group-hover:text-rose-400">
+                        {hook.name}
+                      </span>
+                      <span className="text-neutral-300 dark:text-neutral-700">
+                        /
+                      </span>
+                      <span className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                        {hook.category}
+                      </span>
+                      {hook.isNew && (
+                        <span className="inline-flex h-[14px] items-center rounded-sm bg-rose-500 px-1.5 font-sans text-[8px] font-semibold uppercase tracking-wide text-white">
+                          New
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 truncate text-xs text-neutral-500 dark:text-neutral-400">
+                      {hook.description}
+                    </p>
+                  </div>
                 </div>
 
-                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-                  {hook.description}
-                </p>
+                {/* Right Metadata + Chevron */}
+                <div className="flex shrink-0 items-center gap-3">
+                  <div className="hidden items-center gap-1.5 md:flex">
+                    {hook.tags.slice(0, 2).map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
 
-                <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  <span className="rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 font-mono text-[10px] font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
-                    {hook.category}
-                  </span>
-                  {hook.tags.slice(0, 2).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 dark:bg-neutral-900/60 dark:text-neutral-400"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-5 flex items-center justify-between border-t border-neutral-100 pt-3.5 dark:border-neutral-900">
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-neutral-400">
                   {hook.ssrSafe && (
-                    <ShieldCheck className="h-3 w-3 text-emerald-500" />
+                    <span
+                      title="SSR Safe"
+                      className="hidden items-center gap-1 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300 sm:inline-flex"
+                    >
+                      <ShieldCheck className="h-3 w-3" />
+                      <span>SSR</span>
+                    </span>
                   )}
-                  <span>{hook.sizeBytes} B</span>
-                </span>
 
-                <span className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                  {hook.params.length}{" "}
-                  {hook.params.length === 1 ? "param" : "params"}
-                </span>
-              </div>
-            </Link>
-          ))}
+                  <span className="hidden w-14 text-right font-mono text-[11px] tabular-nums text-neutral-400 dark:text-neutral-500 sm:inline">
+                    {hook.sizeBytes} B
+                  </span>
+
+                  <ChevronRight className="h-4 w-4 text-neutral-300 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-rose-500 dark:text-neutral-600 dark:group-hover:text-rose-400" />
+                </div>
+              </Link>
+            );
+          })}
         </div>
       ) : (
         <div className="mt-8 overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-2xs dark:border-neutral-800 dark:bg-[#0A0A0A]">
@@ -348,52 +400,56 @@ export default function HooksDirectoryPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
-                {filteredHooks.map((hook) => (
-                  <tr
-                    key={hook.slug}
-                    className="transition-colors hover:bg-neutral-50/60 dark:hover:bg-neutral-900/40"
-                  >
-                    <td className="px-5 py-3.5 font-medium">
-                      <Link
-                        href={`/hooks/${hook.slug}`}
-                        className="group flex items-center gap-1.5 font-mono text-neutral-950 hover:underline dark:text-white"
-                      >
-                        <span>{hook.name}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </Link>
-                      <p className="mt-0.5 line-clamp-1 max-w-md text-[11px] text-neutral-500 dark:text-neutral-400">
-                        {hook.description}
-                      </p>
-                    </td>
+                {filteredHooks.map((hook) => {
+                  const HookIcon = getHookIcon(hook);
+                  return (
+                    <tr
+                      key={hook.slug}
+                      className="transition-colors hover:bg-neutral-50/60 dark:hover:bg-neutral-900/40"
+                    >
+                      <td className="px-5 py-3.5 font-medium">
+                        <Link
+                          href={`/hooks/${hook.slug}`}
+                          className="group flex items-center gap-2 font-mono text-neutral-950 hover:text-rose-600 dark:text-white dark:hover:text-rose-400"
+                        >
+                          <HookIcon className="h-3.5 w-3.5 shrink-0 text-neutral-400 transition-colors group-hover:text-rose-500 dark:text-neutral-500 dark:group-hover:text-rose-400" />
+                          <span>{hook.name}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </Link>
+                        <p className="mt-0.5 line-clamp-1 max-w-md text-[11px] text-neutral-500 dark:text-neutral-400">
+                          {hook.description}
+                        </p>
+                      </td>
 
-                    <td className="px-4 py-3.5">
-                      <span className="rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
-                        {hook.category}
-                      </span>
-                    </td>
+                      <td className="px-4 py-3.5">
+                        <span className="rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+                          {hook.category}
+                        </span>
+                      </td>
 
-                    <td className="hidden px-4 py-3.5 md:table-cell">
-                      <div className="flex flex-wrap items-center gap-1">
-                        {hook.tags.slice(0, 3).map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </td>
+                      <td className="hidden px-4 py-3.5 md:table-cell">
+                        <div className="flex flex-wrap items-center gap-1">
+                          {hook.tags.slice(0, 3).map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </td>
 
-                    <td className="hidden px-4 py-3.5 font-mono text-[11px] text-neutral-500 dark:text-neutral-400 sm:table-cell">
-                      {hook.ssrSafe ? "Yes" : "No"}
-                    </td>
+                      <td className="hidden px-4 py-3.5 font-mono text-[11px] text-neutral-500 dark:text-neutral-400 sm:table-cell">
+                        {hook.ssrSafe ? "Yes" : "No"}
+                      </td>
 
-                    <td className="px-4 py-3.5 text-right font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                      {hook.sizeBytes} B
-                    </td>
-                  </tr>
-                ))}
+                      <td className="px-4 py-3.5 text-right font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                        {hook.sizeBytes} B
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

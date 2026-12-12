@@ -19,6 +19,11 @@ import { ComponentPreviewStage } from "@/components/docs/ComponentPreviewStage";
 import { InstallTabs } from "@/components/docs/InstallTabs";
 import { PropsTable } from "@/components/docs/PropsTable";
 import { QuickCliCopyButton } from "@/components/docs/QuickCliCopyButton";
+import { ConversationalContactExamplesAndReference } from "@/components/docs/ConversationalContactDocs";
+import {
+  TableOfContentsSidebar,
+  type TocItem,
+} from "@/components/docs/TableOfContentsSidebar";
 import { SITE_CONFIG } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 import {
@@ -148,8 +153,29 @@ export default async function ComponentDetailPage(context: {
     );
   }
 
+  const tocItems: TocItem[] = [
+    { id: "preview", label: "Preview & Code" },
+    { id: "installation", label: "Installation" },
+    { id: "props", label: `Props (${comp.props.length})` },
+    ...(comp.slug === "conversational-contact"
+      ? [
+          { id: "examples", label: "Examples (7)" },
+          { id: "question-schema", label: "Question Schema" },
+          { id: "customization", label: "Customization" },
+        ]
+      : []),
+    ...(hasFeatures || hasA11y
+      ? [{ id: "details", label: "Features & A11y" }]
+      : []),
+    { id: "guidance", label: "Usage Guidance" },
+    { id: "faq", label: "FAQ" },
+    ...(relatedComponents.length > 0
+      ? [{ id: "related", label: "Related Primitives" }]
+      : []),
+  ];
+
   return (
-    <div className="mx-auto flex max-w-[1140px] gap-10 px-4 py-8 sm:px-8 lg:py-12">
+    <div className="flex min-w-0">
       {/* Inject Schema.org JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -157,31 +183,16 @@ export default async function ComponentDetailPage(context: {
       />
 
       {/* Main Content Column */}
-      <div className="min-w-0 flex-1">
-        {/* Top Bar: Breadcrumb + Quick Prev/Next Buttons */}
+      <div className="mx-auto min-w-0 w-full max-w-3xl flex-1 px-4 py-8 sm:px-8 lg:py-10">
+        {/* Top Bar: Back Link + Prev/Next Buttons */}
         <div className="flex items-center justify-between gap-4">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs text-neutral-500"
+          <Link
+            href={`/components/category/${categorySlug}`}
+            className="inline-flex items-center gap-1.5 text-xs text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
           >
-            <Link
-              href="/components"
-              className="transition-colors hover:text-neutral-950 dark:hover:text-white"
-            >
-              Components
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-neutral-400 dark:text-neutral-600" />
-            <Link
-              href={`/components/category/${categorySlug}`}
-              className="text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-            >
-              {comp.category}
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-neutral-400 dark:text-neutral-600" />
-            <span className="font-semibold text-neutral-950 dark:text-white">
-              {comp.title}
-            </span>
-          </nav>
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to {comp.category}</span>
+          </Link>
 
           {/* Compact Top Prev / Next Navigation */}
           <div className="flex items-center gap-1.5">
@@ -190,7 +201,7 @@ export default async function ComponentDetailPage(context: {
                 href={`/components/${prevComp.slug}`}
                 title={`Previous: ${prevComp.title}`}
                 aria-label={`Previous: ${prevComp.title}`}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 transition-colors hover:border-neutral-900 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:border-white dark:hover:text-white shadow-2xs"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200/90 bg-white text-neutral-600 transition-colors hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
               </Link>
@@ -205,7 +216,7 @@ export default async function ComponentDetailPage(context: {
                 href={`/components/${nextComp.slug}`}
                 title={`Next: ${nextComp.title}`}
                 aria-label={`Next: ${nextComp.title}`}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 transition-colors hover:border-neutral-900 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:border-white dark:hover:text-white shadow-2xs"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200/90 bg-white text-neutral-600 transition-colors hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
               >
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -217,27 +228,36 @@ export default async function ComponentDetailPage(context: {
           </div>
         </div>
 
-        {/* Title, Badges & Description */}
-        <div className="mt-5 border-b border-neutral-200/80 pb-6 dark:border-neutral-800">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
-              {comp.title}
-            </h1>
+        {/* Title, Mono Breadcrumb & Description */}
+        <div className="mt-5 border-b border-neutral-100 pb-6 dark:border-neutral-800/80">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500"
+          >
+            <Link
+              href="/components"
+              className="transition-colors hover:text-neutral-900 dark:hover:text-white"
+            >
+              Components
+            </Link>
+            <span>/</span>
             <Link
               href={`/components/category/${categorySlug}`}
-              className="rounded-md border border-neutral-200 bg-neutral-50 px-2.5 py-0.5 font-mono text-xs font-medium text-neutral-600 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400"
+              className="transition-colors hover:text-neutral-900 dark:hover:text-white"
             >
               {comp.category}
             </Link>
             {comp.createdAt && (
-              <time
-                dateTime={comp.createdAt}
-                className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400"
-              >
-                Updated {comp.createdAt}
-              </time>
+              <>
+                <span>·</span>
+                <time dateTime={comp.createdAt}>Updated {comp.createdAt}</time>
+              </>
             )}
-          </div>
+          </nav>
+
+          <h1 className="mt-2.5 font-sans text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
+            {comp.title}
+          </h1>
 
           <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-[15px]">
             {comp.description} {comp.tagline}
@@ -259,7 +279,7 @@ export default async function ComponentDetailPage(context: {
             <QuickCliCopyButton slug={comp.slug} />
             <a
               href={`/components/${comp.slug}.md`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200/90 bg-neutral-50/80 px-3 py-1.5 font-mono text-xs text-neutral-500 shadow-2xs backdrop-blur-sm transition-all hover:border-neutral-400 hover:bg-neutral-100/90 hover:text-neutral-950 dark:border-neutral-800/90 dark:bg-neutral-900/50 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:bg-neutral-900 dark:hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200/90 bg-neutral-50/80 px-3 py-1.5 font-mono text-xs text-neutral-500 transition-all hover:border-neutral-300 hover:bg-neutral-100/90 hover:text-neutral-950 dark:border-neutral-800/90 dark:bg-neutral-900/50 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:bg-neutral-900 dark:hover:text-white"
             >
               <span>Markdown</span>
               <ArrowUpRight className="h-3 w-3 opacity-60" />
@@ -269,6 +289,24 @@ export default async function ComponentDetailPage(context: {
 
         {/* Section 1: Interactive Preview & Code Stage */}
         <section id="preview" className="mt-8 scroll-mt-24">
+          <div className="mb-3">
+            <h2 className="relative inline-block font-sans text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
+              <span>Preview</span>
+              <svg
+                viewBox="0 0 80 8"
+                fill="none"
+                aria-hidden="true"
+                className="mt-0.5 h-2 w-16 text-rose-200 dark:text-rose-400/50"
+              >
+                <path
+                  d="M1 5.5C9 1.5 17 1.5 25 5C33 8.5 41 1.5 49 5C57 8.5 65 2 79 4"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </h2>
+          </div>
           <ComponentPreviewStage
             slug={comp.slug}
             sourceCode={comp.sourceCode}
@@ -281,7 +319,7 @@ export default async function ComponentDetailPage(context: {
         {/* Section 2: Installation */}
         <section id="installation" className="mt-12 scroll-mt-24 space-y-3">
           <div>
-            <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
+            <h2 className="font-sans text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
               How to install {comp.title}
             </h2>
             <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
@@ -300,7 +338,7 @@ export default async function ComponentDetailPage(context: {
         <section id="props" className="mt-12 scroll-mt-24 space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
+              <h2 className="font-sans text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
                 {comp.title} Props
               </h2>
               <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
@@ -313,6 +351,10 @@ export default async function ComponentDetailPage(context: {
           </div>
           <PropsTable props={comp.props} />
         </section>
+
+        {comp.slug === "conversational-contact" && (
+          <ConversationalContactExamplesAndReference />
+        )}
 
         {/* Section 4: Features & Accessibility */}
         {(hasFeatures || hasA11y) && (
@@ -507,90 +549,25 @@ export default async function ComponentDetailPage(context: {
         </div>
       </div>
 
-      {/* Right Sticky On-This-Page TOC (Desktop XL) */}
-      <aside className="hidden w-44 shrink-0 xl:block">
-        <div className="sticky top-24 space-y-4">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
-            On this page
-          </div>
-          <ul className="space-y-2 border-l border-neutral-200 pl-3 text-xs dark:border-neutral-800">
-            <li>
-              <a
-                href="#preview"
-                className="text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-              >
-                Preview &amp; Code
-              </a>
-            </li>
-            <li>
-              <a
-                href="#installation"
-                className="text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-              >
-                Installation
-              </a>
-            </li>
-            <li>
-              <a
-                href="#props"
-                className="text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-              >
-                Props ({comp.props.length})
-              </a>
-            </li>
-            {(hasFeatures || hasA11y) && (
-              <li>
-                <a
-                  href="#details"
-                  className="text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-                >
-                  Features &amp; A11y
-                </a>
-              </li>
-            )}
-            {relatedComponents.length > 0 && (
-              <li>
-                <a
-                  href="#related"
-                  className="text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-                >
-                  Related Primitives
-                </a>
-              </li>
-            )}
-          </ul>
-
-          <div className="pt-2 border-t border-neutral-200/80 dark:border-neutral-800/80">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
-              Community
-            </div>
-            <ul className="mt-2 space-y-2 border-l border-neutral-200 pl-3 text-xs dark:border-neutral-800">
-              <li>
-                <a
-                  href={`${SITE_CONFIG.author.repo}/blob/main/${comp.filePath}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-                >
-                  <FileCode2 className="h-3 w-3" />
-                  <span>Edit on GitHub</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`${SITE_CONFIG.author.repo}/issues/new?title=%5BBug%5D%3A+Issue+with+${encodeURIComponent(comp.title)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-                >
-                  <Bug className="h-3 w-3" />
-                  <span>Report an issue</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </aside>
+      {/* Right Sticky On-This-Page TOC (Craft Bench 3rd Column) */}
+      <TableOfContentsSidebar
+        items={tocItems}
+        secondaryTitle="Community"
+        secondaryLinks={[
+          {
+            href: `${SITE_CONFIG.author.repo}/blob/main/${comp.filePath}`,
+            label: "Edit on GitHub",
+            icon: <FileCode2 className="h-3 w-3" />,
+            external: true,
+          },
+          {
+            href: `${SITE_CONFIG.author.repo}/issues/new?title=%5BBug%5D%3A+Issue+with+${encodeURIComponent(comp.title)}`,
+            label: "Report an issue",
+            icon: <Bug className="h-3 w-3" />,
+            external: true,
+          },
+        ]}
+      />
     </div>
   );
 }

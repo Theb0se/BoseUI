@@ -7,7 +7,6 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { CommandPaletteProvider } from "@/components/layout/CommandPalette";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { AnnouncementBanner, type AnnouncementMessage } from "@/components/ui/AnnouncementBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PostHogInit } from "@/components/layout/PostHogInit";
@@ -81,17 +80,6 @@ export const metadata: Metadata = {
   },
 };
 
-const SITE_ANNOUNCEMENTS: AnnouncementMessage[] = [
-  {
-    id: "hooks",
-    badge: "New",
-    text: "Introducing Hooks section with  production-ready React hooks.",
-    href: "/hooks",
-    linkLabel: "Explore Hooks",
-  },
-
-];
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -111,16 +99,12 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${GeistSans.className} ${GeistSans.variable} ${GeistMono.variable} min-h-screen bg-white font-sans text-neutral-950 antialiased selection:bg-neutral-950 selection:text-white dark:bg-black dark:text-neutral-100 dark:selection:bg-white dark:selection:text-black`}
+        className={`${GeistSans.className} ${GeistSans.variable} ${GeistMono.variable} min-h-screen bg-background font-sans text-foreground antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-neutral-950`}
       >
         <ThemeProvider>
           <CommandPaletteProvider>
             <SmoothScroll>
               <div className="relative flex min-h-screen flex-col">
-                <AnnouncementBanner
-                  variant="outline"
-                  messages={SITE_ANNOUNCEMENTS}
-                />
                 <Navbar />
                 <main className="flex-1">{children}</main>
                 <Footer />

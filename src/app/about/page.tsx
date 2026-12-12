@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Github, Mail, ExternalLink } from "lucide-react";
+import { BuyMeAChai } from "@/components/layout/BuyMeAChai";
 import { SITE_CONFIG } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 import {
@@ -33,11 +34,11 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <header className="border-b border-neutral-200 pb-8 dark:border-neutral-800">
-        <p className="font-mono text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+      <header className="border-b border-neutral-100 pb-8 dark:border-neutral-800/80">
+        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
           About {SITE_CONFIG.name}
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
+        <h1 className="mt-2 font-sans text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
           {SITE_CONFIG.brandTitle}
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-base">
@@ -157,6 +158,7 @@ export default function AboutPage() {
             <Mail className="h-3.5 w-3.5" />
             <span>{SITE_CONFIG.author.email}</span>
           </a>
+          <BuyMeAChai variant="pill" />
         </div>
       </section>
 

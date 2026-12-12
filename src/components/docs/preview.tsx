@@ -77,6 +77,7 @@ import { TransactionReceipt } from "@/components/ui/TransactionReceipt";
 // Developer Tools Suite (18 Components)
 import { InteractiveApiEndpointBar } from "@/components/ui/InteractiveApiEndpointBar";
 import { SqlDataGrid } from "@/components/ui/SqlDataGrid";
+import { ConversationalContactPreviewStage } from "@/components/docs/ConversationalContactDocs";
 
 /**
  * Interactive preview wrapper for Black Hole
@@ -1549,6 +1550,8 @@ export function ComponentPreview({
 
     case "sql-data-grid":
       return <SqlDataGridPreviewStage className={className} />;
+    case "conversational-contact":
+      return <ConversationalContactPreviewStage className={className} />;
     default: {
       const BlockDemo = BLOCK_COMPONENTS[slug];
       if (BlockDemo) {

@@ -32,6 +32,7 @@ import { CipherScrambleText } from "@/components/ui/CipherScrambleText";
 import { CommandMenu } from "@/components/ui/CommandMenu";
 import { ComparisonLoupeGallery } from "@/components/ui/ComparisonLoupeGallery";
 import { ContactSheetGallery } from "@/components/ui/ContactSheetGallery";
+import { ConversationalContact } from "@/components/ui/ConversationalContact";
 import { CursorFollower } from "@/components/ui/CursorFollower";
 import { CylinderCarousel } from "@/components/ui/CylinderCarousel";
 import { DitherBackground } from "@/components/ui/DitherBackground";
@@ -166,6 +167,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "command-menu": createComponentDemo("command-menu", CommandMenu),
   "comparison-loupe-gallery": createComponentDemo("comparison-loupe-gallery", ComparisonLoupeGallery),
   "contact-sheet-gallery": createComponentDemo("contact-sheet-gallery", ContactSheetGallery),
+  "conversational-contact": createComponentDemo("conversational-contact", ConversationalContact),
   "cursor-follower": createComponentDemo("cursor-follower", CursorFollower),
   "cylinder-carousel": createComponentDemo("cylinder-carousel", CylinderCarousel),
   "dither-background": createComponentDemo("dither-background", DitherBackground),

@@ -37,6 +37,8 @@ import { HOOK_CATEGORIES } from "@/hooks-lib/types";
 import { TOOLS_REGISTRY } from "@/tools-lib/registry";
 import { TOOL_CATEGORIES } from "@/tools-lib/types";
 import { isBlock } from "@/lib/blocks";
+import { SITE_CONFIG } from "@/config/site";
+import { BuyMeAChai } from "@/components/layout/BuyMeAChai";
 import { cn } from "@/lib/utils";
 
 // Category configurations with curated Lucide icons and display names
@@ -429,63 +431,63 @@ export function Sidebar() {
   }, []);
 
   const sidebarContent = (
-    <nav
-      aria-label={
-        isHooksRoute
-          ? "Hooks navigation"
-          : isToolsRoute
-            ? "Tools navigation"
-            : "Components navigation"
-      }
-      className="flex min-h-full flex-col px-4 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] lg:pb-6"
-    >
-      {/* Quick Search / Filter Bar */}
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-black/45 dark:text-white/45" />
-        <input
-          ref={searchInputRef}
-          type="text"
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-          placeholder={
-            isHooksRoute
-              ? `Filter ${HOOKS_REGISTRY.length} hooks...`
-              : isToolsRoute
-                ? `Filter ${TOOLS_REGISTRY.length} tools...`
-                : `Filter ${PULSE_COMPONENTS.length} components...`
-          }
-          aria-label={
-            isHooksRoute
-              ? "Filter hooks"
-              : isToolsRoute
-                ? "Filter tools"
-                : "Filter components"
-          }
-          className="h-9 w-full rounded-[10px] border border-black/10 bg-transparent pl-8 pr-10 text-xs text-black placeholder:text-black/50 transition-[border-color] duration-150 hover:border-black/20 focus-visible:border-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-white/10 dark:text-white dark:placeholder:text-white/50 dark:hover:border-white/20 dark:focus-visible:border-white/30 dark:focus-visible:ring-white/50"
-        />
-        <div className="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
-          {filter ? (
-            <button
-              type="button"
-              aria-label="Clear filter"
-              onClick={() => setFilter("")}
-              className="rounded p-0.5 text-black/50 transition-colors duration-150 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 dark:text-white/50 dark:hover:text-white dark:focus-visible:ring-white/50"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          ) : (
-            <kbd className="pointer-events-none font-mono text-[10px] font-medium text-black/45 dark:text-white/45">
-              /
-            </kbd>
-          )}
+    <div className="flex min-h-full flex-col">
+      <nav
+        aria-label={
+          isHooksRoute
+            ? "Hooks navigation"
+            : isToolsRoute
+              ? "Tools navigation"
+              : "Components navigation"
+        }
+        className="flex-1 px-5 py-5"
+      >
+        {/* Quick Search / Filter Bar */}
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-rose-500 dark:text-rose-400" />
+          <input
+            ref={searchInputRef}
+            type="text"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            placeholder={
+              isHooksRoute
+                ? `Filter ${HOOKS_REGISTRY.length} hooks...`
+                : isToolsRoute
+                  ? `Filter ${TOOLS_REGISTRY.length} tools...`
+                  : `Filter ${PULSE_COMPONENTS.length} components...`
+            }
+            aria-label={
+              isHooksRoute
+                ? "Filter hooks"
+                : isToolsRoute
+                  ? "Filter tools"
+                  : "Filter components"
+            }
+            className="h-9 w-full rounded-lg border border-neutral-200/80 bg-neutral-50/50 pl-8 pr-9 text-xs text-neutral-800 placeholder:text-neutral-400 transition-colors duration-150 hover:border-neutral-300 focus-visible:border-neutral-400 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40 dark:border-neutral-800 dark:bg-neutral-900/50 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:hover:border-neutral-700 dark:focus-visible:border-neutral-600 dark:focus-visible:bg-neutral-900"
+          />
+          <div className="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
+            {filter ? (
+              <button
+                type="button"
+                aria-label="Clear filter"
+                onClick={() => setFilter("")}
+                className="rounded p-0.5 text-neutral-400 transition-colors duration-150 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            ) : (
+              <kbd className="pointer-events-none rounded border border-neutral-200/80 bg-white px-1.5 py-0.5 font-mono text-[10px] leading-none text-neutral-400 dark:border-neutral-700/80 dark:bg-neutral-800 dark:text-neutral-400">
+                /
+              </kbd>
+            )}
+          </div>
         </div>
-      </div>
 
-      <div className="flex-1">
-        {/* Navigation / Overview Links */}
+        {/* Overview Links */}
         {!filter && (
           <div className="mt-6">
-            <div className="mb-2 px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-black/55 dark:text-white/50">
+            <div className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
               Overview
             </div>
             <ul className="space-y-0.5">
@@ -495,10 +497,10 @@ export function Sidebar() {
                   aria-current={pathname === "/components" ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "relative flex h-11 items-center justify-between rounded-lg px-2.5 text-xs transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
+                    "relative flex h-9 items-center justify-between rounded-md px-2 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 lg:h-8",
                     pathname === "/components"
-                      ? "bg-black/[0.08] font-medium text-black dark:bg-white/[0.08] dark:text-white"
-                      : "text-black/60 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/60 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+                      ? "font-medium text-neutral-950 dark:text-white"
+                      : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                   )}
                 >
                   {pathname === "/components" && (
@@ -512,16 +514,16 @@ export function Sidebar() {
                           : { type: "spring", stiffness: 380, damping: 32 }
                       }
                       aria-hidden="true"
-                      className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-full bg-black dark:bg-white"
+                      className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-full bg-rose-500 dark:bg-rose-400"
                     />
                   )}
-                  <div className="flex items-center gap-2.5 truncate">
-                    <Layers className="h-3.5 w-3.5 shrink-0" />
+                  <div className="flex items-center gap-2 truncate">
+                    <Layers className="h-3.5 w-3.5 shrink-0 text-neutral-400 dark:text-neutral-500" />
                     <span className="truncate" title="Components">
                       Components
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-black/45 dark:text-white/45">
+                  <span className="font-mono text-[10px] tabular-nums text-neutral-300 dark:text-neutral-600">
                     {PULSE_COMPONENTS.length}
                   </span>
                 </Link>
@@ -536,10 +538,10 @@ export function Sidebar() {
                   }
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "relative flex h-11 items-center justify-between rounded-lg px-2.5 text-xs transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
+                    "relative flex h-9 items-center justify-between rounded-md px-2 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 lg:h-8",
                     pathname === "/hooks" || pathname.startsWith("/hooks/")
-                      ? "bg-black/[0.08] font-medium text-black dark:bg-white/[0.08] dark:text-white"
-                      : "text-black/60 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/60 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+                      ? "font-medium text-neutral-950 dark:text-white"
+                      : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                   )}
                 >
                   {(pathname === "/hooks" || pathname.startsWith("/hooks/")) && (
@@ -553,16 +555,16 @@ export function Sidebar() {
                           : { type: "spring", stiffness: 380, damping: 32 }
                       }
                       aria-hidden="true"
-                      className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-full bg-black dark:bg-white"
+                      className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-full bg-rose-500 dark:bg-rose-400"
                     />
                   )}
-                  <div className="flex items-center gap-2.5 truncate">
-                    <Webhook className="h-3.5 w-3.5 shrink-0" />
+                  <div className="flex items-center gap-2 truncate">
+                    <Webhook className="h-3.5 w-3.5 shrink-0 text-neutral-400 dark:text-neutral-500" />
                     <span className="truncate" title="Hooks">
                       Hooks
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-black/45 dark:text-white/45">
+                  <span className="font-mono text-[10px] tabular-nums text-neutral-300 dark:text-neutral-600">
                     {HOOKS_REGISTRY.length}
                   </span>
                 </Link>
@@ -573,10 +575,10 @@ export function Sidebar() {
                   aria-current={isToolsRoute ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "relative flex h-11 items-center justify-between rounded-lg px-2.5 text-xs transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
+                    "relative flex h-9 items-center justify-between rounded-md px-2 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 lg:h-8",
                     isToolsRoute
-                      ? "bg-black/[0.08] font-medium text-black dark:bg-white/[0.08] dark:text-white"
-                      : "text-black/60 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/60 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+                      ? "font-medium text-neutral-950 dark:text-white"
+                      : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                   )}
                 >
                   {isToolsRoute && (
@@ -590,16 +592,16 @@ export function Sidebar() {
                           : { type: "spring", stiffness: 380, damping: 32 }
                       }
                       aria-hidden="true"
-                      className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-full bg-black dark:bg-white"
+                      className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-full bg-rose-500 dark:bg-rose-400"
                     />
                   )}
-                  <div className="flex items-center gap-2.5 truncate">
-                    <Wrench className="h-3.5 w-3.5 shrink-0" />
+                  <div className="flex items-center gap-2 truncate">
+                    <Wrench className="h-3.5 w-3.5 shrink-0 text-neutral-400 dark:text-neutral-500" />
                     <span className="truncate" title="Tools">
                       Tools
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-black/45 dark:text-white/45">
+                  <span className="font-mono text-[10px] tabular-nums text-neutral-300 dark:text-neutral-600">
                     {TOOLS_REGISTRY.length}
                   </span>
                 </Link>
@@ -610,10 +612,10 @@ export function Sidebar() {
                   aria-current={pathname === "/docs" ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "relative flex h-11 items-center gap-2.5 rounded-lg px-2.5 text-xs transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
+                    "relative flex h-9 items-center gap-2 rounded-md px-2 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 lg:h-8",
                     pathname === "/docs"
-                      ? "bg-black/[0.08] font-medium text-black dark:bg-white/[0.08] dark:text-white"
-                      : "text-black/60 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/60 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+                      ? "font-medium text-neutral-950 dark:text-white"
+                      : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                   )}
                 >
                   {pathname === "/docs" && (
@@ -627,10 +629,10 @@ export function Sidebar() {
                           : { type: "spring", stiffness: 380, damping: 32 }
                       }
                       aria-hidden="true"
-                      className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-full bg-black dark:bg-white"
+                      className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-full bg-rose-500 dark:bg-rose-400"
                     />
                   )}
-                  <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                  <BookOpen className="h-3.5 w-3.5 shrink-0 text-neutral-400 dark:text-neutral-500" />
                   <span className="truncate" title="Documentation & CLI">
                     Documentation &amp; CLI
                   </span>
@@ -644,10 +646,10 @@ export function Sidebar() {
                   }
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "relative flex h-11 items-center gap-2.5 rounded-lg px-2.5 text-xs transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
+                    "relative flex h-9 items-center gap-2 rounded-md px-2 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 lg:h-8",
                     pathname === "/docs/contributing"
-                      ? "bg-black/[0.08] font-medium text-black dark:bg-white/[0.08] dark:text-white"
-                      : "text-black/60 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/60 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+                      ? "font-medium text-neutral-950 dark:text-white"
+                      : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                   )}
                 >
                   {pathname === "/docs/contributing" && (
@@ -661,10 +663,10 @@ export function Sidebar() {
                           : { type: "spring", stiffness: 380, damping: 32 }
                       }
                       aria-hidden="true"
-                      className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-full bg-black dark:bg-white"
+                      className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-full bg-rose-500 dark:bg-rose-400"
                     />
                   )}
-                  <HeartHandshake className="h-3.5 w-3.5 shrink-0" />
+                  <HeartHandshake className="h-3.5 w-3.5 shrink-0 text-neutral-400 dark:text-neutral-500" />
                   <span className="truncate" title="Contributing">
                     Contributing
                   </span>
@@ -675,8 +677,8 @@ export function Sidebar() {
         )}
 
         {/* Categories Section Header */}
-        <div className="mt-6 space-y-2 pb-12">
-          <div className="mb-2 flex items-center justify-between px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-black/55 dark:text-white/50">
+        <div className="mt-6 space-y-4 pb-6">
+          <div className="flex items-center justify-between font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
             <span>
               {filter ? `Matches (${totalMatches})` : "Categories"}
             </span>
@@ -684,7 +686,7 @@ export function Sidebar() {
               <button
                 type="button"
                 onClick={toggleAllCategories}
-                className="flex items-center gap-1 rounded px-1 py-0.5 font-mono text-[10px] font-normal lowercase tracking-normal text-black/45 transition-colors duration-150 hover:text-black/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 dark:text-white/45 dark:hover:text-white/90 dark:focus-visible:ring-white/50"
+                className="flex items-center gap-1 rounded px-1 py-0.5 font-mono text-[10px] font-normal lowercase tracking-normal text-neutral-400 transition-colors duration-150 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-neutral-500 dark:hover:text-white"
                 title={allExpanded ? "Collapse all categories" : "Expand all categories"}
               >
                 <ChevronsUpDown className="h-3 w-3" />
@@ -699,28 +701,28 @@ export function Sidebar() {
             : isToolsRoute
               ? filteredToolCategories.length === 0
               : filteredCategories.length === 0) && (
-            <div className="px-3 py-8 text-center">
-              <p className="text-xs font-medium text-black/80 dark:text-white/80">
+            <div className="px-2 py-8 text-center">
+              <p className="text-xs font-medium text-neutral-800 dark:text-neutral-200">
                 {isHooksRoute
                   ? "No hooks found"
                   : isToolsRoute
                     ? "No tools found"
                     : "No components found"}
               </p>
-              <p className="mt-1 text-[11px] text-black/50 dark:text-white/50">
+              <p className="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400">
                 No matches for &ldquo;{filter}&rdquo;
               </p>
               <button
                 type="button"
                 onClick={() => setFilter("")}
-                className="mt-3 inline-flex items-center gap-1 rounded-lg border border-black/10 px-2.5 py-1 text-[11px] font-medium text-black/70 transition-colors duration-150 hover:border-black/20 hover:bg-black/[0.04] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 dark:border-white/10 dark:text-white/70 dark:hover:border-white/20 dark:hover:bg-white/[0.04] dark:hover:text-white dark:focus-visible:ring-white/50"
+                className="mt-3 inline-flex items-center gap-1 rounded-md border border-neutral-200 bg-white px-2.5 py-1 text-[11px] font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-700 dark:hover:text-white"
               >
                 Clear filter
               </button>
             </div>
           )}
 
-          {/* Hooks Category Accordion Groups (when on /hooks or /hooks/*) */}
+          {/* Hooks Category Accordion Groups */}
           {isHooksRoute &&
             filteredHookCategories.map((category) => {
               const Icon = category.icon;
@@ -735,32 +737,32 @@ export function Sidebar() {
                     aria-expanded={isOpen}
                     onClick={() => toggleCategory(catStateKey)}
                     className={cn(
-                      "group flex h-11 w-full items-center justify-between rounded-lg px-2.5 text-xs font-medium transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
+                      "group flex h-8 w-full items-center justify-between rounded-md px-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500",
                       categoryHasActive && !isOpen
-                        ? "text-black dark:text-white"
-                        : "text-black/70 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/70 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+                        ? "text-neutral-950 dark:text-white"
+                        : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                     )}
                   >
                     <div className="flex items-center gap-2 truncate">
-                      <Icon className="h-3.5 w-3.5 shrink-0 text-black/45 transition-colors duration-150 group-hover:text-black/80 dark:text-white/45 dark:group-hover:text-white/80" />
+                      <Icon className="h-3.5 w-3.5 shrink-0 text-neutral-400 transition-colors group-hover:text-neutral-700 dark:text-neutral-500 dark:group-hover:text-neutral-300" />
                       <span className="truncate">{category.name}</span>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-1.5">
-                      <span className="font-mono text-[10px] text-black/40 dark:text-white/40">
+                      <span className="font-mono text-[10px] tabular-nums text-neutral-300 dark:text-neutral-600">
                         {category.items.length}
                       </span>
                       <ChevronRight
                         className={cn(
-                          "h-3.5 w-3.5 text-black/40 transition-transform duration-150 dark:text-white/40",
-                          isOpen && "rotate-90 text-black/70 dark:text-white/70"
+                          "h-3.5 w-3.5 text-neutral-300 transition-transform duration-150 dark:text-neutral-600",
+                          isOpen && "rotate-90 text-neutral-500 dark:text-neutral-400"
                         )}
                       />
                     </div>
                   </button>
 
                   {isOpen && (
-                    <ul className="ml-3 space-y-0.5 border-l border-black/[0.08] pl-2.5 dark:border-white/[0.08]">
+                    <ul className="ml-2.5 space-y-0.5 border-l border-neutral-100 pl-3 dark:border-neutral-800/80">
                       {category.items.map((hook) => {
                         const href = `/hooks/${hook.slug}`;
                         const isActive =
@@ -774,10 +776,10 @@ export function Sidebar() {
                               aria-current={isActive ? "page" : undefined}
                               onClick={() => setMobileOpen(false)}
                               className={cn(
-                                "group relative flex h-11 items-center justify-between rounded-lg px-2.5 font-mono text-xs transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
+                                "group relative flex h-8 items-center justify-between rounded-md px-2 font-mono text-[12px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500",
                                 isActive
-                                  ? "bg-black/[0.08] font-medium text-black dark:bg-white/[0.08] dark:text-white"
-                                  : "text-black/60 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/60 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+                                  ? "font-medium text-neutral-950 dark:text-white"
+                                  : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                               )}
                             >
                               {isActive && (
@@ -793,14 +795,14 @@ export function Sidebar() {
                                       : { type: "spring", stiffness: 380, damping: 32 }
                                   }
                                   aria-hidden="true"
-                                  className="absolute bottom-1.5 -left-[11px] top-1.5 w-0.5 rounded-full bg-black dark:bg-white"
+                                  className="absolute bottom-1.5 -left-[13px] top-1.5 w-0.5 rounded-full bg-rose-500 dark:bg-rose-400"
                                 />
                               )}
                               <span className="truncate" title={hook.name}>
                                 {hook.name}
                               </span>
                               {hook.isNew && (
-                                <span className="ml-1.5 shrink-0 rounded border border-black/20 px-1 py-px font-mono text-[9px] font-medium uppercase leading-none tracking-wider text-black/70 dark:border-white/20 dark:text-white/70">
+                                <span className="ml-1.5 inline-flex h-[14px] shrink-0 items-center justify-center rounded-sm bg-rose-500 px-1.5 font-sans text-[8px] font-semibold uppercase leading-none tracking-wide text-white">
                                   New
                                 </span>
                               )}
@@ -814,7 +816,7 @@ export function Sidebar() {
               );
             })}
 
-          {/* Tools Category Accordion Groups (when on /tools or /tools/*) */}
+          {/* Tools Category Accordion Groups */}
           {isToolsRoute &&
             filteredToolCategories.map((category) => {
               const Icon = category.icon;
@@ -829,32 +831,32 @@ export function Sidebar() {
                     aria-expanded={isOpen}
                     onClick={() => toggleCategory(catStateKey)}
                     className={cn(
-                      "group flex h-11 w-full items-center justify-between rounded-lg px-2.5 text-xs font-medium transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
+                      "group flex h-8 w-full items-center justify-between rounded-md px-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500",
                       categoryHasActive && !isOpen
-                        ? "text-black dark:text-white"
-                        : "text-black/70 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/70 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+                        ? "text-neutral-950 dark:text-white"
+                        : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                     )}
                   >
                     <div className="flex items-center gap-2 truncate">
-                      <Icon className="h-3.5 w-3.5 shrink-0 text-black/45 transition-colors duration-150 group-hover:text-black/80 dark:text-white/45 dark:group-hover:text-white/80" />
+                      <Icon className="h-3.5 w-3.5 shrink-0 text-neutral-400 transition-colors group-hover:text-neutral-700 dark:text-neutral-500 dark:group-hover:text-neutral-300" />
                       <span className="truncate">{category.name}</span>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-1.5">
-                      <span className="font-mono text-[10px] text-black/40 dark:text-white/40">
+                      <span className="font-mono text-[10px] tabular-nums text-neutral-300 dark:text-neutral-600">
                         {category.items.length}
                       </span>
                       <ChevronRight
                         className={cn(
-                          "h-3.5 w-3.5 text-black/40 transition-transform duration-150 dark:text-white/40",
-                          isOpen && "rotate-90 text-black/70 dark:text-white/70"
+                          "h-3.5 w-3.5 text-neutral-300 transition-transform duration-150 dark:text-neutral-600",
+                          isOpen && "rotate-90 text-neutral-500 dark:text-neutral-400"
                         )}
                       />
                     </div>
                   </button>
 
                   {isOpen && (
-                    <ul className="ml-3 space-y-0.5 border-l border-black/[0.08] pl-2.5 dark:border-white/[0.08]">
+                    <ul className="ml-2.5 space-y-0.5 border-l border-neutral-100 pl-3 dark:border-neutral-800/80">
                       {category.items.map((tool) => {
                         const href = `/tools/${tool.slug}`;
                         const isActive =
@@ -868,10 +870,10 @@ export function Sidebar() {
                               aria-current={isActive ? "page" : undefined}
                               onClick={() => setMobileOpen(false)}
                               className={cn(
-                                "group relative flex h-11 items-center justify-between rounded-lg px-2.5 text-xs transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
+                                "group relative flex h-8 items-center justify-between rounded-md px-2 text-[13px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500",
                                 isActive
-                                  ? "bg-black/[0.08] font-medium text-black dark:bg-white/[0.08] dark:text-white"
-                                  : "text-black/60 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/60 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+                                  ? "font-medium text-neutral-950 dark:text-white"
+                                  : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                               )}
                             >
                               {isActive && (
@@ -887,7 +889,7 @@ export function Sidebar() {
                                       : { type: "spring", stiffness: 380, damping: 32 }
                                   }
                                   aria-hidden="true"
-                                  className="absolute bottom-1.5 -left-[11px] top-1.5 w-0.5 rounded-full bg-black dark:bg-white"
+                                  className="absolute bottom-1.5 -left-[13px] top-1.5 w-0.5 rounded-full bg-rose-500 dark:bg-rose-400"
                                 />
                               )}
                               <span className="truncate" title={tool.name}>
@@ -903,132 +905,170 @@ export function Sidebar() {
               );
             })}
 
-          {/* Component Category Accordion Groups (when not on /hooks or /tools) */}
-          {!isHooksRoute && !isToolsRoute &&
+          {/* Component Category Accordion Groups */}
+          {!isHooksRoute &&
+            !isToolsRoute &&
             filteredCategories.map((category) => {
-            const Icon = category.icon;
-            // When filtering, all matching categories remain expanded
-            const isOpen = filter ? true : openCategories[category.key] !== false;
-            const categoryHasActive =
-              activeComponentInfo?.category === category.key;
+              const Icon = category.icon;
+              const isOpen = filter ? true : openCategories[category.key] !== false;
+              const categoryHasActive =
+                activeComponentInfo?.category === category.key;
 
-            return (
-              <div key={category.key} className="space-y-1">
-                {/* Category Header Button */}
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => toggleCategory(category.key)}
-                  className={cn(
-                    "group flex h-11 w-full items-center justify-between rounded-lg px-2.5 text-xs font-medium transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
-                    categoryHasActive && !isOpen
-                      ? "text-black dark:text-white"
-                      : "text-black/70 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/70 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
+              return (
+                <div key={category.key} className="space-y-1">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => toggleCategory(category.key)}
+                    className={cn(
+                      "group flex h-8 w-full items-center justify-between rounded-md px-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500",
+                      categoryHasActive && !isOpen
+                        ? "text-neutral-950 dark:text-white"
+                        : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                    )}
+                  >
+                    <div className="flex items-center gap-2 truncate">
+                      <Icon className="h-3.5 w-3.5 shrink-0 text-neutral-400 transition-colors group-hover:text-neutral-700 dark:text-neutral-500 dark:group-hover:text-neutral-300" />
+                      <span className="truncate">{category.name}</span>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span className="font-mono text-[10px] tabular-nums text-neutral-300 dark:text-neutral-600">
+                        {category.items.length}
+                      </span>
+                      <ChevronRight
+                        className={cn(
+                          "h-3.5 w-3.5 text-neutral-300 transition-transform duration-150 dark:text-neutral-600",
+                          isOpen && "rotate-90 text-neutral-500 dark:text-neutral-400"
+                        )}
+                      />
+                    </div>
+                  </button>
+
+                  {isOpen && (
+                    <ul className="ml-2.5 space-y-0.5 border-l border-neutral-100 pl-3 dark:border-neutral-800/80">
+                      {category.items.map((comp) => {
+                        const href = `/components/${comp.slug}`;
+                        const isActive =
+                          pathname.toLowerCase() === href.toLowerCase();
+                        const isNew = latestComponentSlugs.has(comp.slug);
+                        const compIsBlock = isBlock(comp.slug);
+
+                        return (
+                          <li key={comp.slug}>
+                            <Link
+                              ref={isActive ? activeLinkRef : undefined}
+                              href={href}
+                              aria-current={isActive ? "page" : undefined}
+                              onClick={() => setMobileOpen(false)}
+                              className={cn(
+                                "group relative flex h-8 items-center justify-between rounded-md px-2 text-[13px] leading-snug transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500",
+                                isActive
+                                  ? "font-medium text-neutral-950 dark:text-white"
+                                  : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                              )}
+                            >
+                              {isActive && (
+                                <motion.span
+                                  layoutId={
+                                    shouldReduceMotion
+                                      ? undefined
+                                      : "sidebar-active-indicator"
+                                  }
+                                  transition={
+                                    shouldReduceMotion
+                                      ? { duration: 0 }
+                                      : { type: "spring", stiffness: 380, damping: 32 }
+                                  }
+                                  aria-hidden="true"
+                                  className="absolute bottom-1.5 -left-[13px] top-1.5 w-0.5 rounded-full bg-rose-500 dark:bg-rose-400"
+                                />
+                              )}
+                              <span className="truncate" title={comp.title}>
+                                {comp.title}
+                              </span>
+
+                              <div className="ml-1.5 flex shrink-0 items-center gap-1">
+                                {compIsBlock && (
+                                  <span className="inline-flex h-[14px] items-center justify-center rounded-sm border border-neutral-200 bg-neutral-50 px-1 font-mono text-[8px] font-medium uppercase leading-none tracking-wide text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+                                    Block
+                                  </span>
+                                )}
+
+                                {isNew && (
+                                  <span className="inline-flex h-[14px] items-center justify-center rounded-sm bg-rose-500 px-1.5 font-sans text-[8px] font-semibold uppercase leading-none tracking-wide text-white">
+                                    New
+                                  </span>
+                                )}
+                              </div>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   )}
-                >
-                  <div className="flex items-center gap-2 truncate">
-                    <Icon className="h-3.5 w-3.5 shrink-0 text-black/45 transition-colors duration-150 group-hover:text-black/80 dark:text-white/45 dark:group-hover:text-white/80" />
-                    <span className="truncate">{category.name}</span>
-                  </div>
-
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <span className="font-mono text-[10px] text-black/40 dark:text-white/40">
-                      {category.items.length}
-                    </span>
-                    <ChevronRight
-                      className={cn(
-                        "h-3.5 w-3.5 text-black/40 transition-transform duration-150 dark:text-white/40",
-                        isOpen && "rotate-90 text-black/70 dark:text-white/70"
-                      )}
-                    />
-                  </div>
-                </button>
-
-                {/* Collapsible Component List */}
-                {isOpen && (
-                  <ul className="ml-3 space-y-0.5 border-l border-black/[0.08] pl-2.5 dark:border-white/[0.08]">
-                    {category.items.map((comp) => {
-                      const href = `/components/${comp.slug}`;
-                      const isActive =
-                        pathname.toLowerCase() === href.toLowerCase();
-                      const isNew = latestComponentSlugs.has(comp.slug);
-                      const compIsBlock = isBlock(comp.slug);
-
-                      return (
-                        <li key={comp.slug}>
-                          <Link
-                            ref={isActive ? activeLinkRef : undefined}
-                            href={href}
-                            aria-current={isActive ? "page" : undefined}
-                            onClick={() => setMobileOpen(false)}
-                            className={cn(
-                              "group relative flex h-11 items-center justify-between rounded-lg px-2.5 text-xs transition-[color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 lg:h-8",
-                              isActive
-                                ? "bg-black/[0.08] font-medium text-black dark:bg-white/[0.08] dark:text-white"
-                                : "text-black/60 hover:bg-black/[0.05] hover:text-black/90 dark:text-white/60 dark:hover:bg-white/[0.05] dark:hover:text-white/90"
-                            )}
-                          >
-                            {isActive && (
-                              <motion.span
-                                layoutId={
-                                  shouldReduceMotion
-                                    ? undefined
-                                    : "sidebar-active-indicator"
-                                }
-                                transition={
-                                  shouldReduceMotion
-                                    ? { duration: 0 }
-                                    : { type: "spring", stiffness: 380, damping: 32 }
-                                }
-                                aria-hidden="true"
-                                className="absolute bottom-1.5 -left-[11px] top-1.5 w-0.5 rounded-full bg-black dark:bg-white"
-                              />
-                            )}
-                            <span className="truncate" title={comp.title}>
-                              {comp.title}
-                            </span>
-
-                            <div className="ml-1.5 flex shrink-0 items-center gap-1">
-                              {compIsBlock && (
-                                <span className="rounded border border-black/20 px-1 py-px font-mono text-[9px] font-medium uppercase leading-none tracking-wider text-black/70 dark:border-white/20 dark:text-white/70">
-                                  Block
-                                </span>
-                              )}
-
-                              {isNew && (
-                                <span className="rounded border border-black/20 px-1 py-px font-mono text-[9px] font-medium uppercase leading-none tracking-wider text-black/70 dark:border-white/20 dark:text-white/70">
-                                  New
-                                </span>
-                              )}
-                            </div>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </div>
-            );
-          })}
+                </div>
+              );
+            })}
         </div>
+      </nav>
+
+      {/* Sticky Sidebar Footer (Craft Bench pattern) */}
+      <div className="shrink-0 border-t border-neutral-100 bg-white px-5 py-4 dark:border-neutral-800/80 dark:bg-[#0a0a0a]">
+        <p className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
+          {SITE_CONFIG.license} licensed for personal &amp; commercial projects. By{" "}
+          <a
+            href={SITE_CONFIG.author.portfolio}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-neutral-300 underline-offset-2 hover:text-neutral-950 dark:decoration-neutral-700 dark:hover:text-white"
+          >
+            {SITE_CONFIG.author.name}
+          </a>
+          .
+        </p>
+
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <Link
+            href="/docs"
+            onClick={() => setMobileOpen(false)}
+            className="inline-flex items-center justify-center rounded-md border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 shadow-xs transition-colors hover:border-neutral-300 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-200 dark:hover:border-neutral-700 dark:hover:bg-neutral-900"
+          >
+            Docs &amp; CLI &rsaquo;
+          </Link>
+          <a
+            href={SITE_CONFIG.author.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-md border border-neutral-900 bg-neutral-800 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-neutral-900 dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+          >
+            GitHub
+          </a>
+        </div>
+
+        <BuyMeAChai variant="sidebar" className="mt-2" />
+
+        <p className="mt-2.5 text-[11px] text-neutral-400 dark:text-neutral-500">
+          © 2026 {SITE_CONFIG.name}
+        </p>
       </div>
-    </nav>
+    </div>
   );
 
   return (
     <>
       {/* Mobile Sidebar Toggle Bar */}
-      <div className="sticky top-14 z-30 flex items-center justify-between border-b border-black/[0.08] bg-background/95 px-4 py-2.5 backdrop-blur-md dark:border-white/[0.08] lg:hidden">
+      <div className="sticky top-14 z-30 flex items-center justify-between border-b border-neutral-100 bg-white/95 px-4 py-2.5 backdrop-blur-md dark:border-neutral-800/80 dark:bg-[#0a0a0a]/95 lg:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen((o) => !o)}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-9 items-center gap-2 rounded-lg border border-black/10 px-3 text-xs font-medium text-black transition-colors duration-150 hover:border-black/20 hover:bg-black/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/50 focus-visible:ring-offset-2 dark:border-white/10 dark:text-white dark:hover:border-white/20 dark:hover:bg-white/[0.04] dark:focus-visible:ring-white/50"
+          className="inline-flex h-8 items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 text-xs font-medium text-neutral-900 transition-colors hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:hover:border-neutral-700 dark:hover:bg-neutral-900"
         >
           {mobileOpen ? (
-            <PanelLeftClose className="h-3.5 w-3.5" />
+            <PanelLeftClose className="h-3.5 w-3.5 text-rose-500 dark:text-rose-400" />
           ) : (
-            <PanelLeftOpen className="h-3.5 w-3.5" />
+            <PanelLeftOpen className="h-3.5 w-3.5 text-rose-500 dark:text-rose-400" />
           )}
           <span>
             {isHooksRoute
@@ -1039,7 +1079,7 @@ export function Sidebar() {
           </span>
         </button>
 
-        <span className="font-mono text-[10px] text-black/45 dark:text-white/45">
+        <span className="font-mono text-[10px] tabular-nums text-neutral-400 dark:text-neutral-500">
           {isHooksRoute
             ? `${HOOKS_REGISTRY.length} Hooks`
             : isToolsRoute
@@ -1058,7 +1098,7 @@ export function Sidebar() {
               exit={shouldReduceMotion ? undefined : { opacity: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-black/40"
+              className="fixed inset-0 bg-black/40 backdrop-blur-[2px]"
               aria-hidden="true"
             />
             <motion.aside
@@ -1070,7 +1110,7 @@ export function Sidebar() {
                 duration: shouldReduceMotion ? 0 : 0.25,
                 ease: "easeOut",
               }}
-              className="fixed bottom-0 left-0 top-14 z-50 w-72 overflow-y-auto overscroll-contain border-r border-black/[0.08] bg-background dark:border-white/[0.08] sm:w-80"
+              className="scrollbar-hover fixed bottom-0 left-0 top-14 z-50 w-72 overflow-y-auto overscroll-contain border-r border-neutral-100 bg-white dark:border-neutral-800/80 dark:bg-[#0a0a0a] sm:w-80"
             >
               {sidebarContent}
             </motion.aside>
@@ -1081,23 +1121,15 @@ export function Sidebar() {
       {/* Desktop Sticky Sidebar */}
       <aside
         data-lenis-prevent
-        className="hidden w-64 shrink-0 border-r border-black/[0.08] bg-background dark:border-white/[0.08] lg:block"
+        className="hidden w-64 shrink-0 border-r border-neutral-100 bg-white dark:border-neutral-800/80 dark:bg-[#0a0a0a] lg:block xl:w-72 2xl:w-80"
       >
-        <div className="sticky top-14 relative h-[calc(100dvh-3.5rem)]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-6 bg-gradient-to-b from-background to-transparent"
-          />
+        <div className="sticky top-14 h-[calc(100dvh-3.5rem)]">
           <div
             data-lenis-prevent
-            className="h-full overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:transparent_transparent] hover:[scrollbar-color:rgba(0,0,0,0.2)_transparent] dark:hover:[scrollbar-color:rgba(255,255,255,0.2)_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-transparent hover:[&::-webkit-scrollbar-thumb]:bg-black/20 dark:hover:[&::-webkit-scrollbar-thumb]:bg-white/20"
+            className="scrollbar-hover h-full overflow-y-auto overscroll-contain"
           >
             {sidebarContent}
           </div>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 bg-gradient-to-t from-background to-transparent"
-          />
         </div>
       </aside>
     </>

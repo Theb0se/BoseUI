@@ -27,8 +27,8 @@ export function HowItWorksSection() {
 
   return (
     <section>
-      <div className="border-b border-neutral-200/80 pb-3.5 dark:border-neutral-800">
-        <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
+      <div className="border-b border-neutral-100 pb-4 dark:border-neutral-800/80">
+        <h2 className="font-sans text-xl font-semibold tracking-tight text-neutral-950 dark:text-white sm:text-2xl">
           How it works
         </h2>
       </div>
@@ -37,7 +37,7 @@ export function HowItWorksSection() {
         {/* Left: 3 minimal numbered steps */}
         <div className="flex flex-col gap-7">
           <div className="flex items-start gap-4">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-neutral-50 font-mono text-[11px] font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-neutral-50 font-mono text-[11px] font-medium text-rose-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-rose-400">
               01
             </span>
             <div>
@@ -51,7 +51,7 @@ export function HowItWorksSection() {
           </div>
 
           <div className="flex items-start gap-4">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-neutral-50 font-mono text-[11px] font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-neutral-50 font-mono text-[11px] font-medium text-rose-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-rose-400">
               02
             </span>
             <div>
@@ -65,7 +65,7 @@ export function HowItWorksSection() {
           </div>
 
           <div className="flex items-start gap-4">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-neutral-50 font-mono text-[11px] font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-neutral-50 font-mono text-[11px] font-medium text-rose-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-rose-400">
               03
             </span>
             <div>
@@ -80,8 +80,8 @@ export function HowItWorksSection() {
         </div>
 
         {/* Right: Code block showing real command and resulting import */}
-        <div className="overflow-hidden rounded-2xl border border-neutral-200/90 bg-neutral-50/60 shadow-2xs dark:border-neutral-800 dark:bg-[#0A0A0A]">
-          <div className="flex items-center justify-between border-b border-neutral-200/80 bg-white px-4 py-2.5 text-[11px] text-neutral-500 dark:border-neutral-800 dark:bg-neutral-950">
+        <div className="overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-50/50 dark:border-neutral-800 dark:bg-[#0d0d0f]">
+          <div className="flex items-center justify-between border-b border-neutral-100 bg-white px-4 py-2.5 text-[11px] text-neutral-500 dark:border-neutral-800/80 dark:bg-neutral-950">
             <span className="font-mono">terminal &amp; react</span>
             <button
               type="button"

@@ -623,6 +623,33 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "conversational-contact",
+    "slug": "conversational-contact",
+    "componentName": "ConversationalContact",
+    "title": "Conversational Contact",
+    "description": "Deterministic conversational contact and onboarding form that guides visitors one question at a time with conditional branching, nine input types, validation, and Framer Motion transitions.",
+    "tagline": "Guided one-question-at-a-time contact form with chat and guided presentation modes.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Forms",
+      "Conditional Logic",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-12",
+    "featured": true,
+    "keywords": [
+      "conversational contact",
+      "conversational form",
+      "multi step form",
+      "typeform",
+      "contact form",
+      "onboarding flow",
+      "conditional questions",
+      "chat form"
+    ]
+  },
+  {
     "id": "cursor-follower",
     "slug": "cursor-follower",
     "componentName": "CursorFollower",

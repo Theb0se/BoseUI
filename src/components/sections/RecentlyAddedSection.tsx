@@ -368,16 +368,16 @@ function ComponentCard({ component, reducedMotion }: ComponentCardProps) {
       onMouseLeave={() => setIsHovered(false)}
       onFocus={() => setIsFocused(true)}
       onBlur={() => setIsFocused(false)}
-      className="group relative flex flex-col rounded-lg border border-neutral-200 bg-white transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-950 dark:hover:border-neutral-700"
+      className="group relative flex flex-col overflow-hidden rounded-xl border border-neutral-200/80 bg-white transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-[#0d0d0f] dark:hover:border-neutral-700"
     >
       <Link
         href={`/components/${component.slug}`}
-        className="absolute inset-0 z-10 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black"
+        className="absolute inset-0 z-10 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0a0a0a]"
         aria-label={`View ${component.title} component`}
       />
 
-      {/* Top: LIVE component preview stage */}
-      <div className="relative flex h-48 w-full items-center justify-center overflow-hidden border-b border-neutral-200 bg-neutral-50/60 p-4 dark:border-neutral-800 dark:bg-neutral-900/30">
+      {/* Top: LIVE component preview stage (Diagonal hairline) */}
+      <div className="bg-diagonal-hairline relative flex h-48 w-full items-center justify-center overflow-hidden border-b border-neutral-100 p-4 dark:border-neutral-800/80">
         {inView ? (
           <LivePreview
             slug={component.slug}
@@ -385,7 +385,7 @@ function ComponentCard({ component, reducedMotion }: ComponentCardProps) {
             reducedMotion={reducedMotion}
           />
         ) : (
-          <div className="h-6 w-24 rounded bg-neutral-200/50 dark:bg-neutral-800/50 animate-pulse" />
+          <div className="h-6 w-24 animate-pulse rounded bg-neutral-200/50 dark:bg-neutral-800/50" />
         )}
       </div>
 
@@ -396,7 +396,7 @@ function ComponentCard({ component, reducedMotion }: ComponentCardProps) {
             <h3 className="text-sm font-semibold tracking-tight text-neutral-950 dark:text-white">
               {component.title}
             </h3>
-            <span className="rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700 dark:border-blue-900/60 dark:bg-blue-950/50 dark:text-blue-400">
+            <span className="rounded-sm bg-rose-500 px-1.5 py-0.5 font-sans text-[8px] font-semibold uppercase tracking-wide text-white">
               Featured
             </span>
           </div>
@@ -463,10 +463,23 @@ export function FeaturedComponentsSection() {
   return (
     <section>
       {/* Title & View all link */}
-      <div className="flex items-baseline justify-between border-b border-neutral-200 pb-3 dark:border-neutral-800">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-neutral-100 pb-4 dark:border-neutral-800/80">
         <div>
-          <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
-            Featured components
+          <h2 className="relative inline-block font-sans text-xl font-semibold tracking-tight text-neutral-950 dark:text-white sm:text-2xl">
+            <span>Featured components</span>
+            <svg
+              viewBox="0 0 120 8"
+              fill="none"
+              aria-hidden="true"
+              className="mt-0.5 h-2 w-24 text-rose-200 dark:text-rose-400/50"
+            >
+              <path
+                d="M1 5.5C12 2 24 2 35 5.5C46 9 58 2 70 5C82 8 96 2.5 119 4"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </svg>
           </h2>
           <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
             Interact with each component below, or copy its shadcn install command in one click.
@@ -474,7 +487,7 @@ export function FeaturedComponentsSection() {
         </div>
         <Link
           href="/components"
-          className="group inline-flex items-center gap-1 text-xs font-medium text-blue-600 transition-colors hover:underline dark:text-blue-400"
+          className="group inline-flex items-center gap-1 text-xs font-medium text-rose-600 transition-colors hover:text-rose-700 hover:underline dark:text-rose-400 dark:hover:text-rose-300"
         >
           <span>View all components</span>
           <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />

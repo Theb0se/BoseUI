@@ -392,22 +392,22 @@ export function CommandPaletteProvider({
               exit={{ opacity: 0, scale: 0.98, y: -8 }}
               transition={{ duration: 0.16, ease: "easeOut" }}
               onKeyDown={handleListKeyDown}
-              className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-2xl dark:border-neutral-800 dark:bg-[#0A0A0A]"
+              className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-2xl dark:border-neutral-800 dark:bg-[#0d0d0f]"
             >
-              <div className="flex items-center gap-3 border-b border-neutral-200 px-4 py-3.5 dark:border-neutral-800">
-                <Search className="h-4 w-4 shrink-0 text-neutral-500 dark:text-neutral-400" />
+              <div className="flex items-center gap-3 border-b border-neutral-100 px-4 py-3.5 dark:border-neutral-800/80">
+                <Search className="h-4 w-4 shrink-0 text-rose-500 dark:text-rose-400" />
                 <input
                   ref={inputRef}
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Type a command or search components, hooks..."
+                  placeholder="Search components, hooks, tools, or commands…"
                   className="w-full bg-transparent text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none dark:text-white dark:placeholder:text-neutral-500"
                 />
                 <button
                   type="button"
                   onClick={closePalette}
-                  className="rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 font-mono text-[10px] text-neutral-500 hover:border-neutral-400 hover:text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:border-neutral-600 dark:hover:text-white"
+                  className="rounded border border-neutral-200 bg-neutral-50 px-2 py-0.5 font-mono text-[10px] text-neutral-500 hover:border-neutral-400 hover:text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:border-neutral-600 dark:hover:text-white"
                 >
                   ESC
                 </button>
@@ -450,8 +450,8 @@ export function CommandPaletteProvider({
                             <div
                               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                                 isSelected
-                                  ? "border-neutral-900 bg-neutral-900 text-white dark:border-white dark:bg-white dark:text-neutral-950"
-                                  : "border-neutral-200 bg-neutral-50 text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300"
+                                  ? "border-rose-500 bg-rose-500 text-white dark:border-rose-400 dark:bg-rose-400 dark:text-neutral-950"
+                                  : "border-neutral-200/80 bg-neutral-50 text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300"
                               }`}
                             >
                               {isCopied ? (
@@ -496,7 +496,7 @@ export function CommandPaletteProvider({
                 )}
               </div>
 
-              <div className="flex items-center justify-between border-t border-neutral-200 bg-neutral-50 px-4 py-2 text-[11px] text-neutral-500 dark:border-neutral-800 dark:bg-neutral-950">
+              <div className="flex items-center justify-between border-t border-neutral-100 bg-neutral-50/80 px-4 py-2 text-[11px] text-neutral-500 dark:border-neutral-800/80 dark:bg-neutral-950">
                 <div className="flex items-center gap-3 font-mono text-[10px] sm:text-[11px]">
                   <span>↑↓ Navigate</span>
                   <span>↵ Select</span>

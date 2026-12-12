@@ -8,6 +8,7 @@ import { SpatialCanvasGalleryDemo } from "@/components/ui/SpatialCanvasGallery";
 import { StackDeckGalleryDemo } from "@/components/ui/StackDeckGallery";
 import { ComparisonLoupeGalleryDemo } from "@/components/ui/ComparisonLoupeGallery";
 import { GitHubContributionGraphDemo } from "@/components/ui/GitHubContributionGraph";
+import { ConversationalContactPreviewStage } from "@/components/docs/ConversationalContactDocs";
 import { useSpringPreview } from "@/components/docs/SpringPreviewContext";
 
 export function createComponentDemo(
@@ -626,6 +627,9 @@ export function createComponentDemo(
 
       case "git-hub-contribution-graph":
         return <GitHubContributionGraphDemo className={className} />;
+
+      case "conversational-contact":
+        return <ConversationalContactPreviewStage className={className} />;
 
       default:
         return <Component className={className} {...(springProps ?? {})} />;

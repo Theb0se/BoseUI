@@ -27,13 +27,13 @@ export function BrowseCategorySection() {
 
   return (
     <section>
-      <div className="flex items-baseline justify-between border-b border-neutral-200/80 pb-3.5 dark:border-neutral-800">
-        <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
+      <div className="flex items-baseline justify-between border-b border-neutral-100 pb-4 dark:border-neutral-800/80">
+        <h2 className="font-sans text-xl font-semibold tracking-tight text-neutral-950 dark:text-white sm:text-2xl">
           Browse by category
         </h2>
         <Link
           href="/components"
-          className="text-xs font-medium text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+          className="text-xs font-medium text-neutral-500 transition-colors hover:text-rose-600 dark:text-neutral-400 dark:hover:text-rose-400"
         >
           View all →
         </Link>
@@ -46,17 +46,17 @@ export function BrowseCategorySection() {
             <Link
               key={cat}
               href={`/components?category=${encodeURIComponent(cat)}`}
-              className="group flex items-center justify-between rounded-xl border border-neutral-200/90 bg-white px-4 py-3.5 text-xs transition-all duration-200 hover:border-neutral-400 hover:shadow-2xs dark:border-neutral-800 dark:bg-[#0A0A0A] dark:hover:border-neutral-700"
+              className="group flex items-center justify-between rounded-xl border border-neutral-200/80 bg-white px-4 py-3.5 text-xs transition-colors duration-200 hover:border-neutral-300 dark:border-neutral-800 dark:bg-[#0d0d0f] dark:hover:border-neutral-700"
             >
               <div>
-                <span className="block font-medium text-neutral-950 dark:text-white">
+                <span className="block font-medium text-neutral-950 transition-colors group-hover:text-rose-600 dark:text-white dark:group-hover:text-rose-400">
                   {cat}
                 </span>
                 <span className="mt-0.5 block font-mono text-[11px] tabular-nums text-neutral-400 dark:text-neutral-500">
                   {count} {count === 1 ? "component" : "components"}
                 </span>
               </div>
-              <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950 dark:group-hover:text-white" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-neutral-300 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-rose-500 dark:text-neutral-600 dark:group-hover:text-rose-400" />
             </Link>
           );
         })}

@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (132)
+## Kinetic Components (133)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -1150,6 +1150,121 @@ export default function ContactSheetGalleryDemo() {
   return <ContactSheetGallery filmStock="ILFORD HP5 · ROLL 08" />;
 }
 
+```
+
+---
+
+### Conversational Contact (`ConversationalContact`)
+- **Slug**: `conversational-contact`
+- **Category**: Inputs
+- **Tagline**: Guided one-question-at-a-time contact form with chat and guided presentation modes.
+- **Description**: Deterministic conversational contact and onboarding form that guides visitors one question at a time with conditional branching, nine input types, validation, and Framer Motion transitions.
+- **Docs URL**: https://boseui.site/components/conversational-contact
+- **Markdown**: https://boseui.site/components/conversational-contact.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/conversational-contact.json`
+- **Registry Manifest**: https://boseui.site/r/conversational-contact.json
+- **Key Features**:
+  - Supports 9 input types: text, email, phone (with country dial codes), textarea, choice, multiple-choice, select (searchable), number (with steppers), and consent.
+  - Two interchangeable presentation modes (chat and guided) plus three container layouts: inline (normal card), popup (floating chat widget), and fullscreen (overlay dialog or full-page canvas).
+  - Popup widget includes a floating corner launcher, smooth spring expand/collapse, and optional header expand-to-fullscreen toggle.
+  - Declarative or callback conditional visibility (when) with dynamic answer interpolation ({name}) and automatic exclusion of hidden answers on submit.
+  - Preserves all entered answers across Back navigation, message editing, and failed submission retries.
+  - Themeable for system, light, or dark surfaces with full classNames slot customization.
+- **Accessibility**:
+  - Announces every step transition and submission status via a polite aria-live region.
+  - Binds semantic labels, aria-invalid, aria-describedby, and role='alert' error messages for every input type.
+  - Keyboard-operable choice cards, searchable listbox dropdown (Up/Down/Enter/Escape), and Shift+Enter multiline support.
+  - Honors prefers-reduced-motion across message entrances, progress bar, and completion checkmark.
+  - Uses icons, borders, and explicit text labels alongside color to convey selected and invalid states.
+- **Props**:
+  - `questions` (ConversationalQuestion[]): Ordered array of deterministic question definitions supporting 9 input types, validation rules, and conditional visibility.
+  - `title` (string, default: "Let's talk about your project"): Heading displayed in the conversation header.
+  - `description` (string, default: "We'll ask you a few quick questions to understand your requirements."): Supporting subtitle displayed under the header title.
+  - `mode` ("chat" | "guided", default: "chat"): Presentation mode: persistent messaging thread (chat) or focused single-question card (guided).
+  - `layout` ("inline" | "popup" | "fullscreen", default: "inline"): Container layout: embedded card (inline), floating corner chat widget (popup), or immersive full-viewport experience (fullscreen).
+  - `fullscreenDisplay` ("overlay" | "page", default: "overlay"): For layout='fullscreen': opens as a full-screen modal dialog with trigger/open state ('overlay') or renders directly as a full-bleed page ('page').
+  - `popupPosition` ("bottom-right" | "bottom-left", default: "bottom-right"): Corner anchor for the floating launcher and popup window when layout='popup'.
+  - `allowExpand` (boolean, default: true): Shows an expand/collapse button in popup mode to toggle into fullscreen.
+  - `contained` (boolean, default: false): Renders popup or fullscreen overlays relative to the nearest positioned parent instead of document.body.
+  - `open` (boolean): Controlled open state for layout='popup' or fullscreen overlay.
+  - `defaultOpen` (boolean, default: false): Initial uncontrolled open state for layout='popup' or fullscreen overlay.
+  - `onOpenChange` ((open: boolean) => void): Callback fired when popup or fullscreen overlay opens or closes.
+  - `trigger` (React.ReactNode): Custom launcher element for popup or fullscreen overlay.
+  - `triggerLabel` (string, default: "Contact us"): Default launcher button label when trigger is not provided.
+  - `theme` ("system" | "light" | "dark", default: "system"): Visual theme mode. Forces light/dark surfaces independently or follows the host theme.
+  - `showProgress` (boolean, default: true): Displays the animated progress bar, step counter (Step X of Y), and percentage.
+  - `allowBack` (boolean, default: true): Allows returning to previous steps via the Back button or editing past user messages.
+  - `autoAdvance` (boolean, default: true): Automatically advances to the next step when selecting a single-choice option.
+  - `showTimestamp` (boolean, default: false): Displays client-side message timestamps below assistant and user bubbles in chat mode.
+  - `avatar` (React.ReactNode): Optional brand icon or avatar rendered in the header. Pass null to hide the default icon.
+  - `statusText` (string): Optional status pill text (for example 'Online' or 'Replies in 2h') shown next to the title.
+  - `showStatus` (boolean, default: false): Displays the subtle green status indicator badge in the header.
+  - `estimatedTime` (string): Optional completion time badge shown in the header (for example '~1 min').
+  - `submitLabel` (string, default: "Send message"): Label for the final submission button on the last step.
+  - `continueLabel` (string, default: "Continue"): Label for the next-step button on intermediate steps.
+  - `skipLabel` (string, default: "Skip"): Label for the skip button on optional questions.
+  - `successTitle` (string, default: "Message received"): Heading shown on the completion screen after submission.
+  - `successMessage` (string, default: "Thanks for reaching out. We'll review your details and get back to you shortly."): Confirmation message shown on the completion screen after submission.
+  - `resetLabel` (string, default: "Send another message"): Button label to start a fresh conversation from the completion screen.
+  - `initialAnswers` (ConversationalAnswers): Optional initial answer map merged over question defaultValue entries.
+  - `onSubmit` ((answers: ConversationalAnswers) => void | Promise<void>): Async or sync callback invoked with the final visible answers map.
+  - `onAnswerChange` ((questionId: string, value: ConversationalAnswerValue, answers: ConversationalAnswers) => void): Callback fired whenever an answer value changes.
+  - `onStepChange` ((stepIndex: number, question: ConversationalQuestion | null, visibleQuestions: ConversationalQuestion[]) => void): Callback fired when the active step or visible question set changes.
+  - `className` (string): Additional Tailwind CSS classes for the root container.
+  - `classNames` (ConversationalClassNames): Slot-level class overrides for header, progress, conversation, bubbles, inputArea, optionCard, submitButton, and successState.
+- **Usage Example**:
+```tsx
+import { ConversationalContact } from "@/components/ui/conversational-contact";
+
+export default function ContactPage() {
+  return (
+    <ConversationalContact
+      title="Let's work together"
+      description="Tell us a little about your project."
+      mode="chat"
+      showProgress
+      allowBack
+      estimatedTime="~1 min"
+      questions={[
+        {
+          id: "name",
+          type: "text",
+          question: "Hey! What's your name?",
+          placeholder: "Your full name",
+          required: true,
+        },
+        {
+          id: "email",
+          type: "email",
+          question: "Nice to meet you, {name}! What's your email address?",
+          placeholder: "you@example.com",
+          required: true,
+        },
+        {
+          id: "service",
+          type: "choice",
+          question: "What are you interested in?",
+          options: [
+            "Web Development",
+            "Mobile App",
+            "UI/UX Design",
+            "Other",
+          ],
+          required: true,
+        },
+        {
+          id: "message",
+          type: "textarea",
+          question: "Tell us about your project.",
+          placeholder: "Describe your idea...",
+        },
+      ]}
+      onSubmit={async (answers) => {
+        console.log("Contact submission:", answers);
+      }}
+    />
+  );
+}
 ```
 
 ---

@@ -20,6 +20,7 @@ import {
   CircleDot,
   Square,
   SlidersHorizontal,
+  Slash,
 } from "lucide-react";
 import { ComponentPreview } from "@/components/docs/preview";
 import { CodeViewer } from "@/components/docs/CodeViewer";
@@ -48,7 +49,7 @@ const SPRING_PRESETS: Array<{ label: string; values: SpringPhysicsValues }> = [
 ];
 
 type TabId = "preview" | "usage" | "code";
-type BackgroundPattern = "dots" | "grid" | "clean";
+type BackgroundPattern = "hairline" | "dots" | "grid" | "clean";
 type ViewportSize = "desktop" | "tablet" | "mobile";
 
 const TAB_META = {
@@ -70,7 +71,7 @@ export function ComponentPreviewStage({
   const [copiedAiPrompt, setCopiedAiPrompt] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [viewportSize, setViewportSize] = useState<ViewportSize>("desktop");
-  const [bgPattern, setBgPattern] = useState<BackgroundPattern>("dots");
+  const [bgPattern, setBgPattern] = useState<BackgroundPattern>("hairline");
   const [mounted, setMounted] = useState(false);
   const [isRotating, setIsRotating] = useState(false);
   const shouldReduceMotion = useReducedMotion();
@@ -177,6 +178,12 @@ export function ComponentPreviewStage({
       )}
     >
       {/* Background pattern texture */}
+      {bgPattern === "hairline" && (
+        <div
+          aria-hidden="true"
+          className="bg-diagonal-hairline pointer-events-none absolute inset-0"
+        />
+      )}
       {bgPattern === "dots" && (
         <div
           aria-hidden="true"
@@ -220,9 +227,9 @@ export function ComponentPreviewStage({
 
   return (
     <>
-      <div className="group/stage overflow-hidden rounded-xl border border-black/10 bg-white transition-colors duration-150 hover:border-black/20 dark:border-white/10 dark:bg-black dark:hover:border-white/20 sm:rounded-2xl">
-        {/* ── Minimal Monochrome Toolbar (44px) ── */}
-        <div className="flex min-h-[44px] flex-wrap items-center justify-between gap-2 border-b border-black/10 px-3 py-1.5 dark:border-white/10">
+      <div className="group/stage overflow-hidden rounded-xl border border-neutral-200/80 bg-white transition-colors duration-150 hover:border-neutral-300 dark:border-neutral-800 dark:bg-[#0d0d0f] dark:hover:border-neutral-700">
+        {/* ── Minimal Craft Bench Toolbar (44px) ── */}
+        <div className="flex min-h-[44px] flex-wrap items-center justify-between gap-2 border-b border-neutral-100 px-3 py-1.5 dark:border-neutral-800/80">
           {/* Left: Segmented Control (Preview | Usage | Code) */}
           <div
             role="tablist"
@@ -262,7 +269,7 @@ export function ComponentPreviewStage({
                     <span>{label}</span>
                     {tabId === "usage" && isSpringModified && (
                       <span
-                        className="h-1.5 w-1.5 rounded-full bg-black/70 dark:bg-white/80"
+                        className="h-1.5 w-1.5 rounded-full bg-rose-500 dark:bg-rose-400"
                         title="Usage snippet updated with live spring values"
                       />
                     )}
@@ -334,14 +341,22 @@ export function ComponentPreviewStage({
                   type="button"
                   onClick={() =>
                     setBgPattern((p) =>
-                      p === "dots" ? "grid" : p === "grid" ? "clean" : "dots"
+                      p === "hairline"
+                        ? "dots"
+                        : p === "dots"
+                          ? "grid"
+                          : p === "grid"
+                            ? "clean"
+                            : "hairline"
                     )
                   }
                   title={`Background: ${bgPattern}`}
                   aria-label="Cycle preview background pattern"
-                  className="hidden h-10 w-10 items-center justify-center rounded-lg text-black/50 transition-colors duration-150 hover:bg-black/[0.05] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:text-white/50 dark:hover:bg-white/[0.07] dark:hover:text-white dark:focus-visible:ring-white/40 sm:inline-flex sm:h-8 sm:w-8"
+                  className="hidden h-10 w-10 items-center justify-center rounded-lg text-black/50 transition-colors duration-150 hover:bg-black/[0.05] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40 dark:text-white/50 dark:hover:bg-white/[0.07] dark:hover:text-white dark:focus-visible:ring-rose-400/40 sm:inline-flex sm:h-8 sm:w-8"
                 >
-                  {bgPattern === "dots" ? (
+                  {bgPattern === "hairline" ? (
+                    <Slash className="h-4 w-4" />
+                  ) : bgPattern === "dots" ? (
                     <CircleDot className="h-4 w-4" />
                   ) : bgPattern === "grid" ? (
                     <Grid3X3 className="h-4 w-4" />
@@ -507,7 +522,7 @@ export function ComponentPreviewStage({
                                   [cfg.key]: nextVal,
                                 }));
                               }}
-                              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-black/15 accent-black dark:bg-white/15 dark:accent-white"
+                              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-black/15 accent-rose-500 dark:bg-white/15 dark:accent-rose-400"
                             />
                           </div>
                         );

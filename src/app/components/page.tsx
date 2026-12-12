@@ -155,12 +155,12 @@ export default function ComponentsDirectoryPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* Page Header */}
-      <div className="flex flex-col justify-between gap-6 pb-6 dark:border-neutral-800 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-6 pb-6 lg:flex-row lg:items-end">
         <div>
           {/* Top Metric Badges */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-1 font-mono text-[11px] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-500 dark:bg-rose-400" />
               <span>BoseUI v2</span>
             </span>
 
@@ -173,7 +173,7 @@ export default function ComponentsDirectoryPage() {
             </span>
           </div>
 
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl lg:text-5xl">
+          <h1 className="mt-4 font-sans text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl lg:text-5xl">
             Components Directory
           </h1>
 
@@ -186,10 +186,10 @@ export default function ComponentsDirectoryPage() {
       </div>
 
       {/* Control Bar: Search + Sort + View */}
-      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center border-b border-neutral-200/80 pb-6 dark:border-neutral-800">
+      <div className="flex flex-col gap-2.5 border-b border-neutral-100 pb-6 dark:border-neutral-800/80 sm:flex-row sm:items-center">
         {/* Search Input with Keyboard Shortcut */}
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-rose-500 dark:text-rose-400" />
           <input
             ref={searchInputRef}
             type="text"
@@ -197,7 +197,7 @@ export default function ComponentsDirectoryPage() {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search components or badges..."
             aria-label="Search components"
-            className="h-10 w-full rounded-xl border border-neutral-200 bg-white pl-10 pr-14 text-xs text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-neutral-900 focus:outline-none dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:placeholder:text-neutral-500 dark:focus:border-white"
+            className="h-10 w-full rounded-xl border border-neutral-200/80 bg-neutral-50/50 pl-10 pr-14 text-xs text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-neutral-400 focus:bg-white focus:outline-none dark:border-neutral-800 dark:bg-neutral-900/50 dark:text-white dark:placeholder:text-neutral-500 dark:focus:border-neutral-600 dark:focus:bg-neutral-900"
           />
           {searchQuery ? (
             <button
@@ -367,7 +367,7 @@ export default function ComponentsDirectoryPage() {
             return (
               <div
                 key={comp.slug}
-                className="group flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-5 transition-all hover:border-neutral-400 hover:shadow-2xs dark:border-neutral-800 dark:bg-[#0A0A0A] dark:hover:border-neutral-700"
+                className="group flex flex-col justify-between rounded-xl border border-neutral-200/80 bg-white p-5 transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-[#0d0d0f] dark:hover:border-neutral-700"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">

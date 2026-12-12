@@ -574,6 +574,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "conversational-contact",
+      "type": "registry:ui",
+      "title": "Conversational Contact",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Deterministic conversational contact and onboarding form that guides visitors one question at a time with conditional branching, nine input types, validation, and Framer Motion transitions.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/conversational-contact.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/conversational-contact.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "cursor-follower",
       "type": "registry:ui",
       "title": "Cursor Follower",

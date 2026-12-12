@@ -14,6 +14,10 @@ import {
 import { HOOKS_REGISTRY, getHookBySlug } from "@/hooks-lib/registry";
 import { HookDemoRenderer } from "@/hooks-lib/demos";
 import { CodeViewer } from "@/components/docs/CodeViewer";
+import {
+  TableOfContentsSidebar,
+  type TocItem,
+} from "@/components/docs/TableOfContentsSidebar";
 import { SITE_CONFIG } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 import {
@@ -138,38 +142,40 @@ export default async function HookDetailPage(context: {
       ? HOOKS_REGISTRY[currentIndex + 1]
       : null;
 
+  const hookTocItems: TocItem[] = [
+    { id: "demo", label: "Live Demo" },
+    { id: "install", label: "Install & Source" },
+    ...(hook.examples.length > 0
+      ? [{ id: "usage", label: "Usage Example" }]
+      : []),
+    { id: "api", label: "API Reference" },
+    ...(hook.notes.length > 0
+      ? [{ id: "notes", label: "Notes & Edge Cases" }]
+      : []),
+    { id: "guidance", label: "Usage Guidance" },
+    { id: "faq", label: "FAQ" },
+    ...(relatedHooks.length > 0
+      ? [{ id: "related-hooks", label: "Related Hooks" }]
+      : []),
+  ];
+
   return (
-    <div className="mx-auto flex max-w-[1140px] gap-10 px-4 py-8 sm:px-8 lg:py-12">
+    <div className="flex min-w-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* Main Content Column */}
-      <div className="min-w-0 flex-1">
-        {/* Top Bar: Breadcrumb + Quick Prev/Next */}
+      <div className="mx-auto min-w-0 w-full max-w-3xl flex-1 px-4 py-8 sm:px-8 lg:py-10">
+        {/* Top Bar: Back + Prev/Next */}
         <div className="flex items-center justify-between gap-4">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs text-neutral-500"
+          <Link
+            href={`/hooks/category/${categorySlug}`}
+            className="inline-flex items-center gap-1.5 text-xs text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
           >
-            <Link
-              href="/hooks"
-              className="transition-colors hover:text-neutral-950 dark:hover:text-white"
-            >
-              Hooks
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-neutral-400 dark:text-neutral-600" />
-            <Link
-              href={`/hooks/category/${categorySlug}`}
-              className="transition-colors hover:text-neutral-950 dark:hover:text-white"
-            >
-              {hook.category}
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-neutral-400 dark:text-neutral-600" />
-            <span className="font-mono font-semibold text-neutral-950 dark:text-white">
-              {hook.name}
-            </span>
-          </nav>
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to {hook.category}</span>
+          </Link>
 
           <div className="flex items-center gap-1.5">
             {prevHook ? (
@@ -177,7 +183,7 @@ export default async function HookDetailPage(context: {
                 href={`/hooks/${prevHook.slug}`}
                 title={`Previous: ${prevHook.name}`}
                 aria-label={`Previous: ${prevHook.name}`}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 shadow-2xs transition-colors hover:border-neutral-900 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:border-white dark:hover:text-white"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200/90 bg-white text-neutral-600 transition-colors hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
               </Link>
@@ -192,7 +198,7 @@ export default async function HookDetailPage(context: {
                 href={`/hooks/${nextHook.slug}`}
                 title={`Next: ${nextHook.name}`}
                 aria-label={`Next: ${nextHook.name}`}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 shadow-2xs transition-colors hover:border-neutral-900 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:border-white dark:hover:text-white"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200/90 bg-white text-neutral-600 transition-colors hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
               >
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -205,15 +211,29 @@ export default async function HookDetailPage(context: {
         </div>
 
         {/* a. Title, Badges & Description */}
-        <div className="mt-5 border-b border-neutral-200/80 pb-6 dark:border-neutral-800">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-mono text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
-              {hook.name}
-            </h1>
-            <span className="rounded-md border border-neutral-200 bg-neutral-50 px-2.5 py-0.5 font-mono text-xs font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+        <div className="mt-5 border-b border-neutral-100 pb-6 dark:border-neutral-800/80">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500"
+          >
+            <Link
+              href="/hooks"
+              className="transition-colors hover:text-neutral-900 dark:hover:text-white"
+            >
+              Hooks
+            </Link>
+            <span>/</span>
+            <Link
+              href={`/hooks/category/${categorySlug}`}
+              className="transition-colors hover:text-neutral-900 dark:hover:text-white"
+            >
               {hook.category}
-            </span>
-          </div>
+            </Link>
+          </nav>
+
+          <h1 className="mt-2.5 font-mono text-3xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
+            {hook.name}
+          </h1>
 
           <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-[15px]">
             {hook.description}
@@ -558,60 +578,22 @@ export default async function HookDetailPage(context: {
         </div>
       </div>
 
-      {/* Right Sticky On-This-Page TOC (Desktop XL) */}
-      <aside className="hidden w-44 shrink-0 xl:block">
-        <div className="sticky top-24 space-y-4">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
-            On this page
-          </div>
-          <ul className="space-y-2 border-l border-neutral-200 pl-3 text-xs dark:border-neutral-800">
-            <li>
-              <a
-                href="#demo"
-                className="text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-              >
-                Live Demo
-              </a>
-            </li>
-            <li>
-              <a
-                href="#install"
-                className="text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-              >
-                Install
-              </a>
-            </li>
-            {hook.examples.length > 0 && (
-              <li>
-                <a
-                  href="#usage"
-                  className="text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-                >
-                  Usage Example
-                </a>
-              </li>
-            )}
-            <li>
-              <a
-                href="#api"
-                className="text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-              >
-                API Reference
-              </a>
-            </li>
-            {hook.notes.length > 0 && (
-              <li>
-                <a
-                  href="#notes"
-                  className="text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-                >
-                  Notes &amp; Edge Cases
-                </a>
-              </li>
-            )}
-          </ul>
-        </div>
-      </aside>
+      {/* Right Sticky On-This-Page TOC (Craft Bench 3rd Column) */}
+      <TableOfContentsSidebar
+        items={hookTocItems}
+        secondaryTitle="Resources"
+        secondaryLinks={[
+          {
+            href: `/hooks/${hook.slug}.md`,
+            label: "View Markdown",
+          },
+          {
+            href: `${SITE_CONFIG.author.repo}/blob/main/${hook.filePath}`,
+            label: "Edit on GitHub",
+            external: true,
+          },
+        ]}
+      />
     </div>
   );
 }

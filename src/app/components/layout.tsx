@@ -33,7 +33,7 @@ export default function ComponentsLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto flex max-w-[1440px] flex-col lg:flex-row">
+    <div className="mx-auto flex max-w-[1600px] flex-col lg:flex-row">
       <Sidebar />
       <div className="min-w-0 flex-1">{children}</div>
     </div>

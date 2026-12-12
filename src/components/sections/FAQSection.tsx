@@ -57,13 +57,13 @@ export function FAQSection() {
 
   return (
     <section>
-      <div className="border-b border-neutral-200/80 pb-3.5 dark:border-neutral-800">
-        <h2 className="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">
+      <div className="border-b border-neutral-100 pb-4 dark:border-neutral-800/80">
+        <h2 className="font-sans text-xl font-semibold tracking-tight text-neutral-950 dark:text-white sm:text-2xl">
           Frequently asked questions
         </h2>
       </div>
 
-      <div className="mt-4 divide-y divide-neutral-200/80 border-b border-neutral-200/80 dark:divide-neutral-800 dark:border-neutral-800">
+      <div className="mt-4 divide-y divide-neutral-100 border-b border-neutral-100 dark:divide-neutral-800/80 dark:border-neutral-800/80">
         {FAQS.map((faq, idx) => {
           const isOpen = openIndex === idx;
           return (
