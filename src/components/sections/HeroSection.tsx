@@ -83,10 +83,7 @@ export function HeroSection() {
             transition={{ type: "spring", stiffness: 320, damping: 28, delay: 0.05 }}
             className="text-4xl font-semibold tracking-[-0.035em] text-neutral-950 dark:text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]"
           >
-            Motion components you own,{" "}
-            <span className="text-neutral-500 dark:text-neutral-400">
-              not another npm dependency.
-            </span>
+            Motion components you own
           </motion.h1>
 
           {/* Subtext */}
@@ -157,184 +154,184 @@ export function HeroSection() {
           className="lg:col-span-5"
         >
           <div className="overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-2xs dark:border-neutral-800 dark:bg-[#0A0A0A]">
-              {/* Top Header: segmented tabs */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200/80 bg-neutral-50/70 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900/50">
-                <div className="inline-flex items-center rounded-xl border border-neutral-200/80 bg-neutral-100/80 p-0.5 text-xs dark:border-neutral-800 dark:bg-neutral-900">
-                  {DEMO_TABS.map((tab) => {
-                    const isActive = activeDemo === tab.id;
-                    const Icon = tab.icon;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setActiveDemo(tab.id)}
-                        className={`relative z-10 flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors ${isActive
-                          ? "text-neutral-950 dark:text-white"
-                          : "text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200"
-                          }`}
-                      >
-                        {isActive && (
-                          <motion.div
-                            layoutId="hero-demo-pill"
-                            transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                            className="absolute inset-0 -z-10 rounded-lg bg-white shadow-2xs dark:bg-neutral-800"
-                          />
-                        )}
-                        <Icon className="h-3 w-3" />
-                        <span>{tab.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Main Interactive Stage */}
-              <div className="relative flex min-h-[260px] flex-col items-center justify-center bg-white p-6 sm:p-8 dark:bg-[#0A0A0A]">
-
-                <AnimatePresence mode="wait">
-                  {activeDemo === "button" && (
-                    <motion.div
-                      key="button"
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.16 }}
-                      className="flex w-full flex-col items-center gap-4 text-center"
+            {/* Top Header: segmented tabs */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200/80 bg-neutral-50/70 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900/50">
+              <div className="inline-flex items-center rounded-xl border border-neutral-200/80 bg-neutral-100/80 p-0.5 text-xs dark:border-neutral-800 dark:bg-neutral-900">
+                {DEMO_TABS.map((tab) => {
+                  const isActive = activeDemo === tab.id;
+                  const Icon = tab.icon;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveDemo(tab.id)}
+                      className={`relative z-10 flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors ${isActive
+                        ? "text-neutral-950 dark:text-white"
+                        : "text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200"
+                        }`}
                     >
-                      <div className="flex flex-wrap items-center justify-center gap-3">
-                        <MagneticButton
-                          variant="primary"
-                          size="md"
-                          strength={0.42}
-                          stiffness={stiffness}
-                          damping={damping}
-                        >
-                          <Sparkles className="h-4 w-4" />
-                          <span>Magnetic Pull</span>
-                        </MagneticButton>
-                        <MagneticButton
-                          variant="outline"
-                          size="md"
-                          strength={0.42}
-                          stiffness={stiffness}
-                          damping={damping}
-                        >
-                          <span>Snap Recoil</span>
-                        </MagneticButton>
-                      </div>
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200/60 bg-neutral-100/60 px-3 py-1 text-[11px] text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400">
-                        <MousePointer className="h-3 w-3 text-blue-500" />
-                        <span>Hover near buttons to inspect Hooke&apos;s Law attraction</span>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeDemo === "switch" && (
-                    <motion.div
-                      key="switch"
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.16 }}
-                      className="flex w-full flex-col items-center gap-4 text-center"
-                    >
-                      <PermissionSwitch className="scale-100" />
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200/60 bg-neutral-100/60 px-3 py-1 text-[11px] text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400">
-                        <Sliders className="h-3 w-3 text-blue-500" />
-                        <span>Click segments to feel fluid layout projection springs</span>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeDemo === "badge" && (
-                    <motion.div
-                      key="badge"
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.16 }}
-                      className="flex w-full flex-col items-center gap-3.5 text-center"
-                    >
-                      <AgentStatusBadge
-                        status={badgeStatus}
-                        interactive={true}
-                        onStatusChange={(s) => setBadgeStatus(s)}
-                        size="md"
-                      />
-                      <div className="flex flex-wrap items-center justify-center gap-1">
-                        {(["reading-docs", "analyzing", "debugging", "success"] as const).map(
-                          (s) => (
-                            <button
-                              key={s}
-                              type="button"
-                              onClick={() => setBadgeStatus(s)}
-                              className={`rounded px-2 py-0.5 font-mono text-[10px] transition-colors ${badgeStatus === s
-                                ? "bg-neutral-900 text-white font-medium dark:bg-white dark:text-neutral-900 shadow-2xs"
-                                : "bg-neutral-100 text-neutral-600 hover:text-neutral-950 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-                                }`}
-                            >
-                              {s}
-                            </button>
-                          )
-                        )}
-                      </div>
-                      <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                        Click badge or status chips to test 4x4 animated matrix signatures
-                      </p>
-                    </motion.div>
-                  )}
-
-                  {activeDemo === "pin" && (
-                    <motion.div
-                      key="pin"
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.16 }}
-                      className="flex w-full flex-col items-center gap-4 text-center"
-                    >
-                      <SpringPinInput
-                        length={4}
-                        defaultValue="42"
-                        stiffness={stiffness}
-                        damping={damping}
-                      />
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200/60 bg-neutral-100/60 px-3 py-1 text-[11px] text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400">
-                        <KeyRound className="h-3 w-3 text-blue-500" />
-                        <span>Type digits to trigger keystroke slot bounce physics</span>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* Bottom Physics Telemetry HUD */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-neutral-200/80 bg-neutral-50/80 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900/60 text-xs">
-                {/* Presets */}
-                <div className="flex items-center gap-1.5">
-                  <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-wider mr-1">
-                    Preset:
-                  </span>
-                  {SPRING_PRESETS.map((p) => {
-                    const isSelected = selectedPreset === p.label;
-                    return (
-                      <button
-                        key={p.label}
-                        type="button"
-                        onClick={() => applyPreset(p)}
-                        className={`rounded px-2 py-0.5 font-mono text-[10px] font-medium transition-colors ${isSelected
-                          ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-2xs"
-                          : "border border-neutral-200/80 bg-white text-neutral-600 hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
-                          }`}
-                      >
-                        {p.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
+                      {isActive && (
+                        <motion.div
+                          layoutId="hero-demo-pill"
+                          transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                          className="absolute inset-0 -z-10 rounded-lg bg-white shadow-2xs dark:bg-neutral-800"
+                        />
+                      )}
+                      <Icon className="h-3 w-3" />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
+
+            {/* Main Interactive Stage */}
+            <div className="relative flex min-h-[260px] flex-col items-center justify-center bg-white p-6 sm:p-8 dark:bg-[#0A0A0A]">
+
+              <AnimatePresence mode="wait">
+                {activeDemo === "button" && (
+                  <motion.div
+                    key="button"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.16 }}
+                    className="flex w-full flex-col items-center gap-4 text-center"
+                  >
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                      <MagneticButton
+                        variant="primary"
+                        size="md"
+                        strength={0.42}
+                        stiffness={stiffness}
+                        damping={damping}
+                      >
+                        <Sparkles className="h-4 w-4" />
+                        <span>Magnetic Pull</span>
+                      </MagneticButton>
+                      <MagneticButton
+                        variant="outline"
+                        size="md"
+                        strength={0.42}
+                        stiffness={stiffness}
+                        damping={damping}
+                      >
+                        <span>Snap Recoil</span>
+                      </MagneticButton>
+                    </div>
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200/60 bg-neutral-100/60 px-3 py-1 text-[11px] text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400">
+                      <MousePointer className="h-3 w-3 text-blue-500" />
+                      <span>Hover near buttons to inspect Hooke&apos;s Law attraction</span>
+                    </div>
+                  </motion.div>
+                )}
+
+                {activeDemo === "switch" && (
+                  <motion.div
+                    key="switch"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.16 }}
+                    className="flex w-full flex-col items-center gap-4 text-center"
+                  >
+                    <PermissionSwitch className="scale-100" />
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200/60 bg-neutral-100/60 px-3 py-1 text-[11px] text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400">
+                      <Sliders className="h-3 w-3 text-blue-500" />
+                      <span>Click segments to feel fluid layout projection springs</span>
+                    </div>
+                  </motion.div>
+                )}
+
+                {activeDemo === "badge" && (
+                  <motion.div
+                    key="badge"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.16 }}
+                    className="flex w-full flex-col items-center gap-3.5 text-center"
+                  >
+                    <AgentStatusBadge
+                      status={badgeStatus}
+                      interactive={true}
+                      onStatusChange={(s) => setBadgeStatus(s)}
+                      size="md"
+                    />
+                    <div className="flex flex-wrap items-center justify-center gap-1">
+                      {(["reading-docs", "analyzing", "debugging", "success"] as const).map(
+                        (s) => (
+                          <button
+                            key={s}
+                            type="button"
+                            onClick={() => setBadgeStatus(s)}
+                            className={`rounded px-2 py-0.5 font-mono text-[10px] transition-colors ${badgeStatus === s
+                              ? "bg-neutral-900 text-white font-medium dark:bg-white dark:text-neutral-900 shadow-2xs"
+                              : "bg-neutral-100 text-neutral-600 hover:text-neutral-950 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                              }`}
+                          >
+                            {s}
+                          </button>
+                        )
+                      )}
+                    </div>
+                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                      Click badge or status chips to test 4x4 animated matrix signatures
+                    </p>
+                  </motion.div>
+                )}
+
+                {activeDemo === "pin" && (
+                  <motion.div
+                    key="pin"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.16 }}
+                    className="flex w-full flex-col items-center gap-4 text-center"
+                  >
+                    <SpringPinInput
+                      length={4}
+                      defaultValue="42"
+                      stiffness={stiffness}
+                      damping={damping}
+                    />
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200/60 bg-neutral-100/60 px-3 py-1 text-[11px] text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400">
+                      <KeyRound className="h-3 w-3 text-blue-500" />
+                      <span>Type digits to trigger keystroke slot bounce physics</span>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Bottom Physics Telemetry HUD */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-neutral-200/80 bg-neutral-50/80 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900/60 text-xs">
+              {/* Presets */}
+              <div className="flex items-center gap-1.5">
+                <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-wider mr-1">
+                  Preset:
+                </span>
+                {SPRING_PRESETS.map((p) => {
+                  const isSelected = selectedPreset === p.label;
+                  return (
+                    <button
+                      key={p.label}
+                      type="button"
+                      onClick={() => applyPreset(p)}
+                      className={`rounded px-2 py-0.5 font-mono text-[10px] font-medium transition-colors ${isSelected
+                        ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-2xs"
+                        : "border border-neutral-200/80 bg-white text-neutral-600 hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
+                        }`}
+                    >
+                      {p.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+            </div>
+          </div>
         </motion.div>
       </div>
 
