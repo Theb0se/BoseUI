@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "@/config/site";
 export function Footer() {
   return (
     <footer className="border-t border-neutral-100 bg-white dark:border-neutral-800/80 dark:bg-[#0a0a0a]">
-      <div className="mx-auto max-w-[1140px] px-4 py-12 sm:px-6 md:py-16">
+      <div className="mx-auto max-w-[1600px] px-4 py-12 sm:px-6 md:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
           {/* Brand Statement */}
           <div className="md:col-span-6">
