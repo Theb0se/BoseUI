@@ -1,78 +1,175 @@
 import type { MetadataRoute } from "next";
+
 import { SITE_CONFIG } from "@/config/site";
 import { CATALOG_INDEX } from "@/registry/catalog-index";
 import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
 import { TOOLS_REGISTRY } from "@/tools-lib/registry";
 import { BLOG_POSTS } from "@/lib/blog";
 
-function toCategorySlug(category: string): string {
-  return category.toLowerCase().replace(/\s+/g, "-");
+// Normalize category names into URL-friendly slugs.
+function toSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+// Ensure all generated URLs are valid absolute URLs.
+function createUrl(path: string): string {
+  const baseUrl = SITE_CONFIG.url.replace(/\/+$/, "");
+  const normalizedPath = path
+    .split("/")
+    .map((segment) => encodeURIComponent(decodeURIComponent(segment)))
+    .join("/");
+
+  return new URL(normalizedPath, `${baseUrl}/`).toString();
+}
+
+// Prevent duplicate URLs and normalize trailing slashes.
+function uniqueRoutes(routes: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  const seen = new Set<string>();
+
+  return routes.filter((route) => {
+    const url = route.url.replace(/\/+$/, "");
+
+    if (seen.has(url)) return false;
+
+    seen.add(url);
+    return true;
+  });
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date().toISOString().slice(0, 10);
+  const now = new Date();
 
+  // Static website pages.
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${SITE_CONFIG.url}/`, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
-    { url: `${SITE_CONFIG.url}/components`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_CONFIG.url}/hooks`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_CONFIG.url}/tools`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_CONFIG.url}/docs`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_CONFIG.url}/docs/contributing`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE_CONFIG.url}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_CONFIG.url}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE_CONFIG.url}/changelog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITE_CONFIG.url}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE_CONFIG.url}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    {
+      url: createUrl("/"),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: createUrl("/components"),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: createUrl("/hooks"),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: createUrl("/tools"),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: createUrl("/docs"),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: createUrl("/docs/contributing"),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: createUrl("/blog"),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: createUrl("/about"),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: createUrl("/changelog"),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: createUrl("/privacy"),
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: createUrl("/terms"),
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 
-  const componentCategories = Array.from(
-    new Set(CATALOG_INDEX.map((c) => c.category))
-  ).map((cat) => ({
-    url: `${SITE_CONFIG.url}/components/category/${toCategorySlug(cat)}`,
+  // Component categories.
+  const componentCategories: MetadataRoute.Sitemap = [
+    ...new Set(CATALOG_INDEX.map((item) => item.category)),
+  ].map((category) => ({
+    url: createUrl(`/components/category/${toSlug(category)}`),
     lastModified: now,
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
-
-  const hookCategories = Array.from(
-    new Set(HOOKS_REGISTRY.map((h) => h.category))
-  ).map((cat) => ({
-    url: `${SITE_CONFIG.url}/hooks/category/${toCategorySlug(cat)}`,
-    lastModified: now,
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
-
-  const componentRoutes: MetadataRoute.Sitemap = CATALOG_INDEX.map((comp) => ({
-    url: `${SITE_CONFIG.url}/components/${comp.slug}`,
-    lastModified: comp.createdAt || now,
     changeFrequency: "weekly",
-    priority: comp.featured ? 0.9 : 0.8,
+    priority: 0.8,
   }));
 
+  // Hook categories.
+  const hookCategories: MetadataRoute.Sitemap = [
+    ...new Set(HOOKS_REGISTRY.map((item) => item.category)),
+  ].map((category) => ({
+    url: createUrl(`/hooks/category/${toSlug(category)}`),
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  // Individual components.
+  const componentRoutes: MetadataRoute.Sitemap = CATALOG_INDEX.map(
+    (component) => ({
+      url: createUrl(`/components/${component.slug}`),
+      lastModified: component.createdAt ? new Date(component.createdAt) : now,
+      changeFrequency: "weekly",
+      priority: component.featured ? 0.9 : 0.8,
+    }),
+  );
+
+  // Individual hooks.
   const hookRoutes: MetadataRoute.Sitemap = HOOKS_REGISTRY.map((hook) => ({
-    url: `${SITE_CONFIG.url}/hooks/${hook.slug}`,
+    url: createUrl(`/hooks/${hook.slug}`),
     lastModified: now,
     changeFrequency: "weekly",
     priority: hook.isNew ? 0.85 : 0.8,
   }));
 
+  // Individual tools.
   const toolRoutes: MetadataRoute.Sitemap = TOOLS_REGISTRY.map((tool) => ({
-    url: `${SITE_CONFIG.url}/tools/${tool.slug}`,
+    url: createUrl(`/tools/${tool.slug}`),
     lastModified: now,
     changeFrequency: "weekly",
     priority: tool.isNew ? 0.85 : 0.8,
   }));
 
+  // Blog posts.
   const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
-    url: `${SITE_CONFIG.url}/blog/${post.slug}`,
-    lastModified: post.date,
+    url: createUrl(`/blog/${post.slug}`),
+    lastModified: new Date(post.date),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
-  return [
+  // Combine and remove duplicate URLs.
+  return uniqueRoutes([
     ...staticRoutes,
     ...componentCategories,
     ...hookCategories,
@@ -80,5 +177,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...hookRoutes,
     ...toolRoutes,
     ...blogRoutes,
-  ];
+  ]);
 }
