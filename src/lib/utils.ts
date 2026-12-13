@@ -37,4 +37,3 @@ export async function copyToClipboard(text: string): Promise<boolean> {
 }
 
 export { SITE_CONFIG } from "@/config/site";
-
