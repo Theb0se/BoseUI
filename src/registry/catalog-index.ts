@@ -2590,6 +2590,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "postcard-newsletter",
+    "slug": "postcard-newsletter",
+    "componentName": "PostcardNewsletter",
+    "title": "Postcard Newsletter",
+    "description": "Animated newsletter subscription card with email validation, optimistic dispatch state, and a flying postcard plane gliding across a curved contrail on success.",
+    "tagline": "Newsletter signup card that launches an animated postcard plane on subscribe.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Form",
+      "Animated"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": true,
+    "keywords": [
+      "newsletter",
+      "subscribe",
+      "email form",
+      "postcard",
+      "paper plane",
+      "animation"
+    ]
+  },
+  {
     "id": "power-cell-module",
     "slug": "power-cell-module",
     "componentName": "PowerCellModule",

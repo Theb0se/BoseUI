@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (157)
+## Kinetic Components (158)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -4814,6 +4814,52 @@ export function Example() {
       triggerLabel="Display Settings"
       side="bottom"
       align="center"
+    />
+  );
+}
+```
+
+---
+
+### Postcard Newsletter (`PostcardNewsletter`)
+- **Slug**: `postcard-newsletter`
+- **Category**: Inputs
+- **Tagline**: Newsletter signup card that launches an animated postcard plane on subscribe.
+- **Description**: Animated newsletter subscription card with email validation, optimistic dispatch state, and a flying postcard plane gliding across a curved contrail on success.
+- **Docs URL**: https://boseui.site/components/postcard-newsletter
+- **Markdown**: https://boseui.site/components/postcard-newsletter.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/postcard-newsletter.json`
+- **Registry Manifest**: https://boseui.site/r/postcard-newsletter.json
+- **Key Features**:
+  - Inline email validation with subtle horizontal shake feedback on invalid submit
+  - Launches an animated postcard paper plane along a drawn dashed contrail on success
+  - Supports custom async onSubscribe callbacks with loading and error recovery
+  - Single-border card design with full light/dark theme contrast and reduced-motion support
+- **Accessibility**:
+  - Screen-reader label linked to email input and aria-invalid/role='alert' error announcements
+  - Live status region (role='status', aria-live='polite') announces subscription confirmation
+  - Respects prefers-reduced-motion by disabling flight trajectories and input shake
+- **Props**:
+  - `heading` (string, default: "Stay in the loop"): Primary heading text displayed at the top of the card.
+  - `description` (string, default: "Weekly updates on new components and releases. No spam."): Supporting copy below the heading.
+  - `placeholder` (string, default: "Enter your email"): Placeholder text inside the email input.
+  - `buttonLabel` (string, default: "Subscribe"): Submit button label text.
+  - `footnote` (string, default: "Unsubscribe anytime. We never share your email."): Privacy assurance text rendered below the form.
+  - `onSubscribe` ((email: string) => Promise<void> | void): Optional sync or async handler invoked with the validated email address.
+  - `className` (string, default: ""): Additional classes merged onto the card container.
+- **Usage Example**:
+```tsx
+import { PostcardNewsletter } from "@/components/ui/postcard-newsletter";
+
+export function UpdatesSignup() {
+  return (
+    <PostcardNewsletter
+      onSubscribe={async (email) => {
+        await fetch("/api/subscribe", {
+          method: "POST",
+          body: JSON.stringify({ email }),
+        });
+      }}
     />
   );
 }

@@ -2497,6 +2497,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "postcard-newsletter",
+      "type": "registry:ui",
+      "title": "Postcard Newsletter",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Animated newsletter subscription card with email validation, optimistic dispatch state, and a flying postcard plane gliding across a curved contrail on success.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/postcard-newsletter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/postcard-newsletter.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "power-cell-module",
       "type": "registry:ui",
       "title": "Power Cell Module",

@@ -416,7 +416,6 @@ export function HeroSection() {
         </motion.div>
 
 
-        <BookingSlotCalendar />
       </div>
 
 

@@ -114,6 +114,7 @@ import { PermissionSwitch } from "@/components/ui/PermissionSwitch";
 import { PerspectiveTiltText } from "@/components/ui/PerspectiveTiltText";
 import { PickerWheel } from "@/components/ui/PickerWheel";
 import { PopoverCard } from "@/components/ui/PopoverCard";
+import { PostcardNewsletter } from "@/components/ui/PostcardNewsletter";
 import { PowerCellModule } from "@/components/ui/PowerCellModule";
 import { ProductCompareTable } from "@/components/ui/ProductCompareTable";
 import { PulseTelemetryTile } from "@/components/ui/PulseTelemetryTile";
@@ -273,6 +274,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "perspective-tilt-text": createComponentDemo("perspective-tilt-text", PerspectiveTiltText),
   "picker-wheel": createComponentDemo("picker-wheel", PickerWheel),
   "popover-card": createComponentDemo("popover-card", PopoverCard),
+  "postcard-newsletter": createComponentDemo("postcard-newsletter", PostcardNewsletter),
   "power-cell-module": createComponentDemo("power-cell-module", PowerCellModule),
   "product-compare-table": createComponentDemo("product-compare-table", ProductCompareTable),
   "pulse-telemetry-tile": createComponentDemo("pulse-telemetry-tile", PulseTelemetryTile),
