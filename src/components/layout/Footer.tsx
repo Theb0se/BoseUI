@@ -7,25 +7,7 @@ import { SITE_CONFIG } from "@/config/site";
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-neutral-100 bg-white dark:border-neutral-800/80 dark:bg-[#0a0a0a]">
-      {/* Bottom Scenic Horizon Layer with Smooth Atmospheric Overlay */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[340px] select-none sm:h-[400px] md:h-[460px]"
-      >
-        <Image
-          src="/footer-cat.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-[72%_82%] opacity-90 transition-opacity duration-300 sm:object-[center_80%] dark:opacity-75 dark:brightness-[0.82] dark:contrast-[1.06]"
-        />
-        {/* Smooth top-down fade into footer surface */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-white/90 via-40% to-transparent dark:from-[#0a0a0a] dark:via-[#0a0a0a]/92 dark:via-42% dark:to-[#0a0a0a]/15" />
-        {/* Gentle radial vignette to keep focus anchored toward the horizon */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_80%,transparent_45%,rgba(255,255,255,0.45)_100%)] dark:bg-[radial-gradient(ellipse_at_70%_80%,transparent_40%,rgba(10,10,10,0.65)_100%)]" />
-        {/* Soft bottom lip blend */}
-        <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white/25 to-transparent dark:from-[#0a0a0a]/55 dark:to-transparent" />
-      </div>
+
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-4 pb-44 pt-12 sm:px-6 sm:pb-52 md:pb-64 md:pt-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
