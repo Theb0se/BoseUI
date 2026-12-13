@@ -13,14 +13,13 @@
 - [About BoseUI](https://boseui.site/about): Project overview, author, and entity disambiguation.
 - [Changelog](https://boseui.site/changelog): Dated release notes and version history.
 
-## Components (156)
+## Components (157)
 
 - [AI Image Spark](https://boseui.site/components/ai-image-spark.md): Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.
 - [AI Reasoning Trace](https://boseui.site/components/ai-reasoning-trace.md): Collapsible AI thinking timeline with live step streaming, elapsed duration counter, smooth Framer Motion height projection, and replay control.
 - [AI Voice Orb](https://boseui.site/components/ai-voice-orb.md): Siri and GPT-4o style dynamic chromatic voice visualizer orb built with Canvas 2D. Smoothly transitions across idle, listening, thinking, and speaking states with organic fluid harmonic blobs.
 - [Accordion](https://boseui.site/components/accordion.md): Smooth collapsible disclosure panels with spring-rotated chevron indicators, single or multiple expansion modes, and full keyboard accessibility.
 - [Accordion Stack Cards](https://boseui.site/components/accordion-stack-cards.md): Spatial 3D card deck that fans out into a vertical cascade on pointer hover or focus and cycles card order with spring layout projection.
-- [Acoustic Pods Case](https://boseui.site/components/acoustic-pods-case.md): Dual-earbud and charging case hardware telemetry widget featuring L/R/Case battery bars, lid dock state toggle, and sliding ANC/Ambient/Off acoustic tabs.
 - [Agent Status Badge](https://boseui.site/components/agent-status-badge.md): Dynamic AI agent status badge featuring an interactive 4x4 dot matrix indicator with distinct micro-animations for reading docs, analyzing, debugging, and success states.
 - [Airspace Flight Tile](https://boseui.site/components/airspace-flight-tile.md): Compact anodized flight telemetry tile with animated great-circle route arc, gate badge, and interactive multi-leg selector.
 - [Animated Gallery](https://boseui.site/components/animated-gallery.md): Scroll-triggered multi-layout gallery (Masonry, Bento, Uniform Grid, Justified Rows) with shared-element lightbox, gesture navigation, zoom/pan, and full keyboard accessibility.
@@ -35,6 +34,7 @@
 - [Azimuth Compass](https://boseui.site/components/azimuth-compass.md): Machined 360-degree azimuth compass instrument with spring-damped rotating dial rose, cardinal N/E/S/W snap buttons, and live bearing scrubber.
 - [Black Hole](https://boseui.site/components/black-hole.md): Interstellar-inspired gravitational lensing black hole background powered by a WebGL relativistic ray-marching shader with a pitch-black event horizon, incandescent photon ring, bent upper and lower lensing arcs, and Doppler-beamed accretion plasma.
 - [Blur Fade In Text](https://boseui.site/components/blur-fade-in-text.md): Editorial typographic entrance animation that transitions words or characters from an optical Gaussian blur into razor-sharp focus.
+- [Booking Slot Calendar](https://boseui.site/components/booking-slot-calendar.md): Dynamic weekly appointment picker with animated week transitions, configurable time slots, per-date slot availability, and dark-mode contrast.
 - [CRT Monitor Frame](https://boseui.site/components/crt-monitor-frame.md): Retro CRT monitor bezel with scanline overlay, curved glass vignette, channel switching with static burst, and horizontal-line power collapse animation.
 - [CTA Banner](https://boseui.site/components/cta-banner.md): Full-width call-to-action section with a self-contained flickering canvas grid background masked radially so the grid is denser at the edges and fades toward the center. Includes an email signup form with loading, success, and validation states animated via Framer Motion AnimatePresence.
 - [Carousel with Dots](https://boseui.site/components/carousel-with-dots.md): Horizontally snapping card carousel with swipe gesture physics, a pill-shaped morphing dot indicator, keyboard arrow support, and circular navigation buttons.
@@ -47,6 +47,7 @@
 - [Conversational Contact](https://boseui.site/components/conversational-contact.md): Deterministic conversational contact and onboarding form that guides visitors one question at a time with conditional branching, nine input types, validation, and Framer Motion transitions.
 - [Cursor Follower](https://boseui.site/components/cursor-follower.md): Dual-spring custom pointer stage with a high-stiffness inner core and morphing outer ring that expands into contextual HUD pills.
 - [Cylinder Carousel](https://boseui.site/components/cylinder-carousel.md): Interactive 3D cylindrical carousel with real-time radial perspective transforms, inertia pan physics, depth blur, and active card path animations.
+- [Date Range Picker Card](https://boseui.site/components/date-range-picker-card.md): Interactive calendar date range picker widget where the first tap sets the start date, the second sets the end date, and days between highlight cleanly.
 - [Day Schedule Tile](https://boseui.site/components/day-schedule-tile.md): Desk calendar hardware widget displaying a large tabular day readout, animated day-stepping transitions, and color-coded upcoming event rows.
 - [Deep Work Timer](https://boseui.site/components/deep-work-timer.md): Precision focus-interval countdown widget featuring an animated SVG progress ring, Focus/Short/Long spring tabs, cycle indicator LEDs, and Start/Pause/Reset/Skip controls.
 - [Dither Background](https://boseui.site/components/dither-background.md): Four-tone WebGL ordered Bayer dither background with drifting FBM light, crisp 3px pixelated cells, and optional SVG film grain.

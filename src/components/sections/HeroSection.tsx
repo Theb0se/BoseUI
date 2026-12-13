@@ -21,6 +21,8 @@ import { SilkBackground } from "@/components/ui/SilkBackground";
 import { useTheme } from "@/components/layout/ThemeProvider";
 import { CATALOG_INDEX } from "@/registry/catalog-index";
 import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
+import AzimuthCompass from "../ui/AzimuthCompass";
+import BookingSlotCalendar from "../ui/BookingSlotCalendar";
 
 const LIGHT_SILK_COLORS: [string, string, string, string] = [
   "#f4f4f5",
@@ -412,7 +414,12 @@ export function HeroSection() {
             </div>
           </button>
         </motion.div>
+
+
+        <BookingSlotCalendar />
       </div>
+
+
     </section>
   );
 }

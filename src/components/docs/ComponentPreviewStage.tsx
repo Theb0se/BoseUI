@@ -210,7 +210,7 @@ export function ComponentPreviewStage({
       <div
         className={cn(
           "relative z-10 flex w-full items-center justify-center",
-          viewportSize === "desktop" && (isWidget ? "max-w-[440px]" : "max-w-full"),
+          viewportSize === "desktop" && (isWidget ? "max-w-[360px]" : "max-w-full"),
           viewportSize === "tablet" &&
             "max-w-[768px] rounded-xl border border-dashed border-black/15 bg-white p-8 dark:border-white/15 dark:bg-black",
           viewportSize === "mobile" &&
@@ -222,7 +222,7 @@ export function ComponentPreviewStage({
             slug={slug}
             className={
               isWidget
-                ? "w-full max-w-[440px]"
+                ? "w-full max-w-[360px]"
                 : viewportSize === "desktop"
                 ? "max-w-none"
                 : undefined

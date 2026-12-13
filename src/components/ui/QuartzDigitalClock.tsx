@@ -143,159 +143,157 @@ export function QuartzDigitalClock({
   return (
     <div
       className={cn(
-        "w-full max-w-[440px] rounded-[22px] border border-neutral-300/90 bg-gradient-to-b from-neutral-100 to-neutral-200/80 p-1.5 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.12)] dark:border-neutral-800 dark:from-neutral-900 dark:to-neutral-950 dark:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.75)]",
+        "w-full max-w-[360px] rounded-2xl border border-neutral-200/90 bg-white p-4 text-neutral-950 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.08)] dark:border-neutral-800/90 dark:bg-[#0B0C0E] dark:text-neutral-50 dark:shadow-[0_16px_36px_-14px_rgba(0,0,0,0.65)]",
         className
       )}
     >
-      <div className="rounded-[17px] border border-neutral-200/90 bg-white/95 p-4 text-neutral-950 dark:border-neutral-800/90 dark:bg-[#0B0C0E] dark:text-neutral-50">
-        {/* Top Instrument Header */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400">
-              <Clock className="h-3.5 w-3.5" />
-            </span>
-            <div>
-              <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
-                Quartz Chrono
-              </div>
-              <div className="text-xs font-medium text-neutral-800 dark:text-neutral-200">
-                {spec.city}
-              </div>
+      {/* Top Instrument Header */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <Clock className="h-3.5 w-3.5" />
+          </span>
+          <div>
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
+              Quartz Chrono
+            </div>
+            <div className="text-xs font-medium text-neutral-800 dark:text-neutral-200">
+              {spec.city}
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setUse24Hour((prev) => !prev)}
-            aria-pressed={use24Hour}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-neutral-100 px-2.5 py-1 font-mono text-[11px] font-semibold text-neutral-700 transition-colors hover:bg-neutral-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
-          >
-            <span
-              className={cn(
-                "h-1.5 w-1.5 rounded-full transition-colors",
-                use24Hour ? "bg-amber-500" : "bg-sky-500"
-              )}
-            />
-            {use24Hour ? "24H" : "12H"}
-          </button>
         </div>
 
-        {/* Recessed Luminous LCD Display Bay */}
-        <div className="mt-4 rounded-xl border border-neutral-200/90 bg-neutral-50/90 px-4 py-4 shadow-inner dark:border-neutral-800 dark:bg-[#060709]">
-          <div className="flex items-center justify-between font-mono text-[10px] font-medium tracking-wider text-neutral-500 dark:text-neutral-400">
-            <span>{dateLine}</span>
-            <span className="rounded border border-neutral-200/80 bg-white px-1.5 py-0.5 text-[9px] font-semibold text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
-              {spec.tag}
-            </span>
-          </div>
+        <button
+          type="button"
+          onClick={() => setUse24Hour((prev) => !prev)}
+          aria-pressed={use24Hour}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-neutral-100 px-2.5 py-1 font-mono text-[11px] font-semibold text-neutral-700 transition-colors hover:bg-neutral-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+        >
+          <span
+            className={cn(
+              "h-1.5 w-1.5 rounded-full transition-colors",
+              use24Hour ? "bg-amber-500" : "bg-sky-500"
+            )}
+          />
+          {use24Hour ? "24H" : "12H"}
+        </button>
+      </div>
 
-          <div
-            className="mt-3 flex items-baseline justify-between gap-2"
-            aria-label={`Current time ${hours}:${minutes}:${seconds}${dayPeriod ? ` ${dayPeriod}` : ""}`}
-          >
-            <div className="flex items-center">
-              <RollingDigit value={hours[0]} reducedMotion={shouldReduceMotion} />
-              <RollingDigit value={hours[1]} reducedMotion={shouldReduceMotion} />
+      {/* Recessed Luminous LCD Display Bay */}
+      <div className="mt-4 rounded-xl border border-neutral-200/90 bg-neutral-50/90 px-4 py-4 shadow-inner dark:border-neutral-800 dark:bg-[#060709]">
+        <div className="flex items-center justify-between font-mono text-[10px] font-medium tracking-wider text-neutral-500 dark:text-neutral-400">
+          <span>{dateLine}</span>
+          <span className="rounded border border-neutral-200/80 bg-white px-1.5 py-0.5 text-[9px] font-semibold text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+            {spec.tag}
+          </span>
+        </div>
 
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "mx-1 font-mono text-3xl font-bold transition-opacity duration-200 sm:text-4xl",
-                  shouldReduceMotion
-                    ? "opacity-90"
-                    : colonBright
-                    ? "opacity-100 text-amber-500"
-                    : "opacity-30 text-neutral-400 dark:text-neutral-600"
-                )}
-              >
-                :
-              </span>
+        <div
+          className="mt-3 flex items-baseline justify-between gap-2"
+          aria-label={`Current time ${hours}:${minutes}:${seconds}${dayPeriod ? ` ${dayPeriod}` : ""}`}
+        >
+          <div className="flex items-center">
+            <RollingDigit value={hours[0]} reducedMotion={shouldReduceMotion} />
+            <RollingDigit value={hours[1]} reducedMotion={shouldReduceMotion} />
 
-              <RollingDigit value={minutes[0]} reducedMotion={shouldReduceMotion} />
-              <RollingDigit value={minutes[1]} reducedMotion={shouldReduceMotion} />
-            </div>
-
-            <div className="flex flex-col items-end justify-end">
-              {!use24Hour && dayPeriod && (
-                <span className="mb-0.5 rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-amber-700 dark:text-amber-300">
-                  {dayPeriod}
-                </span>
+            <span
+              aria-hidden="true"
+              className={cn(
+                "mx-1 font-mono text-3xl font-bold transition-opacity duration-200 sm:text-4xl",
+                shouldReduceMotion
+                  ? "opacity-90"
+                  : colonBright
+                  ? "opacity-100 text-amber-500"
+                  : "opacity-30 text-neutral-400 dark:text-neutral-600"
               )}
-              <div className="flex items-center text-neutral-600 dark:text-neutral-300">
-                <RollingDigit
-                  value={seconds[0]}
-                  sizeClass="h-6 w-3.5 text-base sm:h-7 sm:w-4 sm:text-lg"
-                  reducedMotion={shouldReduceMotion}
-                />
-                <RollingDigit
-                  value={seconds[1]}
-                  sizeClass="h-6 w-3.5 text-base sm:h-7 sm:w-4 sm:text-lg"
-                  reducedMotion={shouldReduceMotion}
-                />
-              </div>
-            </div>
+            >
+              :
+            </span>
+
+            <RollingDigit value={minutes[0]} reducedMotion={shouldReduceMotion} />
+            <RollingDigit value={minutes[1]} reducedMotion={shouldReduceMotion} />
           </div>
 
-          {/* 60-second sweep bar */}
-          <div className="mt-4">
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
-              <motion.div
-                className="h-full rounded-full bg-amber-500"
-                initial={false}
-                animate={{ width: `${secondPct}%` }}
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : { type: "spring", stiffness: 260, damping: 28 }
-                }
+          <div className="flex flex-col items-end justify-end">
+            {!use24Hour && dayPeriod && (
+              <span className="mb-0.5 rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-amber-700 dark:text-amber-300">
+                {dayPeriod}
+              </span>
+            )}
+            <div className="flex items-center text-neutral-600 dark:text-neutral-300">
+              <RollingDigit
+                value={seconds[0]}
+                sizeClass="h-6 w-3.5 text-base sm:h-7 sm:w-4 sm:text-lg"
+                reducedMotion={shouldReduceMotion}
+              />
+              <RollingDigit
+                value={seconds[1]}
+                sizeClass="h-6 w-3.5 text-base sm:h-7 sm:w-4 sm:text-lg"
+                reducedMotion={shouldReduceMotion}
               />
             </div>
           </div>
         </div>
 
-        {/* Timezone Tabs */}
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
-            <Globe className="h-3 w-3" />
-            Zone
-          </span>
-          <div
-            role="tablist"
-            aria-label="Select clock timezone"
-            className="grid flex-1 grid-cols-4 gap-1 rounded-xl border border-neutral-200/80 bg-neutral-100/80 p-1 dark:border-neutral-800 dark:bg-neutral-900/70"
-          >
-            {(Object.keys(CLOCK_ZONES) as ClockZoneKey[]).map((key) => {
-              const active = zone === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setZone(key)}
-                  className={cn(
-                    "relative rounded-lg py-1 font-mono text-[10px] font-semibold tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500",
-                    active
-                      ? "text-neutral-950 dark:text-white"
-                      : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
-                  )}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="quartz-clock-zone-pill"
-                      transition={
-                        shouldReduceMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 460, damping: 32 }
-                      }
-                      className="absolute inset-0 rounded-lg bg-white shadow-2xs dark:bg-neutral-800"
-                    />
-                  )}
-                  <span className="relative z-10">{CLOCK_ZONES[key].label}</span>
-                </button>
-              );
-            })}
+        {/* 60-second sweep bar */}
+        <div className="mt-4">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+            <motion.div
+              className="h-full rounded-full bg-amber-500"
+              initial={false}
+              animate={{ width: `${secondPct}%` }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { type: "spring", stiffness: 260, damping: 28 }
+              }
+            />
           </div>
+        </div>
+      </div>
+
+      {/* Timezone Tabs */}
+      <div className="mt-3 flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+          <Globe className="h-3 w-3" />
+          Zone
+        </span>
+        <div
+          role="tablist"
+          aria-label="Select clock timezone"
+          className="grid flex-1 grid-cols-4 gap-1 rounded-xl border border-neutral-200/80 bg-neutral-100/80 p-1 dark:border-neutral-800 dark:bg-neutral-900/70"
+        >
+          {(Object.keys(CLOCK_ZONES) as ClockZoneKey[]).map((key) => {
+            const active = zone === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setZone(key)}
+                className={cn(
+                  "relative rounded-lg py-1 font-mono text-[10px] font-semibold tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500",
+                  active
+                    ? "text-neutral-950 dark:text-white"
+                    : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+                )}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="quartz-clock-zone-pill"
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 460, damping: 32 }
+                    }
+                    className="absolute inset-0 rounded-lg bg-white shadow-2xs dark:bg-neutral-800"
+                  />
+                )}
+                <span className="relative z-10">{CLOCK_ZONES[key].label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>

@@ -2,10 +2,11 @@ import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
 import React from "react";
 
-import { AcousticPodsCase } from "@/components/ui/AcousticPodsCase";
 import { AirspaceFlightTile } from "@/components/ui/AirspaceFlightTile";
 import { AzimuthCompass } from "@/components/ui/AzimuthCompass";
+import { BookingSlotCalendar } from "@/components/ui/BookingSlotCalendar";
 import { CircadianSleepGauge } from "@/components/ui/CircadianSleepGauge";
+import { DateRangePickerCard } from "@/components/ui/DateRangePickerCard";
 import { DayScheduleTile } from "@/components/ui/DayScheduleTile";
 import { DeepWorkTimer } from "@/components/ui/DeepWorkTimer";
 import { FieldMicModule } from "@/components/ui/FieldMicModule";
@@ -28,10 +29,11 @@ import { WirelessLinkModule } from "@/components/ui/WirelessLinkModule";
 import { WorldTimeDial } from "@/components/ui/WorldTimeDial";
 
 const WIDGETS = [
-  ["AcousticPodsCase", AcousticPodsCase],
   ["AirspaceFlightTile", AirspaceFlightTile],
   ["AzimuthCompass", AzimuthCompass],
+  ["BookingSlotCalendar", BookingSlotCalendar],
   ["CircadianSleepGauge", CircadianSleepGauge],
+  ["DateRangePickerCard", DateRangePickerCard],
   ["DayScheduleTile", DayScheduleTile],
   ["DeepWorkTimer", DeepWorkTimer],
   ["FieldMicModule", FieldMicModule],

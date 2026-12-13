@@ -128,29 +128,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "acoustic-pods-case",
-    "slug": "acoustic-pods-case",
-    "componentName": "AcousticPodsCase",
-    "title": "Acoustic Pods Case",
-    "description": "Dual-earbud and charging case hardware telemetry widget featuring L/R/Case battery bars, lid dock state toggle, and sliding ANC/Ambient/Off acoustic tabs.",
-    "tagline": "L/R earbud and case battery gauge with sliding ANC control tabs.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "Audio",
-      "Hardware"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "acoustic pods case",
-      "earbuds battery widget",
-      "anc control widget",
-      "audio hardware ui"
-    ]
-  },
-  {
     "id": "agent-status-badge",
     "slug": "agent-status-badge",
     "componentName": "AgentStatusBadge",
@@ -500,6 +477,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "booking-slot-calendar",
+    "slug": "booking-slot-calendar",
+    "componentName": "BookingSlotCalendar",
+    "title": "Booking Slot Calendar",
+    "description": "Dynamic weekly appointment picker with animated week transitions, configurable time slots, per-date slot availability, and dark-mode contrast.",
+    "tagline": "Pick a day and book from dynamic or per-date appointment slots.",
+    "category": "Widgets",
+    "badges": [
+      "Widget",
+      "Calendar",
+      "Booking"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "booking calendar",
+      "appointment picker",
+      "time slots",
+      "scheduling",
+      "google calendar",
+      "widget"
+    ]
+  },
+  {
     "id": "crt-monitor-frame",
     "slug": "crt-monitor-frame",
     "componentName": "CRTMonitorFrame",
@@ -788,6 +789,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "cylindrical card slider",
       "pan gesture carousel",
       "rotational 3d cards"
+    ]
+  },
+  {
+    "id": "date-range-picker-card",
+    "slug": "date-range-picker-card",
+    "componentName": "DateRangePickerCard",
+    "title": "Date Range Picker Card",
+    "description": "Interactive calendar date range picker widget where the first tap sets the start date, the second sets the end date, and days between highlight cleanly.",
+    "tagline": "Tap-to-select date range calendar with animated month transitions.",
+    "category": "Widgets",
+    "badges": [
+      "Widget",
+      "Calendar",
+      "Picker"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "date range",
+      "calendar",
+      "date picker",
+      "schedule",
+      "booking",
+      "widget"
     ]
   },
   {

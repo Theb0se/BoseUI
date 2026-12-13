@@ -12,7 +12,6 @@ import { AIReasoningTrace } from "@/components/ui/AIReasoningTrace";
 import { AIVoiceOrb } from "@/components/ui/AIVoiceOrb";
 import { Accordion } from "@/components/ui/Accordion";
 import { AccordionStackCards } from "@/components/ui/AccordionStackCards";
-import { AcousticPodsCase } from "@/components/ui/AcousticPodsCase";
 import { AgentStatusBadge } from "@/components/ui/AgentStatusBadge";
 import { AirspaceFlightTile } from "@/components/ui/AirspaceFlightTile";
 import { AnimatedGallery } from "@/components/ui/AnimatedGallery";
@@ -27,6 +26,7 @@ import { Autocomplete } from "@/components/ui/Autocomplete";
 import { AzimuthCompass } from "@/components/ui/AzimuthCompass";
 import { BlackHole } from "@/components/ui/BlackHole";
 import { BlurFadeInText } from "@/components/ui/BlurFadeInText";
+import { BookingSlotCalendar } from "@/components/ui/BookingSlotCalendar";
 import { CRTMonitorFrame } from "@/components/ui/CRTMonitorFrame";
 import { CTABanner } from "@/components/ui/CTABanner";
 import { CarouselWithDots } from "@/components/ui/CarouselWithDots";
@@ -39,6 +39,7 @@ import { ContactSheetGallery } from "@/components/ui/ContactSheetGallery";
 import { ConversationalContact } from "@/components/ui/ConversationalContact";
 import { CursorFollower } from "@/components/ui/CursorFollower";
 import { CylinderCarousel } from "@/components/ui/CylinderCarousel";
+import { DateRangePickerCard } from "@/components/ui/DateRangePickerCard";
 import { DayScheduleTile } from "@/components/ui/DayScheduleTile";
 import { DeepWorkTimer } from "@/components/ui/DeepWorkTimer";
 import { DitherBackground } from "@/components/ui/DitherBackground";
@@ -170,7 +171,6 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "ai-voice-orb": createComponentDemo("ai-voice-orb", AIVoiceOrb),
   "accordion": createComponentDemo("accordion", Accordion),
   "accordion-stack-cards": createComponentDemo("accordion-stack-cards", AccordionStackCards),
-  "acoustic-pods-case": createComponentDemo("acoustic-pods-case", AcousticPodsCase),
   "agent-status-badge": createComponentDemo("agent-status-badge", AgentStatusBadge),
   "airspace-flight-tile": createComponentDemo("airspace-flight-tile", AirspaceFlightTile),
   "animated-gallery": createComponentDemo("animated-gallery", AnimatedGallery),
@@ -185,6 +185,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "azimuth-compass": createComponentDemo("azimuth-compass", AzimuthCompass),
   "black-hole": createComponentDemo("black-hole", BlackHole),
   "blur-fade-in-text": createComponentDemo("blur-fade-in-text", BlurFadeInText),
+  "booking-slot-calendar": createComponentDemo("booking-slot-calendar", BookingSlotCalendar),
   "crt-monitor-frame": createComponentDemo("crt-monitor-frame", CRTMonitorFrame),
   "cta-banner": createComponentDemo("cta-banner", CTABanner),
   "carousel-with-dots": createComponentDemo("carousel-with-dots", CarouselWithDots),
@@ -197,6 +198,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "conversational-contact": createComponentDemo("conversational-contact", ConversationalContact),
   "cursor-follower": createComponentDemo("cursor-follower", CursorFollower),
   "cylinder-carousel": createComponentDemo("cylinder-carousel", CylinderCarousel),
+  "date-range-picker-card": createComponentDemo("date-range-picker-card", DateRangePickerCard),
   "day-schedule-tile": createComponentDemo("day-schedule-tile", DayScheduleTile),
   "deep-work-timer": createComponentDemo("deep-work-timer", DeepWorkTimer),
   "dither-background": createComponentDemo("dither-background", DitherBackground),

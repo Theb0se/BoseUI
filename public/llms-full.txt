@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (156)
+## Kinetic Components (157)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -231,38 +231,6 @@ export function Example() {
   return (
     <AccordionStackCards stiffness={300} damping={25} />
   );
-}
-```
-
----
-
-### Acoustic Pods Case (`AcousticPodsCase`)
-- **Slug**: `acoustic-pods-case`
-- **Category**: Widgets
-- **Tagline**: L/R earbud and case battery gauge with sliding ANC control tabs.
-- **Description**: Dual-earbud and charging case hardware telemetry widget featuring L/R/Case battery bars, lid dock state toggle, and sliding ANC/Ambient/Off acoustic tabs.
-- **Docs URL**: https://boseui.site/components/acoustic-pods-case
-- **Markdown**: https://boseui.site/components/acoustic-pods-case.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/acoustic-pods-case.json`
-- **Registry Manifest**: https://boseui.site/r/acoustic-pods-case.json
-- **Key Features**:
-  - Individual Left, Right, and Charging Case battery meters with spring progress bars.
-  - Sliding Framer Motion layoutId selector for ANC, Ambient, and Off modes.
-  - Interactive lid Open/Dock state toggle.
-- **Accessibility**:
-  - Noise control modes expose role='tablist', role='tab', and aria-selected.
-  - Dock button exposes aria-pressed state and keyboard focus ring.
-- **Props**:
-  - `leftCharge` (number, default: 92): Left pod charge %.
-  - `rightCharge` (number, default: 88): Right pod charge %.
-  - `caseCharge` (number, default: 64): Case battery %.
-  - `className` (string, default: undefined): Additional outer classes.
-- **Usage Example**:
-```tsx
-import { AcousticPodsCase } from "@/components/ui/acoustic-pods-case";
-
-export function Example() {
-  return <AcousticPodsCase leftCharge={94} rightCharge={91} caseCharge={70} />;
 }
 ```
 
@@ -931,6 +899,49 @@ export function Example() {
 
 ---
 
+### Booking Slot Calendar (`BookingSlotCalendar`)
+- **Slug**: `booking-slot-calendar`
+- **Category**: Widgets
+- **Tagline**: Pick a day and book from dynamic or per-date appointment slots.
+- **Description**: Dynamic weekly appointment picker with animated week transitions, configurable time slots, per-date slot availability, and dark-mode contrast.
+- **Docs URL**: https://boseui.site/components/booking-slot-calendar
+- **Markdown**: https://boseui.site/components/booking-slot-calendar.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/booking-slot-calendar.json`
+- **Registry Manifest**: https://boseui.site/r/booking-slot-calendar.json
+- **Key Features**:
+  - Progressive selection flow: displays calendar first, then reveals staggered time slots after a date is chosen
+  - Accepts string[] or object slots with per-slot availability flags and getSlotsForDate resolver
+  - Locks past days and past weeks while sliding across future weeks and resetting slot selection on date changes
+  - Single-border 360px card supporting light mode, dark mode, animated empty state, and reduced motion
+- **Accessibility**:
+  - Disables past days and unavailable time slots with proper aria-disabled states
+  - Day and slot controls expose aria-label and aria-pressed feedback
+  - Visible focus rings and prefers-reduced-motion transition fallbacks
+- **Props**:
+  - `title` (string, default: "Book a slot"): Primary card heading displayed beside the calendar icon.
+  - `subtitle` (string, default: "30 min · video call"): Meeting duration or video call summary below the title.
+  - `slots` (readonly (string | { label: string; available?: boolean })[]): Array of time slot labels or slot objects with individual availability flags.
+  - `unavailableSlots` (readonly string[], default: []): Slot labels to mark unavailable for booking.
+  - `getSlotsForDate` ((date: Date) => readonly BookingSlotInput[]): Optional callback returning date-specific time slots whenever the selected day changes.
+  - `defaultSelectedSlot` (string | null, default: null): Optional slot pre-selected on initial render.
+  - `onBook` ((date: Date, slot: string) => void): Callback fired when a user clicks an available time slot.
+  - `className` (string, default: ""): Additional classes merged onto the outer card wrapper.
+- **Usage Example**:
+```tsx
+import { BookingSlotCalendar } from "@/components/ui/booking-slot-calendar";
+
+export function SchedulingWidget() {
+  return (
+    <BookingSlotCalendar
+      slots={["9:00 AM", "10:00 AM", "11:30 AM", "2:00 PM"]}
+      unavailableSlots={["10:00 AM"]}
+    />
+  );
+}
+```
+
+---
+
 ### CRT Monitor Frame (`CRTMonitorFrame`)
 - **Slug**: `crt-monitor-frame`
 - **Category**: Mockups
@@ -1515,6 +1526,40 @@ const customCards: CylinderCardItem[] = [
 
 export function Example() {
   return <CylinderCarousel cards={customCards} />;
+}
+```
+
+---
+
+### Date Range Picker Card (`DateRangePickerCard`)
+- **Slug**: `date-range-picker-card`
+- **Category**: Widgets
+- **Tagline**: Tap-to-select date range calendar with animated month transitions.
+- **Description**: Interactive calendar date range picker widget where the first tap sets the start date, the second sets the end date, and days between highlight cleanly.
+- **Docs URL**: https://boseui.site/components/date-range-picker-card
+- **Markdown**: https://boseui.site/components/date-range-picker-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/date-range-picker-card.json`
+- **Registry Manifest**: https://boseui.site/r/date-range-picker-card.json
+- **Key Features**:
+  - Two-tap range selection automatically ordering reversed end dates
+  - Directional slide transition when stepping across previous and next months
+  - Live formatted range summary header and connected range fill track
+  - Full light and dark mode contrast with prefers-reduced-motion support
+- **Accessibility**:
+  - Accessible Previous month and Next month icon button labels
+  - Each day cell announces its formatted date and selected state via aria-pressed
+  - Keyboard focus rings and reduced-motion transition bypass
+- **Props**:
+  - `defaultYear` (number): Initial calendar year displayed on mount.
+  - `defaultMonth` (number): Initial zero-indexed month (0-11) displayed on mount.
+  - `onChange` ((start: Date | null, end: Date | null) => void): Callback invoked when start or end date selection changes.
+  - `className` (string, default: ""): Additional classes merged onto the outer card container.
+- **Usage Example**:
+```tsx
+import { DateRangePickerCard } from "@/components/ui/date-range-picker-card";
+
+export function BookingRangeWidget() {
+  return <DateRangePickerCard />;
 }
 ```
 

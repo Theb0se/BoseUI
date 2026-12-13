@@ -119,30 +119,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "acoustic-pods-case",
-      "type": "registry:ui",
-      "title": "Acoustic Pods Case",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Dual-earbud and charging case hardware telemetry widget featuring L/R/Case battery bars, lid dock state toggle, and sliding ANC/Ambient/Off acoustic tabs.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/acoustic-pods-case.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/acoustic-pods-case.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "agent-status-badge",
       "type": "registry:ui",
       "title": "Agent Status Badge",
@@ -462,6 +438,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "booking-slot-calendar",
+      "type": "registry:ui",
+      "title": "Booking Slot Calendar",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Dynamic weekly appointment picker with animated week transitions, configurable time slots, per-date slot availability, and dark-mode contrast.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/booking-slot-calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/booking-slot-calendar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "crt-monitor-frame",
       "type": "registry:ui",
       "title": "CRT Monitor Frame",
@@ -735,6 +735,30 @@
           "path": "components/ui/cylinder-carousel.tsx",
           "type": "registry:ui",
           "target": "components/ui/cylinder-carousel.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-range-picker-card",
+      "type": "registry:ui",
+      "title": "Date Range Picker Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Interactive calendar date range picker widget where the first tap sets the start date, the second sets the end date, and days between highlight cleanly.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date-range-picker-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/date-range-picker-card.tsx"
         }
       ]
     },

@@ -39,115 +39,113 @@ export function CircadianSleepGauge({
   return (
     <div
       className={cn(
-        "w-full max-w-[440px] rounded-[22px] border border-neutral-300/90 bg-gradient-to-b from-neutral-100 to-neutral-200/80 p-1.5 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.12)] dark:border-neutral-800 dark:from-neutral-900 dark:to-neutral-950 dark:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.75)]",
+        "w-full max-w-[360px] rounded-2xl border border-neutral-200/90 bg-white p-4 text-neutral-950 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.08)] dark:border-neutral-800/90 dark:bg-[#0B0C0E] dark:text-neutral-50 dark:shadow-[0_16px_36px_-14px_rgba(0,0,0,0.65)]",
         className
       )}
     >
-      <div className="rounded-[17px] border border-neutral-200/90 bg-white/95 p-4 text-neutral-950 dark:border-neutral-800/90 dark:bg-[#0B0C0E] dark:text-neutral-50">
-        {/* Header */}
-        <div className="flex items-center justify-between font-mono text-[10px] text-neutral-500 dark:text-neutral-400">
-          <span className="inline-flex items-center gap-1.5 uppercase tracking-wider">
-            <MoonStar className="h-3.5 w-3.5 text-indigo-500" />
-            <span>CIRCADIAN INDEX</span>
-          </span>
-          <span className="tabular-nums">{totalDuration}</span>
-        </div>
+      {/* Header */}
+      <div className="flex items-center justify-between font-mono text-[10px] text-neutral-500 dark:text-neutral-400">
+        <span className="inline-flex items-center gap-1.5 uppercase tracking-wider">
+          <MoonStar className="h-3.5 w-3.5 text-indigo-500" />
+          <span>CIRCADIAN INDEX</span>
+        </span>
+        <span className="tabular-nums">{totalDuration}</span>
+      </div>
 
-        {/* Ring + Readout */}
-        <div className="mt-3 flex items-center gap-4">
-          <div className="relative flex h-28 w-28 shrink-0 items-center justify-center">
-            <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90" aria-hidden="true">
-              <circle
-                cx="64"
-                cy="64"
-                r={radius}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="8"
-                className="text-neutral-200 dark:text-neutral-800"
-              />
-              <motion.circle
-                cx="64"
-                cy="64"
-                r={radius}
-                fill="none"
-                stroke="#6366f1"
-                strokeWidth="8"
-                strokeLinecap="round"
-                strokeDasharray={circumference}
-                initial={{ strokeDashoffset: circumference }}
-                animate={{ strokeDashoffset }}
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : { type: "spring", stiffness: 120, damping: 20 }
-                }
-              />
-            </svg>
-            <div className="absolute flex flex-col items-center">
-              <span className="font-mono text-2xl font-bold tabular-nums">
-                {clampedScore}
-              </span>
-              <span className="font-mono text-[9px] uppercase tracking-wider text-neutral-400">
-                SCORE
-              </span>
-            </div>
-          </div>
-
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
-              Active Stage
-            </p>
-            <p className={cn("text-sm font-semibold", activeStage.color)}>
-              {activeStage.key} Sleep
-            </p>
-            <p className="font-mono text-xs font-semibold tabular-nums text-neutral-700 dark:text-neutral-300">
-              {activeStage.duration} ({activeStage.pct}%)
-            </p>
-          </div>
-        </div>
-
-        {/* Multi-Stage Distribution Bar */}
-        <div className="mt-4 flex h-2 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
-          {STAGES.map((stage) => (
-            <div
-              key={stage.key}
-              style={{ width: `${stage.pct}%` }}
-              className={cn(
-                "h-full transition-opacity",
-                stage.bar,
-                selectedStage === stage.key ? "opacity-100" : "opacity-45"
-              )}
+      {/* Ring + Readout */}
+      <div className="mt-3 flex items-center gap-4">
+        <div className="relative flex h-28 w-28 shrink-0 items-center justify-center">
+          <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90" aria-hidden="true">
+            <circle
+              cx="64"
+              cy="64"
+              r={radius}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="8"
+              className="text-neutral-200 dark:text-neutral-800"
             />
-          ))}
+            <motion.circle
+              cx="64"
+              cy="64"
+              r={radius}
+              fill="none"
+              stroke="#6366f1"
+              strokeWidth="8"
+              strokeLinecap="round"
+              strokeDasharray={circumference}
+              initial={{ strokeDashoffset: circumference }}
+              animate={{ strokeDashoffset }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { type: "spring", stiffness: 120, damping: 20 }
+              }
+            />
+          </svg>
+          <div className="absolute flex flex-col items-center">
+            <span className="font-mono text-2xl font-bold tabular-nums">
+              {clampedScore}
+            </span>
+            <span className="font-mono text-[9px] uppercase tracking-wider text-neutral-400">
+              SCORE
+            </span>
+          </div>
         </div>
 
-        {/* Stage Chips */}
-        <div
-          role="group"
-          aria-label="Sleep stage breakdown"
-          className="mt-3 grid grid-cols-3 gap-1.5"
-        >
-          {STAGES.map((stage) => {
-            const active = selectedStage === stage.key;
-            return (
-              <button
-                key={stage.key}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSelectedStage(stage.key)}
-                className={cn(
-                  "rounded-lg border py-1.5 font-mono text-[10px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
-                  active
-                    ? "border-indigo-500/40 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300"
-                    : "border-neutral-200 bg-neutral-50 text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400"
-                )}
-              >
-                {stage.key}
-              </button>
-            );
-          })}
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+            Active Stage
+          </p>
+          <p className={cn("text-sm font-semibold", activeStage.color)}>
+            {activeStage.key} Sleep
+          </p>
+          <p className="font-mono text-xs font-semibold tabular-nums text-neutral-700 dark:text-neutral-300">
+            {activeStage.duration} ({activeStage.pct}%)
+          </p>
         </div>
+      </div>
+
+      {/* Multi-Stage Distribution Bar */}
+      <div className="mt-4 flex h-2 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+        {STAGES.map((stage) => (
+          <div
+            key={stage.key}
+            style={{ width: `${stage.pct}%` }}
+            className={cn(
+              "h-full transition-opacity",
+              stage.bar,
+              selectedStage === stage.key ? "opacity-100" : "opacity-45"
+            )}
+          />
+        ))}
+      </div>
+
+      {/* Stage Chips */}
+      <div
+        role="group"
+        aria-label="Sleep stage breakdown"
+        className="mt-3 grid grid-cols-3 gap-1.5"
+      >
+        {STAGES.map((stage) => {
+          const active = selectedStage === stage.key;
+          return (
+            <button
+              key={stage.key}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setSelectedStage(stage.key)}
+              className={cn(
+                "rounded-lg border py-1.5 font-mono text-[10px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
+                active
+                  ? "border-indigo-500/40 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300"
+                  : "border-neutral-200 bg-neutral-50 text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400"
+              )}
+            >
+              {stage.key}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
