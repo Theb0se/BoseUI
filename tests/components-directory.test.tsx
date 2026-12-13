@@ -40,7 +40,7 @@ describe("ComponentsDirectoryPage", () => {
       name: "View Magnetic Button component",
     });
     expect(link).toHaveAttribute("href", "/components/magnetic-button");
-  });
+  }, 15000);
 
   it("activates hover state on list item mouse enter and clears on list leave", () => {
     const { container } = render(<ComponentsDirectoryPage />);

@@ -128,6 +128,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "acoustic-pods-case",
+    "slug": "acoustic-pods-case",
+    "componentName": "AcousticPodsCase",
+    "title": "Acoustic Pods Case",
+    "description": "Dual-earbud and charging case hardware telemetry widget featuring L/R/Case battery bars, lid dock state toggle, and sliding ANC/Ambient/Off acoustic tabs.",
+    "tagline": "L/R earbud and case battery gauge with sliding ANC control tabs.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Audio",
+      "Hardware"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "acoustic pods case",
+      "earbuds battery widget",
+      "anc control widget",
+      "audio hardware ui"
+    ]
+  },
+  {
     "id": "agent-status-badge",
     "slug": "agent-status-badge",
     "componentName": "AgentStatusBadge",
@@ -151,6 +174,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "ai status indicator",
       "framer motion badge",
       "reading docs analyzing debugging success"
+    ]
+  },
+  {
+    "id": "airspace-flight-tile",
+    "slug": "airspace-flight-tile",
+    "componentName": "AirspaceFlightTile",
+    "title": "Airspace Flight Tile",
+    "description": "Compact anodized flight telemetry tile with animated great-circle route arc, gate badge, and interactive multi-leg selector.",
+    "tagline": "Luminous aviation arc readout for live flight legs and gates.",
+    "category": "Widgets",
+    "badges": [
+      "Widget",
+      "Aviation",
+      "Telemetry"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "flight",
+      "aviation",
+      "arrival",
+      "boarding pass",
+      "gate",
+      "widget"
     ]
   },
   {
@@ -378,6 +425,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "azimuth-compass",
+    "slug": "azimuth-compass",
+    "componentName": "AzimuthCompass",
+    "title": "Azimuth Compass",
+    "description": "Machined 360-degree azimuth compass instrument with spring-damped rotating dial rose, cardinal N/E/S/W snap buttons, and live bearing scrubber.",
+    "tagline": "360° hardware azimuth compass with spring rotation and bearing scrubber.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Navigation",
+      "Interactive"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": true,
+    "keywords": [
+      "azimuth compass",
+      "compass widget react",
+      "bearing dial component",
+      "navigation instrument ui"
+    ]
+  },
+  {
     "id": "black-hole",
     "slug": "black-hole",
     "componentName": "BlackHole",
@@ -552,6 +622,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "circadian-sleep-gauge",
+    "slug": "circadian-sleep-gauge",
+    "componentName": "CircadianSleepGauge",
+    "title": "Circadian Sleep Gauge",
+    "description": "Sleep telemetry instrument widget with an animated radial quality score arc, multi-stage Deep/REM/Light breakdown bar, and interactive stage inspection chips.",
+    "tagline": "Radial sleep score instrument with Deep, REM, and Light stage breakdown.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Biometric",
+      "Radial"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "circadian sleep gauge",
+      "sleep score widget",
+      "sleep stages react",
+      "radial health meter"
+    ]
+  },
+  {
     "id": "command-menu",
     "slug": "command-menu",
     "componentName": "CommandMenu",
@@ -695,6 +788,52 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "cylindrical card slider",
       "pan gesture carousel",
       "rotational 3d cards"
+    ]
+  },
+  {
+    "id": "day-schedule-tile",
+    "slug": "day-schedule-tile",
+    "componentName": "DayScheduleTile",
+    "title": "Day Schedule Tile",
+    "description": "Desk calendar hardware widget displaying a large tabular day readout, animated day-stepping transitions, and color-coded upcoming event rows.",
+    "tagline": "Compact day-stepper calendar widget with upcoming event slots.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Calendar",
+      "Interactive"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "day schedule tile",
+      "calendar widget react",
+      "date card component",
+      "schedule widget ui"
+    ]
+  },
+  {
+    "id": "deep-work-timer",
+    "slug": "deep-work-timer",
+    "componentName": "DeepWorkTimer",
+    "title": "Deep Work Timer",
+    "description": "Precision focus-interval countdown widget featuring an animated SVG progress ring, Focus/Short/Long spring tabs, cycle indicator LEDs, and Start/Pause/Reset/Skip controls.",
+    "tagline": "Precision focus interval timer with rotary ring and session cycle LEDs.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Productivity",
+      "Interactive"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": true,
+    "keywords": [
+      "deep work timer",
+      "pomodoro widget react",
+      "focus timer component",
+      "countdown ring widget"
     ]
   },
   {
@@ -964,6 +1103,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "spring button",
       "motion button",
       "interactive button"
+    ]
+  },
+  {
+    "id": "field-mic-module",
+    "slug": "field-mic-module",
+    "componentName": "FieldMicModule",
+    "title": "Field Mic Module",
+    "description": "Compact field-recorder face widget featuring a glowing REC/MUTE capsule switch, dual stereo L/R VU level meters, and three preamp gain trim detents.",
+    "tagline": "Compact field-recorder module with stereo VU meters and gain trim.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Audio",
+      "Hardware"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "field mic module",
+      "recorder face widget",
+      "stereo vu meter react",
+      "microphone preamp ui"
     ]
   },
   {
@@ -1272,6 +1434,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "double tap like",
       "elastic pop spring",
       "like counter"
+    ]
+  },
+  {
+    "id": "heritage-calibre-dial",
+    "slug": "heritage-calibre-dial",
+    "componentName": "HeritageCalibreDial",
+    "title": "Heritage Calibre Dial",
+    "description": "Classical Roman-numeral instrument timepiece with an integrated 60-second sub-dial and switchable mechanical sweep vs. 1Hz quartz tick movement.",
+    "tagline": "Roman-numeral horology dial with 60s sub-dial and movement toggle.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Roman Dial",
+      "Mechanical"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "heritage calibre dial",
+      "roman numeral clock",
+      "analog watch widget",
+      "sub dial clock react"
     ]
   },
   {
@@ -1645,6 +1830,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "lumen-beam-control",
+    "slug": "lumen-beam-control",
+    "componentName": "LumenBeamControl",
+    "title": "Lumen Beam Control",
+    "description": "Machined flashlight intensity dial widget with four stepped output detents (OFF, LOW, MED, TURBO), ambient amber optical glow, and master power toggle.",
+    "tagline": "4-step flashlight lumen controller with optical glow and power detent.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Hardware",
+      "Utility"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "lumen beam control",
+      "flashlight widget react",
+      "torch toggle ui",
+      "brightness stepper"
+    ]
+  },
+  {
     "id": "magnetic-avatar-stack",
     "slug": "magnetic-avatar-stack",
     "componentName": "MagneticAvatarStack",
@@ -1832,6 +2040,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "micro-mobility-pod",
+    "slug": "micro-mobility-pod",
+    "componentName": "MicroMobilityPod",
+    "title": "Micro Mobility Pod",
+    "description": "Electric scooter telemetry widget displaying real-time range estimation, battery charge bar, motor lock/ready toggle, and Eco/Drive/Sport speed limit selector.",
+    "tagline": "EV scooter telemetry widget with lock switch and drive mode selector.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Mobility",
+      "Telemetry"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "micro mobility pod",
+      "electric scooter widget",
+      "ev dashboard widget react",
+      "battery range card"
+    ]
+  },
+  {
     "id": "minimal-auth-card",
     "slug": "minimal-auth-card",
     "componentName": "MinimalAuthCard",
@@ -1856,6 +2087,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "password strength indicator",
       "react login card",
       "minimal login form"
+    ]
+  },
+  {
+    "id": "minimal-horology-dial",
+    "slug": "minimal-horology-dial",
+    "componentName": "MinimalHorologyDial",
+    "title": "Minimal Horology Dial",
+    "description": "Hardware-bezel minimal analog timepiece widget featuring 60 calibrated index ticks, a luminous sweeping second hand, solar/lunar indicator jewel, and live timezone switching.",
+    "tagline": "Machined analog timepiece dial with live timezone tabs and sweep second hand.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Horology",
+      "Interactive"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": true,
+    "keywords": [
+      "minimal horology dial",
+      "analog clock widget",
+      "hardware clock react",
+      "timezone dial",
+      "svg sweep clock"
     ]
   },
   {
@@ -2053,6 +2308,75 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "network-signal-tile",
+    "slug": "network-signal-tile",
+    "componentName": "NetworkSignalTile",
+    "title": "Network Signal Tile",
+    "description": "Wireless transceiver instrument widget featuring animated Wi-Fi signal arcs, WPA3 link speed telemetry, spring radio switch, and 6 GHz / 5 GHz / 2.4 GHz band selector.",
+    "tagline": "Wi-Fi transceiver widget with signal arcs, band selector, and radio switch.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Networking",
+      "Interactive"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "network signal tile",
+      "wifi toggle widget",
+      "wireless band switcher",
+      "network status react"
+    ]
+  },
+  {
+    "id": "neural-voice-orb",
+    "slug": "neural-voice-orb",
+    "componentName": "NeuralVoiceOrb",
+    "title": "Neural Voice Orb",
+    "description": "Interactive AI voice assistant widget featuring a luminous chromatic orb, pulsing concentric containment ring, and Standby / Listening / Thinking / Speaking state controls.",
+    "tagline": "Chromatic voice assistant orb widget with interactive state transitions.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "AI Voice",
+      "Interactive"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": true,
+    "keywords": [
+      "neural voice orb",
+      "voice assistant widget",
+      "ai orb react",
+      "listening state ui"
+    ]
+  },
+  {
+    "id": "organic-presence-card",
+    "slug": "organic-presence-card",
+    "componentName": "OrganicPresenceCard",
+    "title": "Organic Presence Card",
+    "description": "Identity presence widget with a smoothly morphing organic avatar silhouette, live status indicator dot, and interactive Active / Focus / Away availability selector.",
+    "tagline": "Morphing organic avatar presence widget with availability status controls.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Identity",
+      "Interactive"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "organic presence card",
+      "blob profile widget",
+      "avatar status card react",
+      "presence widget ui"
+    ]
+  },
+  {
     "id": "pagination",
     "slug": "pagination",
     "componentName": "Pagination",
@@ -2241,6 +2565,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "power-cell-module",
+    "slug": "power-cell-module",
+    "componentName": "PowerCellModule",
+    "title": "Power Cell Module",
+    "description": "20-segment hardware battery gauge widget with spring-animated cell bars, live ETA recalculation, interactive charge level scrubber, and Charging/Eco Mode toggles.",
+    "tagline": "Segmented hardware power cell gauge with Charging and Eco Mode toggles.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Hardware",
+      "Meter"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": true,
+    "keywords": [
+      "power cell module",
+      "battery widget react",
+      "segmented energy meter",
+      "hardware battery gauge"
+    ]
+  },
+  {
     "id": "product-compare-table",
     "slug": "product-compare-table",
     "componentName": "ProductCompareTable",
@@ -2261,6 +2608,76 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "feature comparison table",
       "sticky table header",
       "check dash table"
+    ]
+  },
+  {
+    "id": "pulse-telemetry-tile",
+    "slug": "pulse-telemetry-tile",
+    "componentName": "PulseTelemetryTile",
+    "title": "Pulse Telemetry Tile",
+    "description": "Cardiovascular ECG telemetry widget with animated SVG QRS waveform sweep, BPM readout synchronized to heart-rate cadence, and Rest / Cardio / Peak effort zone presets.",
+    "tagline": "ECG waveform monitor widget with live BPM cadence and effort zone presets.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Biometric",
+      "SVG"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": true,
+    "keywords": [
+      "pulse telemetry tile",
+      "heart rate widget",
+      "ecg waveform react",
+      "bpm monitor ui"
+    ]
+  },
+  {
+    "id": "quartz-digital-clock",
+    "slug": "quartz-digital-clock",
+    "componentName": "QuartzDigitalClock",
+    "title": "Quartz Digital Clock",
+    "description": "Animated hardware-instrument digital clock with spring-rolling digit drums, 60-second sweep bar, 12H/24H toggle, and multi-timezone switcher.",
+    "tagline": "Rolling-digit quartz readout with live sweep bar and world zones.",
+    "category": "Widgets",
+    "badges": [
+      "Widget",
+      "Clock",
+      "Animated"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": true,
+    "keywords": [
+      "digital clock",
+      "animated clock",
+      "quartz clock",
+      "timezone",
+      "rolling digits",
+      "widget"
+    ]
+  },
+  {
+    "id": "quiet-mode-switch",
+    "slug": "quiet-mode-switch",
+    "componentName": "QuietModeSwitch",
+    "title": "Quiet Mode Switch",
+    "description": "Hardware isolation switch widget for Do-Not-Disturb states with a spring-tilted crescent glyph, status LED, and timed silence window presets.",
+    "tagline": "Tactile Do-Not-Disturb isolation switch with timed silence presets.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Focus",
+      "Hardware"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "quiet mode switch",
+      "dnd widget react",
+      "do not disturb toggle",
+      "focus switch ui"
     ]
   },
   {
@@ -2603,6 +3020,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     "keywords": []
   },
   {
+    "id": "split-chronograph",
+    "slug": "split-chronograph",
+    "componentName": "SplitChronograph",
+    "title": "Split Chronograph",
+    "description": "High-precision millisecond stopwatch widget with recessed digital readout, Start/Stop/Lap/Reset transport buttons, and live split lap capture list.",
+    "tagline": "Millisecond split-lap chronograph widget with Start, Lap, and Reset controls.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Timing",
+      "Interactive"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "split chronograph",
+      "stopwatch widget react",
+      "lap timer component",
+      "millisecond timer ui"
+    ]
+  },
+  {
     "id": "split-flap-text",
     "slug": "split-flap-text",
     "componentName": "SplitFlapText",
@@ -2745,6 +3185,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "sprint-agenda-card",
+    "slug": "sprint-agenda-card",
+    "componentName": "SprintAgendaCard",
+    "title": "Sprint Agenda Card",
+    "description": "Interactive task agenda slate widget with spring-detent checkboxes, live completion fraction counter, and scheduled time slots.",
+    "tagline": "Interactive daily agenda widget with spring checkboxes and progress counter.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Productivity",
+      "Interactive"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "sprint agenda card",
+      "minimal agenda widget",
+      "task checklist react",
+      "todo widget ui"
+    ]
+  },
+  {
     "id": "sql-data-grid",
     "slug": "sql-data-grid",
     "componentName": "SqlDataGrid",
@@ -2863,6 +3326,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "interactive stories",
       "touch swipe cards",
       "virtual trackpad scroll"
+    ]
+  },
+  {
+    "id": "studio-tape-deck",
+    "slug": "studio-tape-deck",
+    "componentName": "StudioTapeDeck",
+    "title": "Studio Tape Deck",
+    "description": "Tactile studio audio recorder widget with a 22-bar live reactive level meter, REC tally LED, elapsed MM:SS.t counter, and Record/Pause/Stop/Reset transport controls.",
+    "tagline": "22-bar hardware audio recorder with transport controls and live level meter.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Audio",
+      "Interactive"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": true,
+    "keywords": [
+      "studio tape deck",
+      "audio recorder widget",
+      "waveform recorder react",
+      "vu meter widget"
     ]
   },
   {
@@ -3072,6 +3558,31 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "transit-dispatch-tile",
+    "slug": "transit-dispatch-tile",
+    "componentName": "TransitDispatchTile",
+    "title": "Transit Dispatch Tile",
+    "description": "Live vehicle arrival and curbside pickup widget featuring plate badge, animated progress track, and interactive arrival stages.",
+    "tagline": "Precision ride-pickup telemetry with curbside arrival state simulation.",
+    "category": "Widgets",
+    "badges": [
+      "Widget",
+      "Mobility",
+      "ETA"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "ride",
+      "pickup",
+      "dispatch",
+      "transit",
+      "vehicle",
+      "eta",
+      "widget"
+    ]
+  },
+  {
     "id": "typewriter-cursor-effect",
     "slug": "typewriter-cursor-effect",
     "componentName": "TypewriterCursorEffect",
@@ -3211,6 +3722,52 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "catmull rom spline chart",
       "8 day forecast",
       "tailwind weather widget"
+    ]
+  },
+  {
+    "id": "wireless-link-module",
+    "slug": "wireless-link-module",
+    "componentName": "WirelessLinkModule",
+    "title": "Wireless Link Module",
+    "description": "BLE 5.3 RF transceiver widget with pulsing pairing wave rings, spring-detent radio switch, and interactive paired peripheral RSSI rows.",
+    "tagline": "Bluetooth RF transceiver widget with paired device toggles and RSSI readouts.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "Connectivity",
+      "Interactive"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "wireless link module",
+      "bluetooth widget react",
+      "device pairing ui",
+      "hardware toggle widget"
+    ]
+  },
+  {
+    "id": "world-time-dial",
+    "slug": "world-time-dial",
+    "componentName": "WorldTimeDial",
+    "title": "World Time Dial",
+    "description": "Numeric Arabic-numeral world clock instrument with live city switching (San Francisco, New York, London, Tokyo), cyan sweep hand, and daylight telemetry.",
+    "tagline": "Arabic-numeral world time dial with instant city switching.",
+    "category": "Widgets",
+    "badges": [
+      "New",
+      "Widgets",
+      "World Clock",
+      "Interactive"
+    ],
+    "createdAt": "2026-12-13",
+    "featured": false,
+    "keywords": [
+      "world time dial",
+      "numeric analog clock",
+      "world clock widget",
+      "timezone switcher react"
     ]
   }
 ];

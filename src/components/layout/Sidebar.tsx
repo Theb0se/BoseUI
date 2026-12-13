@@ -30,6 +30,7 @@ import {
   Globe,
   Palette,
   KeyRound,
+  Cpu,
 } from "lucide-react";
 import { PULSE_COMPONENTS } from "@/registry/generated-catalog";
 import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
@@ -58,6 +59,7 @@ const CATEGORY_CONFIG: Record<
   Backgrounds: { name: "Visual & Canvas", icon: Sparkles },
   Overlays: { name: "Overlays & Feedback", icon: Layers },
   Mockups: { name: "Mockups & Frames", icon: Laptop },
+  Widgets: { name: "Widgets & Instruments", icon: Cpu },
 };
 
 const CATEGORY_ORDER = [
@@ -70,6 +72,7 @@ const CATEGORY_ORDER = [
   "Backgrounds",
   "Overlays",
   "Mockups",
+  "Widgets",
 ];
 
 const HOOK_CATEGORY_CONFIG: Record<

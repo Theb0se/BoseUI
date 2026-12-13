@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (132)
+## Kinetic Components (156)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -236,6 +236,38 @@ export function Example() {
 
 ---
 
+### Acoustic Pods Case (`AcousticPodsCase`)
+- **Slug**: `acoustic-pods-case`
+- **Category**: Widgets
+- **Tagline**: L/R earbud and case battery gauge with sliding ANC control tabs.
+- **Description**: Dual-earbud and charging case hardware telemetry widget featuring L/R/Case battery bars, lid dock state toggle, and sliding ANC/Ambient/Off acoustic tabs.
+- **Docs URL**: https://boseui.site/components/acoustic-pods-case
+- **Markdown**: https://boseui.site/components/acoustic-pods-case.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/acoustic-pods-case.json`
+- **Registry Manifest**: https://boseui.site/r/acoustic-pods-case.json
+- **Key Features**:
+  - Individual Left, Right, and Charging Case battery meters with spring progress bars.
+  - Sliding Framer Motion layoutId selector for ANC, Ambient, and Off modes.
+  - Interactive lid Open/Dock state toggle.
+- **Accessibility**:
+  - Noise control modes expose role='tablist', role='tab', and aria-selected.
+  - Dock button exposes aria-pressed state and keyboard focus ring.
+- **Props**:
+  - `leftCharge` (number, default: 92): Left pod charge %.
+  - `rightCharge` (number, default: 88): Right pod charge %.
+  - `caseCharge` (number, default: 64): Case battery %.
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { AcousticPodsCase } from "@/components/ui/acoustic-pods-case";
+
+export function Example() {
+  return <AcousticPodsCase leftCharge={94} rightCharge={91} caseCharge={70} />;
+}
+```
+
+---
+
 ### Agent Status Badge (`AgentStatusBadge`)
 - **Slug**: `agent-status-badge`
 - **Category**: Motion
@@ -291,6 +323,39 @@ export function AgentWorkflowDemo() {
       </div>
     </div>
   );
+}
+```
+
+---
+
+### Airspace Flight Tile (`AirspaceFlightTile`)
+- **Slug**: `airspace-flight-tile`
+- **Category**: Widgets
+- **Tagline**: Luminous aviation arc readout for live flight legs and gates.
+- **Description**: Compact anodized flight telemetry tile with animated great-circle route arc, gate badge, and interactive multi-leg selector.
+- **Docs URL**: https://boseui.site/components/airspace-flight-tile
+- **Markdown**: https://boseui.site/components/airspace-flight-tile.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/airspace-flight-tile.json`
+- **Registry Manifest**: https://boseui.site/r/airspace-flight-tile.json
+- **Key Features**:
+  - Animated SVG parabolic flight path tuned to live leg completion
+  - Interactive flight leg selector updating origin, destination, terminal, and ETA
+  - Semantic status pill for In Air, Boarding, and On Time states
+  - Reduced-motion safe progress curve and tabular numerals
+- **Accessibility**:
+  - Uses role='tablist' and aria-selected states on leg switcher buttons
+  - Includes descriptive aria-label on the SVG flight trajectory diagram
+  - High-contrast focus rings and light/dark instrument readability
+- **Props**:
+  - `legs` (FlightLeg[]): Array of flight leg records to display and switch between.
+  - `initialLegIndex` (number, default: 0): Initial active leg index on mount.
+  - `className` (string, default: ""): Additional classes merged onto the outer instrument bezel.
+- **Usage Example**:
+```tsx
+import { AirspaceFlightTile } from "@/components/ui/airspace-flight-tile";
+
+export function FlightStatusWidget() {
+  return <AirspaceFlightTile />;
 }
 ```
 
@@ -749,6 +814,36 @@ export function Example() {
 
 ---
 
+### Azimuth Compass (`AzimuthCompass`)
+- **Slug**: `azimuth-compass`
+- **Category**: Widgets
+- **Tagline**: 360° hardware azimuth compass with spring rotation and bearing scrubber.
+- **Description**: Machined 360-degree azimuth compass instrument with spring-damped rotating dial rose, cardinal N/E/S/W snap buttons, and live bearing scrubber.
+- **Docs URL**: https://boseui.site/components/azimuth-compass
+- **Markdown**: https://boseui.site/components/azimuth-compass.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/azimuth-compass.json`
+- **Registry Manifest**: https://boseui.site/r/azimuth-compass.json
+- **Key Features**:
+  - 36-tick calibrated degree bezel with spring-animated rose rotation.
+  - Live degree and octant heading readout (e.g. 42° NE).
+  - Interactive 0–359° scrubber plus N/E/S/W cardinal snap buttons.
+- **Accessibility**:
+  - Range scrubber exposes clear aria-label for bearing rotation.
+  - Dial SVG announces active heading in degrees and cardinal direction.
+- **Props**:
+  - `initialBearing` (number, default: 42): Initial heading in degrees (0-359).
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { AzimuthCompass } from "@/components/ui/azimuth-compass";
+
+export function Example() {
+  return <AzimuthCompass initialBearing={135} />;
+}
+```
+
+---
+
 ### Black Hole (`BlackHole`)
 - **Slug**: `black-hole`
 - **Category**: Backgrounds
@@ -1041,6 +1136,37 @@ export function Example() {
       cyclesPerChar={2}
     />
   );
+}
+```
+
+---
+
+### Circadian Sleep Gauge (`CircadianSleepGauge`)
+- **Slug**: `circadian-sleep-gauge`
+- **Category**: Widgets
+- **Tagline**: Radial sleep score instrument with Deep, REM, and Light stage breakdown.
+- **Description**: Sleep telemetry instrument widget with an animated radial quality score arc, multi-stage Deep/REM/Light breakdown bar, and interactive stage inspection chips.
+- **Docs URL**: https://boseui.site/components/circadian-sleep-gauge
+- **Markdown**: https://boseui.site/components/circadian-sleep-gauge.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/circadian-sleep-gauge.json`
+- **Registry Manifest**: https://boseui.site/r/circadian-sleep-gauge.json
+- **Key Features**:
+  - Spring-animated SVG score ring paired with total duration telemetry.
+  - Segmented sleep-stage distribution bar highlighting Deep, REM, and Light ratios.
+  - Interactive stage breakdown selector.
+- **Accessibility**:
+  - Stage selector chips expose aria-pressed and focus-visible rings.
+  - Honors prefers-reduced-motion.
+- **Props**:
+  - `score` (number, default: 88): Sleep quality score (0-100).
+  - `totalDuration` (string, default: "7h 40m"): Formatted sleep duration.
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { CircadianSleepGauge } from "@/components/ui/circadian-sleep-gauge";
+
+export function Example() {
+  return <CircadianSleepGauge score={91} totalDuration="8h 05m" />;
 }
 ```
 
@@ -1389,6 +1515,65 @@ const customCards: CylinderCardItem[] = [
 
 export function Example() {
   return <CylinderCarousel cards={customCards} />;
+}
+```
+
+---
+
+### Day Schedule Tile (`DayScheduleTile`)
+- **Slug**: `day-schedule-tile`
+- **Category**: Widgets
+- **Tagline**: Compact day-stepper calendar widget with upcoming event slots.
+- **Description**: Desk calendar hardware widget displaying a large tabular day readout, animated day-stepping transitions, and color-coded upcoming event rows.
+- **Docs URL**: https://boseui.site/components/day-schedule-tile
+- **Markdown**: https://boseui.site/components/day-schedule-tile.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/day-schedule-tile.json`
+- **Registry Manifest**: https://boseui.site/r/day-schedule-tile.json
+- **Key Features**:
+  - Previous/Next day stepper with AnimatePresence vertical transition.
+  - Color-coded event dots and tabular monospace timestamps.
+  - Respects prefers-reduced-motion.
+- **Accessibility**:
+  - Navigation stepper buttons expose descriptive aria-label and disabled states.
+- **Props**:
+  - `defaultDayIndex` (number, default: 0): Initial schedule day index (0-2).
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { DayScheduleTile } from "@/components/ui/day-schedule-tile";
+
+export function Example() {
+  return <DayScheduleTile defaultDayIndex={0} />;
+}
+```
+
+---
+
+### Deep Work Timer (`DeepWorkTimer`)
+- **Slug**: `deep-work-timer`
+- **Category**: Widgets
+- **Tagline**: Precision focus interval timer with rotary ring and session cycle LEDs.
+- **Description**: Precision focus-interval countdown widget featuring an animated SVG progress ring, Focus/Short/Long spring tabs, cycle indicator LEDs, and Start/Pause/Reset/Skip controls.
+- **Docs URL**: https://boseui.site/components/deep-work-timer
+- **Markdown**: https://boseui.site/components/deep-work-timer.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/deep-work-timer.json`
+- **Registry Manifest**: https://boseui.site/r/deep-work-timer.json
+- **Key Features**:
+  - Spring-animated SVG circular countdown ring across Focus (25m), Short (5m), and Long (15m) intervals.
+  - Sliding layoutId session mode tabs.
+  - 4-cycle LED dot indicator and full Start/Pause/Reset/Skip controls.
+- **Accessibility**:
+  - Mode tabs expose role='tablist', role='tab', and aria-selected.
+  - Transport controls expose aria-label and aria-pressed.
+- **Props**:
+  - `defaultMode` ("focus" | "short" | "long", default: "focus"): Initial interval mode.
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { DeepWorkTimer } from "@/components/ui/deep-work-timer";
+
+export function Example() {
+  return <DeepWorkTimer defaultMode="focus" />;
 }
 ```
 
@@ -1917,6 +2102,36 @@ export function Example() {
       </ExpandingArrowButton>
     </div>
   );
+}
+```
+
+---
+
+### Field Mic Module (`FieldMicModule`)
+- **Slug**: `field-mic-module`
+- **Category**: Widgets
+- **Tagline**: Compact field-recorder module with stereo VU meters and gain trim.
+- **Description**: Compact field-recorder face widget featuring a glowing REC/MUTE capsule switch, dual stereo L/R VU level meters, and three preamp gain trim detents.
+- **Docs URL**: https://boseui.site/components/field-mic-module
+- **Markdown**: https://boseui.site/components/field-mic-module.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/field-mic-module.json`
+- **Registry Manifest**: https://boseui.site/r/field-mic-module.json
+- **Key Features**:
+  - One-tap REC / MUTE capsule switch with tally indicator.
+  - Spring-animated stereo L/R level bars responding to preamp gain.
+  - Three calibrated preamp trim stops (-6 dB, 0 dB, +6 dB).
+- **Accessibility**:
+  - Mute/Arm toggle and gain trim buttons expose aria-pressed states.
+  - Honors prefers-reduced-motion.
+- **Props**:
+  - `defaultArmed` (boolean, default: true): Initial armed/recording state.
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { FieldMicModule } from "@/components/ui/field-mic-module";
+
+export function Example() {
+  return <FieldMicModule defaultArmed />;
 }
 ```
 
@@ -2572,6 +2787,37 @@ export function Example() {
       onToggle={(liked, count) => console.log({ liked, count })}
     />
   );
+}
+```
+
+---
+
+### Heritage Calibre Dial (`HeritageCalibreDial`)
+- **Slug**: `heritage-calibre-dial`
+- **Category**: Widgets
+- **Tagline**: Roman-numeral horology dial with 60s sub-dial and movement toggle.
+- **Description**: Classical Roman-numeral instrument timepiece with an integrated 60-second sub-dial and switchable mechanical sweep vs. 1Hz quartz tick movement.
+- **Docs URL**: https://boseui.site/components/heritage-calibre-dial
+- **Markdown**: https://boseui.site/components/heritage-calibre-dial.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/heritage-calibre-dial.json`
+- **Registry Manifest**: https://boseui.site/r/heritage-calibre-dial.json
+- **Key Features**:
+  - Roman numerals XII–XI paired with a dotted inner chapter ring.
+  - Independent 60-second amber sub-dial at the 6 o'clock position.
+  - Live toggle between mechanical sweep and 1Hz quartz step movement.
+- **Accessibility**:
+  - Movement toggle button exposes aria-pressed state and keyboard focus ring.
+  - Provides descriptive SVG aria-label and reduced-motion step fallback.
+- **Props**:
+  - `defaultMovement` ("sweep" | "quartz", default: "sweep"): Initial second-hand movement cadence.
+  - `calibreLabel` (string, default: "CAL. B-02"): Calibre badge label rendered at the top of the faceplate.
+  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
+- **Usage Example**:
+```tsx
+import { HeritageCalibreDial } from "@/components/ui/heritage-calibre-dial";
+
+export function Example() {
+  return <HeritageCalibreDial defaultMovement="sweep" />;
 }
 ```
 
@@ -3239,6 +3485,36 @@ export function Example() {
 
 ---
 
+### Lumen Beam Control (`LumenBeamControl`)
+- **Slug**: `lumen-beam-control`
+- **Category**: Widgets
+- **Tagline**: 4-step flashlight lumen controller with optical glow and power detent.
+- **Description**: Machined flashlight intensity dial widget with four stepped output detents (OFF, LOW, MED, TURBO), ambient amber optical glow, and master power toggle.
+- **Docs URL**: https://boseui.site/components/lumen-beam-control
+- **Markdown**: https://boseui.site/components/lumen-beam-control.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/lumen-beam-control.json`
+- **Registry Manifest**: https://boseui.site/r/lumen-beam-control.json
+- **Key Features**:
+  - Four tactile brightness detents from 0 lm (OFF) to 1,100 lm (TURBO).
+  - Dynamic warm amber optical bloom proportional to output intensity.
+  - Dedicated master power toggle with instant recall.
+- **Accessibility**:
+  - Power button and step buttons expose aria-pressed states.
+  - High-contrast amber and neutral focus rings for keyboard navigation.
+- **Props**:
+  - `defaultLevel` (0 | 1 | 2 | 3, default: 2): Initial brightness step (0=OFF, 1=LOW, 2=MED, 3=TURBO).
+  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
+- **Usage Example**:
+```tsx
+import { LumenBeamControl } from "@/components/ui/lumen-beam-control";
+
+export function Example() {
+  return <LumenBeamControl defaultLevel={2} />;
+}
+```
+
+---
+
 ### Magnetic Avatar Stack (`MagneticAvatarStack`)
 - **Slug**: `magnetic-avatar-stack`
 - **Category**: Cards
@@ -3556,6 +3832,36 @@ export function Example() {
 
 ---
 
+### Micro Mobility Pod (`MicroMobilityPod`)
+- **Slug**: `micro-mobility-pod`
+- **Category**: Widgets
+- **Tagline**: EV scooter telemetry widget with lock switch and drive mode selector.
+- **Description**: Electric scooter telemetry widget displaying real-time range estimation, battery charge bar, motor lock/ready toggle, and Eco/Drive/Sport speed limit selector.
+- **Docs URL**: https://boseui.site/components/micro-mobility-pod
+- **Markdown**: https://boseui.site/components/micro-mobility-pod.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/micro-mobility-pod.json`
+- **Registry Manifest**: https://boseui.site/r/micro-mobility-pod.json
+- **Key Features**:
+  - Recalculates estimated range (km) and top speed limit across Eco, Drive, and Sport modes.
+  - One-tap motor lock/ready hardware toggle.
+  - Spring-animated charge indicator bar.
+- **Accessibility**:
+  - Lock toggle and drive mode buttons expose aria-pressed states.
+- **Props**:
+  - `modelName` (string, default: "Bose S1 Glide"): Vehicle title.
+  - `batteryPct` (number, default: 82): Battery charge percentage.
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { MicroMobilityPod } from "@/components/ui/micro-mobility-pod";
+
+export function Example() {
+  return <MicroMobilityPod modelName="City Commuter X" batteryPct={86} />;
+}
+```
+
+---
+
 ### Minimal Auth Card (`MinimalAuthCard`)
 - **Slug**: `minimal-auth-card`
 - **Category**: Inputs
@@ -3607,6 +3913,39 @@ export function AuthDemo() {
       />
     </div>
   );
+}
+```
+
+---
+
+### Minimal Horology Dial (`MinimalHorologyDial`)
+- **Slug**: `minimal-horology-dial`
+- **Category**: Widgets
+- **Tagline**: Machined analog timepiece dial with live timezone tabs and sweep second hand.
+- **Description**: Hardware-bezel minimal analog timepiece widget featuring 60 calibrated index ticks, a luminous sweeping second hand, solar/lunar indicator jewel, and live timezone switching.
+- **Docs URL**: https://boseui.site/components/minimal-horology-dial
+- **Markdown**: https://boseui.site/components/minimal-horology-dial.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/minimal-horology-dial.json`
+- **Registry Manifest**: https://boseui.site/r/minimal-horology-dial.json
+- **Key Features**:
+  - Anodized instrument bezel housing a recessed 60-tick circular dial.
+  - Real-time smooth sweeping second hand with prefers-reduced-motion fallback.
+  - Interactive UTC, NYC, LON, and TYO timezone switcher with spring pill indicator.
+  - Tabular monospace telemetry readout with solar/lunar phase LED.
+- **Accessibility**:
+  - Timezone tabs expose role='tablist', role='tab', and aria-selected attributes.
+  - Dial SVG announces current formatted time and timezone via aria-label.
+  - Respects prefers-reduced-motion by stepping seconds cleanly instead of sub-second sweeping.
+- **Props**:
+  - `defaultZone` ("UTC" | "NYC" | "LON" | "TYO", default: "UTC"): Initial timezone preset displayed on the dial.
+  - `showTelemetry` (boolean, default: true): Toggles the digital time and solar/lunar readout footer.
+  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
+- **Usage Example**:
+```tsx
+import { MinimalHorologyDial } from "@/components/ui/minimal-horology-dial";
+
+export function Example() {
+  return <MinimalHorologyDial defaultZone="NYC" />;
 }
 ```
 
@@ -4000,6 +4339,98 @@ export function Example() {
 
 ---
 
+### Network Signal Tile (`NetworkSignalTile`)
+- **Slug**: `network-signal-tile`
+- **Category**: Widgets
+- **Tagline**: Wi-Fi transceiver widget with signal arcs, band selector, and radio switch.
+- **Description**: Wireless transceiver instrument widget featuring animated Wi-Fi signal arcs, WPA3 link speed telemetry, spring radio switch, and 6 GHz / 5 GHz / 2.4 GHz band selector.
+- **Docs URL**: https://boseui.site/components/network-signal-tile
+- **Markdown**: https://boseui.site/components/network-signal-tile.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/network-signal-tile.json`
+- **Registry Manifest**: https://boseui.site/r/network-signal-tile.json
+- **Key Features**:
+  - Animated SVG signal arc indicator synced with selected frequency band.
+  - Spring-physics Wi-Fi radio switch with offline standby state.
+  - 6 GHz, 5 GHz, and 2.4 GHz frequency band selector updating link throughput.
+- **Accessibility**:
+  - Radio toggle uses role='switch' and aria-checked.
+  - Band buttons expose aria-pressed and disabled state when offline.
+- **Props**:
+  - `defaultConnected` (boolean, default: true): Initial connected state.
+  - `ssid` (string, default: "Studio_Mesh_6E"): SSID label displayed on tile.
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { NetworkSignalTile } from "@/components/ui/network-signal-tile";
+
+export function Example() {
+  return <NetworkSignalTile ssid="Lab_Fiber_6E" />;
+}
+```
+
+---
+
+### Neural Voice Orb (`NeuralVoiceOrb`)
+- **Slug**: `neural-voice-orb`
+- **Category**: Widgets
+- **Tagline**: Chromatic voice assistant orb widget with interactive state transitions.
+- **Description**: Interactive AI voice assistant widget featuring a luminous chromatic orb, pulsing concentric containment ring, and Standby / Listening / Thinking / Speaking state controls.
+- **Docs URL**: https://boseui.site/components/neural-voice-orb
+- **Markdown**: https://boseui.site/components/neural-voice-orb.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/neural-voice-orb.json`
+- **Registry Manifest**: https://boseui.site/r/neural-voice-orb.json
+- **Key Features**:
+  - Color-coded chromatic orb across Standby, Listening, Thinking, and Speaking modes.
+  - Clickable central orb and segmented tab selector with spring pill transition.
+  - Reduced-motion safe fallback disabling infinite pulse loops.
+- **Accessibility**:
+  - Orb button announces current state and cycling action.
+  - State selector uses role='tablist' and role='tab' with aria-selected.
+- **Props**:
+  - `defaultState` ("Standby" | "Listening" | "Thinking" | "Speaking", default: "Listening"): Initial assistant activity state.
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { NeuralVoiceOrb } from "@/components/ui/neural-voice-orb";
+
+export function Example() {
+  return <NeuralVoiceOrb defaultState="Thinking" />;
+}
+```
+
+---
+
+### Organic Presence Card (`OrganicPresenceCard`)
+- **Slug**: `organic-presence-card`
+- **Category**: Widgets
+- **Tagline**: Morphing organic avatar presence widget with availability status controls.
+- **Description**: Identity presence widget with a smoothly morphing organic avatar silhouette, live status indicator dot, and interactive Active / Focus / Away availability selector.
+- **Docs URL**: https://boseui.site/components/organic-presence-card
+- **Markdown**: https://boseui.site/components/organic-presence-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/organic-presence-card.json`
+- **Registry Manifest**: https://boseui.site/r/organic-presence-card.json
+- **Key Features**:
+  - Continuously morphing organic avatar border-radius silhouette.
+  - Synchronized gradient palette and status LED across Active, Focus, and Away modes.
+  - Respects prefers-reduced-motion cleanly.
+- **Accessibility**:
+  - Availability buttons expose aria-pressed and high-contrast focus rings.
+- **Props**:
+  - `name` (string, default: "Rishabh Bose"): Profile display name.
+  - `role` (string, default: "Design Engineer"): Role or subtitle.
+  - `defaultStatus` ("Active" | "Focus" | "Away", default: "Active"): Initial status.
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { OrganicPresenceCard } from "@/components/ui/organic-presence-card";
+
+export function Example() {
+  return <OrganicPresenceCard name="Alex Rivera" role="Staff Engineer" />;
+}
+```
+
+---
+
 ### Pagination (`Pagination`)
 - **Slug**: `pagination`
 - **Category**: Navigation
@@ -4345,6 +4776,38 @@ export function Example() {
 
 ---
 
+### Power Cell Module (`PowerCellModule`)
+- **Slug**: `power-cell-module`
+- **Category**: Widgets
+- **Tagline**: Segmented hardware power cell gauge with Charging and Eco Mode toggles.
+- **Description**: 20-segment hardware battery gauge widget with spring-animated cell bars, live ETA recalculation, interactive charge level scrubber, and Charging/Eco Mode toggles.
+- **Docs URL**: https://boseui.site/components/power-cell-module
+- **Markdown**: https://boseui.site/components/power-cell-module.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/power-cell-module.json`
+- **Registry Manifest**: https://boseui.site/r/power-cell-module.json
+- **Key Features**:
+  - 20 discrete calibrated battery segments animated via Framer Motion springs.
+  - Live ETA recalculation across Charging, Eco Mode, and Idle states.
+  - Interactive charge scrubber and dual hardware rocker buttons.
+- **Accessibility**:
+  - Exposes role='meter' with aria-valuenow, aria-valuemin, and aria-valuemax.
+  - Toggle buttons use aria-pressed and high-contrast focus-visible rings.
+  - Honors prefers-reduced-motion.
+- **Props**:
+  - `initialLevel` (number, default: 78): Initial charge percentage between 5 and 100.
+  - `defaultCharging` (boolean, default: true): Whether the cell begins in active charging state.
+  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
+- **Usage Example**:
+```tsx
+import { PowerCellModule } from "@/components/ui/power-cell-module";
+
+export function Example() {
+  return <PowerCellModule initialLevel={84} defaultCharging />;
+}
+```
+
+---
+
 ### Product Compare Table (`ProductCompareTable`)
 - **Slug**: `product-compare-table`
 - **Category**: Cards
@@ -4373,6 +4836,99 @@ import { ProductCompareTable } from "@/components/ui/product-compare-table";
 
 export function Example() {
   return <ProductCompareTable allowDiffFilter />;
+}
+```
+
+---
+
+### Pulse Telemetry Tile (`PulseTelemetryTile`)
+- **Slug**: `pulse-telemetry-tile`
+- **Category**: Widgets
+- **Tagline**: ECG waveform monitor widget with live BPM cadence and effort zone presets.
+- **Description**: Cardiovascular ECG telemetry widget with animated SVG QRS waveform sweep, BPM readout synchronized to heart-rate cadence, and Rest / Cardio / Peak effort zone presets.
+- **Docs URL**: https://boseui.site/components/pulse-telemetry-tile
+- **Markdown**: https://boseui.site/components/pulse-telemetry-tile.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/pulse-telemetry-tile.json`
+- **Registry Manifest**: https://boseui.site/r/pulse-telemetry-tile.json
+- **Key Features**:
+  - Animated SVG QRS pulse sweep whose cycle speed tracks active BPM.
+  - Tabular BPM readout paired with training zone range indicator.
+  - Three interactive intensity presets: Rest (64 BPM), Cardio (136 BPM), Peak (174 BPM).
+- **Accessibility**:
+  - Zone buttons expose aria-pressed states and high-contrast focus rings.
+  - Honors prefers-reduced-motion with static ECG trace.
+- **Props**:
+  - `defaultZone` ("Rest" | "Cardio" | "Peak", default: "Rest"): Initial cardiovascular effort zone.
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { PulseTelemetryTile } from "@/components/ui/pulse-telemetry-tile";
+
+export function Example() {
+  return <PulseTelemetryTile defaultZone="Cardio" />;
+}
+```
+
+---
+
+### Quartz Digital Clock (`QuartzDigitalClock`)
+- **Slug**: `quartz-digital-clock`
+- **Category**: Widgets
+- **Tagline**: Rolling-digit quartz readout with live sweep bar and world zones.
+- **Description**: Animated hardware-instrument digital clock with spring-rolling digit drums, 60-second sweep bar, 12H/24H toggle, and multi-timezone switcher.
+- **Docs URL**: https://boseui.site/components/quartz-digital-clock
+- **Markdown**: https://boseui.site/components/quartz-digital-clock.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/quartz-digital-clock.json`
+- **Registry Manifest**: https://boseui.site/r/quartz-digital-clock.json
+- **Key Features**:
+  - Spring-animated rolling digit drums on hours, minutes, and seconds
+  - Interactive 12H / 24H mode toggle with live AM/PM indicator badge
+  - World timezone selector switching smoothly across LOCAL, UTC, NYC, and TYO
+  - Linear 60-second sweep progress bar and prefers-reduced-motion fallback
+- **Accessibility**:
+  - Respects prefers-reduced-motion by disabling vertical digit slide and blur
+  - Uses role='tablist' and aria-selected states for timezone buttons
+  - Accessible aria-pressed state on 12H/24H mode toggle with visible focus rings
+- **Props**:
+  - `defaultZone` ("LOCAL" | "UTC" | "NYC" | "TYO", default: "LOCAL"): Initial timezone selected when the clock mounts.
+  - `defaultUse24Hour` (boolean, default: false): Whether the clock starts in 24-hour format.
+  - `className` (string, default: ""): Additional classes merged onto the outer instrument bezel.
+- **Usage Example**:
+```tsx
+import { QuartzDigitalClock } from "@/components/ui/quartz-digital-clock";
+
+export function ClockWidget() {
+  return <QuartzDigitalClock />;
+}
+```
+
+---
+
+### Quiet Mode Switch (`QuietModeSwitch`)
+- **Slug**: `quiet-mode-switch`
+- **Category**: Widgets
+- **Tagline**: Tactile Do-Not-Disturb isolation switch with timed silence presets.
+- **Description**: Hardware isolation switch widget for Do-Not-Disturb states with a spring-tilted crescent glyph, status LED, and timed silence window presets.
+- **Docs URL**: https://boseui.site/components/quiet-mode-switch
+- **Markdown**: https://boseui.site/components/quiet-mode-switch.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/quiet-mode-switch.json`
+- **Registry Manifest**: https://boseui.site/r/quiet-mode-switch.json
+- **Key Features**:
+  - Spring-tilting moon/bell emblem with violet LED telemetry indicator.
+  - Quick duration preset chips (1h, 2h, Until 08:00) that arm quiet mode in one click.
+  - Accessible switch semantics and reduced-motion compliance.
+- **Accessibility**:
+  - Primary toggle exposes role='switch' and aria-checked.
+  - Duration preset buttons expose aria-pressed.
+- **Props**:
+  - `defaultActive` (boolean, default: true): Initial active state of Quiet Mode.
+  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
+- **Usage Example**:
+```tsx
+import { QuietModeSwitch } from "@/components/ui/quiet-mode-switch";
+
+export function Example() {
+  return <QuietModeSwitch defaultActive />;
 }
 ```
 
@@ -5015,6 +5571,35 @@ export function Example() {
 
 ---
 
+### Split Chronograph (`SplitChronograph`)
+- **Slug**: `split-chronograph`
+- **Category**: Widgets
+- **Tagline**: Millisecond split-lap chronograph widget with Start, Lap, and Reset controls.
+- **Description**: High-precision millisecond stopwatch widget with recessed digital readout, Start/Stop/Lap/Reset transport buttons, and live split lap capture list.
+- **Docs URL**: https://boseui.site/components/split-chronograph
+- **Markdown**: https://boseui.site/components/split-chronograph.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/split-chronograph.json`
+- **Registry Manifest**: https://boseui.site/r/split-chronograph.json
+- **Key Features**:
+  - Tabular MM:SS.cc centisecond counter with zero layout jitter.
+  - Instant Lap split capture recording up to recent splits.
+  - Clean Start/Stop/Reset hardware transport deck.
+- **Accessibility**:
+  - Start/Stop control exposes aria-pressed state.
+  - Reset button includes explicit aria-label.
+- **Props**:
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { SplitChronograph } from "@/components/ui/split-chronograph";
+
+export function Example() {
+  return <SplitChronograph />;
+}
+```
+
+---
+
 ### Split Flap Text (`SplitFlapText`)
 - **Slug**: `split-flap-text`
 - **Category**: Text
@@ -5281,6 +5866,36 @@ export function Example() {
 
 ---
 
+### Sprint Agenda Card (`SprintAgendaCard`)
+- **Slug**: `sprint-agenda-card`
+- **Category**: Widgets
+- **Tagline**: Interactive daily agenda widget with spring checkboxes and progress counter.
+- **Description**: Interactive task agenda slate widget with spring-detent checkboxes, live completion fraction counter, and scheduled time slots.
+- **Docs URL**: https://boseui.site/components/sprint-agenda-card
+- **Markdown**: https://boseui.site/components/sprint-agenda-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/sprint-agenda-card.json`
+- **Registry Manifest**: https://boseui.site/r/sprint-agenda-card.json
+- **Key Features**:
+  - Tactile checkbox rows with spring scale micro-animation.
+  - Live completed/total fraction badge.
+  - Clean strikethrough and contrast transition on completion.
+- **Accessibility**:
+  - Each task row exposes role='checkbox' and aria-checked.
+  - Honors prefers-reduced-motion.
+- **Props**:
+  - `initialItems` (AgendaItem[], default: DEFAULT_TASKS): Initial list of agenda items.
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { SprintAgendaCard } from "@/components/ui/sprint-agenda-card";
+
+export function Example() {
+  return <SprintAgendaCard />;
+}
+```
+
+---
+
 ### SQL Data Grid (`SqlDataGrid`)
 - **Slug**: `sql-data-grid`
 - **Category**: Cards
@@ -5464,6 +6079,36 @@ export function Example() {
       />
     </div>
   );
+}
+```
+
+---
+
+### Studio Tape Deck (`StudioTapeDeck`)
+- **Slug**: `studio-tape-deck`
+- **Category**: Widgets
+- **Tagline**: 22-bar hardware audio recorder with transport controls and live level meter.
+- **Description**: Tactile studio audio recorder widget with a 22-bar live reactive level meter, REC tally LED, elapsed MM:SS.t counter, and Record/Pause/Stop/Reset transport controls.
+- **Docs URL**: https://boseui.site/components/studio-tape-deck
+- **Markdown**: https://boseui.site/components/studio-tape-deck.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/studio-tape-deck.json`
+- **Registry Manifest**: https://boseui.site/r/studio-tape-deck.json
+- **Key Features**:
+  - 22 spring-animated acoustic level bars with peak rose indicators.
+  - Live 100ms elapsed time readout in MM:SS.t tabular monospace.
+  - Tactile Record/Pause, Stop, and Reset transport buttons.
+- **Accessibility**:
+  - All transport controls have descriptive aria-label attributes and focus rings.
+  - Honors prefers-reduced-motion by stabilizing level bar heights.
+- **Props**:
+  - `trackLabel` (string, default: "TAKE_04.WAV"): Take filename shown in the header.
+  - `className` (string, default: undefined): Additional outer classes.
+- **Usage Example**:
+```tsx
+import { StudioTapeDeck } from "@/components/ui/studio-tape-deck";
+
+export function Example() {
+  return <StudioTapeDeck trackLabel="VOCAL_MAIN.WAV" />;
 }
 ```
 
@@ -5850,6 +6495,42 @@ export function Example() {
 
 ---
 
+### Transit Dispatch Tile (`TransitDispatchTile`)
+- **Slug**: `transit-dispatch-tile`
+- **Category**: Widgets
+- **Tagline**: Precision ride-pickup telemetry with curbside arrival state simulation.
+- **Description**: Live vehicle arrival and curbside pickup widget featuring plate badge, animated progress track, and interactive arrival stages.
+- **Docs URL**: https://boseui.site/components/transit-dispatch-tile
+- **Markdown**: https://boseui.site/components/transit-dispatch-tile.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/transit-dispatch-tile.json`
+- **Registry Manifest**: https://boseui.site/r/transit-dispatch-tile.json
+- **Key Features**:
+  - Three interactive arrival stages: Dispatched, Approaching, and At Curb
+  - Spring-animated progress track with color-coded stage state
+  - License plate badge, driver verification chip, and pickup zone readout
+  - Hardware instrument bezel supporting light and dark modes
+- **Accessibility**:
+  - Stage buttons use aria-pressed and role='group' semantics
+  - Clear tabular ETA typography and high-contrast status pills
+  - Respects prefers-reduced-motion on progress bar transitions
+- **Props**:
+  - `vehicleModel` (string, default: "Polestar 2 · Obsidian"): Make, model, and color label of the dispatched vehicle.
+  - `plateNumber` (string, default: "8XLP-409"): License plate identifier shown in the badge.
+  - `driverName` (string, default: "M. Alvarez"): Verified driver display name.
+  - `pickupSpot` (string, default: "North Terminal Curb B"): Curbside pickup zone text.
+  - `initialStage` ("Dispatched" | "Approaching" | "At Curb", default: "Approaching"): Starting dispatch stage.
+  - `className` (string, default: ""): Additional classes merged onto the outer instrument bezel.
+- **Usage Example**:
+```tsx
+import { TransitDispatchTile } from "@/components/ui/transit-dispatch-tile";
+
+export function PickupStatusCard() {
+  return <TransitDispatchTile />;
+}
+```
+
+---
+
 ### Typewriter Cursor Effect (`TypewriterCursorEffect`)
 - **Slug**: `typewriter-cursor-effect`
 - **Category**: Text
@@ -6100,6 +6781,68 @@ export function WeatherDemo() {
       <WeatherCard location="San Francisco, CA" />
     </div>
   );
+}
+```
+
+---
+
+### Wireless Link Module (`WirelessLinkModule`)
+- **Slug**: `wireless-link-module`
+- **Category**: Widgets
+- **Tagline**: Bluetooth RF transceiver widget with paired device toggles and RSSI readouts.
+- **Description**: BLE 5.3 RF transceiver widget with pulsing pairing wave rings, spring-detent radio switch, and interactive paired peripheral RSSI rows.
+- **Docs URL**: https://boseui.site/components/wireless-link-module
+- **Markdown**: https://boseui.site/components/wireless-link-module.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/wireless-link-module.json`
+- **Registry Manifest**: https://boseui.site/r/wireless-link-module.json
+- **Key Features**:
+  - Animated RF pulse ring around the Bluetooth icon when radio is active.
+  - Spring-animated radio switch with full peripheral disable state.
+  - Interactive device list showing real-time dBm signal telemetry.
+- **Accessibility**:
+  - Master toggle uses role='switch' with aria-checked.
+  - Device rows expose aria-pressed and disabled state cleanly.
+  - Honors prefers-reduced-motion.
+- **Props**:
+  - `defaultEnabled` (boolean, default: true): Initial state of the Bluetooth radio switch.
+  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
+- **Usage Example**:
+```tsx
+import { WirelessLinkModule } from "@/components/ui/wireless-link-module";
+
+export function Example() {
+  return <WirelessLinkModule defaultEnabled />;
+}
+```
+
+---
+
+### World Time Dial (`WorldTimeDial`)
+- **Slug**: `world-time-dial`
+- **Category**: Widgets
+- **Tagline**: Arabic-numeral world time dial with instant city switching.
+- **Description**: Numeric Arabic-numeral world clock instrument with live city switching (San Francisco, New York, London, Tokyo), cyan sweep hand, and daylight telemetry.
+- **Docs URL**: https://boseui.site/components/world-time-dial
+- **Markdown**: https://boseui.site/components/world-time-dial.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/world-time-dial.json`
+- **Registry Manifest**: https://boseui.site/r/world-time-dial.json
+- **Key Features**:
+  - Crisp 1–12 monospace numerals on a recessed hardware dial.
+  - Four-city bezel switcher with Framer Motion layoutId active pill.
+  - Automatic daylight/night badge and tabular digital readout.
+- **Accessibility**:
+  - City buttons expose aria-pressed states inside a semantic group.
+  - SVG dial includes a descriptive aria-label reflecting the selected city and time.
+  - Supports prefers-reduced-motion cleanly.
+- **Props**:
+  - `defaultCity` ("SFO" | "NYC" | "LON" | "TYO", default: "SFO"): Initial city selected on the dial.
+  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
+- **Usage Example**:
+```tsx
+import { WorldTimeDial } from "@/components/ui/world-time-dial";
+
+export function Example() {
+  return <WorldTimeDial defaultCity="TYO" />;
 }
 ```
 

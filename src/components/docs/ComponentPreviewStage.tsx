@@ -32,6 +32,7 @@ import {
 } from "@/components/docs/SpringPreviewContext";
 import posthog from "posthog-js";
 import type { ComponentPropMeta } from "@/types/component";
+import { CATALOG_INDEX } from "@/registry/catalog-index";
 import { cn, copyToClipboard } from "@/lib/utils";
 
 export interface ComponentPreviewStageProps {
@@ -75,6 +76,14 @@ export function ComponentPreviewStage({
   const [mounted, setMounted] = useState(false);
   const [isRotating, setIsRotating] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  const isWidget = useMemo(
+    () =>
+      CATALOG_INDEX.some(
+        (entry) => entry.slug === slug && entry.category === "Widgets"
+      ),
+    [slug]
+  );
 
   const springConfigs = useMemo(
     () => extractSpringConfigs(componentProps),
@@ -201,7 +210,7 @@ export function ComponentPreviewStage({
       <div
         className={cn(
           "relative z-10 flex w-full items-center justify-center",
-          viewportSize === "desktop" && "max-w-full",
+          viewportSize === "desktop" && (isWidget ? "max-w-[440px]" : "max-w-full"),
           viewportSize === "tablet" &&
             "max-w-[768px] rounded-xl border border-dashed border-black/15 bg-white p-8 dark:border-white/15 dark:bg-black",
           viewportSize === "mobile" &&
@@ -211,7 +220,13 @@ export function ComponentPreviewStage({
         <SpringPreviewProvider value={springConfigs.length > 0 ? springValues : undefined}>
           <ComponentPreview
             slug={slug}
-            className={viewportSize === "desktop" ? "max-w-none" : undefined}
+            className={
+              isWidget
+                ? "w-full max-w-[440px]"
+                : viewportSize === "desktop"
+                ? "max-w-none"
+                : undefined
+            }
           />
         </SpringPreviewProvider>
       </div>

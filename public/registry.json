@@ -119,6 +119,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "acoustic-pods-case",
+      "type": "registry:ui",
+      "title": "Acoustic Pods Case",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Dual-earbud and charging case hardware telemetry widget featuring L/R/Case battery bars, lid dock state toggle, and sliding ANC/Ambient/Off acoustic tabs.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/acoustic-pods-case.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/acoustic-pods-case.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "agent-status-badge",
       "type": "registry:ui",
       "title": "Agent Status Badge",
@@ -137,6 +161,30 @@
           "path": "components/ui/agent-status-badge.tsx",
           "type": "registry:ui",
           "target": "components/ui/agent-status-badge.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "airspace-flight-tile",
+      "type": "registry:ui",
+      "title": "Airspace Flight Tile",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Compact anodized flight telemetry tile with animated great-circle route arc, gate badge, and interactive multi-leg selector.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/airspace-flight-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/airspace-flight-tile.tsx"
         }
       ]
     },
@@ -344,6 +392,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "azimuth-compass",
+      "type": "registry:ui",
+      "title": "Azimuth Compass",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Machined 360-degree azimuth compass instrument with spring-damped rotating dial rose, cardinal N/E/S/W snap buttons, and live bearing scrubber.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/azimuth-compass.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/azimuth-compass.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "black-hole",
       "type": "registry:ui",
       "title": "Black Hole",
@@ -508,6 +580,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "circadian-sleep-gauge",
+      "type": "registry:ui",
+      "title": "Circadian Sleep Gauge",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Sleep telemetry instrument widget with an animated radial quality score arc, multi-stage Deep/REM/Light breakdown bar, and interactive stage inspection chips.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/circadian-sleep-gauge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/circadian-sleep-gauge.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "command-menu",
       "type": "registry:ui",
       "title": "Command Menu",
@@ -639,6 +735,54 @@
           "path": "components/ui/cylinder-carousel.tsx",
           "type": "registry:ui",
           "target": "components/ui/cylinder-carousel.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "day-schedule-tile",
+      "type": "registry:ui",
+      "title": "Day Schedule Tile",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Desk calendar hardware widget displaying a large tabular day readout, animated day-stepping transitions, and color-coded upcoming event rows.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/day-schedule-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/day-schedule-tile.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "deep-work-timer",
+      "type": "registry:ui",
+      "title": "Deep Work Timer",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Precision focus-interval countdown widget featuring an animated SVG progress ring, Focus/Short/Long spring tabs, cycle indicator LEDs, and Start/Pause/Reset/Skip controls.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/deep-work-timer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/deep-work-timer.tsx"
         }
       ]
     },
@@ -898,6 +1042,30 @@
           "path": "components/ui/expanding-arrow-button.tsx",
           "type": "registry:ui",
           "target": "components/ui/expanding-arrow-button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "field-mic-module",
+      "type": "registry:ui",
+      "title": "Field Mic Module",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Compact field-recorder face widget featuring a glowing REC/MUTE capsule switch, dual stereo L/R VU level meters, and three preamp gain trim detents.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/field-mic-module.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/field-mic-module.tsx"
         }
       ]
     },
@@ -1193,6 +1361,29 @@
           "path": "components/ui/heart-burst-button.tsx",
           "type": "registry:ui",
           "target": "components/ui/heart-burst-button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "heritage-calibre-dial",
+      "type": "registry:ui",
+      "title": "Heritage Calibre Dial",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Classical Roman-numeral instrument timepiece with an integrated 60-second sub-dial and switchable mechanical sweep vs. 1Hz quartz tick movement.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/heritage-calibre-dial.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/heritage-calibre-dial.tsx"
         }
       ]
     },
@@ -1550,6 +1741,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "lumen-beam-control",
+      "type": "registry:ui",
+      "title": "Lumen Beam Control",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Machined flashlight intensity dial widget with four stepped output detents (OFF, LOW, MED, TURBO), ambient amber optical glow, and master power toggle.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/lumen-beam-control.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/lumen-beam-control.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "magnetic-avatar-stack",
       "type": "registry:ui",
       "title": "Magnetic Avatar Stack",
@@ -1737,6 +1952,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "micro-mobility-pod",
+      "type": "registry:ui",
+      "title": "Micro Mobility Pod",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Electric scooter telemetry widget displaying real-time range estimation, battery charge bar, motor lock/ready toggle, and Eco/Drive/Sport speed limit selector.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/micro-mobility-pod.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/micro-mobility-pod.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "minimal-auth-card",
       "type": "registry:ui",
       "title": "Minimal Auth Card",
@@ -1756,6 +1995,29 @@
           "path": "components/ui/minimal-auth-card.tsx",
           "type": "registry:ui",
           "target": "components/ui/minimal-auth-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "minimal-horology-dial",
+      "type": "registry:ui",
+      "title": "Minimal Horology Dial",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Hardware-bezel minimal analog timepiece widget featuring 60 calibrated index ticks, a luminous sweeping second hand, solar/lunar indicator jewel, and live timezone switching.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/minimal-horology-dial.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/minimal-horology-dial.tsx"
         }
       ]
     },
@@ -1944,6 +2206,78 @@
           "path": "components/ui/navbar.tsx",
           "type": "registry:ui",
           "target": "components/ui/navbar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "network-signal-tile",
+      "type": "registry:ui",
+      "title": "Network Signal Tile",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Wireless transceiver instrument widget featuring animated Wi-Fi signal arcs, WPA3 link speed telemetry, spring radio switch, and 6 GHz / 5 GHz / 2.4 GHz band selector.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/network-signal-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/network-signal-tile.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "neural-voice-orb",
+      "type": "registry:ui",
+      "title": "Neural Voice Orb",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Interactive AI voice assistant widget featuring a luminous chromatic orb, pulsing concentric containment ring, and Standby / Listening / Thinking / Speaking state controls.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/neural-voice-orb.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/neural-voice-orb.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "organic-presence-card",
+      "type": "registry:ui",
+      "title": "Organic Presence Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Identity presence widget with a smoothly morphing organic avatar silhouette, live status indicator dot, and interactive Active / Focus / Away availability selector.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/organic-presence-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/organic-presence-card.tsx"
         }
       ]
     },
@@ -2139,6 +2473,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "power-cell-module",
+      "type": "registry:ui",
+      "title": "Power Cell Module",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "20-segment hardware battery gauge widget with spring-animated cell bars, live ETA recalculation, interactive charge level scrubber, and Charging/Eco Mode toggles.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/power-cell-module.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/power-cell-module.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "product-compare-table",
       "type": "registry:ui",
       "title": "Product Compare Table",
@@ -2158,6 +2516,78 @@
           "path": "components/ui/product-compare-table.tsx",
           "type": "registry:ui",
           "target": "components/ui/product-compare-table.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pulse-telemetry-tile",
+      "type": "registry:ui",
+      "title": "Pulse Telemetry Tile",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Cardiovascular ECG telemetry widget with animated SVG QRS waveform sweep, BPM readout synchronized to heart-rate cadence, and Rest / Cardio / Peak effort zone presets.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pulse-telemetry-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pulse-telemetry-tile.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "quartz-digital-clock",
+      "type": "registry:ui",
+      "title": "Quartz Digital Clock",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Animated hardware-instrument digital clock with spring-rolling digit drums, 60-second sweep bar, 12H/24H toggle, and multi-timezone switcher.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/quartz-digital-clock.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/quartz-digital-clock.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "quiet-mode-switch",
+      "type": "registry:ui",
+      "title": "Quiet Mode Switch",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Hardware isolation switch widget for Do-Not-Disturb states with a spring-tilted crescent glyph, status LED, and timed silence window presets.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/quiet-mode-switch.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/quiet-mode-switch.tsx"
         }
       ]
     },
@@ -2484,6 +2914,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "split-chronograph",
+      "type": "registry:ui",
+      "title": "Split Chronograph",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "High-precision millisecond stopwatch widget with recessed digital readout, Start/Stop/Lap/Reset transport buttons, and live split lap capture list.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/split-chronograph.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/split-chronograph.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "split-flap-text",
       "type": "registry:ui",
       "title": "Split Flap Text",
@@ -2624,6 +3077,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sprint-agenda-card",
+      "type": "registry:ui",
+      "title": "Sprint Agenda Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Interactive task agenda slate widget with spring-detent checkboxes, live completion fraction counter, and scheduled time slots.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sprint-agenda-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sprint-agenda-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "sql-data-grid",
       "type": "registry:ui",
       "title": "SQL Data Grid",
@@ -2731,6 +3208,30 @@
           "path": "components/ui/story-cards.tsx",
           "type": "registry:ui",
           "target": "components/ui/story-cards.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "studio-tape-deck",
+      "type": "registry:ui",
+      "title": "Studio Tape Deck",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Tactile studio audio recorder widget with a 22-bar live reactive level meter, REC tally LED, elapsed MM:SS.t counter, and Record/Pause/Stop/Reset transport controls.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/studio-tape-deck.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/studio-tape-deck.tsx"
         }
       ]
     },
@@ -2922,6 +3423,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "transit-dispatch-tile",
+      "type": "registry:ui",
+      "title": "Transit Dispatch Tile",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Live vehicle arrival and curbside pickup widget featuring plate badge, animated progress track, and interactive arrival stages.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/transit-dispatch-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/transit-dispatch-tile.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "typewriter-cursor-effect",
       "type": "registry:ui",
       "title": "Typewriter Cursor Effect",
@@ -3056,6 +3581,54 @@
           "path": "components/ui/weather-card.tsx",
           "type": "registry:ui",
           "target": "components/ui/weather-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "wireless-link-module",
+      "type": "registry:ui",
+      "title": "Wireless Link Module",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "BLE 5.3 RF transceiver widget with pulsing pairing wave rings, spring-detent radio switch, and interactive paired peripheral RSSI rows.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/wireless-link-module.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wireless-link-module.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "world-time-dial",
+      "type": "registry:ui",
+      "title": "World Time Dial",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Numeric Arabic-numeral world clock instrument with live city switching (San Francisco, New York, London, Tokyo), cyan sweep hand, and daylight telemetry.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/world-time-dial.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/world-time-dial.tsx"
         }
       ]
     }

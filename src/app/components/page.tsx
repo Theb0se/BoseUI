@@ -23,6 +23,7 @@ import {
   Images,
   Database,
   Wrench,
+  Cpu,
 } from "lucide-react";
 import { CATALOG_INDEX } from "@/registry/catalog-index";
 import {
@@ -52,6 +53,7 @@ const CATEGORY_ICON_MAP: Record<
   Inputs: SlidersHorizontal,
   Mockups: Laptop,
   Gallery: Images,
+  Widgets: Cpu,
   Fullstack: Database,
   "Build Tools": Wrench,
 };

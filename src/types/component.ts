@@ -11,6 +11,7 @@ export type ComponentCategory =
   | "Inputs"
   | "Mockups"
   | "Gallery"
+  | "Widgets"
   | "Fullstack"
   | "Build Tools";
 
@@ -25,6 +26,7 @@ export const COMPONENT_CATEGORIES: ComponentCategory[] = [
   "Inputs",
   "Mockups",
   "Gallery",
+  "Widgets",
   "Fullstack",
   "Build Tools",
 ];
