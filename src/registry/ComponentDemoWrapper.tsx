@@ -9,6 +9,7 @@ import { StackDeckGalleryDemo } from "@/components/ui/StackDeckGallery";
 import { ComparisonLoupeGalleryDemo } from "@/components/ui/ComparisonLoupeGallery";
 import { GitHubContributionGraphDemo } from "@/components/ui/GitHubContributionGraph";
 import { ConversationalContactPreviewStage } from "@/components/docs/ConversationalContactDocs";
+import { CursorFollowerPreviewStage } from "@/components/docs/PageCursorFollower";
 import { useSpringPreview } from "@/components/docs/SpringPreviewContext";
 
 export function createComponentDemo(
@@ -630,6 +631,9 @@ export function createComponentDemo(
 
       case "conversational-contact":
         return <ConversationalContactPreviewStage className={className} />;
+
+      case "cursor-follower":
+        return <CursorFollowerPreviewStage className={className} />;
 
       default:
         return <Component className={className} {...(springProps ?? {})} />;

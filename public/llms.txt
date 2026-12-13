@@ -13,7 +13,7 @@
 - [About BoseUI](https://boseui.site/about): Project overview, author, and entity disambiguation.
 - [Changelog](https://boseui.site/changelog): Dated release notes and version history.
 
-## Components (133)
+## Components (132)
 
 - [AI Image Spark](https://boseui.site/components/ai-image-spark.md): Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.
 - [AI Reasoning Trace](https://boseui.site/components/ai-reasoning-trace.md): Collapsible AI thinking timeline with live step streaming, elapsed duration counter, smooth Framer Motion height projection, and replay control.
@@ -65,7 +65,6 @@
 - [Glyph Trail](https://boseui.site/components/glyph-trail.md): Interactive monospace text matrix that scrambles characters into kinetic mathematical glyphs under cursor proximity, relaxing back with fluid color decay.
 - [Gooey Input](https://boseui.site/components/gooey-input.md): Liquid search input that dynamically detaches a viscous gooey bubble containing the search icon using an SVG feColorMatrix filter.
 - [Grid Card](https://boseui.site/components/grid-card.md): Interactive feature card and section featuring a top-right flickering canvas grid corner accent with diagonal mask fading, spring hover physics, icon scale/rotation variants, and dynamic hover-accelerated flicker rates.
-- [Grid Horizon](https://boseui.site/components/grid-horizon.md): Pure CSS 3D perspective synthwave horizon using `perspective(320px) rotateX(64deg)` and `background-position-y` animation for an endless wireframe road effect.
 - [Halftone Reveal](https://boseui.site/components/halftone-reveal.md): Monochrome Canvas 2D halftone dot screen that samples an image into luminance-scaled dots with a diagonal reveal sweep and pointer-proximity magnification.
 - [Heart Burst Button](https://boseui.site/components/heart-burst-button.md): Instagram and Twitter-style like button featuring an elastic scale-pop spring, expanding shockwave ring, radial multi-colored particle confetti sparks, and double-tap card preview.
 - [Hold To Confirm Button](https://boseui.site/components/hold-to-confirm-button.md): Press-and-hold safety action button with a spring-pressured progress fill that recoils elastically when released early.

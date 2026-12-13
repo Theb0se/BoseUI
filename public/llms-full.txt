@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (133)
+## Kinetic Components (132)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -2489,48 +2489,6 @@ export function FeaturesDemo() {
       title="Everything you need to ship faster"
       subtitle="Engineered for performance, tactile responsiveness, and developer ergonomics."
       features={sampleFeatures}
-    />
-  );
-}
-```
-
----
-
-### Grid Horizon (`GridHorizon`)
-- **Slug**: `grid-horizon`
-- **Category**: Backgrounds
-- **Tagline**: 3D perspective synthwave grid with endless scroll and horizon sun.
-- **Description**: Pure CSS 3D perspective synthwave horizon using `perspective(320px) rotateX(64deg)` and `background-position-y` animation for an endless wireframe road effect.
-- **Docs URL**: https://boseui.site/components/grid-horizon
-- **Markdown**: https://boseui.site/components/grid-horizon.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/grid-horizon.json`
-- **Registry Manifest**: https://boseui.site/r/grid-horizon.json
-- **Key Features**:
-  - Uses CSS `perspective(320px)` and `rotateX(64deg)` to project a 2D repeating grid into a 3D infinite plane.
-  - Segmented scanline sun orb and glowing horizon divider line.
-  - Includes Synthwave, Cyber, and Mono theme switcher pills in the default preview.
-- **Accessibility**:
-  - Marks decorative 3D grid and sun layers with `aria-hidden='true'`.
-  - High-contrast foreground text with drop-shadow separation.
-  - Theme switcher buttons are keyboard focusable.
-- **Props**:
-  - `speed` (number, default: 1): Scroll velocity multiplier for the grid road.
-  - `gridColor` (string, default: "rgba(236, 72, 153, 0.55)"): CSS color string for the perspective grid lines.
-  - `sunColor` (string, default: "#F97316"): Core color of the horizon sun.
-  - `gridSize` (number, default: 44): Grid tile size in pixels.
-  - `showSun` (boolean, default: true): Toggles the segmented synthwave sun on the horizon.
-  - `children` (React.ReactNode): Optional foreground content rendered above the horizon.
-  - `className` (string): Additional Tailwind CSS classes for the container.
-- **Usage Example**:
-```tsx
-import { GridHorizon } from "@/components/ui/grid-horizon";
-
-export function Example() {
-  return (
-    <GridHorizon
-      speed={1}
-      gridSize={44}
-      showSun
     />
   );
 }

@@ -265,7 +265,7 @@ export function GooeyInput({
           onClick={handleBubbleClick}
           aria-label={isExpanded ? "Search or toggle input" : "Open search"}
           className={cn(
-            "absolute left-0 top-0 m-0 p-0 flex size-10 items-center justify-center rounded-full text-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+            "absolute left-0 top-0 m-0 flex size-10 items-center justify-center rounded-full p-0 text-background focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
             classNames?.bubble,
           )}
           variants={iconBubbleVariants}
@@ -279,7 +279,7 @@ export function GooeyInput({
         {/* Expanding Input Bar */}
         <motion.div
           className={cn(
-            "relative flex h-10 items-center overflow-hidden rounded-full",
+            "relative flex h-10 items-center rounded-full transition-[box-shadow] focus-within:ring-2 focus-within:ring-foreground/25 focus-within:ring-offset-2 focus-within:ring-offset-background",
             classNames?.buttonRow,
           )}
           variants={pillVariants}
@@ -292,7 +292,7 @@ export function GooeyInput({
         >
           <div
             className={cn(
-              "flex h-10 w-full items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-[box-shadow] focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
+              "flex h-10 w-full items-center gap-2 overflow-hidden rounded-full px-3.5 text-sm font-medium",
               !isExpanded && "cursor-pointer",
               classNames?.trigger,
             )}
@@ -325,7 +325,7 @@ export function GooeyInput({
               disabled={disabled || !isExpanded}
               placeholder={placeholder}
               className={cn(
-                "h-full min-w-0 flex-1 bg-transparent text-sm leading-normal text-background outline-none",
+                "h-full min-w-0 flex-1 bg-transparent text-sm leading-normal text-background outline-none focus:outline-none focus-visible:outline-none",
                 "[&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden",
                 isExpanded
                   ? "cursor-text placeholder:text-background/50"
@@ -348,7 +348,7 @@ export function GooeyInput({
                     setSearchText("");
                     inputRef.current?.focus();
                   }}
-                  className="flex size-4 shrink-0 items-center justify-center rounded-full text-background/60 hover:text-background focus:outline-none"
+                  className="flex size-4 shrink-0 items-center justify-center rounded-full text-background/60 hover:text-background focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/50"
                   aria-label="Clear search input"
                 >
                   <X className="size-3" />

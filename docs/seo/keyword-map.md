@@ -62,7 +62,6 @@ One primary search query per canonical URL. No two pages target the same primary
 | `/components/glyph-trail` | Glyph Trail | Text | `react glyph trail component` |
 | `/components/gooey-input` | Gooey Input | Inputs | `react gooey input component` |
 | `/components/grid-card` | Grid Card | Cards | `react grid card component` |
-| `/components/grid-horizon` | Grid Horizon | Backgrounds | `react grid horizon component` |
 | `/components/heart-burst-button` | Heart Burst Button | Buttons | `react heart burst button component` |
 | `/components/hold-to-confirm-button` | Hold To Confirm Button | Buttons | `react hold to confirm button component` |
 | `/components/hold-to-engage-fab` | Hold To Engage FAB | Buttons | `react hold to engage fab component` |

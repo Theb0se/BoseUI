@@ -258,7 +258,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="border-b border-neutral-200 bg-white px-4 py-4 dark:border-neutral-800 dark:bg-[#0a0a0a] md:hidden">
+        <div className="relative z-10 border-b border-neutral-200 bg-white px-4 py-4 dark:border-neutral-800 dark:bg-[#0a0a0a] md:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const isActive =

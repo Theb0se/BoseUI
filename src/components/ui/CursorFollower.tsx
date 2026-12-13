@@ -11,7 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export interface CursorFollowerProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   className?: string;
   /** Custom accent color override for the cursor ring and dot */
   accentColor?: string;
@@ -31,8 +31,8 @@ export function CursorFollower({
   accentColor,
   ringStiffness = 260,
   ringDamping = 22,
-  ringSize = 34,
-  showCoordinates = true,
+  ringSize = 24,
+  showCoordinates = false,
 }: CursorFollowerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -59,15 +59,36 @@ export function CursorFollower({
     mass: 0.35,
   });
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
+  const getRelativeCoords = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!containerRef.current) return null;
     const rect = containerRef.current.getBoundingClientRect();
-    const x = Math.round(e.clientX - rect.left);
-    const y = Math.round(e.clientY - rect.top);
+    return {
+      x: Math.round(e.clientX - rect.left),
+      y: Math.round(e.clientY - rect.top),
+    };
+  };
 
-    rawX.set(x);
-    rawY.set(y);
-    setCoords({ x, y });
+  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
+    const next = getRelativeCoords(e);
+    if (next) {
+      rawX.jump(next.x);
+      rawY.jump(next.y);
+      dotX.jump(next.x);
+      dotY.jump(next.y);
+      ringX.jump(next.x);
+      ringY.jump(next.y);
+      setCoords(next);
+    }
+    setIsInside(true);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const next = getRelativeCoords(e);
+    if (!next) return;
+
+    rawX.set(next.x);
+    rawY.set(next.y);
+    setCoords(next);
 
     const target = e.target as HTMLElement | null;
     const labeledEl = target?.closest(
@@ -83,7 +104,7 @@ export function CursorFollower({
   return (
     <div
       ref={containerRef}
-      onMouseEnter={() => setIsInside(true)}
+      onMouseEnter={handleMouseEnter}
       onMouseLeave={() => {
         setIsInside(false);
         setIsPressed(false);
@@ -120,7 +141,13 @@ export function CursorFollower({
         </div>
       )}
 
-      <div className="relative z-10">{children}</div>
+      <div className="relative z-10">
+        {children ?? (
+          <div className="flex min-h-[220px] items-center justify-center p-8 text-center text-xs font-mono text-neutral-500 dark:text-neutral-400">
+            Move cursor across this stage
+          </div>
+        )}
+      </div>
 
       {!shouldReduceMotion && (
         <AnimatePresence>
@@ -141,7 +168,7 @@ export function CursorFollower({
                   translateY: "-50%",
                   ...(accentColor ? { backgroundColor: accentColor } : {}),
                 }}
-                className="pointer-events-none absolute left-0 top-0 z-30 h-2 w-2 rounded-full bg-black dark:bg-white"
+                className="pointer-events-none absolute left-0 top-0 z-30 h-1 w-1 rounded-full bg-black dark:bg-white"
               />
 
               <motion.div

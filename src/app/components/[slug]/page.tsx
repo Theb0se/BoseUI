@@ -20,6 +20,7 @@ import { InstallTabs } from "@/components/docs/InstallTabs";
 import { PropsTable } from "@/components/docs/PropsTable";
 import { QuickCliCopyButton } from "@/components/docs/QuickCliCopyButton";
 import { ConversationalContactExamplesAndReference } from "@/components/docs/ConversationalContactDocs";
+import { PageCursorFollower } from "@/components/docs/PageCursorFollower";
 import {
   TableOfContentsSidebar,
   type TocItem,
@@ -174,7 +175,7 @@ export default async function ComponentDetailPage(context: {
       : []),
   ];
 
-  return (
+  const pageContent = (
     <div className="flex min-w-0">
       {/* Inject Schema.org JSON-LD Structured Data */}
       <script
@@ -570,4 +571,10 @@ export default async function ComponentDetailPage(context: {
       />
     </div>
   );
+
+  if (comp.slug === "cursor-follower") {
+    return <PageCursorFollower>{pageContent}</PageCursorFollower>;
+  }
+
+  return pageContent;
 }

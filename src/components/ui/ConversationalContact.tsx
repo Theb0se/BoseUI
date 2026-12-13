@@ -792,6 +792,7 @@ interface ConversationHeaderProps {
   totalSteps: number;
   progressPercent: number;
   isFullscreenLayout: boolean;
+  isCompactWidth?: boolean;
   contained?: boolean;
   canExpand?: boolean;
   isExpanded?: boolean;
@@ -817,6 +818,7 @@ function ConversationHeader({
   totalSteps,
   progressPercent,
   isFullscreenLayout,
+  isCompactWidth,
   contained,
   canExpand,
   isExpanded,
@@ -828,12 +830,41 @@ function ConversationHeader({
   headerClassName,
   progressClassName,
 }: ConversationHeaderProps) {
+  const headerRef = useRef<HTMLElement>(null);
+  const [isNarrowContainer, setIsNarrowContainer] = useState(false);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+
+    const updateWidth = (width: number) => {
+      if (width > 0) {
+        setIsNarrowContainer(width < 460);
+      }
+    };
+
+    updateWidth(el.getBoundingClientRect().width);
+
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (entry) {
+        updateWidth(entry.contentRect.width);
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const hasStatus = Boolean(showStatus || statusText);
+  const hasAvatar = avatar !== null;
+  const useCompactHeader = Boolean(isCompactWidth || isNarrowContainer);
+
   const hasTopMeta = Boolean(
     title ||
       description ||
       avatar ||
-      showStatus ||
-      statusText ||
+      hasStatus ||
       estimatedTime ||
       canExpand ||
       canClose
@@ -841,8 +872,36 @@ function ConversationHeader({
 
   if (!hasTopMeta && !showProgress) return null;
 
+  const statusPill = hasStatus ? (
+    <span
+      className={cn(
+        "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium",
+        styles.metaPill
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+      />
+      <span>{statusText || "Online"}</span>
+    </span>
+  ) : null;
+
+  const timePill = estimatedTime ? (
+    <div
+      className={cn(
+        "inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] sm:py-1",
+        styles.metaPill
+      )}
+    >
+      <Clock className="h-3 w-3 opacity-70" />
+      <span>{estimatedTime}</span>
+    </div>
+  ) : null;
+
   return (
     <header
+      ref={headerRef}
       className={cn(
         "relative z-10 shrink-0 border-b",
         isFullscreenLayout
@@ -858,121 +917,113 @@ function ConversationHeader({
     >
       <div className={cn(isFullscreenLayout && "mx-auto w-full max-w-2xl")}>
         {hasTopMeta && (
-          <div className="flex items-start justify-between gap-2.5 sm:gap-3">
-            <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:gap-3">
-              {avatar !== undefined ? (
-                avatar ? (
+          <div>
+            <div className="flex items-center justify-between gap-2.5 sm:gap-3">
+              <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
+                {avatar !== undefined ? (
+                  avatar ? (
+                    <div
+                      className={cn(
+                        "flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border",
+                        styles.avatarWrap
+                      )}
+                    >
+                      {avatar}
+                    </div>
+                  ) : null
+                ) : (
                   <div
+                    aria-hidden="true"
                     className={cn(
-                      "flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border",
+                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border",
                       styles.avatarWrap
                     )}
                   >
-                    {avatar}
+                    <Sparkles className="h-4 w-4" />
                   </div>
-                ) : null
-              ) : (
-                <div
-                  aria-hidden="true"
-                  className={cn(
-                    "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border",
-                    styles.avatarWrap
-                  )}
-                >
-                  <Sparkles className="h-4 w-4" />
-                </div>
-              )}
-
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  {title && (
-                    <h2
-                      id={titleId}
-                      className={cn(
-                        "text-pretty text-sm font-semibold leading-snug tracking-tight sm:text-[15px]",
-                        styles.title
-                      )}
-                    >
-                      {title}
-                    </h2>
-                  )}
-                  {(showStatus || statusText) && (
-                    <span
-                      className={cn(
-                        "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium",
-                        styles.metaPill
-                      )}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-emerald-500"
-                      />
-                      <span>{statusText || "Online"}</span>
-                    </span>
-                  )}
-                </div>
-                {description && (
-                  <p
-                    className={cn(
-                      "mt-0.5 text-pretty text-xs leading-relaxed",
-                      styles.description
-                    )}
-                  >
-                    {description}
-                  </p>
                 )}
-              </div>
-            </div>
 
-            <div className="flex shrink-0 items-center gap-1">
-              {estimatedTime && (
-                <div
-                  className={cn(
-                    "hidden items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-[11px] sm:inline-flex",
-                    styles.metaPill
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    {title && (
+                      <h2
+                        id={titleId}
+                        className={cn(
+                          "text-pretty text-sm font-semibold leading-snug tracking-tight sm:text-[15px]",
+                          styles.title
+                        )}
+                      >
+                        {title}
+                      </h2>
+                    )}
+                    {!useCompactHeader && statusPill}
+                  </div>
+                </div>
+              </div>
+
+              {(canExpand || canClose || (!useCompactHeader && timePill)) && (
+                <div className="flex shrink-0 items-center gap-1">
+                  {!useCompactHeader && (
+                    <div className="hidden sm:inline-flex">{timePill}</div>
                   )}
-                >
-                  <Clock className="h-3 w-3 opacity-70" />
-                  <span>{estimatedTime}</span>
+
+                  {canExpand && onToggleExpand && (
+                    <button
+                      type="button"
+                      onClick={onToggleExpand}
+                      aria-label={isExpanded ? "Exit full screen" : "Expand to full screen"}
+                      title={isExpanded ? "Exit full screen" : "Expand to full screen"}
+                      className={cn(
+                        "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg transition-colors sm:h-8 sm:w-8",
+                        styles.ghostButton,
+                        styles.focusRing
+                      )}
+                    >
+                      {isExpanded ? (
+                        <Minimize2 className="h-4 w-4" />
+                      ) : (
+                        <Maximize2 className="h-4 w-4" />
+                      )}
+                    </button>
+                  )}
+
+                  {canClose && onClose && (
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      aria-label="Close contact form"
+                      title="Close (Esc)"
+                      className={cn(
+                        "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg transition-colors sm:h-8 sm:w-8",
+                        styles.ghostButton,
+                        styles.focusRing
+                      )}
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
                 </div>
               )}
-
-              {canExpand && onToggleExpand && (
-                <button
-                  type="button"
-                  onClick={onToggleExpand}
-                  aria-label={isExpanded ? "Exit full screen" : "Expand to full screen"}
-                  title={isExpanded ? "Exit full screen" : "Expand to full screen"}
-                  className={cn(
-                    "inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-colors sm:h-8 sm:w-8",
-                    styles.ghostButton,
-                    styles.focusRing
-                  )}
-                >
-                  {isExpanded ? (
-                    <Minimize2 className="h-4 w-4" />
-                  ) : (
-                    <Maximize2 className="h-4 w-4" />
-                  )}
-                </button>
-              )}
-
-              {canClose && onClose && (
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close contact form"
-                  title="Close (Esc)"
-                  className={cn(
-                    "inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-colors sm:h-8 sm:w-8",
-                    styles.ghostButton,
-                    styles.focusRing
-                  )}
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
             </div>
+
+            {useCompactHeader && (statusPill || timePill) && (
+              <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                {statusPill}
+                {timePill}
+              </div>
+            )}
+
+            {description && (
+              <p
+                className={cn(
+                  "mt-2 text-pretty text-xs leading-relaxed",
+                  !useCompactHeader && (hasAvatar ? "sm:mt-1 sm:pl-12" : "sm:mt-1"),
+                  styles.description
+                )}
+              >
+                {description}
+              </p>
+            )}
           </div>
         )}
 
@@ -2473,6 +2524,7 @@ export function ConversationalContact({
         totalSteps={totalSteps}
         progressPercent={progressPercent}
         isFullscreenLayout={isFullscreenLayout}
+        isCompactWidth={isCompactWidth}
         contained={contained}
         canExpand={
           allowExpand && (layout === "popup" || popupExpanded)

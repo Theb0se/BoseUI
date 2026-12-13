@@ -1151,29 +1151,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "grid-horizon",
-      "type": "registry:ui",
-      "title": "Grid Horizon",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Pure CSS 3D perspective synthwave horizon using `perspective(320px) rotateX(64deg)` and `background-position-y` animation for an endless wireframe road effect.",
-      "dependencies": [
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/grid-horizon.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/grid-horizon.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "halftone-reveal",
       "type": "registry:ui",
       "title": "Halftone Reveal",

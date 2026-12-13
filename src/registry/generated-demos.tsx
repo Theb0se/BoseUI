@@ -57,7 +57,6 @@ import { GlideDock } from "@/components/ui/GlideDock";
 import { GlyphTrail } from "@/components/ui/GlyphTrail";
 import { GooeyInput } from "@/components/ui/GooeyInput";
 import { GridCard } from "@/components/ui/GridCard";
-import { GridHorizon } from "@/components/ui/GridHorizon";
 import { HalftoneReveal } from "@/components/ui/HalftoneReveal";
 import { HeartBurstButton } from "@/components/ui/HeartBurstButton";
 import { HoldToConfirmButton } from "@/components/ui/HoldToConfirmButton";
@@ -192,7 +191,6 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "glyph-trail": createComponentDemo("glyph-trail", GlyphTrail),
   "gooey-input": createComponentDemo("gooey-input", GooeyInput),
   "grid-card": createComponentDemo("grid-card", GridCard),
-  "grid-horizon": createComponentDemo("grid-horizon", GridHorizon),
   "halftone-reveal": createComponentDemo("halftone-reveal", HalftoneReveal),
   "heart-burst-button": createComponentDemo("heart-burst-button", HeartBurstButton),
   "hold-to-confirm-button": createComponentDemo("hold-to-confirm-button", HoldToConfirmButton),

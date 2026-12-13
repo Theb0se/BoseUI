@@ -1224,29 +1224,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "grid-horizon",
-    "slug": "grid-horizon",
-    "componentName": "GridHorizon",
-    "title": "Grid Horizon",
-    "description": "Pure CSS 3D perspective synthwave horizon using `perspective(320px) rotateX(64deg)` and `background-position-y` animation for an endless wireframe road effect.",
-    "tagline": "3D perspective synthwave grid with endless scroll and horizon sun.",
-    "category": "Backgrounds",
-    "badges": [
-      "New",
-      "Synthwave 3D",
-      "CSS Only"
-    ],
-    "createdAt": "2026-10-08",
-    "featured": false,
-    "keywords": [
-      "grid horizon",
-      "synthwave grid css",
-      "perspective grid road",
-      "outrun sunset background",
-      "3d wireframe horizon"
-    ]
-  },
-  {
     "id": "halftone-reveal",
     "slug": "halftone-reveal",
     "componentName": "HalftoneReveal",
