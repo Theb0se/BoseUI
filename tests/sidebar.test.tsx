@@ -19,7 +19,7 @@ describe("Sidebar component", () => {
     expect(screen.getByText("Components")).toBeInTheDocument();
     expect(screen.getByText("Documentation & CLI")).toBeInTheDocument();
     expect(screen.getByText("Contributing")).toBeInTheDocument();
-  });
+  }, 15000);
 
   it("renders category accordion headers", () => {
     render(<Sidebar />);

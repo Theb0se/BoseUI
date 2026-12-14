@@ -13,7 +13,7 @@
 - [About BoseUI](https://boseui.site/about): Project overview, author, and entity disambiguation.
 - [Changelog](https://boseui.site/changelog): Dated release notes and version history.
 
-## Components (158)
+## Components (162)
 
 - [AI Image Spark](https://boseui.site/components/ai-image-spark.md): Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.
 - [AI Reasoning Trace](https://boseui.site/components/ai-reasoning-trace.md): Collapsible AI thinking timeline with live step streaming, elapsed duration counter, smooth Framer Motion height projection, and replay control.
@@ -47,6 +47,7 @@
 - [Conversational Contact](https://boseui.site/components/conversational-contact.md): Deterministic conversational contact and onboarding form that guides visitors one question at a time with conditional branching, nine input types, validation, and Framer Motion transitions.
 - [Cursor Follower](https://boseui.site/components/cursor-follower.md): Dual-spring custom pointer stage with a high-stiffness inner core and morphing outer ring that expands into contextual HUD pills.
 - [Cylinder Carousel](https://boseui.site/components/cylinder-carousel.md): Interactive 3D cylindrical carousel with real-time radial perspective transforms, inertia pan physics, depth blur, and active card path animations.
+- [Date Field Input](https://boseui.site/components/date-field-input.md): Accessible labeled date picker field with controlled/uncontrolled ISO value state, min/max bounds, animated calendar popover, and native form input support.
 - [Date Range Picker Card](https://boseui.site/components/date-range-picker-card.md): Interactive calendar date range picker widget where the first tap sets the start date, the second sets the end date, and days between highlight cleanly.
 - [Day Schedule Tile](https://boseui.site/components/day-schedule-tile.md): Desk calendar hardware widget displaying a large tabular day readout, animated day-stepping transitions, and color-coded upcoming event rows.
 - [Deep Work Timer](https://boseui.site/components/deep-work-timer.md): Precision focus-interval countdown widget featuring an animated SVG progress ring, Focus/Short/Long spring tabs, cycle indicator LEDs, and Start/Pause/Reset/Skip controls.
@@ -88,6 +89,7 @@
 - [Kinetic Rolling Counter](https://boseui.site/components/kinetic-rolling-counter.md): Mechanical odometer numeric ticker where each digit column spins independently along a vertical 0-9 reel using Hooke's Law springs.
 - [Kinetic Step Indicator](https://boseui.site/components/kinetic-step-indicator.md): Multi-step workflow progress bar with spring-filled liquid connector tubes, elastic checkmark badges, and direct step jumping.
 - [Kinetic Swipe Button](https://boseui.site/components/kinetic-swipe-button.md): Slide-to-execute actuator switch with a spring-tethered thumb that locks upon crossing the completion threshold or recoils elastically.
+- [Laptop Mockup Card](https://boseui.site/components/laptop-mockup-card.md): Responsive aluminum laptop hardware frame with 10 anodized finishes, recessed webcam notch, laminated glass sheen, and a machined base deck with finger scoop.
 - [Link Preview](https://boseui.site/components/link-preview.md): Interactive inline link component that renders a label from `name` and `url`, opening a spring-animated mini browser window popup on hover or focus to preview the destination URL.
 - [Liquid Pill Tabs](https://boseui.site/components/liquid-pill-tabs.md): Segmented navigation tab bar with dual-layer spring layout projection for active and hover indicator pills and roving WAI-ARIA keyboard control.
 - [Loader](https://boseui.site/components/loader.md): A collection of 17 expressive loading animations built with Framer Motion and Tailwind CSS, featuring classic spinners, dot matrixes, Bayer dithering, CLI agent ASCII sets, fluid shape morphing, gooey metaballs, and kinetic physics.
@@ -120,6 +122,7 @@
 - [Peel Reveal Card](https://boseui.site/components/peel-reveal-card.md): Dual-layer vault card with a spring-hinged top cover that peels upward on hover or keyboard activation to reveal sensitive credentials.
 - [Permission Switch](https://boseui.site/components/permission-switch.md): Tactile segmented control where the selected option expands to reveal its label while others collapse to icon-only, with a sliding pill and blur transitions.
 - [Perspective Tilt Text](https://boseui.site/components/perspective-tilt-text.md): Large display typography that tilts in 3D perspective with realistic depth layer separation and parallax extrusion shadow.
+- [Phone Mockup Card](https://boseui.site/components/phone-mockup-card.md): Precision mobile device hardware mockup built to 70.6 × 146.6 mm proportions with 6 anodized chassis finishes, cropped-viewport mode, glass sheen, and an interactive Dynamic Island.
 - [Picker Wheel](https://boseui.site/components/picker-wheel.md): iOS-inspired 3D cylindrical scrolling drum picker for dates, times, and custom option columns with wheel, drag, and click-to-snap physics.
 - [Popover Card](https://boseui.site/components/popover-card.md): Floating anchored popover card with configurable side and alignment, spring scale-in physics, outside-click dismissal, and interactive toggle controls.
 - [Postcard Newsletter](https://boseui.site/components/postcard-newsletter.md): Animated newsletter subscription card with email validation, optimistic dispatch state, and a flying postcard plane gliding across a curved contrail on success.
@@ -155,6 +158,7 @@
 - [Starry Night](https://boseui.site/components/starry-night.md): Canvas 2D night sky rendering 100 to 350 depth-layered stars that twinkle via independent sine-wave phases and shift smoothly on pointer move.
 - [Sticky Scroll Storytelling](https://boseui.site/components/sticky-scroll-story.md): Pinned split-screen storytelling layout where scrolling through text chapters on the left animates the sticky media stage on the right in real time.
 - [Story Cards](https://boseui.site/components/story-cards.md): Interactive looped story card showcase featuring continuous virtual looping, spring-animated expanding active slides, mouse-wheel scrub, touch gestures, and keyboard navigation.
+- [Studio Music Player](https://boseui.site/components/studio-music-player.md): Animated audio widget uniting full cover deck, expandable track queue, scrubbable live progress timer, equalizer bars, and a collapsible now-playing mini bar.
 - [Studio Tape Deck](https://boseui.site/components/studio-tape-deck.md): Tactile studio audio recorder widget with a 22-bar live reactive level meter, REC tally LED, elapsed MM:SS.t counter, and Record/Pause/Stop/Reset transport controls.
 - [Terminal Window Mockup](https://boseui.site/components/terminal-window-mockup.md): macOS dark terminal window frame featuring traffic light buttons, prompt symbols (❯), a blinking cursor, command output lines, and a one-click copy command button.
 - [Text Hover Lens](https://boseui.site/components/text-hover-lens.md): Interactive text component where hovering opens a circular lens under the cursor with spring physics, revealing a contrasting color layer with optional magnification.

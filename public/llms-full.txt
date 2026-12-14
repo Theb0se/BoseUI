@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (158)
+## Kinetic Components (162)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -1526,6 +1526,52 @@ const customCards: CylinderCardItem[] = [
 
 export function Example() {
   return <CylinderCarousel cards={customCards} />;
+}
+```
+
+---
+
+### Date Field Input (`DateFieldInput`)
+- **Slug**: `date-field-input`
+- **Category**: Inputs
+- **Tagline**: Form-ready date field input with keyboard-friendly dropdown calendar.
+- **Description**: Accessible labeled date picker field with controlled/uncontrolled ISO value state, min/max bounds, animated calendar popover, and native form input support.
+- **Docs URL**: https://boseui.site/components/date-field-input
+- **Markdown**: https://boseui.site/components/date-field-input.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/date-field-input.json`
+- **Registry Manifest**: https://boseui.site/r/date-field-input.json
+- **Key Features**:
+  - Controlled and uncontrolled ISO date state with min and max bounds
+  - Hidden synchronized input for native form submission and required validation
+  - Animated month grid popover with Today quick-pick and Clear actions
+  - Full light/dark theme contrast and prefers-reduced-motion support
+- **Accessibility**:
+  - Trigger button declares aria-haspopup='dialog', aria-expanded, and aria-controls
+  - Keyboard open via Enter/Space/ArrowDown and dismiss with Escape restoring focus
+  - Individual day buttons expose full localized aria-label and aria-pressed states
+- **Props**:
+  - `label` (string, default: "Date of birth"): Field label displayed above the trigger button.
+  - `placeholder` (string, default: "Select a date"): Placeholder text shown when no date is selected.
+  - `value` (string): Controlled ISO date value (YYYY-MM-DD).
+  - `defaultValue` (string, default: ""): Initial uncontrolled ISO date value (YYYY-MM-DD).
+  - `min` (string): Minimum selectable ISO date (YYYY-MM-DD).
+  - `max` (string): Maximum selectable ISO date (YYYY-MM-DD).
+  - `hint` (string): Helper text displayed beneath the input when valid.
+  - `error` (boolean, default: false): Enables error styling and renders errorMessage.
+  - `errorMessage` (string, default: "Enter a valid date."): Validation message displayed when error is true.
+  - `onValueChange` ((value: string) => void): Callback invoked with the updated ISO date string.
+- **Usage Example**:
+```tsx
+import { DateFieldInput } from "@/components/ui/date-field-input";
+
+export function BirthdateField() {
+  return (
+    <DateFieldInput
+      label="Date of birth"
+      hint="Must be 18 or older"
+      max="2008-12-31"
+    />
+  );
 }
 ```
 
@@ -3370,6 +3416,45 @@ export function Example() {
 
 ---
 
+### Laptop Mockup Card (`LaptopMockupCard`)
+- **Slug**: `laptop-mockup-card`
+- **Category**: Mockups
+- **Tagline**: Precision desktop laptop frame in 10 anodized finishes.
+- **Description**: Responsive aluminum laptop hardware frame with 10 anodized finishes, recessed webcam notch, laminated glass sheen, and a machined base deck with finger scoop.
+- **Docs URL**: https://boseui.site/components/laptop-mockup-card
+- **Markdown**: https://boseui.site/components/laptop-mockup-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/laptop-mockup-card.json`
+- **Registry Manifest**: https://boseui.site/r/laptop-mockup-card.json
+- **Key Features**:
+  - Ten machined finish presets: gray, titanium, white, purple, orange, cherry, midnight, starlight, skyBlue, gold
+  - Responsive 280px mobile to 384px desktop screen lid paired with a proportional aluminum deck
+  - Optional centered optical webcam notch, glass reflection overlay, and hinge crease detail
+  - Renders an interactive BoseUI studio screen when children are omitted
+- **Accessibility**:
+  - Decorative notch, webcam dot, glare overlay, and base scoop carry aria-hidden='true'
+  - Default studio switcher controls provide aria-pressed and keyboard focus rings
+  - High contrast screen interior across light and dark page themes
+- **Props**:
+  - `variant` ("gray" | "titanium" | "white" | "purple" | "orange" | "cherry" | "midnight" | "starlight" | "skyBlue" | "gold", default: "gray"): Anodized aluminum chassis color preset.
+  - `showNotch` (boolean, default: true): Displays the centered top bezel camera notch.
+  - `glare` (boolean, default: true): Adds a subtle laminated glass reflection across the screen.
+  - `children` (ReactNode): Custom desktop UI rendered inside the laptop display.
+  - `className` (string, default: ""): Additional classes merged onto the outer mockup wrapper.
+- **Usage Example**:
+```tsx
+import { LaptopMockupCard } from "@/components/ui/laptop-mockup-card";
+
+export function DesktopShowcase() {
+  return (
+    <LaptopMockupCard variant="midnight">
+      <div className="p-6 text-sm text-white">App preview content</div>
+    </LaptopMockupCard>
+  );
+}
+```
+
+---
+
 ### Link Preview (`LinkPreview`)
 - **Slug**: `link-preview`
 - **Category**: Overlays
@@ -4733,6 +4818,47 @@ export function Example() {
       text="99.9% UPTIME"
       className="text-6xl uppercase"
     />
+  );
+}
+```
+
+---
+
+### Phone Mockup Card (`PhoneMockupCard`)
+- **Slug**: `phone-mockup-card`
+- **Category**: Mockups
+- **Tagline**: Anodized mobile hardware frame with interactive Dynamic Island and crop ratio.
+- **Description**: Precision mobile device hardware mockup built to 70.6 × 146.6 mm proportions with 6 anodized chassis finishes, cropped-viewport mode, glass sheen, and an interactive Dynamic Island.
+- **Docs URL**: https://boseui.site/components/phone-mockup-card
+- **Markdown**: https://boseui.site/components/phone-mockup-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/phone-mockup-card.json`
+- **Registry Manifest**: https://boseui.site/r/phone-mockup-card.json
+- **Key Features**:
+  - Accurate 70.6 × 146.6 mm proportions with side action, volume, and power buttons
+  - Six anodized chassis finishes: titanium, obsidian, white, orange, purple, cherry
+  - Spring-animated expandable Dynamic Island and optional laminated glass reflection
+  - Supports visibleRatio top-crop mode and renders a default studio screen if children are omitted
+- **Accessibility**:
+  - Decorative hardware buttons, speaker slit, glare overlay, and home bar carry aria-hidden='true'
+  - Interactive Dynamic Island button provides aria-label, aria-expanded, and keyboard focus ring
+  - Respects prefers-reduced-motion across island expansion transitions
+- **Props**:
+  - `variant` ("titanium" | "obsidian" | "white" | "orange" | "purple" | "cherry", default: "titanium"): Anodized aluminum/titanium chassis finish color.
+  - `visibleRatio` (number, default: 1): Fraction of phone height shown (0.25–1) for hero partial-device crops.
+  - `showDynamicIsland` (boolean, default: true): Whether the Dynamic Island pill and front lens are rendered.
+  - `interactiveIsland` (boolean, default: true): Allows clicking the Dynamic Island pill to toggle live activity view.
+  - `glare` (boolean, default: true): Adds a subtle laminated glass diagonal sheen across the screen.
+  - `children` (ReactNode): Custom mobile UI rendered inside the screen viewport.
+  - `className` (string, default: ""): Additional Tailwind classes merged onto the chassis root.
+- **Usage Example**:
+```tsx
+import { PhoneMockupCard } from "@/components/ui/phone-mockup-card";
+
+export function MobileShowcase() {
+  return (
+    <PhoneMockupCard variant="titanium" visibleRatio={1}>
+      <div className="p-5 pt-14 text-sm font-medium">Hello from mobile</div>
+    </PhoneMockupCard>
   );
 }
 ```
@@ -6170,6 +6296,42 @@ export function Example() {
       />
     </div>
   );
+}
+```
+
+---
+
+### Studio Music Player (`StudioMusicPlayer`)
+- **Slug**: `studio-music-player`
+- **Category**: Widgets
+- **Tagline**: Animated music widget with vinyl disc, queue drawer, and compact bar mode.
+- **Description**: Animated audio widget uniting full cover deck, expandable track queue, scrubbable live progress timer, equalizer bars, and a collapsible now-playing mini bar.
+- **Docs URL**: https://boseui.site/components/studio-music-player
+- **Markdown**: https://boseui.site/components/studio-music-player.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/studio-music-player.json`
+- **Registry Manifest**: https://boseui.site/r/studio-music-player.json
+- **Key Features**:
+  - Morphs smoothly between full deck player and compact now-playing bar
+  - Live ticking elapsed timer, interactive seek scrubbing, and automatic track advance
+  - Expandable track queue drawer with animated active equalizer bars
+  - Spinning vinyl disc indicator with full light/dark theme contrast and reduced-motion safety
+- **Accessibility**:
+  - Accessible range scrubber (aria-label='Seek track position') and track buttons
+  - Clear Play/Pause, Previous track, Next track, Queue, and Collapse/Expand labels
+  - Respects prefers-reduced-motion across disc spin, equalizer bars, and drawer transitions
+- **Props**:
+  - `tracks` (readonly MusicTrack[]): Array of tracks rendered inside the player and queue list.
+  - `initialTrackIndex` (number, default: 0): Initial active track index on mount.
+  - `defaultPlaying` (boolean, default: true): Starts playback automatically when true.
+  - `defaultCompact` (boolean, default: false): Starts in compact now-playing dock bar mode.
+  - `defaultQueueOpen` (boolean, default: false): Opens the track queue drawer initially.
+  - `onTrackChange` ((track: MusicTrack, index: number) => void): Callback invoked when switching to another track.
+- **Usage Example**:
+```tsx
+import { StudioMusicPlayer } from "@/components/ui/studio-music-player";
+
+export function AudioWidget() {
+  return <StudioMusicPlayer defaultQueueOpen />;
 }
 ```
 

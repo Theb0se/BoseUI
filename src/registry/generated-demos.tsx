@@ -39,6 +39,7 @@ import { ContactSheetGallery } from "@/components/ui/ContactSheetGallery";
 import { ConversationalContact } from "@/components/ui/ConversationalContact";
 import { CursorFollower } from "@/components/ui/CursorFollower";
 import { CylinderCarousel } from "@/components/ui/CylinderCarousel";
+import { DateFieldInput } from "@/components/ui/DateFieldInput";
 import { DateRangePickerCard } from "@/components/ui/DateRangePickerCard";
 import { DayScheduleTile } from "@/components/ui/DayScheduleTile";
 import { DeepWorkTimer } from "@/components/ui/DeepWorkTimer";
@@ -80,6 +81,7 @@ import { KeycapDeck } from "@/components/ui/KeycapDeck";
 import { KineticRollingCounter } from "@/components/ui/KineticRollingCounter";
 import { KineticStepIndicator } from "@/components/ui/KineticStepIndicator";
 import { KineticSwipeButton } from "@/components/ui/KineticSwipeButton";
+import { LaptopMockupCard } from "@/components/ui/LaptopMockupCard";
 import { LinkPreview } from "@/components/ui/LinkPreview";
 import { LiquidPillTabs } from "@/components/ui/LiquidPillTabs";
 import { Loader } from "@/components/ui/Loader";
@@ -112,6 +114,7 @@ import { ParticleNetwork } from "@/components/ui/ParticleNetwork";
 import { PeelRevealCard } from "@/components/ui/PeelRevealCard";
 import { PermissionSwitch } from "@/components/ui/PermissionSwitch";
 import { PerspectiveTiltText } from "@/components/ui/PerspectiveTiltText";
+import { PhoneMockupCard } from "@/components/ui/PhoneMockupCard";
 import { PickerWheel } from "@/components/ui/PickerWheel";
 import { PopoverCard } from "@/components/ui/PopoverCard";
 import { PostcardNewsletter } from "@/components/ui/PostcardNewsletter";
@@ -147,6 +150,7 @@ import { StackDeckGallery } from "@/components/ui/StackDeckGallery";
 import { StarryNight } from "@/components/ui/StarryNight";
 import { StickyScrollStory } from "@/components/ui/StickyScrollStory";
 import { StoryCards } from "@/components/ui/StoryCards";
+import { StudioMusicPlayer } from "@/components/ui/StudioMusicPlayer";
 import { StudioTapeDeck } from "@/components/ui/StudioTapeDeck";
 import { TerminalWindowMockup } from "@/components/ui/TerminalWindowMockup";
 import { TextHoverLens } from "@/components/ui/TextHoverLens";
@@ -199,6 +203,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "conversational-contact": createComponentDemo("conversational-contact", ConversationalContact),
   "cursor-follower": createComponentDemo("cursor-follower", CursorFollower),
   "cylinder-carousel": createComponentDemo("cylinder-carousel", CylinderCarousel),
+  "date-field-input": createComponentDemo("date-field-input", DateFieldInput),
   "date-range-picker-card": createComponentDemo("date-range-picker-card", DateRangePickerCard),
   "day-schedule-tile": createComponentDemo("day-schedule-tile", DayScheduleTile),
   "deep-work-timer": createComponentDemo("deep-work-timer", DeepWorkTimer),
@@ -240,6 +245,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "kinetic-rolling-counter": createComponentDemo("kinetic-rolling-counter", KineticRollingCounter),
   "kinetic-step-indicator": createComponentDemo("kinetic-step-indicator", KineticStepIndicator),
   "kinetic-swipe-button": createComponentDemo("kinetic-swipe-button", KineticSwipeButton),
+  "laptop-mockup-card": createComponentDemo("laptop-mockup-card", LaptopMockupCard),
   "link-preview": createComponentDemo("link-preview", LinkPreview),
   "liquid-pill-tabs": createComponentDemo("liquid-pill-tabs", LiquidPillTabs),
   "loader": createComponentDemo("loader", Loader),
@@ -272,6 +278,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "peel-reveal-card": createComponentDemo("peel-reveal-card", PeelRevealCard),
   "permission-switch": createComponentDemo("permission-switch", PermissionSwitch),
   "perspective-tilt-text": createComponentDemo("perspective-tilt-text", PerspectiveTiltText),
+  "phone-mockup-card": createComponentDemo("phone-mockup-card", PhoneMockupCard),
   "picker-wheel": createComponentDemo("picker-wheel", PickerWheel),
   "popover-card": createComponentDemo("popover-card", PopoverCard),
   "postcard-newsletter": createComponentDemo("postcard-newsletter", PostcardNewsletter),
@@ -307,6 +314,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "starry-night": createComponentDemo("starry-night", StarryNight),
   "sticky-scroll-story": createComponentDemo("sticky-scroll-story", StickyScrollStory),
   "story-cards": createComponentDemo("story-cards", StoryCards),
+  "studio-music-player": createComponentDemo("studio-music-player", StudioMusicPlayer),
   "studio-tape-deck": createComponentDemo("studio-tape-deck", StudioTapeDeck),
   "terminal-window-mockup": createComponentDemo("terminal-window-mockup", TerminalWindowMockup),
   "text-hover-lens": createComponentDemo("text-hover-lens", TextHoverLens),

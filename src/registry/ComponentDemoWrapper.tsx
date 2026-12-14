@@ -11,6 +11,123 @@ import { GitHubContributionGraphDemo } from "@/components/ui/GitHubContributionG
 import { ConversationalContactPreviewStage } from "@/components/docs/ConversationalContactDocs";
 import { CursorFollowerPreviewStage } from "@/components/docs/PageCursorFollower";
 import { useSpringPreview } from "@/components/docs/SpringPreviewContext";
+import type { PhoneFrameVariant } from "@/components/ui/PhoneMockupCard";
+import type { LaptopFrameVariant } from "@/components/ui/LaptopMockupCard";
+
+function LaptopMockupCardPreviewStage({
+  Component,
+}: {
+  Component: React.ComponentType<any>;
+}) {
+  const [variant, setVariant] = React.useState<LaptopFrameVariant>("gray");
+  const finishes: LaptopFrameVariant[] = [
+    "gray",
+    "titanium",
+    "midnight",
+    "starlight",
+    "skyBlue",
+    "gold",
+    "white",
+    "orange",
+    "purple",
+    "cherry",
+  ];
+
+  return (
+    <div className="flex flex-col items-center gap-6 py-2">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-xl border border-neutral-200/80 bg-neutral-100/80 p-1.5 dark:border-neutral-800 dark:bg-neutral-900/70">
+        {finishes.map((finish) => (
+          <button
+            key={finish}
+            type="button"
+            onClick={() => setVariant(finish)}
+            aria-pressed={variant === finish}
+            className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium capitalize transition-colors ${
+              variant === finish
+                ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
+                : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+            }`}
+          >
+            {finish}
+          </button>
+        ))}
+      </div>
+
+      <Component variant={variant} />
+    </div>
+  );
+}
+
+function PhoneMockupCardPreviewStage({
+  Component,
+}: {
+  Component: React.ComponentType<any>;
+}) {
+  const [variant, setVariant] = React.useState<PhoneFrameVariant>("titanium");
+  const [ratio, setRatio] = React.useState<number>(1);
+  const [showIsland, setShowIsland] = React.useState(true);
+  const finishes: PhoneFrameVariant[] = [
+    "titanium",
+    "obsidian",
+    "white",
+    "orange",
+    "purple",
+    "cherry",
+  ];
+
+  return (
+    <div className="flex flex-col items-center gap-5 py-2">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-xl border border-neutral-200/80 bg-neutral-100/80 p-1.5 dark:border-neutral-800 dark:bg-neutral-900/70">
+        {finishes.map((finish) => (
+          <button
+            key={finish}
+            type="button"
+            onClick={() => setVariant(finish)}
+            aria-pressed={variant === finish}
+            className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium capitalize transition-colors ${
+              variant === finish
+                ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
+                : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+            }`}
+          >
+            {finish}
+          </button>
+        ))}
+        <span className="mx-1 h-4 w-px bg-neutral-300 dark:bg-neutral-700" />
+        <button
+          type="button"
+          onClick={() => setRatio((r) => (r === 1 ? 0.68 : 1))}
+          aria-pressed={ratio < 1}
+          className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium transition-colors ${
+            ratio < 1
+              ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
+              : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+          }`}
+        >
+          {ratio === 1 ? "Crop 0.68" : "Full 1.0"}
+        </button>
+        <button
+          type="button"
+          onClick={() => setShowIsland((v) => !v)}
+          aria-pressed={showIsland}
+          className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium transition-colors ${
+            showIsland
+              ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
+              : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+          }`}
+        >
+          Island
+        </button>
+      </div>
+
+      <Component
+        variant={variant}
+        visibleRatio={ratio}
+        showDynamicIsland={showIsland}
+      />
+    </div>
+  );
+}
 
 export function createComponentDemo(
   slug: string,
@@ -634,6 +751,19 @@ export function createComponentDemo(
 
       case "cursor-follower":
         return <CursorFollowerPreviewStage className={className} />;
+
+      case "date-field-input":
+        return (
+          <div className="flex min-h-[390px] w-full items-start justify-center pt-4">
+            <Component className={className} {...(springProps ?? {})} />
+          </div>
+        );
+
+      case "phone-mockup-card":
+        return <PhoneMockupCardPreviewStage Component={Component} />;
+
+      case "laptop-mockup-card":
+        return <LaptopMockupCardPreviewStage Component={Component} />;
 
       default:
         return <Component className={className} {...(springProps ?? {})} />;

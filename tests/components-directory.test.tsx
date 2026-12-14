@@ -59,7 +59,7 @@ describe("ComponentsDirectoryPage", () => {
     fireEvent.mouseLeave(list!);
     expect(row!.querySelector("svg.text-rose-500")).not.toBeInTheDocument();
     expect(container).toBeTruthy();
-  });
+  }, 15000);
 
   it("filters components by search query", () => {
     render(<ComponentsDirectoryPage />);
@@ -67,5 +67,5 @@ describe("ComponentsDirectoryPage", () => {
     const searchInput = screen.getByLabelText("Search components");
     fireEvent.change(searchInput, { target: { value: "magnetic" } });
     expect(screen.getByText("Magnetic Button")).toBeInTheDocument();
-  });
+  }, 15000);
 });

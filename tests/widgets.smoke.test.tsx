@@ -23,6 +23,7 @@ import { QuartzDigitalClock } from "@/components/ui/QuartzDigitalClock";
 import { QuietModeSwitch } from "@/components/ui/QuietModeSwitch";
 import { SplitChronograph } from "@/components/ui/SplitChronograph";
 import { SprintAgendaCard } from "@/components/ui/SprintAgendaCard";
+import { StudioMusicPlayer } from "@/components/ui/StudioMusicPlayer";
 import { StudioTapeDeck } from "@/components/ui/StudioTapeDeck";
 import { TransitDispatchTile } from "@/components/ui/TransitDispatchTile";
 import { WirelessLinkModule } from "@/components/ui/WirelessLinkModule";
@@ -50,6 +51,7 @@ const WIDGETS = [
   ["QuietModeSwitch", QuietModeSwitch],
   ["SplitChronograph", SplitChronograph],
   ["SprintAgendaCard", SprintAgendaCard],
+  ["StudioMusicPlayer", StudioMusicPlayer],
   ["StudioTapeDeck", StudioTapeDeck],
   ["TransitDispatchTile", TransitDispatchTile],
   ["WirelessLinkModule", WirelessLinkModule],

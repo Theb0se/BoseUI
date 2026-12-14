@@ -792,6 +792,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "date-field-input",
+    "slug": "date-field-input",
+    "componentName": "DateFieldInput",
+    "title": "Date Field Input",
+    "description": "Accessible labeled date picker field with controlled/uncontrolled ISO value state, min/max bounds, animated calendar popover, and native form input support.",
+    "tagline": "Form-ready date field input with keyboard-friendly dropdown calendar.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Form",
+      "Input"
+    ],
+    "createdAt": "2026-12-14",
+    "featured": false,
+    "keywords": [
+      "date input",
+      "date field",
+      "date picker",
+      "calendar input",
+      "form input",
+      "date of birth"
+    ]
+  },
+  {
     "id": "date-range-picker-card",
     "slug": "date-range-picker-card",
     "componentName": "DateRangePickerCard",
@@ -1771,6 +1795,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "laptop-mockup-card",
+    "slug": "laptop-mockup-card",
+    "componentName": "LaptopMockupCard",
+    "title": "Laptop Mockup Card",
+    "description": "Responsive aluminum laptop hardware frame with 10 anodized finishes, recessed webcam notch, laminated glass sheen, and a machined base deck with finger scoop.",
+    "tagline": "Precision desktop laptop frame in 10 anodized finishes.",
+    "category": "Mockups",
+    "badges": [
+      "New",
+      "Mockup",
+      "Device"
+    ],
+    "createdAt": "2026-12-14",
+    "featured": true,
+    "keywords": [
+      "laptop mockup",
+      "macbook frame",
+      "desktop mockup",
+      "device frame",
+      "showcase",
+      "mockup"
+    ]
+  },
+  {
     "id": "link-preview",
     "slug": "link-preview",
     "componentName": "LinkPreview",
@@ -2541,6 +2589,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "parallax text",
       "perspective text",
       "framer motion tilt"
+    ]
+  },
+  {
+    "id": "phone-mockup-card",
+    "slug": "phone-mockup-card",
+    "componentName": "PhoneMockupCard",
+    "title": "Phone Mockup Card",
+    "description": "Precision mobile device hardware mockup built to 70.6 × 146.6 mm proportions with 6 anodized chassis finishes, cropped-viewport mode, glass sheen, and an interactive Dynamic Island.",
+    "tagline": "Anodized mobile hardware frame with interactive Dynamic Island and crop ratio.",
+    "category": "Mockups",
+    "badges": [
+      "New",
+      "Mockup",
+      "Device"
+    ],
+    "createdAt": "2026-12-14",
+    "featured": true,
+    "keywords": [
+      "iphone mockup",
+      "phone frame",
+      "mobile mockup",
+      "device frame",
+      "dynamic island",
+      "mockup"
     ]
   },
   {
@@ -3375,6 +3447,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "interactive stories",
       "touch swipe cards",
       "virtual trackpad scroll"
+    ]
+  },
+  {
+    "id": "studio-music-player",
+    "slug": "studio-music-player",
+    "componentName": "StudioMusicPlayer",
+    "title": "Studio Music Player",
+    "description": "Animated audio widget uniting full cover deck, expandable track queue, scrubbable live progress timer, equalizer bars, and a collapsible now-playing mini bar.",
+    "tagline": "Animated music widget with vinyl disc, queue drawer, and compact bar mode.",
+    "category": "Widgets",
+    "badges": [
+      "Widget",
+      "Audio",
+      "Animated"
+    ],
+    "createdAt": "2026-12-14",
+    "featured": true,
+    "keywords": [
+      "music player",
+      "playlist",
+      "now playing",
+      "audio widget",
+      "music widget",
+      "widget"
     ]
   },
   {

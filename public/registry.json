@@ -740,6 +740,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-field-input",
+      "type": "registry:ui",
+      "title": "Date Field Input",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Accessible labeled date picker field with controlled/uncontrolled ISO value state, min/max bounds, animated calendar popover, and native form input support.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date-field-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/date-field-input.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "date-range-picker-card",
       "type": "registry:ui",
       "title": "Date Range Picker Card",
@@ -1695,6 +1719,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "laptop-mockup-card",
+      "type": "registry:ui",
+      "title": "Laptop Mockup Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Responsive aluminum laptop hardware frame with 10 anodized finishes, recessed webcam notch, laminated glass sheen, and a machined base deck with finger scoop.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/laptop-mockup-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/laptop-mockup-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "link-preview",
       "type": "registry:ui",
       "title": "Link Preview",
@@ -2444,6 +2491,30 @@
           "path": "components/ui/perspective-tilt-text.tsx",
           "type": "registry:ui",
           "target": "components/ui/perspective-tilt-text.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "phone-mockup-card",
+      "type": "registry:ui",
+      "title": "Phone Mockup Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Precision mobile device hardware mockup built to 70.6 × 146.6 mm proportions with 6 anodized chassis finishes, cropped-viewport mode, glass sheen, and an interactive Dynamic Island.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/phone-mockup-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/phone-mockup-card.tsx"
         }
       ]
     },
@@ -3256,6 +3327,30 @@
           "path": "components/ui/story-cards.tsx",
           "type": "registry:ui",
           "target": "components/ui/story-cards.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "studio-music-player",
+      "type": "registry:ui",
+      "title": "Studio Music Player",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Animated audio widget uniting full cover deck, expandable track queue, scrubbable live progress timer, equalizer bars, and a collapsible now-playing mini bar.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/studio-music-player.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/studio-music-player.tsx"
         }
       ]
     },

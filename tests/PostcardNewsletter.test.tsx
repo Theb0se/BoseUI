@@ -1,7 +1,19 @@
 import React from "react";
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { PostcardNewsletter } from "@/components/ui/PostcardNewsletter";
+
+vi.mock("framer-motion", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("framer-motion")>();
+  return {
+    ...actual,
+    useReducedMotion: () => true,
+  };
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe("PostcardNewsletter", () => {
   it("renders default copy, email input, and subscribe button", () => {
@@ -53,7 +65,7 @@ describe("PostcardNewsletter", () => {
 
     expect(onSubscribe).toHaveBeenCalledWith("alex@example.com");
     expect(
-      await screen.findByText("Postcard on its way")
+      await screen.findByText("Your postcard is on its way")
     ).toBeInTheDocument();
     expect(screen.getByText("alex@example.com")).toBeInTheDocument();
 

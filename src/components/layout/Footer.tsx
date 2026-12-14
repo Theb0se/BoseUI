@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { BuyMeAChai } from "@/components/layout/BuyMeAChai";
 import { SITE_CONFIG } from "@/config/site";
+import LinkPreview from "../ui/LinkPreview";
 
 export function Footer() {
   return (
@@ -37,14 +38,7 @@ export function Footer() {
                 {SITE_CONFIG.license}
               </span>{" "}
               license. Built by{" "}
-              <a
-                href={SITE_CONFIG.author.portfolio}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-neutral-950 dark:decoration-neutral-700 dark:hover:text-white"
-              >
-                {SITE_CONFIG.author.name}
-              </a>
+              <LinkPreview name={SITE_CONFIG.author.name} url={SITE_CONFIG.author.portfolio} previewMode="iframe"/>
               .
             </p>
 
