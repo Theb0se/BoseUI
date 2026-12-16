@@ -23,6 +23,7 @@ import { CATALOG_INDEX } from "@/registry/catalog-index";
 import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
 import AzimuthCompass from "../ui/AzimuthCompass";
 import BookingSlotCalendar from "../ui/BookingSlotCalendar";
+import DaySelector from "../ui/DaySelector";
 
 const LIGHT_SILK_COLORS: [string, string, string, string] = [
   "#f4f4f5",
@@ -98,6 +99,8 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-white/35 to-background dark:from-[#0a0a0a]/30 dark:via-transparent dark:to-background" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_80%_at_25%_45%,rgba(255,255,255,0.65),transparent_70%)] dark:bg-[radial-gradient(ellipse_75%_80%_at_25%_45%,rgba(10,10,10,0.45),transparent_70%)]" />
       </div>
+
+
 
       <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-[1140px] flex-col justify-between px-4 pt-24 pb-8 sm:px-6 sm:pt-28 sm:pb-12 lg:pt-28 lg:pb-16">
 

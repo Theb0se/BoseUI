@@ -812,6 +812,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "day-selector",
+      "type": "registry:ui",
+      "title": "Day Selector",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "An animated date picker for selecting days with smooth Framer Motion spring transitions, lightweight interactions, and accessible reduced-motion support.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/day-selector.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/day-selector.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "deep-work-timer",
       "type": "registry:ui",
       "title": "Deep Work Timer",

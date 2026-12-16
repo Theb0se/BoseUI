@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (162)
+## Kinetic Components (163)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -1635,6 +1635,52 @@ import { DayScheduleTile } from "@/components/ui/day-schedule-tile";
 
 export function Example() {
   return <DayScheduleTile defaultDayIndex={0} />;
+}
+```
+
+---
+
+### Day Selector (`DaySelector`)
+- **Slug**: `day-selector`
+- **Category**: Motion
+- **Tagline**: A fluid, spring-powered date picker for React.
+- **Description**: An animated date picker for selecting days with smooth Framer Motion spring transitions, lightweight interactions, and accessible reduced-motion support.
+- **Docs URL**: https://boseui.site/components/day-selector
+- **Markdown**: https://boseui.site/components/day-selector.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/day-selector.json`
+- **Registry Manifest**: https://boseui.site/r/day-selector.json
+- **Key Features**:
+  - Configurable number of upcoming days.
+  - Smooth shared-layout spring animation between selected dates.
+  - Selection callback returns the selected JavaScript Date object.
+  - Memoized date items to minimize unnecessary re-renders.
+  - Light and dark theme support with Tailwind CSS.
+  - Customizable styling through className and Tailwind cn() merging.
+  - Respects system prefers-reduced-motion settings.
+- **Accessibility**:
+  - Uses semantic button elements for date selection.
+  - Supports keyboard interaction and visible focus indicators.
+  - Respects prefers-reduced-motion system preferences.
+  - Forwards standard HTML and ARIA attributes to the root element.
+- **Props**:
+  - `nextDaysCount` (number, default: 15): Number of upcoming days to display, starting from today.
+  - `onDateSelect` ((date: Date) => void, default: undefined): Callback fired when a day is selected. Receives the selected date as a JavaScript Date object.
+  - `className` (string, default: undefined): Additional Tailwind CSS classes for customizing the selector container.
+  - `children` (React.ReactNode, default: undefined): Not supported. The component renders its own date selection interface.
+- **Usage Example**:
+```tsx
+import { DaySelector } from "@/components/ui/day-selector";
+
+export function Example() {
+  return (
+    <DaySelector
+      nextDaysCount={15}
+      onDateSelect={(date) => {
+        console.log("Selected date:", date);
+      }}
+      className="w-full max-w-md"
+    />
+  );
 }
 ```
 

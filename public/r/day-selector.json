@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-selector",
+  "type": "registry:ui",
+  "title": "Day Selector",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "An animated date picker for selecting days with smooth Framer Motion spring transitions, lightweight interactions, and accessible reduced-motion support.",
+  "dependencies": [
+    "framer-motion",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/day-selector.tsx",
+      "content": "\n\"use client\";\n\nimport React, { useState, memo, useMemo } from \"react\";\nimport {\n  motion,\n  useReducedMotion,\n  type HTMLMotionProps,\n} from \"framer-motion\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DaySelectorProps extends HTMLMotionProps<\"div\"> {\n  nextDaysCount?: number;\n  onDaySelect?: (date: Date) => void;\n}\n\nconst DayItem = memo(function DayItem({\n  day,\n  index,\n  selected,\n  onSelect,\n  reduceMotion,\n}: {\n  day: {\n    dayName: string;\n    date: string;\n    fullDate: Date;\n  };\n  index: number;\n  selected: boolean;\n  onSelect: (index: number) => void;\n  reduceMotion: boolean;\n}) {\n  return (\n    <motion.button\n      type=\"button\"\n      onClick={() => onSelect(index)}\n      whileTap={reduceMotion ? undefined : { scale: 0.95 }}\n      className={cn(\n        \"relative isolate flex shrink-0 min-w-12 flex-col items-center justify-center\",\n        \"rounded-xl px-3 py-2 outline-none\",\n        \"focus-visible:ring-2 focus-visible:ring-neutral-500\",\n        \"transition-colors duration-200\",\n        selected\n          ? \"text-white dark:text-neutral-900\"\n          : \"text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800\"\n      )}\n    >\n      {selected ? (\n        <motion.div\n          layoutId=\"day-selector-active\"\n          className=\"absolute inset-0 -z-10 rounded-xl bg-neutral-900 dark:bg-white\"\n          transition={\n            reduceMotion\n              ? { duration: 0 }\n              : {\n                type: \"spring\",\n                stiffness: 400,\n                damping: 32,\n              }\n          }\n        />\n      ) : null}\n\n      <span className=\"text-xs font-semibold\">\n        {day.dayName}\n      </span>\n\n      <span className=\"mt-0.5 text-sm font-bold\">\n        {day.date}\n      </span>\n    </motion.button>\n  );\n});\n\nDayItem.displayName = \"DayItem\";\n\nexport function DaySelector({\n  className,\n  nextDaysCount = 15,\n  onDaySelect,\n  ...props\n}: DaySelectorProps) {\n  const reduceMotion = useReducedMotion() ?? false;\n  const [selectedDate, setSelectedDate] = useState(0);\n\n  const nextDays = useMemo(() => {\n    const today = new Date();\n\n    return Array.from({ length: nextDaysCount }, (_, i) => {\n      const d = new Date(today);\n      d.setDate(today.getDate() + i);\n\n      return {\n        dayName: d.toLocaleDateString(\"en-US\", {\n          weekday: \"short\",\n        }),\n        date: d.toLocaleDateString(\"en-US\", {\n          day: \"numeric\",\n        }),\n        fullDate: d,\n      };\n    });\n  }, [nextDaysCount]);\n\n  const handleSelect = (index: number) => {\n    setSelectedDate(index);\n    onDaySelect?.(nextDays[index].fullDate);\n  };\n\n  return (\n    <motion.div\n      initial={reduceMotion ? false : { opacity: 0, y: 10 }}\n      animate={{ opacity: 1, y: 0 }}\n      transition={{ duration: reduceMotion ? 0 : 0.35 }}\n      className={cn(\n        \"relative w-[470px] max-w-[90vw] overflow-hidden rounded-lg\",\n        \"border border-neutral-200 bg-white p-2 text-neutral-950\",\n        \"dark:border-neutral-800 dark:bg-neutral-950 dark:text-white\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex w-full gap-2 overflow-x-auto scrollbar-hide\">\n        {nextDays.map((day, index) => (\n          <DayItem\n            key={day.fullDate.toISOString()}\n            day={day}\n            index={index}\n            selected={selectedDate === index}\n            onSelect={handleSelect}\n            reduceMotion={reduceMotion}\n          />\n        ))}\n      </div>\n    </motion.div>\n  );\n}\n\nexport default DaySelector;\n",
+      "type": "registry:ui",
+      "target": "components/ui/day-selector.tsx"
+    }
+  ]
+}

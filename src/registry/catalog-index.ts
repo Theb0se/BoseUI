@@ -863,6 +863,32 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "day-selector",
+    "slug": "day-selector",
+    "componentName": "DaySelector",
+    "title": "Day Selector",
+    "description": "An animated date picker for selecting days with smooth Framer Motion spring transitions, lightweight interactions, and accessible reduced-motion support.",
+    "tagline": "A fluid, spring-powered date picker for React.",
+    "category": "Motion",
+    "badges": [
+      "New",
+      "Spring Physics",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-16",
+    "featured": false,
+    "keywords": [
+      "day-selector",
+      "date-picker",
+      "date selector",
+      "calendar",
+      "framer-motion",
+      "react component",
+      "tailwind css",
+      "animated date picker"
+    ]
+  },
+  {
     "id": "deep-work-timer",
     "slug": "deep-work-timer",
     "componentName": "DeepWorkTimer",

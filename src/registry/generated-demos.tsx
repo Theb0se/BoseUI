@@ -42,6 +42,7 @@ import { CylinderCarousel } from "@/components/ui/CylinderCarousel";
 import { DateFieldInput } from "@/components/ui/DateFieldInput";
 import { DateRangePickerCard } from "@/components/ui/DateRangePickerCard";
 import { DayScheduleTile } from "@/components/ui/DayScheduleTile";
+import { DaySelector } from "@/components/ui/DaySelector";
 import { DeepWorkTimer } from "@/components/ui/DeepWorkTimer";
 import { DitherBackground } from "@/components/ui/DitherBackground";
 import { DotTextHero } from "@/components/ui/DotTextHero";
@@ -206,6 +207,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "date-field-input": createComponentDemo("date-field-input", DateFieldInput),
   "date-range-picker-card": createComponentDemo("date-range-picker-card", DateRangePickerCard),
   "day-schedule-tile": createComponentDemo("day-schedule-tile", DayScheduleTile),
+  "day-selector": createComponentDemo("day-selector", DaySelector),
   "deep-work-timer": createComponentDemo("deep-work-timer", DeepWorkTimer),
   "dither-background": createComponentDemo("dither-background", DitherBackground),
   "dot-text-hero": createComponentDemo("dot-text-hero", DotTextHero),

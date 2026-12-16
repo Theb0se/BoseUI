@@ -3044,6 +3044,82 @@ export const PULSE_COMPONENTS: PulseComponentCatalogEntry[] = [
     "sourceCode": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ChevronLeft, ChevronRight, Calendar } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst SCHEDULE_DAYS = [\n  {\n    weekday: \"SUN\",\n    month: \"DEC\",\n    day: 13,\n    events: [\n      { time: \"10:00\", title: \"Design System Review\", tone: \"bg-rose-500\" },\n      { time: \"14:30\", title: \"Motion Spec Sync\", tone: \"bg-sky-500\" },\n    ],\n  },\n  {\n    weekday: \"MON\",\n    month: \"DEC\",\n    day: 14,\n    events: [\n      { time: \"09:30\", title: \"Release Cutover v2.2\", tone: \"bg-emerald-500\" },\n      { time: \"16:00\", title: \"Shader Bench Audit\", tone: \"bg-amber-500\" },\n    ],\n  },\n  {\n    weekday: \"TUE\",\n    month: \"DEC\",\n    day: 15,\n    events: [\n      { time: \"11:00\", title: \"Registry Telemetry QA\", tone: \"bg-violet-500\" },\n      { time: \"15:15\", title: \"Component Polish\", tone: \"bg-rose-500\" },\n    ],\n  },\n] as const;\n\nexport interface DayScheduleTileProps {\n  /** Initial day index (0-2). Default: 0 */\n  defaultDayIndex?: number;\n  /** Optional className merged into the outer instrument bezel */\n  className?: string;\n}\n\nexport function DayScheduleTile({\n  defaultDayIndex = 0,\n  className,\n}: DayScheduleTileProps) {\n  const shouldReduceMotion = useReducedMotion();\n  const [dayIndex, setDayIndex] = useState(\n    Math.min(SCHEDULE_DAYS.length - 1, Math.max(0, defaultDayIndex))\n  );\n\n  const current = SCHEDULE_DAYS[dayIndex] ?? SCHEDULE_DAYS[0];\n\n  return (\n    <div\n      className={cn(\n        \"w-full max-w-[360px] rounded-2xl border border-neutral-200/90 bg-white p-4 text-neutral-950 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.08)] dark:border-neutral-800/90 dark:bg-[#0B0C0E] dark:text-neutral-50 dark:shadow-[0_16px_36px_-14px_rgba(0,0,0,0.65)]\",\n        className\n      )}\n    >\n      {/* Top Calendar Strip */}\n      <div className=\"flex items-center justify-between\">\n        <div className=\"flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400\">\n          <Calendar className=\"h-3.5 w-3.5\" />\n          <span>\n            {current.weekday} · {current.month}\n          </span>\n        </div>\n\n        <div className=\"flex items-center gap-1\">\n          <button\n            type=\"button\"\n            disabled={dayIndex === 0}\n            onClick={() => setDayIndex((i) => Math.max(0, i - 1))}\n            aria-label=\"Previous day\"\n            className=\"inline-flex h-7 w-7 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-600 transition-colors hover:border-neutral-300 disabled:opacity-40 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500\"\n          >\n            <ChevronLeft className=\"h-3.5 w-3.5\" />\n          </button>\n          <button\n            type=\"button\"\n            disabled={dayIndex === SCHEDULE_DAYS.length - 1}\n            onClick={() =>\n              setDayIndex((i) => Math.min(SCHEDULE_DAYS.length - 1, i + 1))\n            }\n            aria-label=\"Next day\"\n            className=\"inline-flex h-7 w-7 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-600 transition-colors hover:border-neutral-300 disabled:opacity-40 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500\"\n          >\n            <ChevronRight className=\"h-3.5 w-3.5\" />\n          </button>\n        </div>\n      </div>\n\n      {/* Flipping Day Number + Events */}\n      <AnimatePresence mode=\"wait\" initial={false}>\n        <motion.div\n          key={current.day}\n          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}\n          animate={{ opacity: 1, y: 0 }}\n          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}\n          transition={{ duration: shouldReduceMotion ? 0.08 : 0.18 }}\n          className=\"mt-3\"\n        >\n          <div className=\"font-mono text-4xl font-bold tracking-tight tabular-nums\">\n            {current.day}\n          </div>\n\n          <div className=\"mt-3.5 space-y-2 border-t border-neutral-100 pt-3 dark:border-neutral-800/80\">\n            {current.events.map((ev) => (\n              <div\n                key={ev.time}\n                className=\"flex items-center justify-between gap-2 rounded-xl border border-neutral-200/80 bg-neutral-50/80 px-2.5 py-2 dark:border-neutral-800 dark:bg-[#060708]\"\n              >\n                <div className=\"flex min-w-0 items-center gap-2\">\n                  <span className={cn(\"h-2 w-2 shrink-0 rounded-full\", ev.tone)} />\n                  <span className=\"truncate text-xs font-medium\">{ev.title}</span>\n                </div>\n                <span className=\"shrink-0 font-mono text-[10px] tabular-nums text-neutral-500 dark:text-neutral-400\">\n                  {ev.time}\n                </span>\n              </div>\n            ))}\n          </div>\n        </motion.div>\n      </AnimatePresence>\n    </div>\n  );\n}\n\nexport default DayScheduleTile;\n"
   },
   {
+    "id": "day-selector",
+    "slug": "day-selector",
+    "componentName": "DaySelector",
+    "filePath": "src/components/ui/DaySelector.tsx",
+    "title": "Day Selector",
+    "description": "An animated date picker for selecting days with smooth Framer Motion spring transitions, lightweight interactions, and accessible reduced-motion support.",
+    "tagline": "A fluid, spring-powered date picker for React.",
+    "category": "Motion",
+    "badges": [
+      "New",
+      "Spring Physics",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-16",
+    "featured": false,
+    "keywords": [
+      "day-selector",
+      "date-picker",
+      "date selector",
+      "calendar",
+      "framer-motion",
+      "react component",
+      "tailwind css",
+      "animated date picker"
+    ],
+    "features": [
+      "Configurable number of upcoming days.",
+      "Smooth shared-layout spring animation between selected dates.",
+      "Selection callback returns the selected JavaScript Date object.",
+      "Memoized date items to minimize unnecessary re-renders.",
+      "Light and dark theme support with Tailwind CSS.",
+      "Customizable styling through className and Tailwind cn() merging.",
+      "Respects system prefers-reduced-motion settings."
+    ],
+    "accessibility": [
+      "Uses semantic button elements for date selection.",
+      "Supports keyboard interaction and visible focus indicators.",
+      "Respects prefers-reduced-motion system preferences.",
+      "Forwards standard HTML and ARIA attributes to the root element."
+    ],
+    "props": [
+      {
+        "name": "nextDaysCount",
+        "type": "number",
+        "default": "15",
+        "description": "Number of upcoming days to display, starting from today."
+      },
+      {
+        "name": "onDateSelect",
+        "type": "(date: Date) => void",
+        "default": "undefined",
+        "description": "Callback fired when a day is selected. Receives the selected date as a JavaScript Date object."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": "undefined",
+        "description": "Additional Tailwind CSS classes for customizing the selector container."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "default": "undefined",
+        "description": "Not supported. The component renders its own date selection interface."
+      }
+    ],
+    "usageCode": "import { DaySelector } from \"@/components/ui/day-selector\";\n\nexport function Example() {\n  return (\n    <DaySelector\n      nextDaysCount={15}\n      onDateSelect={(date) => {\n        console.log(\"Selected date:\", date);\n      }}\n      className=\"w-full max-w-md\"\n    />\n  );\n}",
+    "cliCommand": "npx shadcn@latest add https://boseui.site/r/day-selector.json",
+    "dependencies": [
+      "framer-motion",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "sourceCode": "\n\"use client\";\n\nimport React, { useState, memo, useMemo } from \"react\";\nimport {\n  motion,\n  useReducedMotion,\n  type HTMLMotionProps,\n} from \"framer-motion\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DaySelectorProps extends HTMLMotionProps<\"div\"> {\n  nextDaysCount?: number;\n  onDaySelect?: (date: Date) => void;\n}\n\nconst DayItem = memo(function DayItem({\n  day,\n  index,\n  selected,\n  onSelect,\n  reduceMotion,\n}: {\n  day: {\n    dayName: string;\n    date: string;\n    fullDate: Date;\n  };\n  index: number;\n  selected: boolean;\n  onSelect: (index: number) => void;\n  reduceMotion: boolean;\n}) {\n  return (\n    <motion.button\n      type=\"button\"\n      onClick={() => onSelect(index)}\n      whileTap={reduceMotion ? undefined : { scale: 0.95 }}\n      className={cn(\n        \"relative isolate flex shrink-0 min-w-12 flex-col items-center justify-center\",\n        \"rounded-xl px-3 py-2 outline-none\",\n        \"focus-visible:ring-2 focus-visible:ring-neutral-500\",\n        \"transition-colors duration-200\",\n        selected\n          ? \"text-white dark:text-neutral-900\"\n          : \"text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800\"\n      )}\n    >\n      {selected ? (\n        <motion.div\n          layoutId=\"day-selector-active\"\n          className=\"absolute inset-0 -z-10 rounded-xl bg-neutral-900 dark:bg-white\"\n          transition={\n            reduceMotion\n              ? { duration: 0 }\n              : {\n                type: \"spring\",\n                stiffness: 400,\n                damping: 32,\n              }\n          }\n        />\n      ) : null}\n\n      <span className=\"text-xs font-semibold\">\n        {day.dayName}\n      </span>\n\n      <span className=\"mt-0.5 text-sm font-bold\">\n        {day.date}\n      </span>\n    </motion.button>\n  );\n});\n\nDayItem.displayName = \"DayItem\";\n\nexport function DaySelector({\n  className,\n  nextDaysCount = 15,\n  onDaySelect,\n  ...props\n}: DaySelectorProps) {\n  const reduceMotion = useReducedMotion() ?? false;\n  const [selectedDate, setSelectedDate] = useState(0);\n\n  const nextDays = useMemo(() => {\n    const today = new Date();\n\n    return Array.from({ length: nextDaysCount }, (_, i) => {\n      const d = new Date(today);\n      d.setDate(today.getDate() + i);\n\n      return {\n        dayName: d.toLocaleDateString(\"en-US\", {\n          weekday: \"short\",\n        }),\n        date: d.toLocaleDateString(\"en-US\", {\n          day: \"numeric\",\n        }),\n        fullDate: d,\n      };\n    });\n  }, [nextDaysCount]);\n\n  const handleSelect = (index: number) => {\n    setSelectedDate(index);\n    onDaySelect?.(nextDays[index].fullDate);\n  };\n\n  return (\n    <motion.div\n      initial={reduceMotion ? false : { opacity: 0, y: 10 }}\n      animate={{ opacity: 1, y: 0 }}\n      transition={{ duration: reduceMotion ? 0 : 0.35 }}\n      className={cn(\n        \"relative w-[470px] max-w-[90vw] overflow-hidden rounded-lg\",\n        \"border border-neutral-200 bg-white p-2 text-neutral-950\",\n        \"dark:border-neutral-800 dark:bg-neutral-950 dark:text-white\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex w-full gap-2 overflow-x-auto scrollbar-hide\">\n        {nextDays.map((day, index) => (\n          <DayItem\n            key={day.fullDate.toISOString()}\n            day={day}\n            index={index}\n            selected={selectedDate === index}\n            onSelect={handleSelect}\n            reduceMotion={reduceMotion}\n          />\n        ))}\n      </div>\n    </motion.div>\n  );\n}\n\nexport default DaySelector;\n"
+  },
+  {
     "id": "deep-work-timer",
     "slug": "deep-work-timer",
     "componentName": "DeepWorkTimer",

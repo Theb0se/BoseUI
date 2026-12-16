@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { AIImageSparkDemo } from "@/components/ui/AIImageSpark";
 import { AnimatedGalleryDemo } from "@/components/ui/AnimatedGallery";
@@ -13,6 +13,7 @@ import { CursorFollowerPreviewStage } from "@/components/docs/PageCursorFollower
 import { useSpringPreview } from "@/components/docs/SpringPreviewContext";
 import type { PhoneFrameVariant } from "@/components/ui/PhoneMockupCard";
 import type { LaptopFrameVariant } from "@/components/ui/LaptopMockupCard";
+import DaySelector from "@/components/ui/DaySelector";
 
 function LaptopMockupCardPreviewStage({
   Component,
@@ -42,11 +43,10 @@ function LaptopMockupCardPreviewStage({
             type="button"
             onClick={() => setVariant(finish)}
             aria-pressed={variant === finish}
-            className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium capitalize transition-colors ${
-              variant === finish
-                ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
-                : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
-            }`}
+            className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium capitalize transition-colors ${variant === finish
+              ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
+              : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+              }`}
           >
             {finish}
           </button>
@@ -84,11 +84,10 @@ function PhoneMockupCardPreviewStage({
             type="button"
             onClick={() => setVariant(finish)}
             aria-pressed={variant === finish}
-            className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium capitalize transition-colors ${
-              variant === finish
-                ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
-                : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
-            }`}
+            className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium capitalize transition-colors ${variant === finish
+              ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
+              : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+              }`}
           >
             {finish}
           </button>
@@ -98,11 +97,10 @@ function PhoneMockupCardPreviewStage({
           type="button"
           onClick={() => setRatio((r) => (r === 1 ? 0.68 : 1))}
           aria-pressed={ratio < 1}
-          className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium transition-colors ${
-            ratio < 1
-              ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
-              : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
-          }`}
+          className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium transition-colors ${ratio < 1
+            ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
+            : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+            }`}
         >
           {ratio === 1 ? "Crop 0.68" : "Full 1.0"}
         </button>
@@ -110,11 +108,10 @@ function PhoneMockupCardPreviewStage({
           type="button"
           onClick={() => setShowIsland((v) => !v)}
           aria-pressed={showIsland}
-          className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium transition-colors ${
-            showIsland
-              ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
-              : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
-          }`}
+          className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium transition-colors ${showIsland
+            ? "bg-white text-neutral-950 shadow-2xs dark:bg-neutral-800 dark:text-white"
+            : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+            }`}
         >
           Island
         </button>
@@ -127,6 +124,25 @@ function PhoneMockupCardPreviewStage({
       />
     </div>
   );
+}
+
+
+const DaySelectorPreview = ({
+  Component,
+}: {
+  Component: React.ComponentType<any>;
+}) => {
+  const [selectedDate, setselectedDate] = useState<any>(null)
+
+  return (
+    <div>
+      <DaySelector onDaySelect={(d) => {
+        setselectedDate(d)
+      }} />
+      <p className="text-center mt-5">Selected date : {selectedDate?.toLocaleDateString()}</p>
+
+    </div>
+  )
 }
 
 export function createComponentDemo(
@@ -361,6 +377,8 @@ export function createComponentDemo(
           />
         );
 
+      case "day-selector":
+        return <DaySelectorPreview Component={Component} />;
       case "modal-popup":
         return <Component triggerLabel="Open Dialog" className={className} />;
 
