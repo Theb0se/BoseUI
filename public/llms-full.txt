@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (163)
+## Kinetic Components (164)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -4571,6 +4571,79 @@ import { NeuralVoiceOrb } from "@/components/ui/neural-voice-orb";
 
 export function Example() {
   return <NeuralVoiceOrb defaultState="Thinking" />;
+}
+```
+
+---
+
+### Notch Notification (`NotchNotification`)
+- **Slug**: `notch-notification`
+- **Category**: Overlays
+- **Tagline**: Native OS-style pill notifications emerging from the top edge.
+- **Description**: Dynamic Island-inspired top-center notification pill that emerges from the viewport notch, morphs smoothly on expansion, and stacks multiple notifications with spring physics.
+- **Docs URL**: https://boseui.site/components/notch-notification
+- **Markdown**: https://boseui.site/components/notch-notification.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/notch-notification.json`
+- **Registry Manifest**: https://boseui.site/r/notch-notification.json
+- **Key Features**:
+  - Emerges physically from the top viewport edge with mobile safe-area inset support and spring overshoot.
+  - Fluidly morphs between compact pill and expanded notification panel using Framer Motion layout transitions.
+  - Includes NotchNotificationProvider and useNotchNotification hook for stacked, independently managed notifications.
+  - Pause-on-hover and pause-on-focus auto-dismiss timer with duration={0} for persistent notifications.
+  - Full semantic variant support (default, success, error, warning, info) plus custom icons and action content.
+- **Accessibility**:
+  - Uses role='alert' and aria-live='assertive' for error notifications, and role='status' with aria-live='polite' otherwise.
+  - Supports keyboard toggle via Enter/Space and collapse/dismiss via Escape.
+  - Includes explicit aria-expanded state and accessible dismiss button labeling.
+  - Respects prefers-reduced-motion by disabling spatial travel and spring overshoot.
+- **Props**:
+  - `title` (string): Notification heading displayed in both compact pill and expanded states.
+  - `description` (string): Supporting notification copy revealed sequentially when expanded.
+  - `icon` (React.ReactNode): Custom icon or React element overriding the default variant icon.
+  - `duration` (number): Auto-dismiss delay in milliseconds. Set to 0 to keep the notification persistent.
+  - `position` ("top-center" | "top-left" | "top-right"): Horizontal alignment along the top viewport edge.
+  - `variant` ("default" | "success" | "error" | "warning" | "info"): Semantic notification style controlling default icon and subtle status accent.
+  - `onClick` (() => void): Callback invoked when the notification surface is clicked.
+  - `onDismiss` (() => void): Callback invoked when the notification dismisses.
+  - `expandable` (boolean): Enables or disables click-to-expand morphing when description or children exist.
+  - `defaultExpanded` (boolean): Initial expansion state when the notification mounts.
+  - `open` (boolean): Controlled visibility state for standalone usage.
+  - `dismissible` (boolean): Controls whether the manual dismiss button and Escape dismissal are enabled.
+  - `backdropBlur` (boolean): Enables frosted backdrop blur on the obsidian pill surface.
+  - `meta` (string): Optional short label (such as a timestamp) displayed in the expanded header.
+  - `children` (React.ReactNode): Optional custom content or action buttons rendered inside the expanded panel.
+  - `className` (string): Optional Tailwind CSS class overrides.
+  - `inline` (boolean): Renders inside normal document flow instead of fixed top viewport positioning.
+- **Usage Example**:
+```tsx
+import {
+  NotchNotificationProvider,
+  useNotchNotification,
+} from "@/components/ui/NotchNotification";
+
+function TriggerDemo() {
+  const notch = useNotchNotification();
+
+  return (
+    <button
+      onClick={() =>
+        notch.success("Deployment live", {
+          description: "Production build v2.4.1 rolled out in 1.8s.",
+          meta: "now",
+        })
+      }
+    >
+      Notify
+    </button>
+  );
+}
+
+export function App() {
+  return (
+    <NotchNotificationProvider position="top-center">
+      <TriggerDemo />
+    </NotchNotificationProvider>
+  );
 }
 ```
 

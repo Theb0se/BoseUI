@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { BuyMeAChai } from "@/components/layout/BuyMeAChai";
+import { GitHubStarsCount } from "@/components/layout/GitHubStarsCount";
 import { SITE_CONFIG } from "@/config/site";
 import LinkPreview from "../ui/LinkPreview";
 
@@ -123,9 +124,13 @@ export function Footer() {
                     href={SITE_CONFIG.author.repo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-neutral-950 dark:hover:text-white"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-neutral-950 dark:hover:text-white"
                   >
-                    GitHub
+                    <span>GitHub</span>
+                    <GitHubStarsCount
+                      showIcon
+                      className="rounded-full border border-neutral-200/80 bg-neutral-50 px-1.5 py-0.5 text-[10px] leading-none text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400"
+                    />
                   </a>
                 </li>
                 <li>

@@ -2453,6 +2453,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "notch-notification",
+    "slug": "notch-notification",
+    "componentName": "NotchNotification",
+    "title": "Notch Notification",
+    "description": "Dynamic Island-inspired top-center notification pill that emerges from the viewport notch, morphs smoothly on expansion, and stacks multiple notifications with spring physics.",
+    "tagline": "Native OS-style pill notifications emerging from the top edge.",
+    "category": "Overlays",
+    "badges": [
+      "New",
+      "Dynamic Island",
+      "Spring Physics"
+    ],
+    "createdAt": "2026-12-20",
+    "featured": true,
+    "keywords": [
+      "notch notification",
+      "dynamic island notification",
+      "apple dynamic island react",
+      "top center pill toast",
+      "framer motion notification",
+      "stackable notifications"
+    ]
+  },
+  {
     "id": "organic-presence-card",
     "slug": "organic-presence-card",
     "componentName": "OrganicPresenceCard",

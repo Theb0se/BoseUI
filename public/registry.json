@@ -2353,6 +2353,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "notch-notification",
+      "type": "registry:ui",
+      "title": "Notch Notification",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Dynamic Island-inspired top-center notification pill that emerges from the viewport notch, morphs smoothly on expansion, and stacks multiple notifications with spring physics.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/notch-notification.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/notch-notification.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "organic-presence-card",
       "type": "registry:ui",
       "title": "Organic Presence Card",

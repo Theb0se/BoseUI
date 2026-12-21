@@ -78,6 +78,7 @@ import { TransactionReceipt } from "@/components/ui/TransactionReceipt";
 import { InteractiveApiEndpointBar } from "@/components/ui/InteractiveApiEndpointBar";
 import { SqlDataGrid } from "@/components/ui/SqlDataGrid";
 import { ConversationalContactPreviewStage } from "@/components/docs/ConversationalContactDocs";
+import { NotchNotificationPreviewStage } from "@/components/docs/NotchNotificationDocs";
 
 /**
  * Interactive preview wrapper for Black Hole
@@ -1552,6 +1553,8 @@ export function ComponentPreview({
       return <SqlDataGridPreviewStage className={className} />;
     case "conversational-contact":
       return <ConversationalContactPreviewStage className={className} />;
+    case "notch-notification":
+      return <NotchNotificationPreviewStage className={className} />;
     default: {
       const BlockDemo = BLOCK_COMPONENTS[slug];
       if (BlockDemo) {

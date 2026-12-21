@@ -9,6 +9,7 @@ import { CommandPaletteProvider } from "@/components/layout/CommandPalette";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { BuyMeAChaiPopup } from "@/components/layout/BuyMeAChaiPopup";
 import { PostHogInit } from "@/components/layout/PostHogInit";
 import { SITE_CONFIG } from "@/config/site";
 
@@ -112,6 +113,7 @@ export default function RootLayout({
             </SmoothScroll>
           </CommandPaletteProvider>
         </ThemeProvider>
+        <BuyMeAChaiPopup />
         <PostHogInit />
         <Analytics />
         <SpeedInsights />

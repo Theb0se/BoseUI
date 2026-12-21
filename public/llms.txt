@@ -13,7 +13,7 @@
 - [About BoseUI](https://boseui.site/about): Project overview, author, and entity disambiguation.
 - [Changelog](https://boseui.site/changelog): Dated release notes and version history.
 
-## Components (163)
+## Components (164)
 
 - [AI Image Spark](https://boseui.site/components/ai-image-spark.md): Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.
 - [AI Reasoning Trace](https://boseui.site/components/ai-reasoning-trace.md): Collapsible AI thinking timeline with live step streaming, elapsed duration counter, smooth Framer Motion height projection, and replay control.
@@ -116,6 +116,7 @@
 - [Navbar](https://boseui.site/components/navbar.md): Kinetic responsive navigation bar with scroll-direction sensing, shared-layout spring indicators, multi-level dropdowns, and an animated mobile drawer.
 - [Network Signal Tile](https://boseui.site/components/network-signal-tile.md): Wireless transceiver instrument widget featuring animated Wi-Fi signal arcs, WPA3 link speed telemetry, spring radio switch, and 6 GHz / 5 GHz / 2.4 GHz band selector.
 - [Neural Voice Orb](https://boseui.site/components/neural-voice-orb.md): Interactive AI voice assistant widget featuring a luminous chromatic orb, pulsing concentric containment ring, and Standby / Listening / Thinking / Speaking state controls.
+- [Notch Notification](https://boseui.site/components/notch-notification.md): Dynamic Island-inspired top-center notification pill that emerges from the viewport notch, morphs smoothly on expansion, and stacks multiple notifications with spring physics.
 - [Organic Presence Card](https://boseui.site/components/organic-presence-card.md): Identity presence widget with a smoothly morphing organic avatar silhouette, live status indicator dot, and interactive Active / Focus / Away availability selector.
 - [Pagination](https://boseui.site/components/pagination.md): Kinetic spring-animated pagination component featuring a sliding active selection capsule, smart ellipsis windowing, jump-to-page input, and full arrow-key keyboard navigation.
 - [Parallax Tilt Card](https://boseui.site/components/parallax-tilt-card.md): Multi-depth 3D spatial card featuring three independent Z-planes that shift at graduated parallax ratios under pointer movement.

@@ -15,6 +15,7 @@ import {
   HeartHandshake,
 } from "lucide-react";
 import { CodeViewer } from "@/components/docs/CodeViewer";
+import { GitHubStarsCount } from "@/components/layout/GitHubStarsCount";
 import { SITE_CONFIG } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 import { buildTechArticleSchema, buildBreadcrumbSchema } from "@/lib/schema";
@@ -231,12 +232,16 @@ export default function ContributingPage() {
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <a
-            href="https://github.com/Theb0se/bose-ui"
+            href={SITE_CONFIG.author.repo}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl bg-neutral-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200"
           >
             <span>GitHub Repository</span>
+            <GitHubStarsCount
+              showIcon
+              className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] leading-none dark:bg-black/10"
+            />
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
           <a

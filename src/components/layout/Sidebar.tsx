@@ -33,6 +33,7 @@ import {
   Cpu,
 } from "lucide-react";
 import { PULSE_COMPONENTS } from "@/registry/generated-catalog";
+import { GitHubStarsCount } from "@/components/layout/GitHubStarsCount";
 import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
 import { HOOK_CATEGORIES } from "@/hooks-lib/types";
 import { TOOLS_REGISTRY } from "@/tools-lib/registry";
@@ -1043,9 +1044,10 @@ export function Sidebar() {
             href={SITE_CONFIG.author.repo}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-md border border-neutral-900 bg-neutral-800 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-neutral-900 dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-neutral-900 bg-neutral-800 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-neutral-900 dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
           >
-            GitHub
+            <span>GitHub</span>
+            <GitHubStarsCount showIcon className="text-[11px] opacity-90" />
           </a>
         </div>
 

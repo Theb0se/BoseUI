@@ -32,6 +32,7 @@ import { CATALOG_INDEX } from "@/registry/catalog-index";
 import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
 import { TOOLS_REGISTRY } from "@/tools-lib/registry";
 import { useTheme } from "@/components/layout/ThemeProvider";
+import { useGitHubStars } from "@/hooks/useGitHubStars";
 import { copyToClipboard, SITE_CONFIG } from "@/lib/utils";
 
 interface CommandPaletteContextValue {
@@ -75,6 +76,7 @@ export function CommandPaletteProvider({
 
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
+  const { formatted: formattedStars } = useGitHubStars();
   const inputRef = useRef<HTMLInputElement>(null);
   const listContainerRef = useRef<HTMLDivElement>(null);
   const selectedItemRef = useRef<HTMLButtonElement | null>(null);
@@ -287,9 +289,9 @@ export function CommandPaletteProvider({
       {
         id: "creator-github",
         group: "Creator",
-        title: "GitHub — @Theb0se/bose-ui",
+        title: "GitHub — @Theb0se/BoseUI",
         subtitle: SITE_CONFIG.author.repo,
-        badge: "External",
+        badge: formattedStars ? `★ ${formattedStars}` : "External",
         icon: <ExternalLink className="h-4 w-4" />,
         keywords: "github source code repo rishabh bose theb0se",
         onSelect: () => {
@@ -304,7 +306,7 @@ export function CommandPaletteProvider({
     ];
 
     return [...componentItems, ...hookItems, ...toolItems, ...navItems, ...cliItems, ...creatorItems];
-  }, [router, closePalette, theme, toggleTheme]);
+  }, [router, closePalette, theme, toggleTheme, formattedStars]);
 
   const filteredActions = useMemo(() => {
     const q = query.trim().toLowerCase();

@@ -10,11 +10,12 @@ import {
   useMotionValueEvent,
   useReducedMotion,
 } from "framer-motion";
-import { Search, Github, Star, Menu, X } from "lucide-react";
+import { Search, Github, Menu, X } from "lucide-react";
 import { useCommandPalette } from "@/components/layout/CommandPalette";
 import { useTheme } from "@/components/layout/ThemeProvider";
 import { AnimatedThemeToggler } from "@/components/ui/AnimatedThemeToggler";
 import { BuyMeAChai } from "@/components/layout/BuyMeAChai";
+import { GitHubStarsCount } from "@/components/layout/GitHubStarsCount";
 import { cn, SITE_CONFIG } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -212,8 +213,7 @@ export function Navbar() {
               className="h-4 w-px bg-neutral-200/80 dark:bg-neutral-800"
             />
             <span className="flex items-center gap-1 px-2 font-mono text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400">
-              <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-
+              <GitHubStarsCount showIcon fallback="—" />
             </span>
           </a>
 

@@ -108,6 +108,7 @@ import { MultiSelectTagInput } from "@/components/ui/MultiSelectTagInput";
 import { Navbar } from "@/components/ui/Navbar";
 import { NetworkSignalTile } from "@/components/ui/NetworkSignalTile";
 import { NeuralVoiceOrb } from "@/components/ui/NeuralVoiceOrb";
+import { NotchNotification } from "@/components/ui/NotchNotification";
 import { OrganicPresenceCard } from "@/components/ui/OrganicPresenceCard";
 import { Pagination } from "@/components/ui/Pagination";
 import { ParallaxTiltCard } from "@/components/ui/ParallaxTiltCard";
@@ -273,6 +274,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "navbar": createComponentDemo("navbar", Navbar),
   "network-signal-tile": createComponentDemo("network-signal-tile", NetworkSignalTile),
   "neural-voice-orb": createComponentDemo("neural-voice-orb", NeuralVoiceOrb),
+  "notch-notification": createComponentDemo("notch-notification", NotchNotification),
   "organic-presence-card": createComponentDemo("organic-presence-card", OrganicPresenceCard),
   "pagination": createComponentDemo("pagination", Pagination),
   "parallax-tilt-card": createComponentDemo("parallax-tilt-card", ParallaxTiltCard),
