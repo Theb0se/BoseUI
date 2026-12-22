@@ -3,22 +3,23 @@ import type { PulseComponentMeta } from "../../types/component";
 export const AddToCartButtonMeta: PulseComponentMeta = {
   title: "Add To Cart Button",
   description:
-    "E-commerce Add to Cart button that arcs an item indicator into the cart icon and bumps the count badge with a spring.",
-  tagline: "Add to Cart button with curved arc flight and spring count bump.",
+    "Single morphing Add to Cart button that transforms into a compact cart capsule, drops an item into the bag with a catch bounce, shows Added confirmation, and updates its count badge.",
+  tagline: "Single morphing Add to Cart button with drop-in cart animation.",
   category: "Buttons",
   badges: ["New", "E-Commerce", "Framer Motion", "A11y Ready"],
   createdAt: "2026-12-22",
   featured: true,
   keywords: [
     "add to cart button react",
-    "fly to cart animation",
+    "morphing cart button",
+    "drop into cart animation",
     "framer motion ecommerce button",
     "tailwind cart button",
   ],
   features: [
-    "Launches a curved arc item indicator into the cart on each click.",
-    "Bumps the tabular cart badge counter with a snappy spring on arrival.",
-    "Rapid clicks spawn independent flights without blocking interaction.",
+    "Single button morphs smoothly from Add to cart → compact cart capsule → Added confirmation.",
+    "Drops a small item indicator directly into the bag icon with a catch bounce.",
+    "Shows and bumps the tabular count badge cleanly after each addition.",
   ],
   accessibility: [
     "Announces updated cart count via aria-live='polite'.",

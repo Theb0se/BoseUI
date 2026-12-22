@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (153)
+## Kinetic Components (171)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -239,16 +239,16 @@ export function Example() {
 ### Add To Cart Button (`AddToCartButton`)
 - **Slug**: `add-to-cart-button`
 - **Category**: Buttons
-- **Tagline**: Add to Cart button with curved arc flight and spring count bump.
-- **Description**: E-commerce Add to Cart button that arcs an item indicator into the cart icon and bumps the count badge with a spring.
+- **Tagline**: Single morphing Add to Cart button with drop-in cart animation.
+- **Description**: Single morphing Add to Cart button that transforms into a compact cart capsule, drops an item into the bag with a catch bounce, shows Added confirmation, and updates its count badge.
 - **Docs URL**: https://boseui.site/components/add-to-cart-button
 - **Markdown**: https://boseui.site/components/add-to-cart-button.md
 - **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/add-to-cart-button.json`
 - **Registry Manifest**: https://boseui.site/r/add-to-cart-button.json
 - **Key Features**:
-  - Launches a curved arc item indicator into the cart on each click.
-  - Bumps the tabular cart badge counter with a snappy spring on arrival.
-  - Rapid clicks spawn independent flights without blocking interaction.
+  - Single button morphs smoothly from Add to cart → compact cart capsule → Added confirmation.
+  - Drops a small item indicator directly into the bag icon with a catch bounce.
+  - Shows and bumps the tabular count badge cleanly after each addition.
 - **Accessibility**:
   - Announces updated cart count via aria-live='polite'.
   - Skips arc flight and immediately increments count when prefers-reduced-motion is enabled.
@@ -367,6 +367,37 @@ export function Preferences() {
       description="Monthly changelog summary, no marketing emails."
     />
   );
+}
+```
+
+---
+
+### Animated Empty State (`AnimatedEmptyState`)
+- **Slug**: `animated-empty-state`
+- **Category**: Cards
+- **Tagline**: Clean empty state layout with subtle icon entrance and action button.
+- **Description**: Restrained empty state panel with a spring-revealed icon tile, concise guidance copy, and a clear primary action.
+- **Docs URL**: https://boseui.site/components/animated-empty-state
+- **Markdown**: https://boseui.site/components/animated-empty-state.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/animated-empty-state.json`
+- **Registry Manifest**: https://boseui.site/r/animated-empty-state.json
+- **Key Features**:
+  - Subtle spring icon entrance that honors prefers-reduced-motion.
+  - Clear visual hierarchy with balanced copy measure and single primary action.
+- **Accessibility**:
+  - Optical padding and visible keyboard focus ring on the CTA.
+- **Props**:
+  - `title` (string, default: "No projects yet"): Heading text.
+  - `description` (string): Short supporting guidance.
+  - `actionLabel` (string, default: "New project"): CTA button label.
+  - `onAction` (() => void): CTA click handler.
+  - `icon` (ReactNode): Custom icon node.
+- **Usage Example**:
+```tsx
+import { AnimatedEmptyState } from "@/components/ui/animated-empty-state";
+
+export function EmptyProjects() {
+  return <AnimatedEmptyState onAction={() => console.log("create")} />;
 }
 ```
 
@@ -825,6 +856,36 @@ export function Example() {
 
 ---
 
+### Avatar Uploader (`AvatarUploader`)
+- **Slug**: `avatar-uploader`
+- **Category**: Inputs
+- **Tagline**: Click-or-drop avatar uploader with smooth preview transitions.
+- **Description**: Click-or-drop profile avatar picker with smooth preview crossfade, replace/remove actions, and neutral inset image outline.
+- **Docs URL**: https://boseui.site/components/avatar-uploader
+- **Markdown**: https://boseui.site/components/avatar-uploader.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/avatar-uploader.json`
+- **Registry Manifest**: https://boseui.site/r/avatar-uploader.json
+- **Key Features**:
+  - Supports click-to-browse and drag-and-drop image previews.
+  - Crossfades cleanly between initials fallback and uploaded image.
+  - Uses 1px inset pure black/white outline on the preview image.
+- **Accessibility**:
+  - Clear aria-label on upload and remove buttons with visible focus rings.
+  - Respects prefers-reduced-motion.
+- **Props**:
+  - `initials` (string, default: "RB"): Fallback initials when no image is selected.
+  - `onFileChange` ((file: File | null) => void): Called with the chosen File or null on removal.
+- **Usage Example**:
+```tsx
+import { AvatarUploader } from "@/components/ui/avatar-uploader";
+
+export function ProfileSettings() {
+  return <AvatarUploader initials="RB" onFileChange={(file) => console.log(file)} />;
+}
+```
+
+---
+
 ### Blur Fade In Text (`BlurFadeInText`)
 - **Slug**: `blur-fade-in-text`
 - **Category**: Text
@@ -1077,6 +1138,38 @@ export function AnswerWithSources() {
 
 ---
 
+### Collapsible Alert (`CollapsibleAlert`)
+- **Slug**: `collapsible-alert`
+- **Category**: Overlays
+- **Tagline**: Dismissible alert callout with smooth height collapse.
+- **Description**: Info, success, warning, and error alert callout that collapses smoothly in height when dismissed.
+- **Docs URL**: https://boseui.site/components/collapsible-alert
+- **Markdown**: https://boseui.site/components/collapsible-alert.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/collapsible-alert.json`
+- **Registry Manifest**: https://boseui.site/r/collapsible-alert.json
+- **Key Features**:
+  - Four semantic tones: info, success, warning, and error.
+  - Smooth height collapse on dismiss with restore button in demo mode.
+- **Accessibility**:
+  - Uses role='alert' and accessible dismiss button label.
+  - Respects prefers-reduced-motion.
+- **Props**:
+  - `tone` ("info" | "success" | "warning" | "error", default: "info"): Visual status tone.
+  - `title` (string, default: "Registry updated"): Primary alert heading.
+  - `description` (string): Optional supporting copy.
+  - `dismissible` (boolean, default: true): Shows dismiss button.
+  - `onDismiss` (() => void): Called after dismissal.
+- **Usage Example**:
+```tsx
+import { CollapsibleAlert } from "@/components/ui/collapsible-alert";
+
+export function Notice() {
+  return <CollapsibleAlert tone="success" title="Saved" description="Your settings are live." />;
+}
+```
+
+---
+
 ### Color Swatch Fan (`ColorSwatchFan`)
 - **Slug**: `color-swatch-fan`
 - **Category**: Inputs
@@ -1204,6 +1297,38 @@ export function Example() {
 
 ---
 
+### Confirm Dialog (`ConfirmDialog`)
+- **Slug**: `confirm-dialog`
+- **Category**: Overlays
+- **Tagline**: Destructive confirmation dialog with async loading state.
+- **Description**: Accessible destructive confirmation alertdialog with spring entrance, Escape dismissal, and async loading button state.
+- **Docs URL**: https://boseui.site/components/confirm-dialog
+- **Markdown**: https://boseui.site/components/confirm-dialog.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/confirm-dialog.json`
+- **Registry Manifest**: https://boseui.site/r/confirm-dialog.json
+- **Key Features**:
+  - Uses role='alertdialog' with aria-modal and Escape dismissal.
+  - Async onConfirm handler shows an inline spinner until completion.
+- **Accessibility**:
+  - Locks dismissal while confirm action is loading.
+  - Respects prefers-reduced-motion.
+- **Props**:
+  - `triggerLabel` (string, default: "Delete project"): Trigger button text.
+  - `title` (string, default: "Delete project?"): Dialog heading.
+  - `description` (string): Warning explanation text.
+  - `confirmLabel` (string, default: "Delete"): Primary confirm button label.
+  - `onConfirm` (() => void | Promise<void>): Async confirm handler.
+- **Usage Example**:
+```tsx
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+
+export function DangerZone() {
+  return <ConfirmDialog onConfirm={async () => console.log("deleted")} />;
+}
+```
+
+---
+
 ### Contact Sheet Gallery (`ContactSheetGallery`)
 - **Slug**: `contact-sheet-gallery`
 - **Category**: Mockups
@@ -1233,6 +1358,39 @@ export default function ContactSheetGalleryDemo() {
   return <ContactSheetGallery filmStock="ILFORD HP5 · ROLL 08" />;
 }
 
+```
+
+---
+
+### Context Chart Card (`ContextChartCard`)
+- **Slug**: `context-chart-card`
+- **Category**: Cards
+- **Tagline**: Segmented context-window usage chart with interactive breakdown legend.
+- **Description**: AI context-window usage chart card with a segmented stacked bar, interactive hover/focus highlighting, remaining capacity readout, and tabular breakdown legend.
+- **Docs URL**: https://boseui.site/components/context-chart-card
+- **Markdown**: https://boseui.site/components/context-chart-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/context-chart-card.json`
+- **Registry Manifest**: https://boseui.site/r/context-chart-card.json
+- **Key Features**:
+  - Zero-dependency segmented stacked bar with staggered scaleX entrance.
+  - Hovering or focusing any bar segment or legend row highlights that exact share.
+  - Color-shifts the headline percentage at 80% (amber) and 95% (rose).
+  - Tabular numerals across percentage, used/total ratio, and category legend.
+- **Accessibility**:
+  - Interactive segment and legend buttons expose clear labels and focus rings.
+  - Respects prefers-reduced-motion on entrance and opacity transitions.
+- **Props**:
+  - `title` (string, default: "Context window"): Card heading.
+  - `subtitle` (string, default: "200k token limit"): Subtitle line.
+  - `totalTokens` (number, default: 200000): Maximum token capacity.
+  - `segments` (ContextSegment[]): Breakdown entries ({ id, label, tokens, color }).
+- **Usage Example**:
+```tsx
+import { ContextChartCard } from "@/components/ui/context-chart-card";
+
+export function TokenUsagePanel() {
+  return <ContextChartCard totalTokens={200000} />;
+}
 ```
 
 ---
@@ -1347,6 +1505,38 @@ export default function ContactPage() {
       }}
     />
   );
+}
+```
+
+---
+
+### Copy Input (`CopyInput`)
+- **Slug**: `copy-input`
+- **Category**: Inputs
+- **Tagline**: Read-only input with zero-shift Copy-to-Check confirmation.
+- **Description**: Read-only URL, invite link, or CLI command input with inline copy button that morphs from Copy to Check without shifting layout.
+- **Docs URL**: https://boseui.site/components/copy-input
+- **Markdown**: https://boseui.site/components/copy-input.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/copy-input.json`
+- **Registry Manifest**: https://boseui.site/r/copy-input.json
+- **Key Features**:
+  - Auto-selects input value on focus for quick manual copy.
+  - Fixed-width Copy button morphs cleanly to Check with emerald confirmation border.
+  - Supports monospace or standard sans typography.
+- **Accessibility**:
+  - Labeled readOnly input with dynamic aria-label on the copy button.
+  - Respects prefers-reduced-motion on icon swaps.
+- **Props**:
+  - `value` (string): Text value to display and copy.
+  - `label` (string, default: "Install command"): Label rendered above the input.
+  - `mono` (boolean, default: true): Uses monospace font for commands or URLs.
+  - `onCopy` ((value: string) => void): Callback fired after copying.
+- **Usage Example**:
+```tsx
+import { CopyInput } from "@/components/ui/copy-input";
+
+export function InviteField() {
+  return <CopyInput label="Share link" value="https://boseui.site/components" mono={false} />;
 }
 ```
 
@@ -2242,6 +2432,34 @@ export function Example() {
       />
     </div>
   );
+}
+```
+
+---
+
+### Expandable Search (`ExpandableSearch`)
+- **Slug**: `expandable-search`
+- **Category**: Navigation
+- **Tagline**: Compact search icon that expands smoothly into an input field.
+- **Description**: Compact toolbar search icon that morphs smoothly into a pill search field on click and collapses on Escape.
+- **Docs URL**: https://boseui.site/components/expandable-search
+- **Markdown**: https://boseui.site/components/expandable-search.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/expandable-search.json`
+- **Registry Manifest**: https://boseui.site/r/expandable-search.json
+- **Key Features**:
+  - Saves navbar space by collapsing to a 36px circle until clicked.
+  - Auto-focuses on open and resets/collapses on Escape.
+- **Accessibility**:
+  - Clear aria-labels on open, input, and close controls.
+- **Props**:
+  - `placeholder` (string, default: "Search…"): Placeholder text.
+  - `onSearch` ((query: string) => void): Fired as query changes.
+- **Usage Example**:
+```tsx
+import { ExpandableSearch } from "@/components/ui/expandable-search";
+
+export function HeaderSearch() {
+  return <ExpandableSearch onSearch={(q) => console.log(q)} />;
 }
 ```
 
@@ -4932,6 +5150,57 @@ export function Example() {
 
 ---
 
+### Profile Card (`ProfileCard`)
+- **Slug**: `profile-card`
+- **Category**: Cards
+- **Tagline**: User profile card with metadata, tabular stats, and Follow toggle.
+- **Description**: Clean user profile card with subtle dot-matrix cover band, avatar fallback, verified badge, metadata links, tabular stats, and an animated Follow toggle.
+- **Docs URL**: https://boseui.site/components/profile-card
+- **Markdown**: https://boseui.site/components/profile-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/profile-card.json`
+- **Registry Manifest**: https://boseui.site/r/profile-card.json
+- **Key Features**:
+  - Supports avatar image with 1px inset outline or crisp monospace initials fallback.
+  - Stateful Follow / Following toggle button with AnimatePresence icon and label swap.
+  - Controlled (following + onFollowChange) or uncontrolled usage.
+  - Optional location, website link, join date, and tabular stats row.
+- **Accessibility**:
+  - Semantic article element with description list (<dl>) for stats.
+  - Uses aria-pressed on the Follow toggle button with visible focus rings.
+  - Respects prefers-reduced-motion across entrance and button transitions.
+- **Props**:
+  - `name` (string, default: "Rishabh Bose"): Display name.
+  - `handle` (string, default: "@RishabhBose31"): Username handle.
+  - `bio` (string): Short biography paragraph.
+  - `avatarUrl` (string): Optional avatar image URL.
+  - `initials` (string, default: "RB"): Fallback initials.
+  - `verified` (boolean, default: true): Shows verified check icon.
+  - `location` (string, default: "India"): Location metadata.
+  - `website` (string, default: "boseui.site"): Website label.
+  - `websiteUrl` (string, default: "https://boseui.site"): Website link destination.
+  - `joined` (string, default: "Joined 2024"): Join date label.
+  - `stats` (ProfileCardStat[]): Array of { label, value } stats.
+  - `following` (boolean): Controlled following state.
+  - `defaultFollowing` (boolean, default: false): Initial following state.
+  - `onFollowChange` ((following: boolean) => void): Called when Follow toggles.
+  - `onMessage` (() => void): Optional handler showing a Message button.
+- **Usage Example**:
+```tsx
+import { ProfileCard } from "@/components/ui/profile-card";
+
+export function AuthorProfile() {
+  return (
+    <ProfileCard
+      name="Rishabh Bose"
+      handle="@RishabhBose31"
+      onMessage={() => console.log("message")}
+    />
+  );
+}
+```
+
+---
+
 ### Prompt Composer (`PromptComposer`)
 - **Slug**: `prompt-composer`
 - **Category**: Motion
@@ -4959,6 +5228,42 @@ import { PromptComposer } from "@/components/ui/prompt-composer";
 
 export function ChatInput() {
   return <PromptComposer onSubmit={(payload) => console.log(payload)} />;
+}
+```
+
+---
+
+### Quantity Stepper (`QuantityStepper`)
+- **Slug**: `quantity-stepper`
+- **Category**: Inputs
+- **Tagline**: E-commerce quantity stepper with directional digit ticks and end-stop shake.
+- **Description**: Compact e-commerce quantity stepper with directional vertical digit ticks and a subtle horizontal shake when hitting min or max bounds.
+- **Docs URL**: https://boseui.site/components/quantity-stepper
+- **Markdown**: https://boseui.site/components/quantity-stepper.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/quantity-stepper.json`
+- **Registry Manifest**: https://boseui.site/r/quantity-stepper.json
+- **Key Features**:
+  - Digits slide vertically up on increment and down on decrement with tabular numerals.
+  - Gentle horizontal end-stop shake signals min/max limits without jarring alerts.
+  - Supports controlled (value + onValueChange) and uncontrolled (defaultValue) modes.
+- **Accessibility**:
+  - Uses role='group', aria-live='polite' readout, and explicit Decrease/Increase labels.
+  - Disables vertical travel and shake under prefers-reduced-motion.
+- **Props**:
+  - `value` (number): Controlled quantity.
+  - `defaultValue` (number, default: 1): Initial quantity when uncontrolled.
+  - `min` (number, default: 1): Lower bound.
+  - `max` (number, default: 10): Upper bound.
+  - `label` (string, default: "Quantity"): Accessible label.
+  - `onValueChange` ((value: number) => void): Called on change.
+- **Usage Example**:
+```tsx
+import { useState } from "react";
+import { QuantityStepper } from "@/components/ui/quantity-stepper";
+
+export function CartRowQty() {
+  const [qty, setQty] = useState(1);
+  return <QuantityStepper value={qty} onValueChange={setQty} min={1} max={10} />;
 }
 ```
 
@@ -5069,6 +5374,34 @@ export function Example() {
       refraction={0.85}
     />
   );
+}
+```
+
+---
+
+### Reading Progress Bar (`ReadingProgressBar`)
+- **Slug**: `reading-progress-bar`
+- **Category**: Navigation
+- **Tagline**: Sticky scroll progress indicator powered by useScroll and useSpring.
+- **Description**: Compositor-only scroll progress bar driven by useScroll and useSpring, supporting both full-page fixed mode and contained scroll panels.
+- **Docs URL**: https://boseui.site/components/reading-progress-bar
+- **Markdown**: https://boseui.site/components/reading-progress-bar.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/reading-progress-bar.json`
+- **Registry Manifest**: https://boseui.site/r/reading-progress-bar.json
+- **Key Features**:
+  - Animates GPU-friendly scaleX from transformOrigin left.
+  - Supports contained preview mode or fixed viewport-top mode.
+- **Accessibility**:
+  - Marked aria-hidden='true' and disables spring lag under prefers-reduced-motion.
+- **Props**:
+  - `contained` (boolean, default: true): Track a preview box vs full page scroll.
+  - `colorClassName` (string, default: "bg-rose-500"): Tailwind fill color class.
+- **Usage Example**:
+```tsx
+import { ReadingProgressBar } from "@/components/ui/reading-progress-bar";
+
+export function ArticleLayout() {
+  return <ReadingProgressBar contained={false} />;
 }
 ```
 
@@ -5607,6 +5940,35 @@ export function Example() {
 
 ---
 
+### Sortable Table (`SortableTable`)
+- **Slug**: `sortable-table`
+- **Category**: Cards
+- **Tagline**: Data table with animated row sorting and rotating chevrons.
+- **Description**: Responsive data table with rotating sort chevrons, tabular numeric alignment, and smooth row reordering powered by Framer Motion layout.
+- **Docs URL**: https://boseui.site/components/sortable-table
+- **Markdown**: https://boseui.site/components/sortable-table.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/sortable-table.json`
+- **Registry Manifest**: https://boseui.site/r/sortable-table.json
+- **Key Features**:
+  - Click any column header to toggle ascending/descending sort with animated row reorder.
+  - Tabular numerals keep numeric columns aligned across updates.
+  - Horizontal scroll wrapper keeps layout clean on narrow screens.
+- **Accessibility**:
+  - Semantic table markup with keyboard-focusable sort buttons.
+- **Props**:
+  - `rows` (SortableRow[]): Row items ({ id, name, category, sizeKb }).
+  - `className` (string): Optional Tailwind classes.
+- **Usage Example**:
+```tsx
+import { SortableTable } from "@/components/ui/sortable-table";
+
+export function BundleTable() {
+  return <SortableTable />;
+}
+```
+
+---
+
 ### Spatial Canvas Gallery (`SpatialCanvasGallery`)
 - **Slug**: `spatial-canvas-gallery`
 - **Category**: Gallery
@@ -5959,6 +6321,51 @@ export function Example() {
 
 ---
 
+### Spring Toggle Switch (`SpringToggleSwitch`)
+- **Slug**: `spring-toggle-switch`
+- **Category**: Inputs
+- **Tagline**: Boolean toggle switch with a stretching spring thumb.
+- **Description**: Accessible boolean toggle switch where the thumb briefly stretches as it travels across the track and settles with a snappy spring.
+- **Docs URL**: https://boseui.site/components/spring-toggle-switch
+- **Markdown**: https://boseui.site/components/spring-toggle-switch.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/spring-toggle-switch.json`
+- **Registry Manifest**: https://boseui.site/r/spring-toggle-switch.json
+- **Key Features**:
+  - Thumb stretches briefly on flip (scaleX/scaleY) and settles with a spring.
+  - Controlled (checked + onCheckedChange) and uncontrolled (defaultChecked) support.
+  - Three sizes (sm, md, lg) with optional label and description.
+- **Accessibility**:
+  - Uses role='switch' with aria-checked and aria-describedby for helper text.
+  - Visible focus ring and full keyboard Space/Enter toggling.
+  - Disables stretch and travel under prefers-reduced-motion.
+- **Props**:
+  - `checked` (boolean): Controlled checked state.
+  - `defaultChecked` (boolean, default: true): Initial state when uncontrolled.
+  - `onCheckedChange` ((checked: boolean) => void): Called when toggled.
+  - `label` (string, default: "Auto-save drafts"): Visible label text.
+  - `description` (string): Optional helper copy.
+  - `size` ("sm" | "md" | "lg", default: "md"): Switch size preset.
+  - `disabled` (boolean, default: false): Disables interaction.
+- **Usage Example**:
+```tsx
+import { useState } from "react";
+import { SpringToggleSwitch } from "@/components/ui/spring-toggle-switch";
+
+export function SettingsRow() {
+  const [enabled, setEnabled] = useState(true);
+  return (
+    <SpringToggleSwitch
+      label="Auto-save drafts"
+      description="Save edits locally every 10 seconds."
+      checked={enabled}
+      onCheckedChange={setEnabled}
+    />
+  );
+}
+```
+
+---
+
 ### Sprint Agenda Card (`SprintAgendaCard`)
 - **Slug**: `sprint-agenda-card`
 - **Category**: Widgets
@@ -6058,6 +6465,41 @@ export function Example() {
 
 ---
 
+### Star Rating (`StarRating`)
+- **Slug**: `star-rating`
+- **Category**: Inputs
+- **Tagline**: Star rating input with hover preview and spring tap feedback.
+- **Description**: Accessible star rating control with hover preview, spring tap pop, tabular score readout, and keyboard arrow navigation.
+- **Docs URL**: https://boseui.site/components/star-rating
+- **Markdown**: https://boseui.site/components/star-rating.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/star-rating.json`
+- **Registry Manifest**: https://boseui.site/r/star-rating.json
+- **Key Features**:
+  - Hover preview highlights stars cleanly before committing a click.
+  - Snappy spring scale pop on hover and tap.
+  - Supports ArrowLeft/ArrowRight keyboard selection and controlled state.
+- **Accessibility**:
+  - Implements role='radiogroup' and role='radio' with aria-checked labels.
+  - Disables scale transforms under prefers-reduced-motion.
+- **Props**:
+  - `value` (number): Controlled rating value.
+  - `defaultValue` (number, default: 4): Initial rating when uncontrolled.
+  - `max` (number, default: 5): Total star count.
+  - `label` (string, default: "Rating"): Accessible group label.
+  - `onValueChange` ((rating: number) => void): Called when rating updates.
+- **Usage Example**:
+```tsx
+import { useState } from "react";
+import { StarRating } from "@/components/ui/star-rating";
+
+export function ReviewScore() {
+  const [score, setScore] = useState(4);
+  return <StarRating value={score} onValueChange={setScore} />;
+}
+```
+
+---
+
 ### Starry Night (`StarryNight`)
 - **Slug**: `starry-night`
 - **Category**: Backgrounds
@@ -6091,6 +6533,48 @@ export function Example() {
       density={220}
       twinkle
       parallax={24}
+    />
+  );
+}
+```
+
+---
+
+### Stats Card (`StatsCard`)
+- **Slug**: `stats-card`
+- **Category**: Cards
+- **Tagline**: KPI statistics card with delta indicator and animated SVG sparkline.
+- **Description**: Clean KPI statistics card featuring tabular numerals, trend delta indicator, comparison window label, and a self-drawing SVG sparkline.
+- **Docs URL**: https://boseui.site/components/stats-card
+- **Markdown**: https://boseui.site/components/stats-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/stats-card.json`
+- **Registry Manifest**: https://boseui.site/r/stats-card.json
+- **Key Features**:
+  - Self-drawing SVG sparkline computed dynamically from any numeric series.
+  - Tabular numerals prevent width jitter when KPI values update live.
+  - Supports up, down, and neutral trend states with calibrated light/dark colors.
+- **Accessibility**:
+  - Semantic article wrapper with decorative sparkline marked aria-hidden='true'.
+  - Disables entrance and pathLength animation when prefers-reduced-motion is enabled.
+- **Props**:
+  - `label` (string, default: "Response time"): Metric title.
+  - `value` (string | number, default: "142 ms"): Formatted KPI value.
+  - `delta` (string, default: "+12.4%"): Percent or absolute change string.
+  - `trend` ("up" | "down" | "neutral", default: "up"): Trend icon and tint direction.
+  - `comparison` (string, default: "vs last 30 days"): Short comparison window label.
+  - `series` (number[]): Numeric series plotted as the sparkline.
+- **Usage Example**:
+```tsx
+import { StatsCard } from "@/components/ui/stats-card";
+
+export function MetricsRow() {
+  return (
+    <StatsCard
+      label="Response time"
+      value="142 ms"
+      delta="+12.4%"
+      trend="up"
+      comparison="vs last 30 days"
     />
   );
 }
@@ -6271,6 +6755,82 @@ import { SwipeDismissSheet } from "@/components/ui/swipe-dismiss-sheet";
 
 export function SheetDemo() {
   return <SwipeDismissSheet triggerLabel="Open sheet" title="Export settings" />;
+}
+```
+
+---
+
+### Sync Status Pill (`SyncStatusPill`)
+- **Slug**: `sync-status-pill`
+- **Category**: Motion
+- **Tagline**: Width-morphing status chip for Saved, Saving, and Offline states.
+- **Description**: Compact header/editor status chip that morphs smoothly in width between Saved, Saving, and Offline states.
+- **Docs URL**: https://boseui.site/components/sync-status-pill
+- **Markdown**: https://boseui.site/components/sync-status-pill.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/sync-status-pill.json`
+- **Registry Manifest**: https://boseui.site/r/sync-status-pill.json
+- **Key Features**:
+  - Morphs width fluidly with Framer Motion layout springs as labels change.
+  - Click to cycle states in uncontrolled demo mode.
+- **Accessibility**:
+  - Uses role='status' and aria-live='polite' for live updates.
+- **Props**:
+  - `status` ("saved" | "saving" | "offline"): Controlled status.
+  - `interactive` (boolean, default: true): Allows cycling on click when uncontrolled.
+- **Usage Example**:
+```tsx
+import { SyncStatusPill } from "@/components/ui/sync-status-pill";
+
+export function HeaderStatus() {
+  return <SyncStatusPill status="saved" />;
+}
+```
+
+---
+
+### Team Member Card (`TeamMemberCard`)
+- **Slug**: `team-member-card`
+- **Category**: Cards
+- **Tagline**: Team member card with availability indicator, focus tags, and contact links.
+- **Description**: Clean team directory profile card with avatar fallback, live availability status dot, role and department metadata, skill tags, and quick contact links.
+- **Docs URL**: https://boseui.site/components/team-member-card
+- **Markdown**: https://boseui.site/components/team-member-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/team-member-card.json`
+- **Registry Manifest**: https://boseui.site/r/team-member-card.json
+- **Key Features**:
+  - Supports avatar image with 1px inset outline or monospace initials fallback.
+  - Four presence status states: online, away, busy, and offline.
+  - Optional department tag, location/timezone, bio, skill tags, and Email/GitHub/LinkedIn links.
+  - Subtle spring entrance and hover lift honoring prefers-reduced-motion.
+- **Accessibility**:
+  - Semantic article wrapper with descriptive aria-labels on status and contact links.
+  - Visible focus rings on every interactive action.
+- **Props**:
+  - `name` (string, default: "Ananya Verma"): Full name.
+  - `role` (string, default: "Staff Design Engineer"): Job title.
+  - `department` (string, default: "Design Systems"): Team or department badge.
+  - `location` (string, default: "Bengaluru · IST"): City or timezone line.
+  - `bio` (string): Short biography.
+  - `avatarUrl` (string): Optional portrait image URL.
+  - `initials` (string, default: "AV"): Fallback initials.
+  - `status` ("online" | "away" | "busy" | "offline", default: "online"): Presence dot state.
+  - `skills` (string[]): Optional focus or skill tags.
+  - `email` (string): Contact email address.
+  - `githubUrl` (string): GitHub profile URL.
+  - `linkedinUrl` (string): LinkedIn profile URL.
+- **Usage Example**:
+```tsx
+import { TeamMemberCard } from "@/components/ui/team-member-card";
+
+export function TeamGrid() {
+  return (
+    <TeamMemberCard
+      name="Ananya Verma"
+      role="Staff Design Engineer"
+      department="Design Systems"
+      status="online"
+    />
+  );
 }
 ```
 
@@ -6685,6 +7245,67 @@ export function Example() {
       sunbeams
     />
   );
+}
+```
+
+---
+
+### Unsaved Changes Bar (`UnsavedChangesBar`)
+- **Slug**: `unsaved-changes-bar`
+- **Category**: Overlays
+- **Tagline**: Dirty-form save bar with spring entrance and loading/saved morph.
+- **Description**: Settings save bar that springs into view when a form is dirty, featuring Discard, Save loading morph, and saved confirmation.
+- **Docs URL**: https://boseui.site/components/unsaved-changes-bar
+- **Markdown**: https://boseui.site/components/unsaved-changes-bar.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/unsaved-changes-bar.json`
+- **Registry Manifest**: https://boseui.site/r/unsaved-changes-bar.json
+- **Key Features**:
+  - Appears smoothly only when dirty is true.
+  - Save button transitions from idle → spinner → check before dismissing.
+  - Includes Discard action and demo simulation toggle when uncontrolled.
+- **Accessibility**:
+  - Announces dirty/saved status via role='status' and aria-live='polite'.
+  - Respects prefers-reduced-motion.
+- **Props**:
+  - `dirty` (boolean): Controlled dirty state.
+  - `message` (string, default: "You have unsaved changes"): Status label.
+  - `onSave` (() => void | Promise<void>): Async save callback.
+  - `onDiscard` (() => void): Discard callback.
+- **Usage Example**:
+```tsx
+import { UnsavedChangesBar } from "@/components/ui/unsaved-changes-bar";
+
+export function SettingsFooter({ dirty }: { dirty: boolean }) {
+  return <UnsavedChangesBar dirty={dirty} onSave={async () => {}} onDiscard={() => {}} />;
+}
+```
+
+---
+
+### User Menu Dropdown (`UserMenuDropdown`)
+- **Slug**: `user-menu-dropdown`
+- **Category**: Overlays
+- **Tagline**: Account dropdown menu with shared hover row highlight.
+- **Description**: Avatar account menu dropdown featuring a shared layoutId hover highlight, profile summary header, and Escape focus return.
+- **Docs URL**: https://boseui.site/components/user-menu-dropdown
+- **Markdown**: https://boseui.site/components/user-menu-dropdown.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/user-menu-dropdown.json`
+- **Registry Manifest**: https://boseui.site/r/user-menu-dropdown.json
+- **Key Features**:
+  - Shared layoutId highlight glides smoothly between menu items.
+  - Escape and outside-click dismissal with focus return to avatar trigger.
+- **Accessibility**:
+  - Uses role='menu' and role='menuitem' with aria-expanded.
+- **Props**:
+  - `name` (string, default: "Rishabh Bose"): User display name.
+  - `email` (string, default: "rishabh@boseui.site"): User email line.
+  - `initials` (string, default: "RB"): Avatar fallback initials.
+- **Usage Example**:
+```tsx
+import { UserMenuDropdown } from "@/components/ui/user-menu-dropdown";
+
+export function HeaderAccount() {
+  return <UserMenuDropdown name="Rishabh Bose" email="rishabh@boseui.site" />;
 }
 ```
 
