@@ -119,6 +119,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "activity-feed-card",
+      "type": "registry:ui",
+      "title": "Activity Feed Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Chronological activity feed card where new events slide in from the top and smoothly displace older entries.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/activity-feed-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/activity-feed-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "add-to-cart-button",
       "type": "registry:ui",
       "title": "Add To Cart Button",
@@ -301,6 +325,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "api-quota-card",
+      "type": "registry:ui",
+      "title": "API Quota Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Usage quota card with threshold-colored progress bar (green, amber, rose), reset window, and upgrade action.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/api-quota-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/api-quota-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "apple-context-menu",
       "type": "registry:ui",
       "title": "Context Menu & Popover",
@@ -349,6 +397,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "async-submit-button",
+      "type": "registry:ui",
+      "title": "Async Submit Button",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Single pill button handling idle, loading, success, and error states with smooth width morphing and a subtle shake on failure.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/async-submit-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/async-submit-button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "atmospheric-fog",
       "type": "registry:ui",
       "title": "Atmospheric Fog",
@@ -367,6 +439,30 @@
           "path": "components/ui/atmospheric-fog.tsx",
           "type": "registry:ui",
           "target": "components/ui/atmospheric-fog.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "audio-snippet-card",
+      "type": "registry:ui",
+      "title": "Audio Snippet Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Compact podcast or audio clip card with optically centered play/pause toggle and animated equalizer bars.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/audio-snippet-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/audio-snippet-card.tsx"
         }
       ]
     },
@@ -439,6 +535,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "blog-article-card",
+      "type": "registry:ui",
+      "title": "Blog Article Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Editorial article card with category metadata, bookmark toggle morph, animated underline title, and reading time.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/blog-article-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/blog-article-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "blur-fade-in-text",
       "type": "registry:ui",
       "title": "Blur Fade In Text",
@@ -486,6 +606,54 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bookmark-button",
+      "type": "registry:ui",
+      "title": "Bookmark Button",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Bookmark toggle button where the ribbon fills with a spring pop while the tabular count rolls up or down.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bookmark-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bookmark-button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bookmark-link-card",
+      "type": "registry:ui",
+      "title": "Bookmark Link Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Saved URL card showing domain, title, truncated preview, and corner hover actions for copy, open, and remove.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bookmark-link-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bookmark-link-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "cta-banner",
       "type": "registry:ui",
       "title": "CTA Banner",
@@ -528,6 +696,30 @@
           "path": "components/ui/carousel-with-dots.tsx",
           "type": "registry:ui",
           "target": "components/ui/carousel-with-dots.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "changelog-release-card",
+      "type": "registry:ui",
+      "title": "Changelog Release Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Expandable release note card with version badge, summary, and color-coded Added/Fixed/Removed entries.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/changelog-release-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/changelog-release-card.tsx"
         }
       ]
     },
@@ -766,6 +958,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Standalone copy button where the copy icon morphs into a crisp checkmark with subtle confirmation tint.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "copy-input",
       "type": "registry:ui",
       "title": "Copy Input",
@@ -979,6 +1195,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "deployment-status-card",
+      "type": "registry:ui",
+      "title": "Deployment Status Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "CI/CD deployment summary card displaying branch, commit SHA, duration, and an animated Build → Preview → Live pipeline.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/deployment-status-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/deployment-status-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "detent-range-slider",
       "type": "registry:ui",
       "title": "Detent Range Slider",
@@ -1089,6 +1329,30 @@
           "path": "components/ui/dot-text-hero.tsx",
           "type": "registry:ui",
           "target": "components/ui/dot-text-hero.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "download-button",
+      "type": "registry:ui",
+      "title": "Download Button",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Download button that fills left-to-right with a tabular percentage track, then transitions to a checkmark and Saved label.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/download-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/download-button.tsx"
         }
       ]
     },
@@ -1443,6 +1707,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "follow-button",
+      "type": "registry:ui",
+      "title": "Follow Button",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Width-morphing Follow toggle that transitions to Following and swaps to a subtle Unfollow state on hover.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/follow-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/follow-button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "footer",
       "type": "registry:ui",
       "title": "Footer",
@@ -1503,6 +1791,30 @@
           "path": "components/ui/git-hub-contribution-graph.tsx",
           "type": "registry:ui",
           "target": "components/ui/git-hub-contribution-graph.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "git-hub-repo-card",
+      "type": "registry:ui",
+      "title": "GitHub Repo Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Repository card displaying owner/repo title, animated language breakdown bar, tabular star/fork counters, and spring star toggle.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/git-hub-repo-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/git-hub-repo-card.tsx"
         }
       ]
     },
@@ -2404,6 +2716,54 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "notification-digest-card",
+      "type": "registry:ui",
+      "title": "Notification Digest Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Grouped unread notifications card with mark-all-read stagger fade, per-row dismiss fold, and empty-state restore.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/notification-digest-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/notification-digest-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "order-tracking-card",
+      "type": "registry:ui",
+      "title": "Order Tracking Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Fulfillment stepper card showing Placed to Delivered progress with an animated connector line and collapsible tracking log.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/order-tracking-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/order-tracking-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "organic-presence-card",
       "type": "registry:ui",
       "title": "Organic Presence Card",
@@ -2666,6 +3026,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pricing-tier-card",
+      "type": "registry:ui",
+      "title": "Pricing Tier Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "SaaS pricing card with monthly/annual billing toggle, animated numeric price flip, feature checklist, and recommended styling.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pricing-tier-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pricing-tier-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "product-compare-table",
       "type": "registry:ui",
       "title": "Product Compare Table",
@@ -2685,6 +3069,30 @@
           "path": "components/ui/product-compare-table.tsx",
           "type": "registry:ui",
           "target": "components/ui/product-compare-table.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "product-showcase-card",
+      "type": "registry:ui",
+      "title": "Product Showcase Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Product card with interactive color-swatch selector that crossfades the variant preview and updates the selected finish.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/product-showcase-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/product-showcase-card.tsx"
         }
       ]
     },
@@ -2733,6 +3141,30 @@
           "path": "components/ui/prompt-composer.tsx",
           "type": "registry:ui",
           "target": "components/ui/prompt-composer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pull-request-card",
+      "type": "registry:ui",
+      "title": "Pull Request Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Compact PR card with status pill (Open, Merged, Draft), additions/deletions mini diff bar, and reviewer avatars that fan gently on hover.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pull-request-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pull-request-card.tsx"
         }
       ]
     },
@@ -2828,6 +3260,30 @@
           "path": "components/ui/rain-on-glass.tsx",
           "type": "registry:ui",
           "target": "components/ui/rain-on-glass.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "reaction-button",
+      "type": "registry:ui",
+      "title": "Reaction Button",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Compact pill trigger showing a reaction count that springs open a floating tray of emoji reactions.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/reaction-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reaction-button.tsx"
         }
       ]
     },
@@ -3017,6 +3473,54 @@
           "path": "components/ui/section-nav.tsx",
           "type": "registry:ui",
           "target": "components/ui/section-nav.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "send-button",
+      "type": "registry:ui",
+      "title": "Send Button",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Submit button where the paper plane icon tilts and flies out to the top-right on click before settling back cleanly.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/send-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/send-button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "share-button",
+      "type": "registry:ui",
+      "title": "Share Button",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Share button that smoothly morphs into an inline row of quick actions for Copy link, X, and Email.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/share-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/share-button.tsx"
         }
       ]
     },
@@ -3694,6 +4198,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "testimonial-quote-card",
+      "type": "registry:ui",
+      "title": "Testimonial Quote Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Quote card with subtle quotation mark reveal and smooth author/company crossfade when cycling quotes.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/testimonial-quote-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/testimonial-quote-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "text-hover-lens",
       "type": "registry:ui",
       "title": "Text Hover Lens",
@@ -3904,6 +4432,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "upvote-button",
+      "type": "registry:ui",
+      "title": "Upvote Button",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Upvote button where the arrow nudges up with a spring tick while the tabular count rolls vertically.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/upvote-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/upvote-button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "user-menu-dropdown",
       "type": "registry:ui",
       "title": "User Menu Dropdown",
@@ -3946,6 +4498,30 @@
           "path": "components/ui/variable-proximity-text.tsx",
           "type": "registry:ui",
           "target": "components/ui/variable-proximity-text.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "view-mode-button",
+      "type": "registry:ui",
+      "title": "View Mode Button",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Segmented view switcher for List, Grid, and Board layouts with a sliding shared-layout pill highlight.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/view-mode-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/view-mode-button.tsx"
         }
       ]
     },

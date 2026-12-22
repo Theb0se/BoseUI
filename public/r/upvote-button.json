@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "upvote-button",
+  "type": "registry:ui",
+  "title": "Upvote Button",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Upvote button where the arrow nudges up with a spring tick while the tabular count rolls vertically.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/upvote-button.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ChevronUp } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface UpvoteButtonProps {\n  voted?: boolean;\n  defaultVoted?: boolean;\n  count?: number;\n  onVoteChange?: (voted: boolean) => void;\n  className?: string;\n}\n\nexport function UpvoteButton({\n  voted: controlledVoted,\n  defaultVoted = false,\n  count = 128,\n  onVoteChange,\n  className,\n}: UpvoteButtonProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const [internalVoted, setInternalVoted] = useState(defaultVoted);\n  const isControlled = controlledVoted !== undefined;\n  const voted = isControlled ? controlledVoted : internalVoted;\n\n  const displayCount =\n    voted && !defaultVoted\n      ? count + 1\n      : !voted && defaultVoted\n        ? count - 1\n        : count;\n\n  const toggle = () => {\n    const next = !voted;\n    if (!isControlled) setInternalVoted(next);\n    onVoteChange?.(next);\n  };\n\n  return (\n    <motion.button\n      type=\"button\"\n      onClick={toggle}\n      whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}\n      aria-pressed={voted}\n      aria-label={voted ? `Remove upvote, ${displayCount} votes` : `Upvote, ${displayCount} votes`}\n      className={cn(\n        \"inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950\",\n        voted\n          ? \"border-orange-300 bg-orange-50 text-orange-600 dark:border-orange-500/40 dark:bg-orange-500/15 dark:text-orange-300\"\n          : \"border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800\",\n        className\n      )}\n    >\n      <motion.span\n        key={voted ? \"up\" : \"idle\"}\n        initial={shouldReduceMotion ? false : { y: voted ? 4 : -3 }}\n        animate={{ y: 0 }}\n        transition={{ type: \"spring\", stiffness: 520, damping: 18 }}\n        className=\"inline-flex\"\n      >\n        <ChevronUp className=\"h-4 w-4 stroke-[2.5]\" aria-hidden=\"true\" />\n      </motion.span>\n\n      <span className=\"relative h-4 overflow-hidden tabular-nums\">\n        <AnimatePresence mode=\"popLayout\" initial={false}>\n          <motion.span\n            key={displayCount}\n            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: voted ? 10 : -10 }}\n            animate={{ opacity: 1, y: 0 }}\n            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: voted ? -10 : 10 }}\n            transition={{ type: \"spring\", stiffness: 460, damping: 28 }}\n            className=\"inline-block leading-4\"\n          >\n            {displayCount}\n          </motion.span>\n        </AnimatePresence>\n      </span>\n    </motion.button>\n  );\n}\n\nexport default UpvoteButton;\n",
+      "type": "registry:ui",
+      "target": "components/ui/upvote-button.tsx"
+    }
+  ]
+}

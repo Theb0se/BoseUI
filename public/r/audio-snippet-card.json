@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "audio-snippet-card",
+  "type": "registry:ui",
+  "title": "Audio Snippet Card",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Compact podcast or audio clip card with optically centered play/pause toggle and animated equalizer bars.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/audio-snippet-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { Pause, Play } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface AudioSnippetCardProps {\n  title?: string;\n  subtitle?: string;\n  duration?: string;\n  className?: string;\n}\n\nconst BARS = [0.4, 0.9, 0.6, 1, 0.5, 0.8];\n\nexport function AudioSnippetCard({\n  title = \"Episode 14 · Motion Craft\",\n  subtitle = \"Building accessible spring physics\",\n  duration = \"04:12\",\n  className,\n}: AudioSnippetCardProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const [playing, setPlaying] = useState(false);\n\n  return (\n    <article className={cn(\"flex w-full max-w-md items-center gap-3.5 rounded-2xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#0d0d0f]\", className)}>\n      <button\n        type=\"button\"\n        onClick={() => setPlaying((p) => !p)}\n        aria-label={playing ? \"Pause audio\" : \"Play audio\"}\n        className=\"flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-950 text-white transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:bg-white dark:text-neutral-950\"\n      >\n        {playing ? (\n          <Pause className=\"h-4 w-4\" />\n        ) : (\n          <Play className=\"h-4 w-4 translate-x-px\" />\n        )}\n      </button>\n\n      <div className=\"min-w-0 flex-1\">\n        <h3 className=\"truncate text-sm font-semibold text-neutral-950 dark:text-white\">{title}</h3>\n        <p className=\"truncate text-xs text-neutral-500 dark:text-neutral-400\">{subtitle}</p>\n      </div>\n\n      {/* Animated equalizer bars */}\n      <div className=\"flex h-6 items-end gap-0.5\" aria-hidden=\"true\">\n        {BARS.map((peak, i) => (\n          <motion.span\n            key={i}\n            animate={\n              playing && !shouldReduceMotion\n                ? { scaleY: [0.3, peak, 0.35] }\n                : { scaleY: 0.3 }\n            }\n            transition={\n              playing && !shouldReduceMotion\n                ? { repeat: Infinity, duration: 0.7 + i * 0.1, ease: \"easeInOut\" }\n                : { duration: 0.15 }\n            }\n            style={{ transformOrigin: \"50% 100%\" }}\n            className={cn(\n              \"h-5 w-1 rounded-full\",\n              playing ? \"bg-rose-500\" : \"bg-neutral-300 dark:bg-neutral-700\"\n            )}\n          />\n        ))}\n      </div>\n\n      <span className=\"shrink-0 font-mono text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400\">\n        {duration}\n      </span>\n    </article>\n  );\n}\n\nexport default AudioSnippetCard;\n",
+      "type": "registry:ui",
+      "target": "components/ui/audio-snippet-card.tsx"
+    }
+  ]
+}

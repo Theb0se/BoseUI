@@ -128,6 +128,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "activity-feed-card",
+    "slug": "activity-feed-card",
+    "componentName": "ActivityFeedCard",
+    "title": "Activity Feed Card",
+    "description": "Chronological activity feed card where new events slide in from the top and smoothly displace older entries.",
+    "tagline": "Chronological feed card with spring event insertion.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Dashboard",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "activity feed card react",
+      "timeline card tailwind",
+      "animated event log"
+    ]
+  },
+  {
     "id": "add-to-cart-button",
     "slug": "add-to-cart-button",
     "componentName": "AddToCartButton",
@@ -331,6 +353,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "api-quota-card",
+    "slug": "api-quota-card",
+    "componentName": "ApiQuotaCard",
+    "title": "API Quota Card",
+    "description": "Usage quota card with threshold-colored progress bar (green, amber, rose), reset window, and upgrade action.",
+    "tagline": "API usage quota card with threshold bar and reset readout.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Dashboard",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "api quota card react",
+      "usage limit card tailwind",
+      "billing quota ui"
+    ]
+  },
+  {
     "id": "apple-context-menu",
     "slug": "apple-context-menu",
     "componentName": "AppleContextMenu",
@@ -377,6 +421,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "async-submit-button",
+    "slug": "async-submit-button",
+    "componentName": "AsyncSubmitButton",
+    "title": "Async Submit Button",
+    "description": "Single pill button handling idle, loading, success, and error states with smooth width morphing and a subtle shake on failure.",
+    "tagline": "Async submit pill with loading, success, and error shake states.",
+    "category": "Buttons",
+    "badges": [
+      "New",
+      "Buttons",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "async submit button react",
+      "loading button animation",
+      "error shake button"
+    ]
+  },
+  {
     "id": "atmospheric-fog",
     "slug": "atmospheric-fog",
     "componentName": "AtmosphericFog",
@@ -402,6 +468,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "shader",
       "fbm",
       "domain warp"
+    ]
+  },
+  {
+    "id": "audio-snippet-card",
+    "slug": "audio-snippet-card",
+    "componentName": "AudioSnippetCard",
+    "title": "Audio Snippet Card",
+    "description": "Compact podcast or audio clip card with optically centered play/pause toggle and animated equalizer bars.",
+    "tagline": "Compact audio clip card with animated equalizer bars.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Media",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "audio card react",
+      "podcast card tailwind",
+      "equalizer animation"
     ]
   },
   {
@@ -469,6 +557,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "blog-article-card",
+    "slug": "blog-article-card",
+    "componentName": "BlogArticleCard",
+    "title": "Blog Article Card",
+    "description": "Editorial article card with category metadata, bookmark toggle morph, animated underline title, and reading time.",
+    "tagline": "Editorial article card with bookmark toggle and reading time.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Editorial",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "blog card react",
+      "article card tailwind",
+      "bookmark card"
+    ]
+  },
+  {
     "id": "blur-fade-in-text",
     "slug": "blur-fade-in-text",
     "componentName": "BlurFadeInText",
@@ -514,6 +624,50 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "scheduling",
       "google calendar",
       "widget"
+    ]
+  },
+  {
+    "id": "bookmark-button",
+    "slug": "bookmark-button",
+    "componentName": "BookmarkButton",
+    "title": "Bookmark Button",
+    "description": "Bookmark toggle button where the ribbon fills with a spring pop while the tabular count rolls up or down.",
+    "tagline": "Bookmark button with spring fill and rolling counter.",
+    "category": "Buttons",
+    "badges": [
+      "New",
+      "Buttons",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "bookmark button react",
+      "save button animation",
+      "counter roll button"
+    ]
+  },
+  {
+    "id": "bookmark-link-card",
+    "slug": "bookmark-link-card",
+    "componentName": "BookmarkLinkCard",
+    "title": "Bookmark Link Card",
+    "description": "Saved URL card showing domain, title, truncated preview, and corner hover actions for copy, open, and remove.",
+    "tagline": "Saved link card with reveal-on-hover copy, open, and remove actions.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "bookmark card react",
+      "link preview card tailwind",
+      "saved url card"
     ]
   },
   {
@@ -566,6 +720,27 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "swipeable slider",
       "pill page indicator",
       "framer motion carousel"
+    ]
+  },
+  {
+    "id": "changelog-release-card",
+    "slug": "changelog-release-card",
+    "componentName": "ChangelogReleaseCard",
+    "title": "Changelog Release Card",
+    "description": "Expandable release note card with version badge, summary, and color-coded Added/Fixed/Removed entries.",
+    "tagline": "Expandable changelog card with tagged release entries.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Docs UI",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "changelog card react",
+      "release notes card tailwind"
     ]
   },
   {
@@ -804,6 +979,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "copy-button",
+    "slug": "copy-button",
+    "componentName": "CopyButton",
+    "title": "Copy Button",
+    "description": "Standalone copy button where the copy icon morphs into a crisp checkmark with subtle confirmation tint.",
+    "tagline": "Compact copy button with animated check confirmation.",
+    "category": "Buttons",
+    "badges": [
+      "New",
+      "Buttons",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "copy button react",
+      "animated clipboard button",
+      "copy to clipboard tailwind"
+    ]
+  },
+  {
     "id": "copy-input",
     "slug": "copy-input",
     "componentName": "CopyInput",
@@ -1017,6 +1214,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "deployment-status-card",
+    "slug": "deployment-status-card",
+    "componentName": "DeploymentStatusCard",
+    "title": "Deployment Status Card",
+    "description": "CI/CD deployment summary card displaying branch, commit SHA, duration, and an animated Build → Preview → Live pipeline.",
+    "tagline": "Deployment card with animated Build, Preview, and Live pipeline.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "DevTools",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "deployment status card",
+      "cicd pipeline card react",
+      "vercel deploy card"
+    ]
+  },
+  {
     "id": "detent-range-slider",
     "slug": "detent-range-slider",
     "componentName": "DetentRangeSlider",
@@ -1136,6 +1355,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "dot matrix headline",
       "framer motion hero",
       "cosign awards hero"
+    ]
+  },
+  {
+    "id": "download-button",
+    "slug": "download-button",
+    "componentName": "DownloadButton",
+    "title": "Download Button",
+    "description": "Download button that fills left-to-right with a tabular percentage track, then transitions to a checkmark and Saved label.",
+    "tagline": "Download button with built-in progress fill and completion state.",
+    "category": "Buttons",
+    "badges": [
+      "New",
+      "Buttons",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "download button react",
+      "progress download button",
+      "animated button tailwind"
     ]
   },
   {
@@ -1490,6 +1731,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "follow-button",
+    "slug": "follow-button",
+    "componentName": "FollowButton",
+    "title": "Follow Button",
+    "description": "Width-morphing Follow toggle that transitions to Following and swaps to a subtle Unfollow state on hover.",
+    "tagline": "Morphing Follow / Following / Unfollow toggle button.",
+    "category": "Buttons",
+    "badges": [
+      "New",
+      "Buttons",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "follow button react",
+      "following unfollow toggle",
+      "animated button width"
+    ]
+  },
+  {
     "id": "footer",
     "slug": "footer",
     "componentName": "Footer",
@@ -1560,6 +1823,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "activity calendar react",
       "commit graph tailwind",
       "framer motion heatmap"
+    ]
+  },
+  {
+    "id": "git-hub-repo-card",
+    "slug": "git-hub-repo-card",
+    "componentName": "GitHubRepoCard",
+    "title": "GitHub Repo Card",
+    "description": "Repository card displaying owner/repo title, animated language breakdown bar, tabular star/fork counters, and spring star toggle.",
+    "tagline": "Repository card with language bar and spring star button.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "github repo card react",
+      "repository card tailwind",
+      "star button animation"
     ]
   },
   {
@@ -2494,6 +2779,50 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "notification-digest-card",
+    "slug": "notification-digest-card",
+    "componentName": "NotificationDigestCard",
+    "title": "Notification Digest Card",
+    "description": "Grouped unread notifications card with mark-all-read stagger fade, per-row dismiss fold, and empty-state restore.",
+    "tagline": "Unread notifications card with stagger read and dismiss fold.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "notification card react",
+      "unread digest tailwind",
+      "dismiss notification animation"
+    ]
+  },
+  {
+    "id": "order-tracking-card",
+    "slug": "order-tracking-card",
+    "componentName": "OrderTrackingCard",
+    "title": "Order Tracking Card",
+    "description": "Fulfillment stepper card showing Placed to Delivered progress with an animated connector line and collapsible tracking log.",
+    "tagline": "Order tracking stepper with animated line and details drawer.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "order tracking card react",
+      "shipping stepper tailwind",
+      "delivery progress card"
+    ]
+  },
+  {
     "id": "organic-presence-card",
     "slug": "organic-presence-card",
     "componentName": "OrganicPresenceCard",
@@ -2752,6 +3081,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "pricing-tier-card",
+    "slug": "pricing-tier-card",
+    "componentName": "PricingTierCard",
+    "title": "Pricing Tier Card",
+    "description": "SaaS pricing card with monthly/annual billing toggle, animated numeric price flip, feature checklist, and recommended styling.",
+    "tagline": "Pricing tier card with animated monthly/annual price flip.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "pricing card react",
+      "saas pricing tier tailwind",
+      "animated price toggle"
+    ]
+  },
+  {
     "id": "product-compare-table",
     "slug": "product-compare-table",
     "componentName": "ProductCompareTable",
@@ -2772,6 +3123,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "feature comparison table",
       "sticky table header",
       "check dash table"
+    ]
+  },
+  {
+    "id": "product-showcase-card",
+    "slug": "product-showcase-card",
+    "componentName": "ProductShowcaseCard",
+    "title": "Product Showcase Card",
+    "description": "Product card with interactive color-swatch selector that crossfades the variant preview and updates the selected finish.",
+    "tagline": "Product card with crossfading swatch variants.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "product card react",
+      "color swatch card tailwind",
+      "ecommerce variant card"
     ]
   },
   {
@@ -2818,6 +3191,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "ai chat input component",
       "framer motion chatbox",
       "tailwind prompt input"
+    ]
+  },
+  {
+    "id": "pull-request-card",
+    "slug": "pull-request-card",
+    "componentName": "PullRequestCard",
+    "title": "Pull Request Card",
+    "description": "Compact PR card with status pill (Open, Merged, Draft), additions/deletions mini diff bar, and reviewer avatars that fan gently on hover.",
+    "tagline": "Pull request card with diff bar and fanning reviewer stack.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "pull request card react",
+      "pr diff bar tailwind",
+      "avatar fan hover"
     ]
   },
   {
@@ -2910,6 +3305,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "rainy window effect",
       "refractive rain animation",
       "weather background"
+    ]
+  },
+  {
+    "id": "reaction-button",
+    "slug": "reaction-button",
+    "componentName": "ReactionButton",
+    "title": "Reaction Button",
+    "description": "Compact pill trigger showing a reaction count that springs open a floating tray of emoji reactions.",
+    "tagline": "Reaction pill with spring-open emoji tray.",
+    "category": "Buttons",
+    "badges": [
+      "New",
+      "Buttons",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "reaction button react",
+      "emoji reaction tray",
+      "animated reaction pill"
     ]
   },
   {
@@ -3105,6 +3522,50 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "dash nav",
       "framer motion",
       "intersection observer"
+    ]
+  },
+  {
+    "id": "send-button",
+    "slug": "send-button",
+    "componentName": "SendButton",
+    "title": "Send Button",
+    "description": "Submit button where the paper plane icon tilts and flies out to the top-right on click before settling back cleanly.",
+    "tagline": "Send button with flying paper-plane animation.",
+    "category": "Buttons",
+    "badges": [
+      "New",
+      "Buttons",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "send button react",
+      "paper plane animation",
+      "submit button framer motion"
+    ]
+  },
+  {
+    "id": "share-button",
+    "slug": "share-button",
+    "componentName": "ShareButton",
+    "title": "Share Button",
+    "description": "Share button that smoothly morphs into an inline row of quick actions for Copy link, X, and Email.",
+    "tagline": "Morphing share button with inline action tray.",
+    "category": "Buttons",
+    "badges": [
+      "New",
+      "Buttons",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "share button react",
+      "inline share menu tailwind",
+      "morphing share button"
     ]
   },
   {
@@ -3787,6 +4248,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "testimonial-quote-card",
+    "slug": "testimonial-quote-card",
+    "componentName": "TestimonialQuoteCard",
+    "title": "Testimonial Quote Card",
+    "description": "Quote card with subtle quotation mark reveal and smooth author/company crossfade when cycling quotes.",
+    "tagline": "Quote card with crossfading author and previous/next controls.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "testimonial card react",
+      "quote carousel tailwind",
+      "animated quote card"
+    ]
+  },
+  {
     "id": "text-hover-lens",
     "slug": "text-hover-lens",
     "componentName": "TextHoverLens",
@@ -4009,6 +4492,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "upvote-button",
+    "slug": "upvote-button",
+    "componentName": "UpvoteButton",
+    "title": "Upvote Button",
+    "description": "Upvote button where the arrow nudges up with a spring tick while the tabular count rolls vertically.",
+    "tagline": "Upvote button with spring arrow and rolling counter.",
+    "category": "Buttons",
+    "badges": [
+      "New",
+      "Buttons",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "upvote button react",
+      "vote counter animation",
+      "rolling number button"
+    ]
+  },
+  {
     "id": "user-menu-dropdown",
     "slug": "user-menu-dropdown",
     "componentName": "UserMenuDropdown",
@@ -4051,6 +4556,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "interactive text hover",
       "framer motion text",
       "glyph physics"
+    ]
+  },
+  {
+    "id": "view-mode-button",
+    "slug": "view-mode-button",
+    "componentName": "ViewModeButton",
+    "title": "View Mode Button",
+    "description": "Segmented view switcher for List, Grid, and Board layouts with a sliding shared-layout pill highlight.",
+    "tagline": "Segmented view toggle with sliding layoutId indicator.",
+    "category": "Buttons",
+    "badges": [
+      "New",
+      "Buttons",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "view mode toggle react",
+      "segmented button tailwind",
+      "layoutId switcher"
     ]
   },
   {

@@ -13,13 +13,14 @@
 - [About BoseUI](https://boseui.site/about): Project overview, author, and entity disambiguation.
 - [Changelog](https://boseui.site/changelog): Dated release notes and version history.
 
-## Components (171)
+## Components (195)
 
 - [AI Image Spark](https://boseui.site/components/ai-image-spark.md): Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.
 - [AI Reasoning Trace](https://boseui.site/components/ai-reasoning-trace.md): Collapsible AI thinking timeline with live step streaming, elapsed duration counter, smooth Framer Motion height projection, and replay control.
 - [AI Voice Orb](https://boseui.site/components/ai-voice-orb.md): Siri and GPT-4o style dynamic chromatic voice visualizer orb built with Canvas 2D. Smoothly transitions across idle, listening, thinking, and speaking states with organic fluid harmonic blobs.
 - [Accordion](https://boseui.site/components/accordion.md): Smooth collapsible disclosure panels with spring-rotated chevron indicators, single or multiple expansion modes, and full keyboard accessibility.
 - [Accordion Stack Cards](https://boseui.site/components/accordion-stack-cards.md): Spatial 3D card deck that fans out into a vertical cascade on pointer hover or focus and cycles card order with spring layout projection.
+- [Activity Feed Card](https://boseui.site/components/activity-feed-card.md): Chronological activity feed card where new events slide in from the top and smoothly displace older entries.
 - [Add To Cart Button](https://boseui.site/components/add-to-cart-button.md): Single morphing Add to Cart button that transforms into a compact cart capsule, drops an item into the bag with a catch bounce, shows Added confirmation, and updates its count badge.
 - [Agent Status Badge](https://boseui.site/components/agent-status-badge.md): Dynamic AI agent status badge featuring an interactive 4x4 dot matrix indicator with distinct micro-animations for reading docs, analyzing, debugging, and success states.
 - [Animated Checkbox](https://boseui.site/components/animated-checkbox.md): Accessible checkbox whose SVG checkmark draws itself like a pen stroke with spring press feedback and reduced-motion support.
@@ -28,16 +29,23 @@
 - [Animated Tabs](https://boseui.site/components/animated-tabs.md): Smooth shared-element sliding pill tabs with animated panel transitions, optional badge counters, and keyboard arrow navigation.
 - [Animated Theme Toggler](https://boseui.site/components/animated-theme-toggler.md): Ultra-smooth theme toggler utilizing the modern View Transitions API with fluid liquid, wave, and organic curve reveal transitions, viscous Apple-inspired easing, tactile micro-ripples, and a kinetic morphing SVG Sun/Moon icon.
 - [Announcement Banner](https://boseui.site/components/announcement-banner.md): Slim, animated top banner that announces product releases, features, or offers with Snappy spring physics, smooth rotation, and collapse animations.
+- [API Quota Card](https://boseui.site/components/api-quota-card.md): Usage quota card with threshold-colored progress bar (green, amber, rose), reset window, and upgrade action.
 - [Context Menu & Popover](https://boseui.site/components/apple-context-menu.md): Frosted glassmorphic context menu and popover with a directional pointer arrow, hairline-divided action groups, keyboard shortcuts, and red destructive items.
 - [Search Field](https://boseui.site/components/apple-search-field.md): Rounded iOS-inspired search bar with a magnifier icon, inline clear badge, quick suggestion pills, and a 'Cancel' button that slides in smoothly on focus.
+- [Async Submit Button](https://boseui.site/components/async-submit-button.md): Single pill button handling idle, loading, success, and error states with smooth width morphing and a subtle shake on failure.
 - [Atmospheric Fog](https://boseui.site/components/atmospheric-fog.md): Volumetric drifting fog and mist banks powered by a custom WebGL domain-warped FBM shader with multi-layer parallax across a moody moonlit depth gradient.
+- [Audio Snippet Card](https://boseui.site/components/audio-snippet-card.md): Compact podcast or audio clip card with optically centered play/pause toggle and animated equalizer bars.
 - [Aura Mic](https://boseui.site/components/aura-mic.md): A black and white microphone toggle that surrounds itself with a unique animated aura while listening. Six styles are included: halftone, moire, thread, ink, eclipse and ridgeline. Built with React, Tailwind CSS and Framer Motion.
 - [Autocomplete](https://boseui.site/components/autocomplete.md): Customizable search combobox with instant filtering, grouped categories, keyboard navigation, and spring-animated dropdown results.
 - [Avatar Uploader](https://boseui.site/components/avatar-uploader.md): Click-or-drop profile avatar picker with smooth preview crossfade, replace/remove actions, and neutral inset image outline.
+- [Blog Article Card](https://boseui.site/components/blog-article-card.md): Editorial article card with category metadata, bookmark toggle morph, animated underline title, and reading time.
 - [Blur Fade In Text](https://boseui.site/components/blur-fade-in-text.md): Editorial typographic entrance animation that transitions words or characters from an optical Gaussian blur into razor-sharp focus.
 - [Booking Slot Calendar](https://boseui.site/components/booking-slot-calendar.md): Dynamic weekly appointment picker with animated week transitions, configurable time slots, per-date slot availability, and dark-mode contrast.
+- [Bookmark Button](https://boseui.site/components/bookmark-button.md): Bookmark toggle button where the ribbon fills with a spring pop while the tabular count rolls up or down.
+- [Bookmark Link Card](https://boseui.site/components/bookmark-link-card.md): Saved URL card showing domain, title, truncated preview, and corner hover actions for copy, open, and remove.
 - [CTA Banner](https://boseui.site/components/cta-banner.md): Full-width call-to-action section with a self-contained flickering canvas grid background masked radially so the grid is denser at the edges and fades toward the center. Includes an email signup form with loading, success, and validation states animated via Framer Motion AnimatePresence.
 - [Carousel with Dots](https://boseui.site/components/carousel-with-dots.md): Horizontally snapping card carousel with swipe gesture physics, a pill-shaped morphing dot indicator, keyboard arrow support, and circular navigation buttons.
+- [Changelog Release Card](https://boseui.site/components/changelog-release-card.md): Expandable release note card with version badge, summary, and color-coded Added/Fixed/Removed entries.
 - [Cipher Scramble Text](https://boseui.site/components/cipher-scramble-text.md): Cryptographic matrix text decoder that permutes characters through a high-frequency glyph wave on pointer hover, focus, or click.
 - [Citation Footnote Popover](https://boseui.site/components/citation-footnote-popover.md): Inline superscript citation markers that open a spring-animated source card showing the domain, title, and highlighted excerpt.
 - [Collapsible Alert](https://boseui.site/components/collapsible-alert.md): Info, success, warning, and error alert callout that collapses smoothly in height when dismissed.
@@ -48,6 +56,7 @@
 - [Contact Sheet Gallery](https://boseui.site/components/contact-sheet-gallery.md): 35mm photographer's contact sheet gallery with numbered film frames, animated red grease-pencil crop marks, and a keyboard-navigable lightbox loupe.
 - [Context Chart Card](https://boseui.site/components/context-chart-card.md): AI context-window usage chart card with a segmented stacked bar, interactive hover/focus highlighting, remaining capacity readout, and tabular breakdown legend.
 - [Conversational Contact](https://boseui.site/components/conversational-contact.md): Deterministic conversational contact and onboarding form that guides visitors one question at a time with conditional branching, nine input types, validation, and Framer Motion transitions.
+- [Copy Button](https://boseui.site/components/copy-button.md): Standalone copy button where the copy icon morphs into a crisp checkmark with subtle confirmation tint.
 - [Copy Input](https://boseui.site/components/copy-input.md): Read-only URL, invite link, or CLI command input with inline copy button that morphs from Copy to Check without shifting layout.
 - [Copyable Secret Row](https://boseui.site/components/copyable-secret-row.md): Masked API key or environment variable row with reveal toggle and stable-width copy confirmation feedback.
 - [Cursor Follower](https://boseui.site/components/cursor-follower.md): Dual-spring custom pointer stage with a high-stiffness inner core and morphing outer ring that expands into contextual HUD pills.
@@ -57,11 +66,13 @@
 - [Day Selector](https://boseui.site/components/day-selector.md): An animated date picker for selecting days with smooth Framer Motion spring transitions, lightweight interactions, and accessible reduced-motion support.
 - [Deep Work Timer](https://boseui.site/components/deep-work-timer.md): Precision focus-interval countdown widget featuring an animated SVG progress ring, Focus/Short/Long spring tabs, cycle indicator LEDs, and Start/Pause/Reset/Skip controls.
 - [Delete With Undo Row](https://boseui.site/components/delete-with-undo-row.md): List item row that folds away into an undo banner with a draining linear countdown bar before finalizing deletion.
+- [Deployment Status Card](https://boseui.site/components/deployment-status-card.md): CI/CD deployment summary card displaying branch, commit SHA, duration, and an animated Build → Preview → Live pipeline.
 - [Detent Range Slider](https://boseui.site/components/detent-range-slider.md): Accessible range slider with magnetic detent snapping, tick indicators, clickable stop labels, and a velocity-tilted value tooltip driven by Framer Motion springs.
 - [Dissolve Skeleton](https://boseui.site/components/dissolve-skeleton.md): Skeleton loader whose placeholders dissolve smoothly into real content in reading order (avatar, title, metadata, and body) with aria-busy status.
 - [Dither Background](https://boseui.site/components/dither-background.md): Four-tone WebGL ordered Bayer dither background with drifting FBM light, crisp 3px pixelated cells, and optional SVG film grain.
 - [Dither Gradient Banner](https://boseui.site/components/dither-gradient-banner.md): Full-width editorial banner backed by an animated Bayer 4×4 dithered gradient horizon in rose, monochrome, or amber.
 - [Dot Text Hero](https://boseui.site/components/dot-text-hero.md): Interactive headline hero featuring HTML5 canvas text rasterization into hexagonal-packed dots with cursor repulsion, spring-back physics, and twinkling.
+- [Download Button](https://boseui.site/components/download-button.md): Download button that fills left-to-right with a tabular percentage track, then transitions to a checkmark and Saved label.
 - [Drawer](https://boseui.site/components/drawer.md): Slide-over panel and bottom sheet drawer with 4-direction support, drag-to-dismiss gestures, top-level portal rendering, and Escape dismissal.
 - [Dynamic Island Toast](https://boseui.site/components/dynamic-island-toast.md): Morphing top-edge status capsule that expands smoothly between compact badge, live telemetry pill, and actionable notification drawer.
 - [Elastic Dock](https://boseui.site/components/elastic-dock.md): Physics-coupled magnification dock with continuous Euclidean pointer falloff, spring-tethered icon scaling, and roving keyboard navigation.
@@ -77,9 +88,11 @@
 - [Flickering Grid](https://boseui.site/components/flickering-grid.md): High-performance HTML5 canvas flickering retro grid background with device-pixel-ratio scaling, probabilistic opacity stepping, and automatic offscreen pausing via IntersectionObserver.
 - [Text Field with Floating Label](https://boseui.site/components/floating-label-input.md): Soft rounded input field with a spring-animated floating label, accent focus ring, inline clear button, password visibility toggle, and validation caption.
 - [Floating Selection Toolbar](https://boseui.site/components/floating-selection-toolbar.md): Context toolbar that appears above highlighted text using DOM Range geometry and settles with Framer Motion spring motion.
+- [Follow Button](https://boseui.site/components/follow-button.md): Width-morphing Follow toggle that transitions to Following and swaps to a subtle Unfollow state on hover.
 - [Footer](https://boseui.site/components/footer.md): Comprehensive kinetic multi-column footer featuring an interactive newsletter subscription form, magnetic social buttons, live system status, and responsive navigation links.
 - [Galaxy & Nebula](https://boseui.site/components/galaxy-nebula.md): Real-time WebGL fragment shader rendering a rotating spiral galaxy and cosmic dust nebula using 5-octave Fractional Brownian Motion (FBM) noise.
 - [GitHub Contribution Graph](https://boseui.site/components/git-hub-contribution-graph.md): Kinetic 53-week GitHub contribution heatmap with column-wave entrance, spring-tracked tooltip, interactive intensity legend filtering, streak metrics, and arrow-key grid navigation.
+- [GitHub Repo Card](https://boseui.site/components/git-hub-repo-card.md): Repository card displaying owner/repo title, animated language breakdown bar, tabular star/fork counters, and spring star toggle.
 - [Glyph Trail](https://boseui.site/components/glyph-trail.md): Interactive monospace text matrix that scrambles characters into kinetic mathematical glyphs under cursor proximity, relaxing back with fluid color decay.
 - [Gooey Input](https://boseui.site/components/gooey-input.md): Liquid search input that dynamically detaches a viscous gooey bubble containing the search icon using an SVG feColorMatrix filter.
 - [Grid Card](https://boseui.site/components/grid-card.md): Interactive feature card and section featuring a top-right flickering canvas grid corner accent with diagonal mask fading, spring hover physics, icon scale/rotation variants, and dynamic hover-accelerated flicker rates.
@@ -118,6 +131,8 @@
 - [Navbar](https://boseui.site/components/navbar.md): Kinetic responsive navigation bar with scroll-direction sensing, shared-layout spring indicators, multi-level dropdowns, and an animated mobile drawer.
 - [Not Found Page](https://boseui.site/components/not-found-page.md): Animated 404 Not Found page featuring pointer-reactive spring parallax numerals, a rotating geometric reticle zero, clean recovery actions, and reduced-motion support.
 - [Notch Notification](https://boseui.site/components/notch-notification.md): Dynamic Island-inspired top-center notification pill that emerges from the viewport notch, morphs smoothly on expansion, and stacks multiple notifications with spring physics.
+- [Notification Digest Card](https://boseui.site/components/notification-digest-card.md): Grouped unread notifications card with mark-all-read stagger fade, per-row dismiss fold, and empty-state restore.
+- [Order Tracking Card](https://boseui.site/components/order-tracking-card.md): Fulfillment stepper card showing Placed to Delivered progress with an animated connector line and collapsible tracking log.
 - [Organic Presence Card](https://boseui.site/components/organic-presence-card.md): Identity presence widget with a smoothly morphing organic avatar silhouette, live status indicator dot, and interactive Active / Focus / Away availability selector.
 - [Pagination](https://boseui.site/components/pagination.md): Kinetic spring-animated pagination component featuring a sliding active selection capsule, smart ellipsis windowing, jump-to-page input, and full arrow-key keyboard navigation.
 - [Parallax Tilt Card](https://boseui.site/components/parallax-tilt-card.md): Multi-depth 3D spatial card featuring three independent Z-planes that shift at graduated parallax ratios under pointer movement.
@@ -129,13 +144,17 @@
 - [Phone Mockup Card](https://boseui.site/components/phone-mockup-card.md): Precision mobile device hardware mockup built to 70.6 × 146.6 mm proportions with 6 anodized chassis finishes, cropped-viewport mode, glass sheen, and an interactive Dynamic Island.
 - [Picker Wheel](https://boseui.site/components/picker-wheel.md): iOS-inspired 3D cylindrical scrolling drum picker for dates, times, and custom option columns with wheel, drag, and click-to-snap physics.
 - [Popover Card](https://boseui.site/components/popover-card.md): Floating anchored popover card with configurable side and alignment, spring scale-in physics, outside-click dismissal, and interactive toggle controls.
+- [Pricing Tier Card](https://boseui.site/components/pricing-tier-card.md): SaaS pricing card with monthly/annual billing toggle, animated numeric price flip, feature checklist, and recommended styling.
 - [Product Compare Table](https://boseui.site/components/product-compare-table.md): Aligned multi-tier product comparison matrix with sticky frosted headers, check and dash indicators, highlighted tier column, and a live 'Show differences only' switch.
+- [Product Showcase Card](https://boseui.site/components/product-showcase-card.md): Product card with interactive color-swatch selector that crossfades the variant preview and updates the selected finish.
 - [Profile Card](https://boseui.site/components/profile-card.md): Clean user profile card with subtle dot-matrix cover band, avatar fallback, verified badge, metadata links, tabular stats, and an animated Follow toggle.
 - [Prompt Composer](https://boseui.site/components/prompt-composer.md): Auto-growing AI prompt input with spring-animated attachment chips, mode selector, Enter-to-send, and a send button that morphs into a stop control.
+- [Pull Request Card](https://boseui.site/components/pull-request-card.md): Compact PR card with status pill (Open, Merged, Draft), additions/deletions mini diff bar, and reviewer avatars that fan gently on hover.
 - [Quantity Stepper](https://boseui.site/components/quantity-stepper.md): Compact e-commerce quantity stepper with directional vertical digit ticks and a subtle horizontal shake when hitting min or max bounds.
 - [Quartz Digital Clock](https://boseui.site/components/quartz-digital-clock.md): Animated hardware-instrument digital clock with spring-rolling digit drums, 60-second sweep bar, 12H/24H toggle, and multi-timezone switcher.
 - [Radial Menu Orb](https://boseui.site/components/radial-menu-orb.md): Floating command orb that blossoms into a 360-degree polar-coordinate action ring with staggered Hooke's Law spring trajectories.
 - [Rain on Glass](https://boseui.site/components/rain-on-glass.md): Atmospheric window-pane rain simulation over a blurred bokeh backdrop where droplets slide down with surface-tension stutter, leave bead trails, and refract light.
+- [Reaction Button](https://boseui.site/components/reaction-button.md): Compact pill trigger showing a reaction count that springs open a floating tray of emoji reactions.
 - [Reading Progress Bar](https://boseui.site/components/reading-progress-bar.md): Compositor-only scroll progress bar driven by useScroll and useSpring, supporting both full-page fixed mode and contained scroll panels.
 - [Reorderable Priority List](https://boseui.site/components/reorderable-priority-list.md): Drag-and-drop vertical list powered by Framer Motion Reorder with elevation lift, grip handles, and live rank numbers.
 - [Reveal Card Grid](https://boseui.site/components/reveal-card-grid.md): Interactive feature card grid with dynamic circular ink reveals that expand from the pointer entry coordinates to display vivid marbled fluid textures.
@@ -144,6 +163,8 @@
 - [Rotary Detent Knob](https://boseui.site/components/rotary-detent-knob.md): Hardware-inspired rotary dial with radial tick indicators, vertical pointer drag control, double-click reset, and spring-damped rotation.
 - [Scrubbable Number Input](https://boseui.site/components/scrubbable-number-input.md): Figma and Blender-inspired tactile numeric input with horizontal pointer drag scrubbing, elastic housing displacement, and kinetic digit roll.
 - [Section Nav](https://boseui.site/components/section-nav.md): A fixed vertical section-indicator navigation with IntersectionObserver scroll spy, shared-layout spring indicator, staggered pill label reveals, and subtle dock-style cursor magnification.
+- [Send Button](https://boseui.site/components/send-button.md): Submit button where the paper plane icon tilts and flies out to the top-right on click before settling back cleanly.
+- [Share Button](https://boseui.site/components/share-button.md): Share button that smoothly morphs into an inline row of quick actions for Copy link, X, and Email.
 - [Shared Tooltip Group](https://boseui.site/components/shared-tooltip-group.md): Single shared tooltip bubble that morphs smoothly in position and width as pointer or keyboard focus moves between toolbar targets.
 - [Shooting Stars](https://boseui.site/components/shooting-stars.md): Atmospheric meteor shower background that spawns diagonal shooting stars with glowing heads and transparent gradient tails at configurable intervals.
 - [Sidebar](https://boseui.site/components/sidebar.md): Collapsible kinetic navigation sidebar with spring layout expansion, active selection capsule, popout hover tooltips, and nested sub-items.
@@ -173,6 +194,7 @@
 - [Sync Status Pill](https://boseui.site/components/sync-status-pill.md): Compact header/editor status chip that morphs smoothly in width between Saved, Saving, and Offline states.
 - [Team Member Card](https://boseui.site/components/team-member-card.md): Clean team directory profile card with avatar fallback, live availability status dot, role and department metadata, skill tags, and quick contact links.
 - [Terminal Window Mockup](https://boseui.site/components/terminal-window-mockup.md): macOS dark terminal window frame featuring traffic light buttons, prompt symbols (❯), a blinking cursor, command output lines, and a one-click copy command button.
+- [Testimonial Quote Card](https://boseui.site/components/testimonial-quote-card.md): Quote card with subtle quotation mark reveal and smooth author/company crossfade when cycling quotes.
 - [Text Hover Lens](https://boseui.site/components/text-hover-lens.md): Interactive text component where hovering opens a circular lens under the cursor with spring physics, revealing a contrasting color layer with optional magnification.
 - [Text Mask Grid](https://boseui.site/components/text-mask-grid.md): Large kinetic typographic heading masked to a retro flickering canvas grid. The animated grid is only visible within the letterforms, powered by inline SVG viewBox mask data URIs, hardware GPU composite blending, and Framer Motion entrance physics.
 - [Tilt Credit Card 3D](https://boseui.site/components/tilt-credit-card3-d.md): Revolut and Apple Card-inspired premium 3D metal card with cursor-tilt gyroscope physics, rainbow holographic foil reflection, gold EMV chip, contactless RFID waves, and dual-side flip mechanics.
@@ -182,8 +204,10 @@
 - [Typewriter Cursor Effect](https://boseui.site/components/typewriter-cursor-effect.md): Rotating multi-phrase typewriter effect with humanized typing rhythms, backspace cadence, and an animated blinking beam cursor.
 - [Underwater Caustics](https://boseui.site/components/underwater-caustics.md): Shimmering underwater caustic light network powered by a real-time WebGL fragment shader with subtle chromatic dispersion, diagonal volumetric God-ray sunbeams, and buoyant rising bubbles.
 - [Unsaved Changes Bar](https://boseui.site/components/unsaved-changes-bar.md): Settings save bar that springs into view when a form is dirty, featuring Discard, Save loading morph, and saved confirmation.
+- [Upvote Button](https://boseui.site/components/upvote-button.md): Upvote button where the arrow nudges up with a spring tick while the tabular count rolls vertically.
 - [User Menu Dropdown](https://boseui.site/components/user-menu-dropdown.md): Avatar account menu dropdown featuring a shared layoutId hover highlight, profile summary header, and Escape focus return.
 - [Variable Proximity Text](https://boseui.site/components/variable-proximity-text.md): Interactive kinetic typography where each glyph interpolates vertical lift, scale, and contrast based on real-time 2D cursor proximity.
+- [View Mode Button](https://boseui.site/components/view-mode-button.md): Segmented view switcher for List, Grid, and Board layouts with a sliding shared-layout pill highlight.
 - [Water Ripples](https://boseui.site/components/water-ripples.md): Interactive water surface ripple simulation combining a real-time 2D finite-difference wave-equation height-map buffer with expanding specular caustic refraction rings triggered by cursor wakes, clicks, and ambient droplets.
 - [Weather Card](https://boseui.site/components/weather-card.md): Dark-themed weather card featuring interactive metric tabs, a custom Catmull-Rom smooth SVG area chart with hover cursor guides, and an 8-day forecast selector with sliding selection physics.
 

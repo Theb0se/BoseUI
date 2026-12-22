@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (171)
+## Kinetic Components (195)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -231,6 +231,33 @@ export function Example() {
   return (
     <AccordionStackCards stiffness={300} damping={25} />
   );
+}
+```
+
+---
+
+### Activity Feed Card (`ActivityFeedCard`)
+- **Slug**: `activity-feed-card`
+- **Category**: Cards
+- **Tagline**: Chronological feed card with spring event insertion.
+- **Description**: Chronological activity feed card where new events slide in from the top and smoothly displace older entries.
+- **Docs URL**: https://boseui.site/components/activity-feed-card
+- **Markdown**: https://boseui.site/components/activity-feed-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/activity-feed-card.json`
+- **Registry Manifest**: https://boseui.site/r/activity-feed-card.json
+- **Key Features**:
+  - AnimatePresence layout shifts for incoming events.
+  - Built-in demo button to simulate live activity.
+- **Accessibility**:
+  - Semantic list markup with crisp contrast and focus rings.
+- **Props**:
+  - `events` (ActivityEvent[]): Initial event list.
+- **Usage Example**:
+```tsx
+import { ActivityFeedCard } from "@/components/ui/activity-feed-card";
+
+export function Feed() {
+  return <ActivityFeedCard />;
 }
 ```
 
@@ -620,6 +647,35 @@ export function Example() {
 
 ---
 
+### API Quota Card (`ApiQuotaCard`)
+- **Slug**: `api-quota-card`
+- **Category**: Cards
+- **Tagline**: API usage quota card with threshold bar and reset readout.
+- **Description**: Usage quota card with threshold-colored progress bar (green, amber, rose), reset window, and upgrade action.
+- **Docs URL**: https://boseui.site/components/api-quota-card
+- **Markdown**: https://boseui.site/components/api-quota-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/api-quota-card.json`
+- **Registry Manifest**: https://boseui.site/r/api-quota-card.json
+- **Key Features**:
+  - Animates scaleX from left with threshold colors at 75% and 92%.
+  - Tabular numeric readouts.
+- **Accessibility**:
+  - Exposes role='progressbar' with min/max/now values.
+- **Props**:
+  - `used` (number, default: 78400): Requests consumed.
+  - `limit` (number, default: 100000): Monthly limit.
+  - `resetLabel` (string, default: "Resets in 6 days"): Billing cycle hint.
+- **Usage Example**:
+```tsx
+import { ApiQuotaCard } from "@/components/ui/api-quota-card";
+
+export function Usage() {
+  return <ApiQuotaCard used={78400} limit={100000} />;
+}
+```
+
+---
+
 ### Context Menu & Popover (`AppleContextMenu`)
 - **Slug**: `apple-context-menu`
 - **Category**: Overlays
@@ -700,6 +756,37 @@ export function Example() {
 
 ---
 
+### Async Submit Button (`AsyncSubmitButton`)
+- **Slug**: `async-submit-button`
+- **Category**: Buttons
+- **Tagline**: Async submit pill with loading, success, and error shake states.
+- **Description**: Single pill button handling idle, loading, success, and error states with smooth width morphing and a subtle shake on failure.
+- **Docs URL**: https://boseui.site/components/async-submit-button
+- **Markdown**: https://boseui.site/components/async-submit-button.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/async-submit-button.json`
+- **Registry Manifest**: https://boseui.site/r/async-submit-button.json
+- **Key Features**:
+  - Auto-sizing layout width across state changes.
+  - Subtle horizontal shake feedback on error with reduced-motion fallback.
+- **Accessibility**:
+  - Uses aria-live polite state announcements and disabled loading state.
+- **Props**:
+  - `label` (string, default: "Save changes"): Idle label.
+  - `loadingLabel` (string, default: "Saving…"): Pending label.
+  - `successLabel` (string, default: "Saved"): Success label.
+  - `errorLabel` (string, default: "Try again"): Error label.
+  - `simulateOutcome` ("success" | "error", default: "success"): Demo outcome when no onSubmit handler is passed.
+- **Usage Example**:
+```tsx
+import { AsyncSubmitButton } from "@/components/ui/async-submit-button";
+
+export function SubmitDemo() {
+  return <AsyncSubmitButton label="Save changes" />;
+}
+```
+
+---
+
 ### Atmospheric Fog (`AtmosphericFog`)
 - **Slug**: `atmospheric-fog`
 - **Category**: Backgrounds
@@ -748,6 +835,35 @@ export default function AtmosphericFogDemo() {
       </div>
     </AtmosphericFog>
   );
+}
+```
+
+---
+
+### Audio Snippet Card (`AudioSnippetCard`)
+- **Slug**: `audio-snippet-card`
+- **Category**: Cards
+- **Tagline**: Compact audio clip card with animated equalizer bars.
+- **Description**: Compact podcast or audio clip card with optically centered play/pause toggle and animated equalizer bars.
+- **Docs URL**: https://boseui.site/components/audio-snippet-card
+- **Markdown**: https://boseui.site/components/audio-snippet-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/audio-snippet-card.json`
+- **Registry Manifest**: https://boseui.site/r/audio-snippet-card.json
+- **Key Features**:
+  - Optically aligned Play triangle (+1px X nudge).
+  - GPU-composited scaleY equalizer bars.
+- **Accessibility**:
+  - Clear Play/Pause aria-label and reduced-motion static bars.
+- **Props**:
+  - `title` (string): Track or episode title.
+  - `subtitle` (string): Short description.
+  - `duration` (string, default: "04:12"): Formatted duration.
+- **Usage Example**:
+```tsx
+import { AudioSnippetCard } from "@/components/ui/audio-snippet-card";
+
+export function Clip() {
+  return <AudioSnippetCard />;
 }
 ```
 
@@ -886,6 +1002,35 @@ export function ProfileSettings() {
 
 ---
 
+### Blog Article Card (`BlogArticleCard`)
+- **Slug**: `blog-article-card`
+- **Category**: Cards
+- **Tagline**: Editorial article card with bookmark toggle and reading time.
+- **Description**: Editorial article card with category metadata, bookmark toggle morph, animated underline title, and reading time.
+- **Docs URL**: https://boseui.site/components/blog-article-card
+- **Markdown**: https://boseui.site/components/blog-article-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/blog-article-card.json`
+- **Registry Manifest**: https://boseui.site/r/blog-article-card.json
+- **Key Features**:
+  - Outline-to-fill bookmark state toggle.
+  - Subtle spring hover lift.
+- **Accessibility**:
+  - Uses aria-pressed on bookmark toggle.
+- **Props**:
+  - `title` (string): Article headline.
+  - `excerpt` (string): Short summary.
+  - `readTime` (string, default: "5 min read"): Reading duration.
+- **Usage Example**:
+```tsx
+import { BlogArticleCard } from "@/components/ui/blog-article-card";
+
+export function PostCard() {
+  return <BlogArticleCard />;
+}
+```
+
+---
+
 ### Blur Fade In Text (`BlurFadeInText`)
 - **Slug**: `blur-fade-in-text`
 - **Category**: Text
@@ -964,6 +1109,65 @@ export function SchedulingWidget() {
       unavailableSlots={["10:00 AM"]}
     />
   );
+}
+```
+
+---
+
+### Bookmark Button (`BookmarkButton`)
+- **Slug**: `bookmark-button`
+- **Category**: Buttons
+- **Tagline**: Bookmark button with spring fill and rolling counter.
+- **Description**: Bookmark toggle button where the ribbon fills with a spring pop while the tabular count rolls up or down.
+- **Docs URL**: https://boseui.site/components/bookmark-button
+- **Markdown**: https://boseui.site/components/bookmark-button.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/bookmark-button.json`
+- **Registry Manifest**: https://boseui.site/r/bookmark-button.json
+- **Key Features**:
+  - Spring pop fill on bookmark toggle.
+  - Directional rolling tabular counter.
+- **Accessibility**:
+  - Uses aria-pressed and descriptive aria-label.
+- **Props**:
+  - `bookmarked` (boolean, default: undefined): Controlled bookmark state.
+  - `defaultBookmarked` (boolean, default: false): Initial uncontrolled state.
+  - `count` (number, default: 42): Base bookmark count.
+- **Usage Example**:
+```tsx
+import { BookmarkButton } from "@/components/ui/bookmark-button";
+
+export function BookmarkDemo() {
+  return <BookmarkButton count={42} />;
+}
+```
+
+---
+
+### Bookmark Link Card (`BookmarkLinkCard`)
+- **Slug**: `bookmark-link-card`
+- **Category**: Cards
+- **Tagline**: Saved link card with reveal-on-hover copy, open, and remove actions.
+- **Description**: Saved URL card showing domain, title, truncated preview, and corner hover actions for copy, open, and remove.
+- **Docs URL**: https://boseui.site/components/bookmark-link-card
+- **Markdown**: https://boseui.site/components/bookmark-link-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/bookmark-link-card.json`
+- **Registry Manifest**: https://boseui.site/r/bookmark-link-card.json
+- **Key Features**:
+  - Corner actions reveal cleanly on hover and focus-within.
+  - Inline copy confirmation and animated remove exit.
+- **Accessibility**:
+  - All icon buttons include descriptive aria-labels and visible focus rings.
+- **Props**:
+  - `title` (string, default: "Designing Fluid Interfaces"): Saved page title.
+  - `url` (string, default: "https://boseui.site/docs/motion"): Destination URL.
+  - `description` (string, default: ...): Two-line preview text.
+  - `onRemove` (() => void, default: undefined): Callback after remove animation.
+- **Usage Example**:
+```tsx
+import { BookmarkLinkCard } from "@/components/ui/bookmark-link-card";
+
+export function BookmarkDemo() {
+  return <BookmarkLinkCard title="Designing Fluid Interfaces" url="https://boseui.site" />;
 }
 ```
 
@@ -1064,6 +1268,35 @@ export function Example() {
       onSlideChange={(index) => console.log("Active slide:", index)}
     />
   );
+}
+```
+
+---
+
+### Changelog Release Card (`ChangelogReleaseCard`)
+- **Slug**: `changelog-release-card`
+- **Category**: Cards
+- **Tagline**: Expandable changelog card with tagged release entries.
+- **Description**: Expandable release note card with version badge, summary, and color-coded Added/Fixed/Removed entries.
+- **Docs URL**: https://boseui.site/components/changelog-release-card
+- **Markdown**: https://boseui.site/components/changelog-release-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/changelog-release-card.json`
+- **Registry Manifest**: https://boseui.site/r/changelog-release-card.json
+- **Key Features**:
+  - Smooth height collapse via AnimatePresence.
+  - Color-coded Added, Fixed, and Removed badges.
+- **Accessibility**:
+  - Uses aria-expanded on the disclosure toggle button.
+- **Props**:
+  - `version` (string, default: "v2.4.0"): Release version label.
+  - `date` (string, default: "Dec 22, 2026"): Publish date.
+  - `defaultOpen` (boolean, default: true): Starts expanded.
+- **Usage Example**:
+```tsx
+import { ChangelogReleaseCard } from "@/components/ui/changelog-release-card";
+
+export function Release() {
+  return <ChangelogReleaseCard version="v2.4.0" />;
 }
 ```
 
@@ -1510,6 +1743,36 @@ export default function ContactPage() {
 
 ---
 
+### Copy Button (`CopyButton`)
+- **Slug**: `copy-button`
+- **Category**: Buttons
+- **Tagline**: Compact copy button with animated check confirmation.
+- **Description**: Standalone copy button where the copy icon morphs into a crisp checkmark with subtle confirmation tint.
+- **Docs URL**: https://boseui.site/components/copy-button
+- **Markdown**: https://boseui.site/components/copy-button.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/copy-button.json`
+- **Registry Manifest**: https://boseui.site/r/copy-button.json
+- **Key Features**:
+  - Icon morph from copy to checkmark with spring feedback.
+  - Supports icon-only and labeled modes.
+- **Accessibility**:
+  - Uses aria-live polite confirmation and descriptive aria-label.
+- **Props**:
+  - `value` (string, default: "npm install framer-motion"): Text written to clipboard.
+  - `label` (string, default: "Copy"): Idle button label.
+  - `copiedLabel` (string, default: "Copied"): Label after copying.
+  - `iconOnly` (boolean, default: false): Renders a square icon button.
+- **Usage Example**:
+```tsx
+import { CopyButton } from "@/components/ui/copy-button";
+
+export function CopyDemo() {
+  return <CopyButton value="npm i framer-motion" />;
+}
+```
+
+---
+
 ### Copy Input (`CopyInput`)
 - **Slug**: `copy-input`
 - **Category**: Inputs
@@ -1887,6 +2150,34 @@ export function FileItem() {
 
 ---
 
+### Deployment Status Card (`DeploymentStatusCard`)
+- **Slug**: `deployment-status-card`
+- **Category**: Cards
+- **Tagline**: Deployment card with animated Build, Preview, and Live pipeline.
+- **Description**: CI/CD deployment summary card displaying branch, commit SHA, duration, and an animated Build → Preview → Live pipeline.
+- **Docs URL**: https://boseui.site/components/deployment-status-card
+- **Markdown**: https://boseui.site/components/deployment-status-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/deployment-status-card.json`
+- **Registry Manifest**: https://boseui.site/r/deployment-status-card.json
+- **Key Features**:
+  - Animated 3-stage pipeline bars with live state stepper.
+- **Accessibility**:
+  - Clear semantic states and keyboard focus rings.
+- **Props**:
+  - `branch` (string, default: "main"): Git branch name.
+  - `sha` (string, default: "a4f9c2d"): Short commit hash.
+  - `duration` (string, default: "18.4s"): Build duration label.
+- **Usage Example**:
+```tsx
+import { DeploymentStatusCard } from "@/components/ui/deployment-status-card";
+
+export function Deploy() {
+  return <DeploymentStatusCard branch="main" sha="a4f9c2d" />;
+}
+```
+
+---
+
 ### Detent Range Slider (`DetentRangeSlider`)
 - **Slug**: `detent-range-slider`
 - **Category**: Inputs
@@ -2100,6 +2391,36 @@ export function HeroExample() {
       secondaryCta={{ label: "Explore Nominees", href: "#nominees" }}
     />
   );
+}
+```
+
+---
+
+### Download Button (`DownloadButton`)
+- **Slug**: `download-button`
+- **Category**: Buttons
+- **Tagline**: Download button with built-in progress fill and completion state.
+- **Description**: Download button that fills left-to-right with a tabular percentage track, then transitions to a checkmark and Saved label.
+- **Docs URL**: https://boseui.site/components/download-button
+- **Markdown**: https://boseui.site/components/download-button.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/download-button.json`
+- **Registry Manifest**: https://boseui.site/r/download-button.json
+- **Key Features**:
+  - GPU-friendly scaleX progress fill.
+  - Tabular percentage readout and automatic reset.
+- **Accessibility**:
+  - Uses aria-live polite announcements and disabled state while downloading.
+- **Props**:
+  - `label` (string, default: "Download"): Idle button label.
+  - `savedLabel` (string, default: "Saved"): Completion label.
+  - `durationMs` (number, default: 1600): Simulated progress duration in ms.
+  - `onComplete` (() => void, default: undefined): Called when progress hits 100%.
+- **Usage Example**:
+```tsx
+import { DownloadButton } from "@/components/ui/download-button";
+
+export function DownloadDemo() {
+  return <DownloadButton label="Download PDF" />;
 }
 ```
 
@@ -2776,6 +3097,35 @@ export function ArticleReader() {
 
 ---
 
+### Follow Button (`FollowButton`)
+- **Slug**: `follow-button`
+- **Category**: Buttons
+- **Tagline**: Morphing Follow / Following / Unfollow toggle button.
+- **Description**: Width-morphing Follow toggle that transitions to Following and swaps to a subtle Unfollow state on hover.
+- **Docs URL**: https://boseui.site/components/follow-button
+- **Markdown**: https://boseui.site/components/follow-button.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/follow-button.json`
+- **Registry Manifest**: https://boseui.site/r/follow-button.json
+- **Key Features**:
+  - Smooth spring width morph between states.
+  - Controlled and uncontrolled support with hover Unfollow preview.
+- **Accessibility**:
+  - Toggle semantics with aria-pressed and high-contrast focus ring.
+- **Props**:
+  - `following` (boolean, default: undefined): Controlled following state.
+  - `defaultFollowing` (boolean, default: false): Initial uncontrolled state.
+  - `onFollowingChange` ((following: boolean) => void, default: undefined): Change handler.
+- **Usage Example**:
+```tsx
+import { FollowButton } from "@/components/ui/follow-button";
+
+export function FollowDemo() {
+  return <FollowButton />;
+}
+```
+
+---
+
 ### Footer (`Footer`)
 - **Slug**: `footer`
 - **Category**: Navigation
@@ -2907,6 +3257,36 @@ import { GitHubContributionGraph } from "@/components/ui/git-hub-contribution-gr
 
 export function Example() {
   return <GitHubContributionGraph data={data} year={2026} palette="emerald" />;
+}
+```
+
+---
+
+### GitHub Repo Card (`GitHubRepoCard`)
+- **Slug**: `git-hub-repo-card`
+- **Category**: Cards
+- **Tagline**: Repository card with language bar and spring star button.
+- **Description**: Repository card displaying owner/repo title, animated language breakdown bar, tabular star/fork counters, and spring star toggle.
+- **Docs URL**: https://boseui.site/components/git-hub-repo-card
+- **Markdown**: https://boseui.site/components/git-hub-repo-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/git-hub-repo-card.json`
+- **Registry Manifest**: https://boseui.site/r/git-hub-repo-card.json
+- **Key Features**:
+  - Animated multi-language proportion bar.
+  - Spring quick-star toggle with live tabular star count.
+- **Accessibility**:
+  - Toggle button uses aria-pressed and clear visible focus ring.
+- **Props**:
+  - `owner` (string, default: "boseui"): Repository owner or org.
+  - `name` (string, default: "boseui"): Repository name.
+  - `stars` (number, default: 1284): Initial star count.
+  - `forks` (number, default: 94): Fork count.
+- **Usage Example**:
+```tsx
+import { GitHubRepoCard } from "@/components/ui/github-repo-card";
+
+export function RepoDemo() {
+  return <GitHubRepoCard owner="boseui" name="boseui" stars={1284} forks={94} />;
 }
 ```
 
@@ -4665,6 +5045,64 @@ export function App() {
 
 ---
 
+### Notification Digest Card (`NotificationDigestCard`)
+- **Slug**: `notification-digest-card`
+- **Category**: Cards
+- **Tagline**: Unread notifications card with stagger read and dismiss fold.
+- **Description**: Grouped unread notifications card with mark-all-read stagger fade, per-row dismiss fold, and empty-state restore.
+- **Docs URL**: https://boseui.site/components/notification-digest-card
+- **Markdown**: https://boseui.site/components/notification-digest-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/notification-digest-card.json`
+- **Registry Manifest**: https://boseui.site/r/notification-digest-card.json
+- **Key Features**:
+  - Staggered mark-all-read fade transition.
+  - Smooth row collapse on dismiss with one-click restore.
+- **Accessibility**:
+  - Clear dismiss button aria-labels and keyboard focus visibility.
+- **Props**:
+  - `title` (string, default: "Notifications"): Card heading.
+  - `items` (DigestNotification[], default: DEFAULT_ITEMS): Notification rows.
+- **Usage Example**:
+```tsx
+import { NotificationDigestCard } from "@/components/ui/notification-digest-card";
+
+export function DigestDemo() {
+  return <NotificationDigestCard />;
+}
+```
+
+---
+
+### Order Tracking Card (`OrderTrackingCard`)
+- **Slug**: `order-tracking-card`
+- **Category**: Cards
+- **Tagline**: Order tracking stepper with animated line and details drawer.
+- **Description**: Fulfillment stepper card showing Placed to Delivered progress with an animated connector line and collapsible tracking log.
+- **Docs URL**: https://boseui.site/components/order-tracking-card
+- **Markdown**: https://boseui.site/components/order-tracking-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/order-tracking-card.json`
+- **Registry Manifest**: https://boseui.site/r/order-tracking-card.json
+- **Key Features**:
+  - Animated scaleX connector line across fulfillment stages.
+  - Collapsible tracking timeline with smooth height reveal.
+- **Accessibility**:
+  - Ordered list stepper and aria-expanded toggle button for tracking details.
+- **Props**:
+  - `orderId` (string, default: "#BS-4821"): Order reference number.
+  - `carrier` (string, default: "BlueDart Express"): Shipping carrier name.
+  - `currentStep` (number, default: 2): Zero-based active step index.
+  - `steps` (TrackingStep[], default: DEFAULT_STEPS): Fulfillment stages.
+- **Usage Example**:
+```tsx
+import { OrderTrackingCard } from "@/components/ui/order-tracking-card";
+
+export function OrderDemo() {
+  return <OrderTrackingCard orderId="#BS-4821" currentStep={2} />;
+}
+```
+
+---
+
 ### Organic Presence Card (`OrganicPresenceCard`)
 - **Slug**: `organic-presence-card`
 - **Category**: Widgets
@@ -5117,6 +5555,36 @@ export function Example() {
 
 ---
 
+### Pricing Tier Card (`PricingTierCard`)
+- **Slug**: `pricing-tier-card`
+- **Category**: Cards
+- **Tagline**: Pricing tier card with animated monthly/annual price flip.
+- **Description**: SaaS pricing card with monthly/annual billing toggle, animated numeric price flip, feature checklist, and recommended styling.
+- **Docs URL**: https://boseui.site/components/pricing-tier-card
+- **Markdown**: https://boseui.site/components/pricing-tier-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/pricing-tier-card.json`
+- **Registry Manifest**: https://boseui.site/r/pricing-tier-card.json
+- **Key Features**:
+  - Animated price swap via AnimatePresence popLayout.
+  - Monthly/annual toggle and recommended border treatment.
+- **Accessibility**:
+  - Semantic article with visible focus rings on billing toggle and CTA.
+- **Props**:
+  - `name` (string, default: "Pro"): Plan name.
+  - `monthlyPrice` (number, default: 24): Monthly rate.
+  - `annualPrice` (number, default: 19): Annualized monthly rate.
+  - `recommended` (boolean, default: true): Highlights the card.
+- **Usage Example**:
+```tsx
+import { PricingTierCard } from "@/components/ui/pricing-tier-card";
+
+export function PricingDemo() {
+  return <PricingTierCard name="Pro" monthlyPrice={24} annualPrice={19} />;
+}
+```
+
+---
+
 ### Product Compare Table (`ProductCompareTable`)
 - **Slug**: `product-compare-table`
 - **Category**: Cards
@@ -5145,6 +5613,36 @@ import { ProductCompareTable } from "@/components/ui/product-compare-table";
 
 export function Example() {
   return <ProductCompareTable allowDiffFilter />;
+}
+```
+
+---
+
+### Product Showcase Card (`ProductShowcaseCard`)
+- **Slug**: `product-showcase-card`
+- **Category**: Cards
+- **Tagline**: Product card with crossfading swatch variants.
+- **Description**: Product card with interactive color-swatch selector that crossfades the variant preview and updates the selected finish.
+- **Docs URL**: https://boseui.site/components/product-showcase-card
+- **Markdown**: https://boseui.site/components/product-showcase-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/product-showcase-card.json`
+- **Registry Manifest**: https://boseui.site/r/product-showcase-card.json
+- **Key Features**:
+  - Smooth crossfade preview on swatch change.
+  - Accessible radiogroup swatch selector with inline add feedback.
+- **Accessibility**:
+  - Radiogroup semantics with aria-checked and visible focus rings on swatches.
+- **Props**:
+  - `title` (string, default: "Studio Desk Lamp"): Product name.
+  - `price` (string, default: "$148"): Base formatted price.
+  - `variants` (ProductVariant[], default: DEFAULT_VARIANTS): Finish options with swatches and surface colors.
+  - `onAdd` ((variant) => void, default: undefined): Called when Add to bag is clicked.
+- **Usage Example**:
+```tsx
+import { ProductShowcaseCard } from "@/components/ui/product-showcase-card";
+
+export function ProductDemo() {
+  return <ProductShowcaseCard title="Studio Desk Lamp" price="$148" />;
 }
 ```
 
@@ -5228,6 +5726,37 @@ import { PromptComposer } from "@/components/ui/prompt-composer";
 
 export function ChatInput() {
   return <PromptComposer onSubmit={(payload) => console.log(payload)} />;
+}
+```
+
+---
+
+### Pull Request Card (`PullRequestCard`)
+- **Slug**: `pull-request-card`
+- **Category**: Cards
+- **Tagline**: Pull request card with diff bar and fanning reviewer stack.
+- **Description**: Compact PR card with status pill (Open, Merged, Draft), additions/deletions mini diff bar, and reviewer avatars that fan gently on hover.
+- **Docs URL**: https://boseui.site/components/pull-request-card
+- **Markdown**: https://boseui.site/components/pull-request-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/pull-request-card.json`
+- **Registry Manifest**: https://boseui.site/r/pull-request-card.json
+- **Key Features**:
+  - Proportional +add / −del mini diff bar.
+  - Reviewer avatars fan apart smoothly on hover with reduced-motion fallback.
+- **Accessibility**:
+  - Semantic article with descriptive labels and high-contrast status pills.
+- **Props**:
+  - `number` (number, default: 184): Pull request number.
+  - `title` (string, default: ...): PR title.
+  - `status` ("open" | "merged" | "draft", default: "open"): Current PR state.
+  - `additions` (number, default: 142): Lines added.
+  - `deletions` (number, default: 38): Lines deleted.
+- **Usage Example**:
+```tsx
+import { PullRequestCard } from "@/components/ui/pull-request-card";
+
+export function PRDemo() {
+  return <PullRequestCard number={184} status="open" additions={142} deletions={38} />;
 }
 ```
 
@@ -5374,6 +5903,33 @@ export function Example() {
       refraction={0.85}
     />
   );
+}
+```
+
+---
+
+### Reaction Button (`ReactionButton`)
+- **Slug**: `reaction-button`
+- **Category**: Buttons
+- **Tagline**: Reaction pill with spring-open emoji tray.
+- **Description**: Compact pill trigger showing a reaction count that springs open a floating tray of emoji reactions.
+- **Docs URL**: https://boseui.site/components/reaction-button
+- **Markdown**: https://boseui.site/components/reaction-button.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/reaction-button.json`
+- **Registry Manifest**: https://boseui.site/r/reaction-button.json
+- **Key Features**:
+  - Floating spring tray with instant selection feedback.
+  - Live tabular total count updates on toggle.
+- **Accessibility**:
+  - Uses aria-expanded, aria-haspopup, and menuitem labels.
+- **Props**:
+  - `reactions` (ReactionOption[], default: DEFAULT_REACTIONS): Emoji options with initial counts.
+- **Usage Example**:
+```tsx
+import { ReactionButton } from "@/components/ui/reaction-button";
+
+export function ReactionDemo() {
+  return <ReactionButton />;
 }
 ```
 
@@ -5708,6 +6264,63 @@ export function LandingPage() {
       </main>
     </div>
   );
+}
+```
+
+---
+
+### Send Button (`SendButton`)
+- **Slug**: `send-button`
+- **Category**: Buttons
+- **Tagline**: Send button with flying paper-plane animation.
+- **Description**: Submit button where the paper plane icon tilts and flies out to the top-right on click before settling back cleanly.
+- **Docs URL**: https://boseui.site/components/send-button
+- **Markdown**: https://boseui.site/components/send-button.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/send-button.json`
+- **Registry Manifest**: https://boseui.site/r/send-button.json
+- **Key Features**:
+  - Paper plane launches cleanly toward the top-right.
+  - Morphs to checkmark Sent confirmation and resets automatically.
+- **Accessibility**:
+  - Uses aria-live polite state updates and respects reduced motion.
+- **Props**:
+  - `label` (string, default: "Send message"): Idle button label.
+  - `sentLabel` (string, default: "Sent"): Confirmation label.
+  - `onSend` (() => void, default: undefined): Triggered on click.
+- **Usage Example**:
+```tsx
+import { SendButton } from "@/components/ui/send-button";
+
+export function SendDemo() {
+  return <SendButton label="Send message" />;
+}
+```
+
+---
+
+### Share Button (`ShareButton`)
+- **Slug**: `share-button`
+- **Category**: Buttons
+- **Tagline**: Morphing share button with inline action tray.
+- **Description**: Share button that smoothly morphs into an inline row of quick actions for Copy link, X, and Email.
+- **Docs URL**: https://boseui.site/components/share-button
+- **Markdown**: https://boseui.site/components/share-button.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/share-button.json`
+- **Registry Manifest**: https://boseui.site/r/share-button.json
+- **Key Features**:
+  - Single pill container morphs smoothly between trigger and actions.
+  - Built-in copy feedback with automatic collapse.
+- **Accessibility**:
+  - Grouped role with labeled controls and visible focus rings.
+- **Props**:
+  - `url` (string, default: "https://boseui.site"): URL to share.
+  - `title` (string, default: "BoseUI"): Share text/subject.
+- **Usage Example**:
+```tsx
+import { ShareButton } from "@/components/ui/share-button";
+
+export function ShareDemo() {
+  return <ShareButton url="https://boseui.site" title="BoseUI" />;
 }
 ```
 
@@ -6876,6 +7489,34 @@ export function Example() {
 
 ---
 
+### Testimonial Quote Card (`TestimonialQuoteCard`)
+- **Slug**: `testimonial-quote-card`
+- **Category**: Cards
+- **Tagline**: Quote card with crossfading author and previous/next controls.
+- **Description**: Quote card with subtle quotation mark reveal and smooth author/company crossfade when cycling quotes.
+- **Docs URL**: https://boseui.site/components/testimonial-quote-card
+- **Markdown**: https://boseui.site/components/testimonial-quote-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/testimonial-quote-card.json`
+- **Registry Manifest**: https://boseui.site/r/testimonial-quote-card.json
+- **Key Features**:
+  - Directional quote crossfade with AnimatePresence.
+  - Author avatar and role transition with keyboard-accessible controls.
+- **Accessibility**:
+  - Semantic blockquote, tablist indicators, and labeled previous/next buttons.
+- **Props**:
+  - `items` (TestimonialItem[], default: DEFAULT_ITEMS): Array of quotes with author metadata.
+  - `className` (string, default: undefined): Additional class names.
+- **Usage Example**:
+```tsx
+import { TestimonialQuoteCard } from "@/components/ui/testimonial-quote-card";
+
+export function QuoteDemo() {
+  return <TestimonialQuoteCard />;
+}
+```
+
+---
+
 ### Text Hover Lens (`TextHoverLens`)
 - **Slug**: `text-hover-lens`
 - **Category**: Text
@@ -7282,6 +7923,35 @@ export function SettingsFooter({ dirty }: { dirty: boolean }) {
 
 ---
 
+### Upvote Button (`UpvoteButton`)
+- **Slug**: `upvote-button`
+- **Category**: Buttons
+- **Tagline**: Upvote button with spring arrow and rolling counter.
+- **Description**: Upvote button where the arrow nudges up with a spring tick while the tabular count rolls vertically.
+- **Docs URL**: https://boseui.site/components/upvote-button
+- **Markdown**: https://boseui.site/components/upvote-button.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/upvote-button.json`
+- **Registry Manifest**: https://boseui.site/r/upvote-button.json
+- **Key Features**:
+  - Directional rolling counter via AnimatePresence popLayout.
+  - Controlled and uncontrolled vote state.
+- **Accessibility**:
+  - Uses aria-pressed and dynamic aria-label with vote count.
+- **Props**:
+  - `voted` (boolean, default: undefined): Controlled voted state.
+  - `defaultVoted` (boolean, default: false): Initial uncontrolled state.
+  - `count` (number, default: 128): Base vote count.
+- **Usage Example**:
+```tsx
+import { UpvoteButton } from "@/components/ui/upvote-button";
+
+export function UpvoteDemo() {
+  return <UpvoteButton count={128} />;
+}
+```
+
+---
+
 ### User Menu Dropdown (`UserMenuDropdown`)
 - **Slug**: `user-menu-dropdown`
 - **Category**: Overlays
@@ -7348,6 +8018,35 @@ export function Example() {
       maxScale={1.22}
     />
   );
+}
+```
+
+---
+
+### View Mode Button (`ViewModeButton`)
+- **Slug**: `view-mode-button`
+- **Category**: Buttons
+- **Tagline**: Segmented view toggle with sliding layoutId indicator.
+- **Description**: Segmented view switcher for List, Grid, and Board layouts with a sliding shared-layout pill highlight.
+- **Docs URL**: https://boseui.site/components/view-mode-button
+- **Markdown**: https://boseui.site/components/view-mode-button.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/view-mode-button.json`
+- **Registry Manifest**: https://boseui.site/r/view-mode-button.json
+- **Key Features**:
+  - Shared-layout sliding pill indicator.
+  - Controlled and uncontrolled mode support.
+- **Accessibility**:
+  - Uses radiogroup semantics with aria-checked and visible focus rings.
+- **Props**:
+  - `value` ("list" | "grid" | "board", default: undefined): Controlled active view.
+  - `defaultValue` ("list" | "grid" | "board", default: "grid"): Initial uncontrolled view.
+  - `onChange` ((mode: ViewMode) => void, default: undefined): Change handler.
+- **Usage Example**:
+```tsx
+import { ViewModeButton } from "@/components/ui/view-mode-button";
+
+export function ViewModeDemo() {
+  return <ViewModeButton defaultValue="grid" />;
 }
 ```
 

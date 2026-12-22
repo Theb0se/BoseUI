@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "send-button",
+  "type": "registry:ui",
+  "title": "Send Button",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Submit button where the paper plane icon tilts and flies out to the top-right on click before settling back cleanly.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/send-button.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Check, Send } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface SendButtonProps {\n  label?: string;\n  sentLabel?: string;\n  onSend?: () => void;\n  className?: string;\n}\n\ntype SendState = \"idle\" | \"sending\" | \"sent\";\n\nexport function SendButton({\n  label = \"Send message\",\n  sentLabel = \"Sent\",\n  onSend,\n  className,\n}: SendButtonProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const [state, setState] = useState<SendState>(\"idle\");\n\n  const handleSend = () => {\n    if (state !== \"idle\") return;\n    setState(\"sending\");\n    onSend?.();\n\n    window.setTimeout(() => {\n      setState(\"sent\");\n      window.setTimeout(() => {\n        setState(\"idle\");\n      }, 1400);\n    }, 520);\n  };\n\n  return (\n    <motion.button\n      type=\"button\"\n      onClick={handleSend}\n      whileTap={shouldReduceMotion || state !== \"idle\" ? undefined : { scale: 0.96 }}\n      disabled={state === \"sending\"}\n      aria-live=\"polite\"\n      className={cn(\n        \"relative inline-flex h-10 min-w-[138px] items-center justify-center gap-2 overflow-hidden rounded-lg px-4 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 disabled:cursor-default dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950\",\n        state === \"sent\"\n          ? \"bg-emerald-600 text-white\"\n          : \"bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200\",\n        className\n      )}\n    >\n      <span className=\"relative flex h-3.5 w-3.5 items-center justify-center\">\n        <AnimatePresence mode=\"wait\" initial={false}>\n          {state === \"sent\" ? (\n            <motion.span\n              key=\"check\"\n              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.6 }}\n              animate={{ opacity: 1, scale: 1 }}\n              exit={{ opacity: 0 }}\n              transition={{ type: \"spring\", stiffness: 500, damping: 24 }}\n              className=\"inline-flex\"\n            >\n              <Check className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n            </motion.span>\n          ) : (\n            <motion.span\n              key=\"plane\"\n              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -6, y: 6 }}\n              animate={\n                state === \"sending\" && !shouldReduceMotion\n                  ? { opacity: 0, x: 24, y: -24, rotate: 18, scale: 0.8 }\n                  : { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 }\n              }\n              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}\n              className=\"inline-flex\"\n            >\n              <Send className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n            </motion.span>\n          )}\n        </AnimatePresence>\n      </span>\n\n      <AnimatePresence mode=\"wait\" initial={false}>\n        <motion.span\n          key={state === \"sent\" ? \"sent\" : \"label\"}\n          initial={{ opacity: 0, y: 4 }}\n          animate={{ opacity: 1, y: 0 }}\n          exit={{ opacity: 0, y: -4 }}\n          transition={{ duration: 0.16 }}\n        >\n          {state === \"sent\" ? sentLabel : state === \"sending\" ? \"Sending…\" : label}\n        </motion.span>\n      </AnimatePresence>\n    </motion.button>\n  );\n}\n\nexport default SendButton;\n",
+      "type": "registry:ui",
+      "target": "components/ui/send-button.tsx"
+    }
+  ]
+}

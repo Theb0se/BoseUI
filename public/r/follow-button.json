@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "follow-button",
+  "type": "registry:ui",
+  "title": "Follow Button",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Width-morphing Follow toggle that transitions to Following and swaps to a subtle Unfollow state on hover.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/follow-button.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Check, UserPlus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface FollowButtonProps {\n  following?: boolean;\n  defaultFollowing?: boolean;\n  onFollowingChange?: (following: boolean) => void;\n  className?: string;\n}\n\nexport function FollowButton({\n  following: controlledFollowing,\n  defaultFollowing = false,\n  onFollowingChange,\n  className,\n}: FollowButtonProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const [internalFollowing, setInternalFollowing] = useState(defaultFollowing);\n  const [hovered, setHovered] = useState(false);\n\n  const isControlled = controlledFollowing !== undefined;\n  const isFollowing = isControlled ? controlledFollowing : internalFollowing;\n\n  const toggle = () => {\n    const next = !isFollowing;\n    if (!isControlled) setInternalFollowing(next);\n    onFollowingChange?.(next);\n  };\n\n  const stateKey = isFollowing ? (hovered ? \"unfollow\" : \"following\") : \"follow\";\n\n  return (\n    <motion.button\n      type=\"button\"\n      layout\n      onClick={toggle}\n      onMouseEnter={() => setHovered(true)}\n      onMouseLeave={() => setHovered(false)}\n      whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}\n      aria-pressed={isFollowing}\n      transition={{ layout: { type: \"spring\", stiffness: 460, damping: 32 } }}\n      className={cn(\n        \"inline-flex h-9 items-center justify-center gap-1.5 overflow-hidden rounded-full border px-4 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950\",\n        stateKey === \"follow\" &&\n          \"border-neutral-950 bg-neutral-950 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200\",\n        stateKey === \"following\" &&\n          \"border-neutral-200 bg-white text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white\",\n        stateKey === \"unfollow\" &&\n          \"border-rose-300 bg-rose-50 text-rose-600 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-300\",\n        className\n      )}\n    >\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.span\n          key={stateKey}\n          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}\n          animate={{ opacity: 1, y: 0 }}\n          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}\n          transition={{ duration: 0.16, ease: \"easeOut\" }}\n          className=\"inline-flex items-center gap-1.5 whitespace-nowrap\"\n        >\n          {stateKey === \"follow\" && (\n            <>\n              <UserPlus className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n              Follow\n            </>\n          )}\n          {stateKey === \"following\" && (\n            <>\n              <Check className=\"h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400\" aria-hidden=\"true\" />\n              Following\n            </>\n          )}\n          {stateKey === \"unfollow\" && \"Unfollow\"}\n        </motion.span>\n      </AnimatePresence>\n    </motion.button>\n  );\n}\n\nexport default FollowButton;\n",
+      "type": "registry:ui",
+      "target": "components/ui/follow-button.tsx"
+    }
+  ]
+}

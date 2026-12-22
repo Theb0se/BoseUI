@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "activity-feed-card",
+  "type": "registry:ui",
+  "title": "Activity Feed Card",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Chronological activity feed card where new events slide in from the top and smoothly displace older entries.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/activity-feed-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { GitCommitHorizontal, Plus, Rocket, Tag } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ActivityEvent {\n  id: string;\n  actor: string;\n  action: string;\n  target: string;\n  time: string;\n  type: \"commit\" | \"deploy\" | \"release\";\n}\n\nexport interface ActivityFeedCardProps {\n  events?: ActivityEvent[];\n  className?: string;\n}\n\nconst DEFAULT_EVENTS: ActivityEvent[] = [\n  { id: \"e1\", actor: \"Rishabh\", action: \"deployed\", target: \"production\", time: \"2m ago\", type: \"deploy\" },\n  { id: \"e2\", actor: \"Ananya\", action: \"pushed to\", target: \"feat/cards\", time: \"18m ago\", type: \"commit\" },\n  { id: \"e3\", actor: \"Bot\", action: \"tagged\", target: \"v2.4.0\", time: \"1h ago\", type: \"release\" },\n];\n\nconst ICONS = {\n  commit: GitCommitHorizontal,\n  deploy: Rocket,\n  release: Tag,\n};\n\nexport function ActivityFeedCard({ events: initial = DEFAULT_EVENTS, className }: ActivityFeedCardProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const [events, setEvents] = useState<ActivityEvent[]>(initial);\n\n  const pushSample = () => {\n    const id = `e-${Date.now()}`;\n    setEvents((prev) => [\n      { id, actor: \"Rishabh\", action: \"shipped\", target: \"pricing-tier-card\", time: \"just now\", type: \"deploy\" },\n      ...prev.slice(0, 4),\n    ]);\n  };\n\n  return (\n    <article className={cn(\"w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0f]\", className)}>\n      <div className=\"flex items-center justify-between gap-2 border-b border-neutral-100 pb-3 dark:border-neutral-800/80\">\n        <h3 className=\"text-sm font-semibold text-neutral-950 dark:text-white\">Recent activity</h3>\n        <button\n          type=\"button\"\n          onClick={pushSample}\n          className=\"inline-flex items-center gap-1 rounded-md border border-neutral-200 bg-neutral-50 px-2 py-1 text-[11px] font-medium text-neutral-700 hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300\"\n        >\n          <Plus className=\"h-3 w-3\" />\n          <span>Add event</span>\n        </button>\n      </div>\n\n      <ul className=\"mt-3 space-y-1\">\n        <AnimatePresence initial={false}>\n          {events.map((ev) => {\n            const Icon = ICONS[ev.type];\n            return (\n              <motion.li\n                key={ev.id}\n                layout={!shouldReduceMotion}\n                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}\n                animate={{ opacity: 1, y: 0 }}\n                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}\n                transition={{ type: \"spring\", stiffness: 380, damping: 30 }}\n                className=\"flex items-center justify-between gap-3 rounded-lg px-2 py-2 text-xs hover:bg-neutral-50 dark:hover:bg-neutral-900/50\"\n              >\n                <span className=\"flex min-w-0 items-center gap-2.5\">\n                  <span className=\"flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-neutral-100 text-neutral-600 dark:bg-neutral-900 dark:text-neutral-300\">\n                    <Icon className=\"h-3.5 w-3.5\" />\n                  </span>\n                  <span className=\"truncate text-neutral-600 dark:text-neutral-400\">\n                    <strong className=\"font-medium text-neutral-950 dark:text-white\">{ev.actor}</strong>{\" \"}\n                    {ev.action}{\" \"}\n                    <code className=\"font-mono text-[11px] text-neutral-900 dark:text-neutral-200\">{ev.target}</code>\n                  </span>\n                </span>\n                <span className=\"shrink-0 font-mono text-[10px] tabular-nums text-neutral-400 dark:text-neutral-500\">\n                  {ev.time}\n                </span>\n              </motion.li>\n            );\n          })}\n        </AnimatePresence>\n      </ul>\n    </article>\n  );\n}\n\nexport default ActivityFeedCard;\n",
+      "type": "registry:ui",
+      "target": "components/ui/activity-feed-card.tsx"
+    }
+  ]
+}

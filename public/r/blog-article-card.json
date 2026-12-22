@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blog-article-card",
+  "type": "registry:ui",
+  "title": "Blog Article Card",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Editorial article card with category metadata, bookmark toggle morph, animated underline title, and reading time.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/blog-article-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowUpRight, Bookmark } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface BlogArticleCardProps {\n  title?: string;\n  excerpt?: string;\n  date?: string;\n  readTime?: string;\n  category?: string;\n  href?: string;\n  className?: string;\n}\n\nexport function BlogArticleCard({\n  title = \"Designing spring animations that feel calm\",\n  excerpt = \"Why damping ratio matters more than duration, and how to pick sensible defaults for everyday UI.\",\n  date = \"Dec 2026\",\n  readTime = \"5 min read\",\n  category = \"Engineering\",\n  href = \"/blog\",\n  className,\n}: BlogArticleCardProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const [saved, setSaved] = useState(false);\n\n  return (\n    <motion.article\n      whileHover={shouldReduceMotion ? undefined : { y: -2 }}\n      transition={{ type: \"spring\", stiffness: 360, damping: 28 }}\n      className={cn(\"group flex w-full max-w-sm flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-5 transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-[#0d0d0f] dark:hover:border-neutral-700\", className)}\n    >\n      <div>\n        <div className=\"flex items-center justify-between gap-2 text-[11px] text-neutral-500 dark:text-neutral-400\">\n          <span className=\"font-mono\">{category}</span>\n          <button\n            type=\"button\"\n            aria-pressed={saved}\n            aria-label={saved ? \"Remove bookmark\" : \"Bookmark article\"}\n            onClick={() => setSaved((s) => !s)}\n            className=\"rounded p-1 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:hover:text-white\"\n          >\n            <Bookmark className={cn(\"h-3.5 w-3.5\", saved && \"fill-rose-500 text-rose-500\")} />\n          </button>\n        </div>\n\n        <h3 className=\"mt-3 text-base font-semibold leading-snug tracking-tight text-neutral-950 dark:text-white\">\n          <a href={href} className=\"inline-flex items-start gap-1 hover:underline underline-offset-4\">\n            <span>{title}</span>\n            <ArrowUpRight className=\"mt-1 h-3.5 w-3.5 shrink-0 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5\" />\n          </a>\n        </h3>\n\n        <p className=\"mt-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400\">{excerpt}</p>\n      </div>\n\n      <div className=\"mt-5 flex items-center justify-between border-t border-neutral-100 pt-3 font-mono text-[11px] text-neutral-500 dark:border-neutral-800/80 dark:text-neutral-400\">\n        <span>{date}</span>\n        <span>{readTime}</span>\n      </div>\n    </motion.article>\n  );\n}\n\nexport default BlogArticleCard;\n",
+      "type": "registry:ui",
+      "target": "components/ui/blog-article-card.tsx"
+    }
+  ]
+}

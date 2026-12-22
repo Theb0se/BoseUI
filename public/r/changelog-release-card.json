@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "changelog-release-card",
+  "type": "registry:ui",
+  "title": "Changelog Release Card",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Expandable release note card with version badge, summary, and color-coded Added/Fixed/Removed entries.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/changelog-release-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ChevronDown } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ChangelogReleaseCardProps {\n  version?: string;\n  date?: string;\n  summary?: string;\n  items?: { tag: \"Added\" | \"Fixed\" | \"Removed\"; text: string }[];\n  defaultOpen?: boolean;\n  className?: string;\n}\n\nconst DEFAULT_ITEMS = [\n  { tag: \"Added\" as const, text: \"AnimatedCheckbox, ElasticRadioGroup, and MorphingSelect.\" },\n  { tag: \"Fixed\" as const, text: \"ProfileCard button alignment on narrow mobile screens.\" },\n  { tag: \"Removed\" as const, text: \"Unused novelty hardware bezel widgets.\" },\n];\n\nconst TAG_STYLE = {\n  Added: \"bg-emerald-500/12 text-emerald-700 dark:text-emerald-400\",\n  Fixed: \"bg-sky-500/12 text-sky-700 dark:text-sky-400\",\n  Removed: \"bg-rose-500/12 text-rose-700 dark:text-rose-400\",\n};\n\nexport function ChangelogReleaseCard({\n  version = \"v2.4.0\",\n  date = \"Dec 22, 2026\",\n  summary = \"Core form controls, smoother morphing buttons, and catalog cleanup.\",\n  items = DEFAULT_ITEMS,\n  defaultOpen = true,\n  className,\n}: ChangelogReleaseCardProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const [open, setOpen] = useState(defaultOpen);\n\n  return (\n    <article className={cn(\"w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0f]\", className)}>\n      <button\n        type=\"button\"\n        aria-expanded={open}\n        onClick={() => setOpen((o) => !o)}\n        className=\"flex w-full items-start justify-between gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-md\"\n      >\n        <div>\n          <div className=\"flex items-center gap-2\">\n            <span className=\"font-mono text-sm font-semibold text-neutral-950 dark:text-white\">{version}</span>\n            <span className=\"text-[11px] text-neutral-500 dark:text-neutral-400\">{date}</span>\n          </div>\n          <p className=\"mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400\">{summary}</p>\n        </div>\n        <ChevronDown className={cn(\"mt-0.5 h-4 w-4 shrink-0 text-neutral-400 transition-transform duration-150\", open && \"rotate-180\")} />\n      </button>\n\n      <AnimatePresence initial={false}>\n        {open && (\n          <motion.ul\n            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}\n            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, height: \"auto\" }}\n            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}\n            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}\n            className=\"mt-4 space-y-2 overflow-hidden border-t border-neutral-100 pt-4 text-xs dark:border-neutral-800/80\"\n          >\n            {items.map((item) => (\n              <li key={item.text} className=\"flex items-start gap-2\">\n                <span className={cn(\"shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-medium\", TAG_STYLE[item.tag])}>\n                  {item.tag}\n                </span>\n                <span className=\"text-neutral-700 dark:text-neutral-300\">{item.text}</span>\n              </li>\n            ))}\n          </motion.ul>\n        )}\n      </AnimatePresence>\n    </article>\n  );\n}\n\nexport default ChangelogReleaseCard;\n",
+      "type": "registry:ui",
+      "target": "components/ui/changelog-release-card.tsx"
+    }
+  ]
+}

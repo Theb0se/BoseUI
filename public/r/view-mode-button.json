@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "view-mode-button",
+  "type": "registry:ui",
+  "title": "View Mode Button",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Segmented view switcher for List, Grid, and Board layouts with a sliding shared-layout pill highlight.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/view-mode-button.tsx",
+      "content": "\"use client\";\n\nimport React, { useId, useState } from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { Columns3, LayoutGrid, List } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type ViewMode = \"list\" | \"grid\" | \"board\";\n\nexport interface ViewModeOption {\n  value: ViewMode;\n  label: string;\n}\n\nexport interface ViewModeButtonProps {\n  value?: ViewMode;\n  defaultValue?: ViewMode;\n  options?: ViewModeOption[];\n  onChange?: (mode: ViewMode) => void;\n  className?: string;\n}\n\nconst DEFAULT_OPTIONS: ViewModeOption[] = [\n  { value: \"list\", label: \"List\" },\n  { value: \"grid\", label: \"Grid\" },\n  { value: \"board\", label: \"Board\" },\n];\n\nconst ICONS: Record<ViewMode, React.ComponentType<{ className?: string }>> = {\n  list: List,\n  grid: LayoutGrid,\n  board: Columns3,\n};\n\nexport function ViewModeButton({\n  value: controlledValue,\n  defaultValue = \"grid\",\n  options = DEFAULT_OPTIONS,\n  onChange,\n  className,\n}: ViewModeButtonProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const pillId = useId();\n  const [internalValue, setInternalValue] = useState<ViewMode>(defaultValue);\n\n  const isControlled = controlledValue !== undefined;\n  const active = isControlled ? controlledValue : internalValue;\n\n  const select = (mode: ViewMode) => {\n    if (!isControlled) setInternalValue(mode);\n    onChange?.(mode);\n  };\n\n  return (\n    <div\n      role=\"radiogroup\"\n      aria-label=\"View mode\"\n      className={cn(\n        \"inline-flex items-center rounded-xl border border-neutral-200 bg-neutral-100 p-1 dark:border-neutral-800 dark:bg-neutral-900\",\n        className\n      )}\n    >\n      {options.map((opt) => {\n        const Icon = ICONS[opt.value];\n        const isSelected = active === opt.value;\n        return (\n          <button\n            key={opt.value}\n            type=\"button\"\n            role=\"radio\"\n            aria-checked={isSelected}\n            aria-label={opt.label}\n            onClick={() => select(opt.value)}\n            className={cn(\n              \"relative inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white\",\n              isSelected\n                ? \"text-neutral-950 dark:text-white\"\n                : \"text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white\"\n            )}\n          >\n            {isSelected && (\n              <motion.span\n                layoutId={pillId}\n                transition={\n                  shouldReduceMotion\n                    ? { duration: 0 }\n                    : { type: \"spring\", stiffness: 460, damping: 32 }\n                }\n                className=\"absolute inset-0 rounded-lg bg-white shadow-xs dark:bg-neutral-800\"\n              />\n            )}\n            <Icon className=\"relative z-10 h-3.5 w-3.5\" aria-hidden=\"true\" />\n            <span className=\"relative z-10\">{opt.label}</span>\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n\nexport default ViewModeButton;\n",
+      "type": "registry:ui",
+      "target": "components/ui/view-mode-button.tsx"
+    }
+  ]
+}

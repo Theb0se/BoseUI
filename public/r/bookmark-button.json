@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bookmark-button",
+  "type": "registry:ui",
+  "title": "Bookmark Button",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Bookmark toggle button where the ribbon fills with a spring pop while the tabular count rolls up or down.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/bookmark-button.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Bookmark } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface BookmarkButtonProps {\n  bookmarked?: boolean;\n  defaultBookmarked?: boolean;\n  count?: number;\n  onBookmarkChange?: (bookmarked: boolean) => void;\n  className?: string;\n}\n\nexport function BookmarkButton({\n  bookmarked: controlledBookmarked,\n  defaultBookmarked = false,\n  count = 42,\n  onBookmarkChange,\n  className,\n}: BookmarkButtonProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const [internal, setInternal] = useState(defaultBookmarked);\n  const isControlled = controlledBookmarked !== undefined;\n  const active = isControlled ? controlledBookmarked : internal;\n\n  const displayCount =\n    active && !defaultBookmarked\n      ? count + 1\n      : !active && defaultBookmarked\n        ? count - 1\n        : count;\n\n  const toggle = () => {\n    const next = !active;\n    if (!isControlled) setInternal(next);\n    onBookmarkChange?.(next);\n  };\n\n  return (\n    <motion.button\n      type=\"button\"\n      onClick={toggle}\n      whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}\n      aria-pressed={active}\n      aria-label={active ? \"Remove bookmark\" : \"Save bookmark\"}\n      className={cn(\n        \"inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950\",\n        active\n          ? \"border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300\"\n          : \"border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800\",\n        className\n      )}\n    >\n      <motion.span\n        key={active ? \"saved\" : \"unsaved\"}\n        initial={shouldReduceMotion ? false : { scale: 0.65, y: -2 }}\n        animate={{ scale: 1, y: 0 }}\n        transition={{ type: \"spring\", stiffness: 520, damping: 18 }}\n        className=\"inline-flex\"\n      >\n        <Bookmark\n          className={cn(\"h-3.5 w-3.5\", active && \"fill-amber-500 text-amber-500\")}\n          aria-hidden=\"true\"\n        />\n      </motion.span>\n      <span>{active ? \"Saved\" : \"Save\"}</span>\n      <span className=\"relative h-4 overflow-hidden border-l border-current/15 pl-2 tabular-nums\">\n        <AnimatePresence mode=\"popLayout\" initial={false}>\n          <motion.span\n            key={displayCount}\n            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: active ? 8 : -8 }}\n            animate={{ opacity: 1, y: 0 }}\n            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: active ? -8 : 8 }}\n            transition={{ type: \"spring\", stiffness: 460, damping: 28 }}\n            className=\"inline-block leading-4\"\n          >\n            {displayCount}\n          </motion.span>\n        </AnimatePresence>\n      </span>\n    </motion.button>\n  );\n}\n\nexport default BookmarkButton;\n",
+      "type": "registry:ui",
+      "target": "components/ui/bookmark-button.tsx"
+    }
+  ]
+}

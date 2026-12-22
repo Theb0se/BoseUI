@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "async-submit-button",
+  "type": "registry:ui",
+  "title": "Async Submit Button",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Single pill button handling idle, loading, success, and error states with smooth width morphing and a subtle shake on failure.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/async-submit-button.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { AlertCircle, Check, Loader2 } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface AsyncSubmitButtonProps {\n  label?: string;\n  loadingLabel?: string;\n  successLabel?: string;\n  errorLabel?: string;\n  simulateOutcome?: \"success\" | \"error\";\n  onSubmit?: () => Promise<void> | void;\n  className?: string;\n}\n\ntype SubmitState = \"idle\" | \"loading\" | \"success\" | \"error\";\n\nexport function AsyncSubmitButton({\n  label = \"Save changes\",\n  loadingLabel = \"Saving…\",\n  successLabel = \"Saved\",\n  errorLabel = \"Try again\",\n  simulateOutcome = \"success\",\n  onSubmit,\n  className,\n}: AsyncSubmitButtonProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const [state, setState] = useState<SubmitState>(\"idle\");\n\n  const handleClick = async () => {\n    if (state === \"loading\") return;\n    setState(\"loading\");\n\n    try {\n      if (onSubmit) {\n        await onSubmit();\n        setState(\"success\");\n      } else {\n        await new Promise((r) => setTimeout(r, 900));\n        setState(simulateOutcome);\n      }\n    } catch {\n      setState(\"error\");\n    }\n\n    window.setTimeout(() => {\n      setState(\"idle\");\n    }, 1700);\n  };\n\n  return (\n    <motion.button\n      type=\"button\"\n      layout\n      onClick={handleClick}\n      disabled={state === \"loading\"}\n      animate={\n        state === \"error\" && !shouldReduceMotion\n          ? { x: [0, -6, 6, -4, 4, 0] }\n          : { x: 0 }\n      }\n      transition={{\n        layout: { type: \"spring\", stiffness: 460, damping: 32 },\n        x: { duration: 0.36, ease: \"easeInOut\" },\n      }}\n      whileTap={shouldReduceMotion || state === \"loading\" ? undefined : { scale: 0.96 }}\n      aria-live=\"polite\"\n      className={cn(\n        \"inline-flex h-10 items-center justify-center gap-2 overflow-hidden rounded-full px-5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 disabled:cursor-wait dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950\",\n        state === \"success\" && \"bg-emerald-600 text-white\",\n        state === \"error\" && \"bg-rose-600 text-white\",\n        (state === \"idle\" || state === \"loading\") &&\n          \"bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200\",\n        className\n      )}\n    >\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.span\n          key={state}\n          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}\n          animate={{ opacity: 1, y: 0 }}\n          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}\n          transition={{ duration: 0.16 }}\n          className=\"inline-flex items-center gap-2 whitespace-nowrap\"\n        >\n          {state === \"loading\" && (\n            <Loader2 className=\"h-3.5 w-3.5 animate-spin\" aria-hidden=\"true\" />\n          )}\n          {state === \"success\" && <Check className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />}\n          {state === \"error\" && <AlertCircle className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />}\n          <span>\n            {state === \"idle\" && label}\n            {state === \"loading\" && loadingLabel}\n            {state === \"success\" && successLabel}\n            {state === \"error\" && errorLabel}\n          </span>\n        </motion.span>\n      </AnimatePresence>\n    </motion.button>\n  );\n}\n\nexport default AsyncSubmitButton;\n",
+      "type": "registry:ui",
+      "target": "components/ui/async-submit-button.tsx"
+    }
+  ]
+}
