@@ -15,6 +15,7 @@ import { AccordionStackCards } from "@/components/ui/AccordionStackCards";
 import { AddToCartButton } from "@/components/ui/AddToCartButton";
 import { AgentStatusBadge } from "@/components/ui/AgentStatusBadge";
 import { AnimatedCheckbox } from "@/components/ui/AnimatedCheckbox";
+import { AnimatedEmptyState } from "@/components/ui/AnimatedEmptyState";
 import { AnimatedGallery } from "@/components/ui/AnimatedGallery";
 import { AnimatedTabs } from "@/components/ui/AnimatedTabs";
 import { AnimatedThemeToggler } from "@/components/ui/AnimatedThemeToggler";
@@ -24,17 +25,22 @@ import { AppleSearchField } from "@/components/ui/AppleSearchField";
 import { AtmosphericFog } from "@/components/ui/AtmosphericFog";
 import { AuraMic } from "@/components/ui/AuraMic";
 import { Autocomplete } from "@/components/ui/Autocomplete";
+import { AvatarUploader } from "@/components/ui/AvatarUploader";
 import { BlurFadeInText } from "@/components/ui/BlurFadeInText";
 import { BookingSlotCalendar } from "@/components/ui/BookingSlotCalendar";
 import { CTABanner } from "@/components/ui/CTABanner";
 import { CarouselWithDots } from "@/components/ui/CarouselWithDots";
 import { CipherScrambleText } from "@/components/ui/CipherScrambleText";
 import { CitationFootnotePopover } from "@/components/ui/CitationFootnotePopover";
+import { CollapsibleAlert } from "@/components/ui/CollapsibleAlert";
 import { ColorSwatchFan } from "@/components/ui/ColorSwatchFan";
 import { CommandMenu } from "@/components/ui/CommandMenu";
 import { ComparisonLoupeGallery } from "@/components/ui/ComparisonLoupeGallery";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ContactSheetGallery } from "@/components/ui/ContactSheetGallery";
+import { ContextChartCard } from "@/components/ui/ContextChartCard";
 import { ConversationalContact } from "@/components/ui/ConversationalContact";
+import { CopyInput } from "@/components/ui/CopyInput";
 import { CopyableSecretRow } from "@/components/ui/CopyableSecretRow";
 import { CursorFollower } from "@/components/ui/CursorFollower";
 import { CylinderCarousel } from "@/components/ui/CylinderCarousel";
@@ -55,6 +61,7 @@ import { ElasticRadioGroup } from "@/components/ui/ElasticRadioGroup";
 import { ElasticSwipeSlider } from "@/components/ui/ElasticSwipeSlider";
 import { ExpandableBentoCard } from "@/components/ui/ExpandableBentoCard";
 import { ExpandableCards } from "@/components/ui/ExpandableCards";
+import { ExpandableSearch } from "@/components/ui/ExpandableSearch";
 import { ExpandingArrowButton } from "@/components/ui/ExpandingArrowButton";
 import { FileDropZone } from "@/components/ui/FileDropZone";
 import { FileTree } from "@/components/ui/FileTree";
@@ -115,10 +122,13 @@ import { PhoneMockupCard } from "@/components/ui/PhoneMockupCard";
 import { PickerWheel } from "@/components/ui/PickerWheel";
 import { PopoverCard } from "@/components/ui/PopoverCard";
 import { ProductCompareTable } from "@/components/ui/ProductCompareTable";
+import { ProfileCard } from "@/components/ui/ProfileCard";
 import { PromptComposer } from "@/components/ui/PromptComposer";
+import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { QuartzDigitalClock } from "@/components/ui/QuartzDigitalClock";
 import { RadialMenuOrb } from "@/components/ui/RadialMenuOrb";
 import { RainOnGlass } from "@/components/ui/RainOnGlass";
+import { ReadingProgressBar } from "@/components/ui/ReadingProgressBar";
 import { ReorderablePriorityList } from "@/components/ui/ReorderablePriorityList";
 import { RevealCardGrid } from "@/components/ui/RevealCardGrid";
 import { RippleBurstButton } from "@/components/ui/RippleBurstButton";
@@ -131,6 +141,7 @@ import { ShootingStars } from "@/components/ui/ShootingStars";
 import { Sidebar } from "@/components/ui/Sidebar";
 import { SilkBackground } from "@/components/ui/SilkBackground";
 import { Snowfall } from "@/components/ui/Snowfall";
+import { SortableTable } from "@/components/ui/SortableTable";
 import { SpatialCanvasGallery } from "@/components/ui/SpatialCanvasGallery";
 import { SplitButton } from "@/components/ui/SplitButton";
 import { SplitFlapText } from "@/components/ui/SplitFlapText";
@@ -139,15 +150,20 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { SpotlightGlowRevealText } from "@/components/ui/SpotlightGlowRevealText";
 import { SpringBadgePill } from "@/components/ui/SpringBadgePill";
 import { SpringPinInput } from "@/components/ui/SpringPinInput";
+import { SpringToggleSwitch } from "@/components/ui/SpringToggleSwitch";
 import { SprintAgendaCard } from "@/components/ui/SprintAgendaCard";
 import { SqlDataGrid } from "@/components/ui/SqlDataGrid";
 import { StackDeckGallery } from "@/components/ui/StackDeckGallery";
+import { StarRating } from "@/components/ui/StarRating";
 import { StarryNight } from "@/components/ui/StarryNight";
+import { StatsCard } from "@/components/ui/StatsCard";
 import { StickyScrollStory } from "@/components/ui/StickyScrollStory";
 import { StoryCards } from "@/components/ui/StoryCards";
 import { StreamingDiffViewer } from "@/components/ui/StreamingDiffViewer";
 import { StudioMusicPlayer } from "@/components/ui/StudioMusicPlayer";
 import { SwipeDismissSheet } from "@/components/ui/SwipeDismissSheet";
+import { SyncStatusPill } from "@/components/ui/SyncStatusPill";
+import { TeamMemberCard } from "@/components/ui/TeamMemberCard";
 import { TerminalWindowMockup } from "@/components/ui/TerminalWindowMockup";
 import { TextHoverLens } from "@/components/ui/TextHoverLens";
 import { TextMaskGrid } from "@/components/ui/TextMaskGrid";
@@ -157,6 +173,8 @@ import { TopographicBackground } from "@/components/ui/TopographicBackground";
 import { TransactionReceipt } from "@/components/ui/TransactionReceipt";
 import { TypewriterCursorEffect } from "@/components/ui/TypewriterCursorEffect";
 import { UnderwaterCaustics } from "@/components/ui/UnderwaterCaustics";
+import { UnsavedChangesBar } from "@/components/ui/UnsavedChangesBar";
+import { UserMenuDropdown } from "@/components/ui/UserMenuDropdown";
 import { VariableProximityText } from "@/components/ui/VariableProximityText";
 import { WaterRipples } from "@/components/ui/WaterRipples";
 import { WeatherCard } from "@/components/ui/WeatherCard";
@@ -170,6 +188,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "add-to-cart-button": createComponentDemo("add-to-cart-button", AddToCartButton),
   "agent-status-badge": createComponentDemo("agent-status-badge", AgentStatusBadge),
   "animated-checkbox": createComponentDemo("animated-checkbox", AnimatedCheckbox),
+  "animated-empty-state": createComponentDemo("animated-empty-state", AnimatedEmptyState),
   "animated-gallery": createComponentDemo("animated-gallery", AnimatedGallery),
   "animated-tabs": createComponentDemo("animated-tabs", AnimatedTabs),
   "animated-theme-toggler": createComponentDemo("animated-theme-toggler", AnimatedThemeToggler),
@@ -179,17 +198,22 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "atmospheric-fog": createComponentDemo("atmospheric-fog", AtmosphericFog),
   "aura-mic": createComponentDemo("aura-mic", AuraMic),
   "autocomplete": createComponentDemo("autocomplete", Autocomplete),
+  "avatar-uploader": createComponentDemo("avatar-uploader", AvatarUploader),
   "blur-fade-in-text": createComponentDemo("blur-fade-in-text", BlurFadeInText),
   "booking-slot-calendar": createComponentDemo("booking-slot-calendar", BookingSlotCalendar),
   "cta-banner": createComponentDemo("cta-banner", CTABanner),
   "carousel-with-dots": createComponentDemo("carousel-with-dots", CarouselWithDots),
   "cipher-scramble-text": createComponentDemo("cipher-scramble-text", CipherScrambleText),
   "citation-footnote-popover": createComponentDemo("citation-footnote-popover", CitationFootnotePopover),
+  "collapsible-alert": createComponentDemo("collapsible-alert", CollapsibleAlert),
   "color-swatch-fan": createComponentDemo("color-swatch-fan", ColorSwatchFan),
   "command-menu": createComponentDemo("command-menu", CommandMenu),
   "comparison-loupe-gallery": createComponentDemo("comparison-loupe-gallery", ComparisonLoupeGallery),
+  "confirm-dialog": createComponentDemo("confirm-dialog", ConfirmDialog),
   "contact-sheet-gallery": createComponentDemo("contact-sheet-gallery", ContactSheetGallery),
+  "context-chart-card": createComponentDemo("context-chart-card", ContextChartCard),
   "conversational-contact": createComponentDemo("conversational-contact", ConversationalContact),
+  "copy-input": createComponentDemo("copy-input", CopyInput),
   "copyable-secret-row": createComponentDemo("copyable-secret-row", CopyableSecretRow),
   "cursor-follower": createComponentDemo("cursor-follower", CursorFollower),
   "cylinder-carousel": createComponentDemo("cylinder-carousel", CylinderCarousel),
@@ -210,6 +234,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "elastic-swipe-slider": createComponentDemo("elastic-swipe-slider", ElasticSwipeSlider),
   "expandable-bento-card": createComponentDemo("expandable-bento-card", ExpandableBentoCard),
   "expandable-cards": createComponentDemo("expandable-cards", ExpandableCards),
+  "expandable-search": createComponentDemo("expandable-search", ExpandableSearch),
   "expanding-arrow-button": createComponentDemo("expanding-arrow-button", ExpandingArrowButton),
   "file-drop-zone": createComponentDemo("file-drop-zone", FileDropZone),
   "file-tree": createComponentDemo("file-tree", FileTree),
@@ -270,10 +295,13 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "picker-wheel": createComponentDemo("picker-wheel", PickerWheel),
   "popover-card": createComponentDemo("popover-card", PopoverCard),
   "product-compare-table": createComponentDemo("product-compare-table", ProductCompareTable),
+  "profile-card": createComponentDemo("profile-card", ProfileCard),
   "prompt-composer": createComponentDemo("prompt-composer", PromptComposer),
+  "quantity-stepper": createComponentDemo("quantity-stepper", QuantityStepper),
   "quartz-digital-clock": createComponentDemo("quartz-digital-clock", QuartzDigitalClock),
   "radial-menu-orb": createComponentDemo("radial-menu-orb", RadialMenuOrb),
   "rain-on-glass": createComponentDemo("rain-on-glass", RainOnGlass),
+  "reading-progress-bar": createComponentDemo("reading-progress-bar", ReadingProgressBar),
   "reorderable-priority-list": createComponentDemo("reorderable-priority-list", ReorderablePriorityList),
   "reveal-card-grid": createComponentDemo("reveal-card-grid", RevealCardGrid),
   "ripple-burst-button": createComponentDemo("ripple-burst-button", RippleBurstButton),
@@ -286,6 +314,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "sidebar": createComponentDemo("sidebar", Sidebar),
   "silk-background": createComponentDemo("silk-background", SilkBackground),
   "snowfall": createComponentDemo("snowfall", Snowfall),
+  "sortable-table": createComponentDemo("sortable-table", SortableTable),
   "spatial-canvas-gallery": createComponentDemo("spatial-canvas-gallery", SpatialCanvasGallery),
   "split-button": createComponentDemo("split-button", SplitButton),
   "split-flap-text": createComponentDemo("split-flap-text", SplitFlapText),
@@ -294,15 +323,20 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "spotlight-glow-reveal-text": createComponentDemo("spotlight-glow-reveal-text", SpotlightGlowRevealText),
   "spring-badge-pill": createComponentDemo("spring-badge-pill", SpringBadgePill),
   "spring-pin-input": createComponentDemo("spring-pin-input", SpringPinInput),
+  "spring-toggle-switch": createComponentDemo("spring-toggle-switch", SpringToggleSwitch),
   "sprint-agenda-card": createComponentDemo("sprint-agenda-card", SprintAgendaCard),
   "sql-data-grid": createComponentDemo("sql-data-grid", SqlDataGrid),
   "stack-deck-gallery": createComponentDemo("stack-deck-gallery", StackDeckGallery),
+  "star-rating": createComponentDemo("star-rating", StarRating),
   "starry-night": createComponentDemo("starry-night", StarryNight),
+  "stats-card": createComponentDemo("stats-card", StatsCard),
   "sticky-scroll-story": createComponentDemo("sticky-scroll-story", StickyScrollStory),
   "story-cards": createComponentDemo("story-cards", StoryCards),
   "streaming-diff-viewer": createComponentDemo("streaming-diff-viewer", StreamingDiffViewer),
   "studio-music-player": createComponentDemo("studio-music-player", StudioMusicPlayer),
   "swipe-dismiss-sheet": createComponentDemo("swipe-dismiss-sheet", SwipeDismissSheet),
+  "sync-status-pill": createComponentDemo("sync-status-pill", SyncStatusPill),
+  "team-member-card": createComponentDemo("team-member-card", TeamMemberCard),
   "terminal-window-mockup": createComponentDemo("terminal-window-mockup", TerminalWindowMockup),
   "text-hover-lens": createComponentDemo("text-hover-lens", TextHoverLens),
   "text-mask-grid": createComponentDemo("text-mask-grid", TextMaskGrid),
@@ -312,6 +346,8 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "transaction-receipt": createComponentDemo("transaction-receipt", TransactionReceipt),
   "typewriter-cursor-effect": createComponentDemo("typewriter-cursor-effect", TypewriterCursorEffect),
   "underwater-caustics": createComponentDemo("underwater-caustics", UnderwaterCaustics),
+  "unsaved-changes-bar": createComponentDemo("unsaved-changes-bar", UnsavedChangesBar),
+  "user-menu-dropdown": createComponentDemo("user-menu-dropdown", UserMenuDropdown),
   "variable-proximity-text": createComponentDemo("variable-proximity-text", VariableProximityText),
   "water-ripples": createComponentDemo("water-ripples", WaterRipples),
   "weather-card": createComponentDemo("weather-card", WeatherCard),

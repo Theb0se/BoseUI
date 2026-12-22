@@ -132,8 +132,8 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     "slug": "add-to-cart-button",
     "componentName": "AddToCartButton",
     "title": "Add To Cart Button",
-    "description": "E-commerce Add to Cart button that arcs an item indicator into the cart icon and bumps the count badge with a spring.",
-    "tagline": "Add to Cart button with curved arc flight and spring count bump.",
+    "description": "Single morphing Add to Cart button that transforms into a compact cart capsule, drops an item into the bag with a catch bounce, shows Added confirmation, and updates its count badge.",
+    "tagline": "Single morphing Add to Cart button with drop-in cart animation.",
     "category": "Buttons",
     "badges": [
       "New",
@@ -145,7 +145,8 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     "featured": true,
     "keywords": [
       "add to cart button react",
-      "fly to cart animation",
+      "morphing cart button",
+      "drop into cart animation",
       "framer motion ecommerce button",
       "tailwind cart button"
     ]
@@ -197,6 +198,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "svg stroke checkbox",
       "framer motion checkbox",
       "tailwind checkbox"
+    ]
+  },
+  {
+    "id": "animated-empty-state",
+    "slug": "animated-empty-state",
+    "componentName": "AnimatedEmptyState",
+    "title": "Animated Empty State",
+    "description": "Restrained empty state panel with a spring-revealed icon tile, concise guidance copy, and a clear primary action.",
+    "tagline": "Clean empty state layout with subtle icon entrance and action button.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "empty state react",
+      "tailwind empty state",
+      "dashboard empty state"
     ]
   },
   {
@@ -424,6 +447,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "avatar-uploader",
+    "slug": "avatar-uploader",
+    "componentName": "AvatarUploader",
+    "title": "Avatar Uploader",
+    "description": "Click-or-drop profile avatar picker with smooth preview crossfade, replace/remove actions, and neutral inset image outline.",
+    "tagline": "Click-or-drop avatar uploader with smooth preview transitions.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Inputs",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "avatar uploader react",
+      "profile photo upload tailwind",
+      "dropzone avatar"
+    ]
+  },
+  {
     "id": "blur-fade-in-text",
     "slug": "blur-fade-in-text",
     "componentName": "BlurFadeInText",
@@ -570,6 +615,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "collapsible-alert",
+    "slug": "collapsible-alert",
+    "componentName": "CollapsibleAlert",
+    "title": "Collapsible Alert",
+    "description": "Info, success, warning, and error alert callout that collapses smoothly in height when dismissed.",
+    "tagline": "Dismissible alert callout with smooth height collapse.",
+    "category": "Overlays",
+    "badges": [
+      "New",
+      "Feedback",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "collapsible alert react",
+      "dismissible callout tailwind",
+      "animated banner"
+    ]
+  },
+  {
     "id": "color-swatch-fan",
     "slug": "color-swatch-fan",
     "componentName": "ColorSwatchFan",
@@ -641,6 +708,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "confirm-dialog",
+    "slug": "confirm-dialog",
+    "componentName": "ConfirmDialog",
+    "title": "Confirm Dialog",
+    "description": "Accessible destructive confirmation alertdialog with spring entrance, Escape dismissal, and async loading button state.",
+    "tagline": "Destructive confirmation dialog with async loading state.",
+    "category": "Overlays",
+    "badges": [
+      "New",
+      "Destructive UX",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "confirm dialog react",
+      "delete confirmation modal",
+      "tailwind alertdialog"
+    ]
+  },
+  {
     "id": "contact-sheet-gallery",
     "slug": "contact-sheet-gallery",
     "componentName": "ContactSheetGallery",
@@ -662,6 +751,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "photo selection grid react",
       "lightbox gallery framer motion",
       "photography portfolio react component"
+    ]
+  },
+  {
+    "id": "context-chart-card",
+    "slug": "context-chart-card",
+    "componentName": "ContextChartCard",
+    "title": "Context Chart Card",
+    "description": "AI context-window usage chart card with a segmented stacked bar, interactive hover/focus highlighting, remaining capacity readout, and tabular breakdown legend.",
+    "tagline": "Segmented context-window usage chart with interactive breakdown legend.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "AI UI",
+      "Dashboard",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "context window chart",
+      "token usage card react",
+      "ai usage breakdown",
+      "segmented bar chart tailwind"
     ]
   },
   {
@@ -689,6 +801,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "onboarding flow",
       "conditional questions",
       "chat form"
+    ]
+  },
+  {
+    "id": "copy-input",
+    "slug": "copy-input",
+    "componentName": "CopyInput",
+    "title": "Copy Input",
+    "description": "Read-only URL, invite link, or CLI command input with inline copy button that morphs from Copy to Check without shifting layout.",
+    "tagline": "Read-only input with zero-shift Copy-to-Check confirmation.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Inputs",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "copy input react",
+      "clipboard input tailwind",
+      "invite link input"
     ]
   },
   {
@@ -1168,6 +1302,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "framer motion cards",
       "interactive cards",
       "flex grow cards"
+    ]
+  },
+  {
+    "id": "expandable-search",
+    "slug": "expandable-search",
+    "componentName": "ExpandableSearch",
+    "title": "Expandable Search",
+    "description": "Compact toolbar search icon that morphs smoothly into a pill search field on click and collapses on Escape.",
+    "tagline": "Compact search icon that expands smoothly into an input field.",
+    "category": "Navigation",
+    "badges": [
+      "New",
+      "Navigation",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "expandable search react",
+      "animated search bar",
+      "toolbar search tailwind"
     ]
   },
   {
@@ -2619,6 +2775,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "profile-card",
+    "slug": "profile-card",
+    "componentName": "ProfileCard",
+    "title": "Profile Card",
+    "description": "Clean user profile card with subtle dot-matrix cover band, avatar fallback, verified badge, metadata links, tabular stats, and an animated Follow toggle.",
+    "tagline": "User profile card with metadata, tabular stats, and Follow toggle.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "profile card react",
+      "user profile card tailwind",
+      "social profile card",
+      "framer motion profile card"
+    ]
+  },
+  {
     "id": "prompt-composer",
     "slug": "prompt-composer",
     "componentName": "PromptComposer",
@@ -2639,6 +2818,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "ai chat input component",
       "framer motion chatbox",
       "tailwind prompt input"
+    ]
+  },
+  {
+    "id": "quantity-stepper",
+    "slug": "quantity-stepper",
+    "componentName": "QuantityStepper",
+    "title": "Quantity Stepper",
+    "description": "Compact e-commerce quantity stepper with directional vertical digit ticks and a subtle horizontal shake when hitting min or max bounds.",
+    "tagline": "E-commerce quantity stepper with directional digit ticks and end-stop shake.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "E-Commerce",
+      "Spring Physics",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "quantity stepper react",
+      "number stepper ecommerce",
+      "tailwind quantity input"
     ]
   },
   {
@@ -2709,6 +2910,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "rainy window effect",
       "refractive rain animation",
       "weather background"
+    ]
+  },
+  {
+    "id": "reading-progress-bar",
+    "slug": "reading-progress-bar",
+    "componentName": "ReadingProgressBar",
+    "title": "Reading Progress Bar",
+    "description": "Compositor-only scroll progress bar driven by useScroll and useSpring, supporting both full-page fixed mode and contained scroll panels.",
+    "tagline": "Sticky scroll progress indicator powered by useScroll and useSpring.",
+    "category": "Navigation",
+    "badges": [
+      "New",
+      "Docs UI",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "reading progress bar react",
+      "scroll progress framer motion",
+      "blog progress bar"
     ]
   },
   {
@@ -3007,6 +3230,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "sortable-table",
+    "slug": "sortable-table",
+    "componentName": "SortableTable",
+    "title": "Sortable Table",
+    "description": "Responsive data table with rotating sort chevrons, tabular numeric alignment, and smooth row reordering powered by Framer Motion layout.",
+    "tagline": "Data table with animated row sorting and rotating chevrons.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Data",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "sortable table react",
+      "animated table framer motion",
+      "tailwind data table"
+    ]
+  },
+  {
     "id": "spatial-canvas-gallery",
     "slug": "spatial-canvas-gallery",
     "componentName": "SpatialCanvasGallery",
@@ -3190,6 +3435,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "spring-toggle-switch",
+    "slug": "spring-toggle-switch",
+    "componentName": "SpringToggleSwitch",
+    "title": "Spring Toggle Switch",
+    "description": "Accessible boolean toggle switch where the thumb briefly stretches as it travels across the track and settles with a snappy spring.",
+    "tagline": "Boolean toggle switch with a stretching spring thumb.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Inputs",
+      "Spring Physics",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "toggle switch react",
+      "animated switch framer motion",
+      "tailwind toggle switch",
+      "accessible switch"
+    ]
+  },
+  {
     "id": "sprint-agenda-card",
     "slug": "sprint-agenda-card",
     "componentName": "SprintAgendaCard",
@@ -3262,6 +3530,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "star-rating",
+    "slug": "star-rating",
+    "componentName": "StarRating",
+    "title": "Star Rating",
+    "description": "Accessible star rating control with hover preview, spring tap pop, tabular score readout, and keyboard arrow navigation.",
+    "tagline": "Star rating input with hover preview and spring tap feedback.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Inputs",
+      "Spring Physics",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "star rating react",
+      "animated rating component",
+      "tailwind star rating"
+    ]
+  },
+  {
     "id": "starry-night",
     "slug": "starry-night",
     "componentName": "StarryNight",
@@ -3282,6 +3572,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "parallax starfield",
       "space background",
       "night sky animation"
+    ]
+  },
+  {
+    "id": "stats-card",
+    "slug": "stats-card",
+    "componentName": "StatsCard",
+    "title": "Stats Card",
+    "description": "Clean KPI statistics card featuring tabular numerals, trend delta indicator, comparison window label, and a self-drawing SVG sparkline.",
+    "tagline": "KPI statistics card with delta indicator and animated SVG sparkline.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Dashboard",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "stats card react",
+      "kpi card tailwind",
+      "dashboard metric card",
+      "animated sparkline card"
     ]
   },
   {
@@ -3401,6 +3714,51 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "swipe dismiss drawer",
       "framer motion sheet",
       "mobile drawer tailwind"
+    ]
+  },
+  {
+    "id": "sync-status-pill",
+    "slug": "sync-status-pill",
+    "componentName": "SyncStatusPill",
+    "title": "Sync Status Pill",
+    "description": "Compact header/editor status chip that morphs smoothly in width between Saved, Saving, and Offline states.",
+    "tagline": "Width-morphing status chip for Saved, Saving, and Offline states.",
+    "category": "Motion",
+    "badges": [
+      "New",
+      "Status",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "sync status pill react",
+      "save indicator framer motion",
+      "editor status badge"
+    ]
+  },
+  {
+    "id": "team-member-card",
+    "slug": "team-member-card",
+    "componentName": "TeamMemberCard",
+    "title": "Team Member Card",
+    "description": "Clean team directory profile card with avatar fallback, live availability status dot, role and department metadata, skill tags, and quick contact links.",
+    "tagline": "Team member card with availability indicator, focus tags, and contact links.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "team member card react",
+      "team directory card tailwind",
+      "staff profile card",
+      "framer motion team card"
     ]
   },
   {
@@ -3626,6 +3984,50 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "webgl caustics background",
       "sunbeams god rays",
       "rising water bubbles"
+    ]
+  },
+  {
+    "id": "unsaved-changes-bar",
+    "slug": "unsaved-changes-bar",
+    "componentName": "UnsavedChangesBar",
+    "title": "Unsaved Changes Bar",
+    "description": "Settings save bar that springs into view when a form is dirty, featuring Discard, Save loading morph, and saved confirmation.",
+    "tagline": "Dirty-form save bar with spring entrance and loading/saved morph.",
+    "category": "Overlays",
+    "badges": [
+      "New",
+      "SaaS UI",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "unsaved changes bar",
+      "sticky save bar react",
+      "settings save toast"
+    ]
+  },
+  {
+    "id": "user-menu-dropdown",
+    "slug": "user-menu-dropdown",
+    "componentName": "UserMenuDropdown",
+    "title": "User Menu Dropdown",
+    "description": "Avatar account menu dropdown featuring a shared layoutId hover highlight, profile summary header, and Escape focus return.",
+    "tagline": "Account dropdown menu with shared hover row highlight.",
+    "category": "Overlays",
+    "badges": [
+      "New",
+      "Navigation",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "user menu dropdown react",
+      "account menu tailwind",
+      "avatar popover"
     ]
   },
   {

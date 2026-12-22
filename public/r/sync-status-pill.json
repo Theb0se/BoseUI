@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sync-status-pill",
+  "type": "registry:ui",
+  "title": "Sync Status Pill",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Compact header/editor status chip that morphs smoothly in width between Saved, Saving, and Offline states.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/sync-status-pill.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Check, Loader2, WifiOff } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type SyncState = \"saved\" | \"saving\" | \"offline\";\n\nexport interface SyncStatusPillProps {\n  /** Controlled status. */\n  status?: SyncState;\n  /** Interactive demo state selector when uncontrolled. Default: true */\n  interactive?: boolean;\n  className?: string;\n}\n\nconst CONFIG: Record<SyncState, { label: string; icon: React.ReactNode; tone: string }> = {\n  saved: {\n    label: \"Saved\",\n    icon: <Check className=\"h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400\" />,\n    tone: \"text-neutral-700 dark:text-neutral-200\",\n  },\n  saving: {\n    label: \"Saving changes…\",\n    icon: <Loader2 className=\"h-3.5 w-3.5 animate-spin text-neutral-500 dark:text-neutral-400\" />,\n    tone: \"text-neutral-700 dark:text-neutral-200\",\n  },\n  offline: {\n    label: \"Offline\",\n    icon: <WifiOff className=\"h-3.5 w-3.5 text-amber-600 dark:text-amber-400\" />,\n    tone: \"text-amber-700 dark:text-amber-300\",\n  },\n};\n\nexport function SyncStatusPill({\n  status: controlledStatus,\n  interactive = true,\n  className,\n}: SyncStatusPillProps) {\n  const isControlled = controlledStatus !== undefined;\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const [internal, setInternal] = useState<SyncState>(\"saved\");\n\n  const status = isControlled ? controlledStatus : internal;\n  const cfg = CONFIG[status];\n\n  const cycle = () => {\n    if (isControlled || !interactive) return;\n    setInternal((s) => (s === \"saved\" ? \"saving\" : s === \"saving\" ? \"offline\" : \"saved\"));\n  };\n\n  return (\n    <motion.button\n      type=\"button\"\n      layout\n      onClick={cycle}\n      role=\"status\"\n      aria-live=\"polite\"\n      transition={\n        shouldReduceMotion\n          ? { duration: 0 }\n          : { type: \"spring\", stiffness: 420, damping: 32 }\n      }\n      className={cn(\n        \"inline-flex h-8 items-center gap-2 overflow-hidden rounded-full border border-neutral-200 bg-white px-3 text-xs font-medium shadow-xs transition-colors hover:border-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:border-neutral-800 dark:bg-[#0d0d0f] dark:hover:border-neutral-700\",\n        cfg.tone,\n        className\n      )}\n    >\n      <AnimatePresence mode=\"wait\" initial={false}>\n        <motion.span\n          key={status}\n          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}\n          animate={{ opacity: 1, y: 0 }}\n          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}\n          transition={{ duration: 0.14 }}\n          className=\"inline-flex items-center gap-1.5 whitespace-nowrap\"\n        >\n          {cfg.icon}\n          <span>{cfg.label}</span>\n        </motion.span>\n      </AnimatePresence>\n    </motion.button>\n  );\n}\n\nexport default SyncStatusPill;\n",
+      "type": "registry:ui",
+      "target": "components/ui/sync-status-pill.tsx"
+    }
+  ]
+}

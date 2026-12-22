@@ -123,7 +123,7 @@
       "type": "registry:ui",
       "title": "Add To Cart Button",
       "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "E-commerce Add to Cart button that arcs an item indicator into the cart icon and bumps the count badge with a spring.",
+      "description": "Single morphing Add to Cart button that transforms into a compact cart capsule, drops an item into the bag with a catch bounce, shows Added confirmation, and updates its count badge.",
       "dependencies": [
         "framer-motion",
         "lucide-react",
@@ -184,6 +184,30 @@
           "path": "components/ui/animated-checkbox.tsx",
           "type": "registry:ui",
           "target": "components/ui/animated-checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "animated-empty-state",
+      "type": "registry:ui",
+      "title": "Animated Empty State",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Restrained empty state panel with a spring-revealed icon tile, concise guidance copy, and a clear primary action.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/animated-empty-state.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-empty-state.tsx"
         }
       ]
     },
@@ -391,6 +415,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avatar-uploader",
+      "type": "registry:ui",
+      "title": "Avatar Uploader",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Click-or-drop profile avatar picker with smooth preview crossfade, replace/remove actions, and neutral inset image outline.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/avatar-uploader.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-uploader.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "blur-fade-in-text",
       "type": "registry:ui",
       "title": "Blur Fade In Text",
@@ -533,6 +581,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "collapsible-alert",
+      "type": "registry:ui",
+      "title": "Collapsible Alert",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Info, success, warning, and error alert callout that collapses smoothly in height when dismissed.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/collapsible-alert.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/collapsible-alert.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "color-swatch-fan",
       "type": "registry:ui",
       "title": "Color Swatch Fan",
@@ -599,6 +671,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "confirm-dialog",
+      "type": "registry:ui",
+      "title": "Confirm Dialog",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Accessible destructive confirmation alertdialog with spring entrance, Escape dismissal, and async loading button state.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/confirm-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/confirm-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "contact-sheet-gallery",
       "type": "registry:ui",
       "title": "Contact Sheet Gallery",
@@ -623,6 +719,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "context-chart-card",
+      "type": "registry:ui",
+      "title": "Context Chart Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "AI context-window usage chart card with a segmented stacked bar, interactive hover/focus highlighting, remaining capacity readout, and tabular breakdown legend.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/context-chart-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context-chart-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "conversational-contact",
       "type": "registry:ui",
       "title": "Conversational Contact",
@@ -642,6 +761,30 @@
           "path": "components/ui/conversational-contact.tsx",
           "type": "registry:ui",
           "target": "components/ui/conversational-contact.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "copy-input",
+      "type": "registry:ui",
+      "title": "Copy Input",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Read-only URL, invite link, or CLI command input with inline copy button that morphs from Copy to Check without shifting layout.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/copy-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/copy-input.tsx"
         }
       ]
     },
@@ -1112,6 +1255,30 @@
           "path": "components/ui/expandable-cards.tsx",
           "type": "registry:ui",
           "target": "components/ui/expandable-cards.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "expandable-search",
+      "type": "registry:ui",
+      "title": "Expandable Search",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Compact toolbar search icon that morphs smoothly into a pill search field on click and collapses on Escape.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/expandable-search.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/expandable-search.tsx"
         }
       ]
     },
@@ -2523,6 +2690,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "profile-card",
+      "type": "registry:ui",
+      "title": "Profile Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Clean user profile card with subtle dot-matrix cover band, avatar fallback, verified badge, metadata links, tabular stats, and an animated Follow toggle.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/profile-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/profile-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "prompt-composer",
       "type": "registry:ui",
       "title": "Prompt Composer",
@@ -2542,6 +2733,30 @@
           "path": "components/ui/prompt-composer.tsx",
           "type": "registry:ui",
           "target": "components/ui/prompt-composer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "quantity-stepper",
+      "type": "registry:ui",
+      "title": "Quantity Stepper",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Compact e-commerce quantity stepper with directional vertical digit ticks and a subtle horizontal shake when hitting min or max bounds.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/quantity-stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/quantity-stepper.tsx"
         }
       ]
     },
@@ -2613,6 +2828,29 @@
           "path": "components/ui/rain-on-glass.tsx",
           "type": "registry:ui",
           "target": "components/ui/rain-on-glass.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "reading-progress-bar",
+      "type": "registry:ui",
+      "title": "Reading Progress Bar",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Compositor-only scroll progress bar driven by useScroll and useSpring, supporting both full-page fixed mode and contained scroll panels.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/reading-progress-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reading-progress-bar.tsx"
         }
       ]
     },
@@ -2899,6 +3137,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sortable-table",
+      "type": "registry:ui",
+      "title": "Sortable Table",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Responsive data table with rotating sort chevrons, tabular numeric alignment, and smooth row reordering powered by Framer Motion layout.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sortable-table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sortable-table.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "spatial-canvas-gallery",
       "type": "registry:ui",
       "title": "Spatial Canvas Gallery",
@@ -3081,6 +3343,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "spring-toggle-switch",
+      "type": "registry:ui",
+      "title": "Spring Toggle Switch",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Accessible boolean toggle switch where the thumb briefly stretches as it travels across the track and settles with a snappy spring.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/spring-toggle-switch.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spring-toggle-switch.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "sprint-agenda-card",
       "type": "registry:ui",
       "title": "Sprint Agenda Card",
@@ -3147,6 +3432,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "star-rating",
+      "type": "registry:ui",
+      "title": "Star Rating",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Accessible star rating control with hover preview, spring tap pop, tabular score readout, and keyboard arrow navigation.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/star-rating.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/star-rating.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "starry-night",
       "type": "registry:ui",
       "title": "Starry Night",
@@ -3165,6 +3474,30 @@
           "path": "components/ui/starry-night.tsx",
           "type": "registry:ui",
           "target": "components/ui/starry-night.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stats-card",
+      "type": "registry:ui",
+      "title": "Stats Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Clean KPI statistics card featuring tabular numerals, trend delta indicator, comparison window label, and a self-drawing SVG sparkline.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/stats-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stats-card.tsx"
         }
       ]
     },
@@ -3284,6 +3617,54 @@
           "path": "components/ui/swipe-dismiss-sheet.tsx",
           "type": "registry:ui",
           "target": "components/ui/swipe-dismiss-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sync-status-pill",
+      "type": "registry:ui",
+      "title": "Sync Status Pill",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Compact header/editor status chip that morphs smoothly in width between Saved, Saving, and Offline states.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sync-status-pill.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sync-status-pill.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "team-member-card",
+      "type": "registry:ui",
+      "title": "Team Member Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Clean team directory profile card with avatar fallback, live availability status dot, role and department metadata, skill tags, and quick contact links.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/team-member-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/team-member-card.tsx"
         }
       ]
     },
@@ -3494,6 +3875,54 @@
           "path": "components/ui/underwater-caustics.tsx",
           "type": "registry:ui",
           "target": "components/ui/underwater-caustics.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "unsaved-changes-bar",
+      "type": "registry:ui",
+      "title": "Unsaved Changes Bar",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Settings save bar that springs into view when a form is dirty, featuring Discard, Save loading morph, and saved confirmation.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/unsaved-changes-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/unsaved-changes-bar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "user-menu-dropdown",
+      "type": "registry:ui",
+      "title": "User Menu Dropdown",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Avatar account menu dropdown featuring a shared layoutId hover highlight, profile summary header, and Escape focus return.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/user-menu-dropdown.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/user-menu-dropdown.tsx"
         }
       ]
     },
