@@ -5,6 +5,8 @@ import { ArrowUpRight, Coffee } from "lucide-react";
 import { NotchNotification } from "@/components/ui/NotchNotification";
 import { SITE_CONFIG } from "@/config/site";
 
+const SESSION_DISMISS_KEY = "boseui-coffee-dismissed";
+
 interface SupportMessage {
   title: string;
   description: string;
@@ -15,54 +17,31 @@ const SUPPORT_MESSAGES: SupportMessage[] = [
   {
     title: "Enjoying BoseUI?",
     description:
-      "Every component is free and MIT-licensed. If it saved you time, fuel the next drop with a coffee.",
+      "Every component is free and MIT-licensed. If it saved you time, you can support future updates.",
     meta: "open source",
   },
   {
     title: "Buy me a coffee",
     description:
-      "Building smooth React primitives late at night takes caffeine. Support independent open source.",
+      "BoseUI is built and maintained independently. A coffee helps keep it free and updated.",
     meta: "support",
-  },
-  {
-    title: "Shipped faster today?",
-    description:
-      "Help keep BoseUI free, fast, and actively maintained with a quick coffee or chai.",
-    meta: "thank you",
   },
 ];
 
 export interface BuyMeAChaiPopupProps {
-  /** Short delay in ms before showing on initial page load. Default: 1500 */
+  /** Delay in ms before showing once per session. Default: 90000 (90s) */
   initialDelayMs?: number;
-  /** Minimum random repeat delay in ms after dismissal. Default: 35000 */
-  minDelayMs?: number;
-  /** Maximum random repeat delay in ms after dismissal. Default: 90000 */
-  maxDelayMs?: number;
+  /** Keep collapsed as a compact pill by default. Default: false */
+  defaultExpanded?: boolean;
 }
 
-function pickRandomMessage(previousTitle?: string): SupportMessage {
-  const pool = previousTitle
-    ? SUPPORT_MESSAGES.filter((m) => m.title !== previousTitle)
-    : SUPPORT_MESSAGES;
-  const list = pool.length > 0 ? pool : SUPPORT_MESSAGES;
-  return list[Math.floor(Math.random() * list.length)] ?? SUPPORT_MESSAGES[0];
-}
-
-/**
- * Surfaces a top-notch "Buy me a coffee" support prompt on initial load,
- * then re-surfaces it randomly after a configurable interval following dismissal.
- */
 export function BuyMeAChaiPopup({
-  initialDelayMs = 1500,
-  minDelayMs = 35000,
-  maxDelayMs = 90000,
+  initialDelayMs = 90000,
+  defaultExpanded = false,
 }: BuyMeAChaiPopupProps) {
   const [open, setOpen] = useState(false);
-  const [showCount, setShowCount] = useState(0);
-  const [message, setMessage] = useState<SupportMessage>(SUPPORT_MESSAGES[0]);
+  const [message] = useState<SupportMessage>(SUPPORT_MESSAGES[0]);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const lastTitleRef = useRef<string | undefined>(undefined);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current !== null) {
@@ -71,33 +50,31 @@ export function BuyMeAChaiPopup({
     }
   }, []);
 
-  const scheduleNext = useCallback(
-    (delayMs: number) => {
-      clearTimer();
-      timerRef.current = setTimeout(() => {
-        const chosen = pickRandomMessage(lastTitleRef.current);
-        lastTitleRef.current = chosen.title;
-        setMessage(chosen);
-        setShowCount((prev) => prev + 1);
-        setOpen(true);
-      }, Math.max(0, delayMs));
-    },
-    [clearTimer]
-  );
-
-  // Show shortly after first load
   useEffect(() => {
-    scheduleNext(initialDelayMs);
+    try {
+      if (window.sessionStorage.getItem(SESSION_DISMISS_KEY) === "1") {
+        return;
+      }
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+
+    timerRef.current = setTimeout(() => {
+      setOpen(true);
+    }, Math.max(0, initialDelayMs));
+
     return clearTimer;
-  }, [initialDelayMs, scheduleNext, clearTimer]);
+  }, [initialDelayMs, clearTimer]);
 
   const handleDismiss = useCallback(() => {
+    clearTimer();
     setOpen(false);
-    const safeMin = Math.max(0, minDelayMs);
-    const safeMax = Math.max(safeMin, maxDelayMs);
-    const nextDelay = safeMin + Math.random() * (safeMax - safeMin);
-    scheduleNext(nextDelay);
-  }, [minDelayMs, maxDelayMs, scheduleNext]);
+    try {
+      window.sessionStorage.setItem(SESSION_DISMISS_KEY, "1");
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, [clearTimer]);
 
   if (!open) {
     return null;
@@ -105,17 +82,16 @@ export function BuyMeAChaiPopup({
 
   return (
     <NotchNotification
-      key={`chai-popup-${showCount}`}
       open={open}
       onDismiss={handleDismiss}
       title={message.title}
       description={message.description}
       meta={message.meta}
-      icon={<Coffee className="h-4 w-4 text-amber-500 dark:text-amber-400" />}
+      icon={<Coffee className="h-4 w-4 text-neutral-600 dark:text-neutral-300" />}
       duration={0}
-      defaultExpanded
+      defaultExpanded={defaultExpanded}
       position="top-center"
-      variant="warning"
+      variant="default"
     >
       <div className="flex items-center gap-2">
         <a
@@ -123,7 +99,7 @@ export function BuyMeAChaiPopup({
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleDismiss}
-          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-amber-500 px-3.5 py-2 text-xs font-semibold text-neutral-950 transition-colors hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/60"
+          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-neutral-950 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
         >
           <Coffee className="h-3.5 w-3.5" />
           <span>Buy me a coffee</span>
@@ -134,7 +110,7 @@ export function BuyMeAChaiPopup({
           onClick={handleDismiss}
           className="inline-flex items-center justify-center rounded-full border border-neutral-900/12 bg-neutral-900/[0.04] px-3 py-2 text-xs font-medium text-neutral-600 transition-colors hover:bg-neutral-900/[0.1] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/25 dark:border-white/12 dark:bg-white/[0.06] dark:text-white/70 dark:hover:bg-white/[0.12] dark:hover:text-white dark:focus-visible:ring-white/35"
         >
-          Later
+          Dismiss
         </button>
       </div>
     </NotchNotification>

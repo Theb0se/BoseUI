@@ -66,6 +66,17 @@
   --shadow-xl:   0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   --shadow-2xl:  0 25px 50px -12px rgb(0 0 0 / 0.25);
 
+  /* ── Layered Border Shadows & Image Outline ──────── */
+  --shadow-border:
+    0px 0px 0px 1px oklch(0 0 0 / 0.06),
+    0px 1px 2px -1px oklch(0 0 0 / 0.06),
+    0px 2px 4px 0px oklch(0 0 0 / 0.04);
+  --shadow-border-hover:
+    0px 0px 0px 1px oklch(0 0 0 / 0.08),
+    0px 1px 2px -1px oklch(0 0 0 / 0.08),
+    0px 2px 4px 0px oklch(0 0 0 / 0.06);
+  --image-outline: oklch(0 0 0 / 0.1);
+
   /* ── Motion / Transition Durations ─────────────── */
   --duration-instant: 80ms;
   --duration-fast:    150ms;
@@ -134,6 +145,10 @@ html.dark {
   --shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
   --shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.6), 0 8px 10px -6px rgb(0 0 0 / 0.5);
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.8);
+
+  --shadow-border:       0 0 0 1px oklch(1 0 0 / 0.08);
+  --shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.13);
+  --image-outline:       oklch(1 0 0 / 0.1);
 }
 
 /* ============================================================
@@ -236,6 +251,24 @@ html.dark .scrollbar-hover:hover::-webkit-scrollbar-thumb {
 .bg-surface         { background-color: hsl(var(--surface)); }
 .bg-surface-raised  { background-color: hsl(var(--surface-raised)); }
 .bg-surface-overlay { background-color: hsl(var(--surface-overlay)); }
+
+/* Elevation via layered transparent shadow + transparent border for forced-colors mode */
+.surface-elevated {
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-border);
+  transition-property: box-shadow, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .surface-elevated-interactive:hover {
+    box-shadow: var(--shadow-border-hover);
+  }
+}
+
+button, a, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
 
 /* ── Text utilities ──────────────────────────────── */
 .text-muted   { color: hsl(var(--foreground-muted)); }

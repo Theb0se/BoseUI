@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reorderable-priority-list",
+  "type": "registry:ui",
+  "title": "Reorderable Priority List",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Drag-and-drop vertical list powered by Framer Motion Reorder with elevation lift, grip handles, and live rank numbers.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/reorderable-priority-list.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Reorder, useReducedMotion } from \"framer-motion\";\nimport { GripVertical } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface PriorityItem {\n  id: string;\n  title: string;\n  tag: string;\n}\n\nexport interface ReorderablePriorityListProps {\n  items?: PriorityItem[];\n  onReorder?: (items: PriorityItem[]) => void;\n  className?: string;\n}\n\nconst DEFAULT_ITEMS: PriorityItem[] = [\n  { id: \"1\", title: \"Audit keyboard focus rings\", tag: \"A11y\" },\n  { id: \"2\", title: \"Reduce hero bundle size\", tag: \"Perf\" },\n  { id: \"3\", title: \"Document spring presets\", tag: \"Docs\" },\n  { id: \"4\", title: \"Add reduced-motion checks\", tag: \"Motion\" },\n];\n\nexport function ReorderablePriorityList({\n  items: initialItems = DEFAULT_ITEMS,\n  onReorder,\n  className,\n}: ReorderablePriorityListProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const [items, setItems] = useState<PriorityItem[]>(initialItems);\n\n  const handleReorder = (next: PriorityItem[]) => {\n    setItems(next);\n    onReorder?.(next);\n  };\n\n  return (\n    <div className={cn(\"w-full max-w-md\", className)}>\n      <Reorder.Group\n        axis=\"y\"\n        values={items}\n        onReorder={handleReorder}\n        className=\"space-y-2\"\n      >\n        {items.map((item, idx) => (\n          <Reorder.Item\n            key={item.id}\n            value={item}\n            whileDrag={\n              shouldReduceMotion\n                ? undefined\n                : {\n                    scale: 1.02,\n                    boxShadow: \"0 12px 28px -12px rgba(0, 0, 0, 0.25)\",\n                  }\n            }\n            transition={{ type: \"spring\", stiffness: 420, damping: 32 }}\n            className=\"flex cursor-grab items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm active:cursor-grabbing dark:border-neutral-800 dark:bg-[#0d0d0f]\"\n          >\n            <div className=\"flex min-w-0 items-center gap-3\">\n              <GripVertical\n                aria-hidden=\"true\"\n                className=\"h-4 w-4 shrink-0 text-neutral-400 dark:text-neutral-500\"\n              />\n              <span className=\"w-4 shrink-0 font-mono text-xs tabular-nums text-neutral-400 dark:text-neutral-500\">\n                {idx + 1}\n              </span>\n              <span className=\"truncate font-medium text-neutral-900 dark:text-neutral-100\">\n                {item.title}\n              </span>\n            </div>\n            <span className=\"shrink-0 rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:bg-neutral-900 dark:text-neutral-400\">\n              {item.tag}\n            </span>\n          </Reorder.Item>\n        ))}\n      </Reorder.Group>\n    </div>\n  );\n}\n\nexport default ReorderablePriorityList;\n",
+      "type": "registry:ui",
+      "target": "components/ui/reorderable-priority-list.tsx"
+    }
+  ]
+}

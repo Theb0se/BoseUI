@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-neutral-100 bg-white dark:border-neutral-800/80 dark:bg-[#0a0a0a]">
 
 
-      <div className="relative z-10 mx-auto max-w-[1600px] px-4 pb-44 pt-12 sm:px-6 sm:pb-52 md:pb-64 md:pt-16">
+      <div className="relative z-10 mx-auto max-w-[1600px] px-4 pb-10 pt-12 sm:px-6 md:pb-12 md:pt-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
           {/* Brand Statement */}
           <div className="md:col-span-6">
@@ -30,7 +30,7 @@ export function Footer() {
             </Link>
 
             <p className="mt-4 max-w-sm font-sans text-xl font-semibold leading-snug tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-2xl">
-              Kinetic React primitives you copy, tune, and own.
+              Animated React components you copy, tune, and own.
             </p>
 
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
@@ -68,7 +68,7 @@ export function Footer() {
                     href="/hooks"
                     className="transition-colors hover:text-neutral-950 dark:hover:text-white"
                   >
-                    React Hooks
+                    Hooks
                   </Link>
                 </li>
                 <li>
@@ -76,7 +76,7 @@ export function Footer() {
                     href="/tools"
                     className="transition-colors hover:text-neutral-950 dark:hover:text-white"
                   >
-                    Developer Tools
+                    Tools
                   </Link>
                 </li>
                 <li>
@@ -84,7 +84,7 @@ export function Footer() {
                     href="/docs"
                     className="transition-colors hover:text-neutral-950 dark:hover:text-white"
                   >
-                    Documentation
+                    Docs
                   </Link>
                 </li>
                 <li>
@@ -92,7 +92,7 @@ export function Footer() {
                     href="/blog"
                     className="transition-colors hover:text-neutral-950 dark:hover:text-white"
                   >
-                    Engineering Blog
+                    Blog
                   </Link>
                 </li>
               </ul>
