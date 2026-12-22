@@ -2,10 +2,10 @@ export const SITE_CONFIG = {
   name: "BoseUI",
   namespace: "boseui",
   version: "2.0.0",
-  brandTitle: "BoseUI — Open-Source React Components & Hooks",
-  tagline: "React components with tunable spring physics",
+  brandTitle: "BoseUI — Animated React Components & Framer Motion UI",
+  tagline: "Animated React components built with Framer Motion and Tailwind CSS",
   description:
-    "Open-source React components with tunable Framer Motion springs and zero-dependency TypeScript hooks. Install via shadcn CLI and own the code.",
+    "Copy-paste React UI components with tunable Framer Motion springs and zero-dependency TypeScript hooks. Built for Tailwind CSS and Next.js App Router.",
   url: "https://boseui.site",
   registryUrlTemplate: "https://boseui.site/r/{name}.json",
   ogImage: "/OG.png",

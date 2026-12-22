@@ -1,6 +1,6 @@
-# BoseUI — Open-Source React Components & Hooks — Full Documentation Bundle
+# BoseUI — Animated React Components & Framer Motion UI — Full Documentation Bundle
 
-> Open-source React components with tunable Framer Motion springs and zero-dependency TypeScript hooks. Install via shadcn CLI and own the code.
+> Copy-paste React UI components with tunable Framer Motion springs and zero-dependency TypeScript hooks. Built for Tailwind CSS and Next.js App Router.
 > Crafted by Rishabh Bose (https://theb0se.vercel.app/)
 
 ## Overview
@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (164)
+## Kinetic Components (153)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -236,6 +236,38 @@ export function Example() {
 
 ---
 
+### Add To Cart Button (`AddToCartButton`)
+- **Slug**: `add-to-cart-button`
+- **Category**: Buttons
+- **Tagline**: Add to Cart button with curved arc flight and spring count bump.
+- **Description**: E-commerce Add to Cart button that arcs an item indicator into the cart icon and bumps the count badge with a spring.
+- **Docs URL**: https://boseui.site/components/add-to-cart-button
+- **Markdown**: https://boseui.site/components/add-to-cart-button.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/add-to-cart-button.json`
+- **Registry Manifest**: https://boseui.site/r/add-to-cart-button.json
+- **Key Features**:
+  - Launches a curved arc item indicator into the cart on each click.
+  - Bumps the tabular cart badge counter with a snappy spring on arrival.
+  - Rapid clicks spawn independent flights without blocking interaction.
+- **Accessibility**:
+  - Announces updated cart count via aria-live='polite'.
+  - Skips arc flight and immediately increments count when prefers-reduced-motion is enabled.
+- **Props**:
+  - `label` (string, default: "Add to cart"): Idle button label.
+  - `addedLabel` (string, default: "Added"): Brief confirmation label.
+  - `defaultCount` (number, default: 2): Starting item count.
+  - `onAdd` ((nextCount: number) => void): Callback fired when an item is added.
+- **Usage Example**:
+```tsx
+import { AddToCartButton } from "@/components/ui/add-to-cart-button";
+
+export function ProductAction() {
+  return <AddToCartButton defaultCount={0} onAdd={(n) => console.log("cart:", n)} />;
+}
+```
+
+---
+
 ### Agent Status Badge (`AgentStatusBadge`)
 - **Slug**: `agent-status-badge`
 - **Category**: Motion
@@ -296,34 +328,45 @@ export function AgentWorkflowDemo() {
 
 ---
 
-### Airspace Flight Tile (`AirspaceFlightTile`)
-- **Slug**: `airspace-flight-tile`
-- **Category**: Widgets
-- **Tagline**: Luminous aviation arc readout for live flight legs and gates.
-- **Description**: Compact anodized flight telemetry tile with animated great-circle route arc, gate badge, and interactive multi-leg selector.
-- **Docs URL**: https://boseui.site/components/airspace-flight-tile
-- **Markdown**: https://boseui.site/components/airspace-flight-tile.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/airspace-flight-tile.json`
-- **Registry Manifest**: https://boseui.site/r/airspace-flight-tile.json
+### Animated Checkbox (`AnimatedCheckbox`)
+- **Slug**: `animated-checkbox`
+- **Category**: Inputs
+- **Tagline**: Checkbox whose tick draws itself like a pen stroke.
+- **Description**: Accessible checkbox whose SVG checkmark draws itself like a pen stroke with spring press feedback and reduced-motion support.
+- **Docs URL**: https://boseui.site/components/animated-checkbox
+- **Markdown**: https://boseui.site/components/animated-checkbox.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/animated-checkbox.json`
+- **Registry Manifest**: https://boseui.site/r/animated-checkbox.json
 - **Key Features**:
-  - Animated SVG parabolic flight path tuned to live leg completion
-  - Interactive flight leg selector updating origin, destination, terminal, and ETA
-  - Semantic status pill for In Air, Boarding, and On Time states
-  - Reduced-motion safe progress curve and tabular numerals
+  - Self-drawing SVG checkmark using Framer Motion pathLength easing.
+  - Controlled (checked + onCheckedChange) and uncontrolled (defaultChecked) modes.
+  - Supports description helper text, disabled state, and light/dark themes.
 - **Accessibility**:
-  - Uses role='tablist' and aria-selected states on leg switcher buttons
-  - Includes descriptive aria-label on the SVG flight trajectory diagram
-  - High-contrast focus rings and light/dark instrument readability
+  - Uses a native <input type='checkbox'> with visible peer focus ring.
+  - Connects helper text via aria-describedby.
+  - Disables stroke draw and box pulse when prefers-reduced-motion is enabled.
 - **Props**:
-  - `legs` (FlightLeg[]): Array of flight leg records to display and switch between.
-  - `initialLegIndex` (number, default: 0): Initial active leg index on mount.
-  - `className` (string, default: ""): Additional classes merged onto the outer instrument bezel.
+  - `checked` (boolean): Controlled checked state.
+  - `defaultChecked` (boolean, default: false): Initial state when uncontrolled.
+  - `onCheckedChange` ((checked: boolean) => void): Called when toggled.
+  - `label` (string, default: "Email release notes"): Label copy.
+  - `description` (string): Optional helper text.
+  - `disabled` (boolean, default: false): Disables interaction.
 - **Usage Example**:
 ```tsx
-import { AirspaceFlightTile } from "@/components/ui/airspace-flight-tile";
+import { useState } from "react";
+import { AnimatedCheckbox } from "@/components/ui/animated-checkbox";
 
-export function FlightStatusWidget() {
-  return <AirspaceFlightTile />;
+export function Preferences() {
+  const [checked, setChecked] = useState(true);
+  return (
+    <AnimatedCheckbox
+      checked={checked}
+      onCheckedChange={setChecked}
+      label="Email release notes"
+      description="Monthly changelog summary, no marketing emails."
+    />
+  );
 }
 ```
 
@@ -782,83 +825,6 @@ export function Example() {
 
 ---
 
-### Azimuth Compass (`AzimuthCompass`)
-- **Slug**: `azimuth-compass`
-- **Category**: Widgets
-- **Tagline**: 360° hardware azimuth compass with spring rotation and bearing scrubber.
-- **Description**: Machined 360-degree azimuth compass instrument with spring-damped rotating dial rose, cardinal N/E/S/W snap buttons, and live bearing scrubber.
-- **Docs URL**: https://boseui.site/components/azimuth-compass
-- **Markdown**: https://boseui.site/components/azimuth-compass.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/azimuth-compass.json`
-- **Registry Manifest**: https://boseui.site/r/azimuth-compass.json
-- **Key Features**:
-  - 36-tick calibrated degree bezel with spring-animated rose rotation.
-  - Live degree and octant heading readout (e.g. 42° NE).
-  - Interactive 0–359° scrubber plus N/E/S/W cardinal snap buttons.
-- **Accessibility**:
-  - Range scrubber exposes clear aria-label for bearing rotation.
-  - Dial SVG announces active heading in degrees and cardinal direction.
-- **Props**:
-  - `initialBearing` (number, default: 42): Initial heading in degrees (0-359).
-  - `className` (string, default: undefined): Additional outer classes.
-- **Usage Example**:
-```tsx
-import { AzimuthCompass } from "@/components/ui/azimuth-compass";
-
-export function Example() {
-  return <AzimuthCompass initialBearing={135} />;
-}
-```
-
----
-
-### Black Hole (`BlackHole`)
-- **Slug**: `black-hole`
-- **Category**: Backgrounds
-- **Tagline**: WebGL relativistic accretion disk with geodesic light bending.
-- **Description**: Interstellar-inspired gravitational lensing black hole background powered by a WebGL relativistic ray-marching shader with a pitch-black event horizon, incandescent photon ring, bent upper and lower lensing arcs, and Doppler-beamed accretion plasma.
-- **Docs URL**: https://boseui.site/components/black-hole
-- **Markdown**: https://boseui.site/components/black-hole.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/black-hole.json`
-- **Registry Manifest**: https://boseui.site/r/black-hole.json
-- **Key Features**:
-  - Real-time WebGL geodesic light-bending ray marcher around a Schwarzschild/Kerr event horizon
-  - True 3D tilted accretion disk with multi-octave FBM spiraling plasma filaments and bent upper/lower gravitational lensing arches
-  - Relativistic Doppler beaming that shifts the approaching disk toward incandescent white-gold and the receding side toward deep amber-crimson
-  - Gravitationally lensed background starfield and razor-sharp incandescent photon sphere ring
-  - Interactive telemetry HUD with live presets (Gargantua, Quasar Jet, Crimson Singularity) when children are omitted
-- **Accessibility**:
-  - Decorative WebGL canvas is marked aria-hidden so screen readers focus on foreground content
-  - High-contrast translucent HUD controls with keyboard-focusable buttons and range sliders
-- **Props**:
-  - `size` (number, default: 95): Radius scale of the central event horizon void in pixels.
-  - `diskColor` (string, default: "#FF7A18"): Primary hex color of the glowing accretion disk and lensing halo.
-  - `spinSpeed` (number, default: 1.2): Angular velocity and relativistic Doppler beaming multiplier for orbiting matter.
-  - `particleCount` (number, default: 260): Filament resolution scale in the relativistic accretion disk.
-  - `pull` (number, default: 0.35): Radial inward gravitational pull and spacetime curvature strength.
-  - `lensing` (boolean, default: true): Whether to enable full relativistic gravitational light bending.
-  - `children` (React.ReactNode): Optional foreground content rendered above the black hole canvas.
-  - `className` (string): Additional CSS classes applied to the root container.
-- **Usage Example**:
-```tsx
-import { BlackHole } from "@/components/ui/BlackHole";
-
-export function BlackHoleDemo() {
-  return (
-    <BlackHole
-      size={95}
-      diskColor="#FF7A18"
-      spinSpeed={1.2}
-      particleCount={260}
-      pull={0.35}
-      lensing
-    />
-  );
-}
-```
-
----
-
 ### Blur Fade In Text (`BlurFadeInText`)
 - **Slug**: `blur-fade-in-text`
 - **Category**: Text
@@ -938,40 +904,6 @@ export function SchedulingWidget() {
     />
   );
 }
-```
-
----
-
-### CRT Monitor Frame (`CRTMonitorFrame`)
-- **Slug**: `crt-monitor-frame`
-- **Category**: Mockups
-- **Tagline**: Retro CRT display frame with scanlines, channel switching, and power collapse.
-- **Description**: Retro CRT monitor bezel with scanline overlay, curved glass vignette, channel switching with static burst, and horizontal-line power collapse animation.
-- **Docs URL**: https://boseui.site/components/crt-monitor-frame
-- **Markdown**: https://boseui.site/components/crt-monitor-frame.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/crt-monitor-frame.json`
-- **Registry Manifest**: https://boseui.site/r/crt-monitor-frame.json
-- **Key Features**:
-  - Authentic CRT horizontal-line power collapse and expand animation
-  - Optional horizontal scanline overlay and curved tube vignette
-  - Interactive channel switcher with brief static interference flash
-  - Supports custom children or built-in channel presets with prefers-reduced-motion
-- **Accessibility**:
-  - Power button exposes aria-pressed state and descriptive aria-label
-  - Decorative scanlines, vignette, and static layers are marked aria-hidden
-- **Props**:
-  - `channels` (CRTMonitorChannel[]): Channel presets ({ id, label, title, subtitle, src }).
-  - `scanlines` (boolean, default: true): Toggles the horizontal CRT scanline overlay.
-  - `children` (React.ReactNode): Optional custom UI rendered inside the CRT viewport.
-  - `className` (string): Additional Tailwind CSS classes for the monitor bezel.
-- **Usage Example**:
-```tsx
-import { CRTMonitorFrame } from "@/components/ui/crt-monitor-frame";
-
-export default function CRTMonitorFrameDemo() {
-  return <CRTMonitorFrame scanlines />;
-}
-
 ```
 
 ---
@@ -1076,43 +1008,6 @@ export function Example() {
 
 ---
 
-### Chromatic Aberration Glitch Text (`ChromaticAberrationGlitchText`)
-- **Slug**: `chromatic-aberration-glitch-text`
-- **Category**: Text
-- **Tagline**: Sub-pixel RGB channel glitch typography with high-frequency micro-jitter.
-- **Description**: Sub-pixel RGB channel splitting and high-frequency twitch jitter triggered on hover or continuous loop.
-- **Docs URL**: https://boseui.site/components/chromatic-aberration-glitch-text
-- **Markdown**: https://boseui.site/components/chromatic-aberration-glitch-text.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/chromatic-aberration-glitch-text.json`
-- **Registry Manifest**: https://boseui.site/r/chromatic-aberration-glitch-text.json
-- **Key Features**:
-  - Opposing cyan and magenta sub-pixel coordinate displacement.
-  - Hardware-accelerated CSS screen mix-blend channel combination.
-  - Hover-triggered or continuous ambient glitch modes.
-  - Zero residual layout shift when settled.
-- **Accessibility**:
-  - Hides duplicate offset channel layers from screen readers with aria-hidden='true'.
-  - Stops glitch motion if user has prefers-reduced-motion configured.
-- **Props**:
-  - `text` (string): Text string to render with glitch mechanics.
-  - `trigger` ("hover" | "continuous", default: "hover"): Trigger condition for RGB displacement.
-  - `intensity` (number, default: 3): Offset magnitude in pixels for chromatic channels.
-- **Usage Example**:
-```tsx
-import { ChromaticAberrationGlitchText } from "@/components/ui/chromatic-aberration-glitch-text";
-
-export function Example() {
-  return (
-    <ChromaticAberrationGlitchText
-      text="QUANTUM CRYPTO ENGINE"
-      className="text-4xl font-mono uppercase"
-    />
-  );
-}
-```
-
----
-
 ### Cipher Scramble Text (`CipherScrambleText`)
 - **Slug**: `cipher-scramble-text`
 - **Category**: Text
@@ -1152,32 +1047,83 @@ export function Example() {
 
 ---
 
-### Circadian Sleep Gauge (`CircadianSleepGauge`)
-- **Slug**: `circadian-sleep-gauge`
-- **Category**: Widgets
-- **Tagline**: Radial sleep score instrument with Deep, REM, and Light stage breakdown.
-- **Description**: Sleep telemetry instrument widget with an animated radial quality score arc, multi-stage Deep/REM/Light breakdown bar, and interactive stage inspection chips.
-- **Docs URL**: https://boseui.site/components/circadian-sleep-gauge
-- **Markdown**: https://boseui.site/components/circadian-sleep-gauge.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/circadian-sleep-gauge.json`
-- **Registry Manifest**: https://boseui.site/r/circadian-sleep-gauge.json
+### Citation Footnote Popover (`CitationFootnotePopover`)
+- **Slug**: `citation-footnote-popover`
+- **Category**: Overlays
+- **Tagline**: Inline citation markers with spring source preview popovers.
+- **Description**: Inline superscript citation markers that open a spring-animated source card showing the domain, title, and highlighted excerpt.
+- **Docs URL**: https://boseui.site/components/citation-footnote-popover
+- **Markdown**: https://boseui.site/components/citation-footnote-popover.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/citation-footnote-popover.json`
+- **Registry Manifest**: https://boseui.site/r/citation-footnote-popover.json
 - **Key Features**:
-  - Spring-animated SVG score ring paired with total duration telemetry.
-  - Segmented sleep-stage distribution bar highlighting Deep, REM, and Light ratios.
-  - Interactive stage breakdown selector.
+  - Inline superscript markers stay crisp with the surrounding reading measure.
+  - Popovers animate in smoothly and highlight the quoted source excerpt.
+  - Supports Escape and outside-click dismissal with optional external source links.
 - **Accessibility**:
-  - Stage selector chips expose aria-pressed and focus-visible rings.
-  - Honors prefers-reduced-motion.
+  - Exposes aria-expanded and descriptive citation labels on each marker button.
+  - Honors prefers-reduced-motion on popover entrance and exit.
 - **Props**:
-  - `score` (number, default: 88): Sleep quality score (0-100).
-  - `totalDuration` (string, default: "7h 40m"): Formatted sleep duration.
-  - `className` (string, default: undefined): Additional outer classes.
+  - `sources` (CitationSource[]): List of citation objects ({ id, title, domain, excerpt, href }).
+  - `className` (string): Additional Tailwind classes.
 - **Usage Example**:
 ```tsx
-import { CircadianSleepGauge } from "@/components/ui/circadian-sleep-gauge";
+import { CitationFootnotePopover } from "@/components/ui/citation-footnote-popover";
 
-export function Example() {
-  return <CircadianSleepGauge score={91} totalDuration="8h 05m" />;
+export function AnswerWithSources() {
+  return <CitationFootnotePopover />;
+}
+```
+
+---
+
+### Color Swatch Fan (`ColorSwatchFan`)
+- **Slug**: `color-swatch-fan`
+- **Category**: Inputs
+- **Tagline**: Compact color dot that fans into a spring-animated swatch row or arc.
+- **Description**: Compact color dot picker that fans out into a staggered row or curved arc of swatches with Framer Motion springs and a shared layoutId selection ring.
+- **Docs URL**: https://boseui.site/components/color-swatch-fan
+- **Markdown**: https://boseui.site/components/color-swatch-fan.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/color-swatch-fan.json`
+- **Registry Manifest**: https://boseui.site/r/color-swatch-fan.json
+- **Key Features**:
+  - Compact trigger showing the active color, name, and hex code.
+  - Two fan layouts: horizontal strip ('row') or curved radial fan ('arc').
+  - Staggered spring entrance and shared layoutId ring that follows the active swatch.
+  - Escape key and outside-click dismissal with focus return to the trigger.
+  - Respects prefers-reduced-motion by disabling fan travel and scale animations.
+- **Accessibility**:
+  - Uses role='radiogroup' and role='radio' with aria-checked and clear color labels.
+  - Supports Escape to close and restores focus to the trigger button.
+  - Maintains visible focus rings on every swatch and the trigger.
+- **Props**:
+  - `swatches` (ColorSwatch[]): Array of { name, value } color options.
+  - `value` (string): Controlled active color value.
+  - `defaultValue` (string): Initial color value when uncontrolled.
+  - `label` (string, default: "Accent color"): Accessible label for the picker and radiogroup.
+  - `showLabel` (boolean, default: true): Shows the selected swatch name and hex code next to the trigger.
+  - `variant` ("row" | "arc", default: "row"): Expanded fan geometry.
+  - `closeOnSelect` (boolean, default: true): Closes the fan immediately after picking a swatch.
+  - `disabled` (boolean, default: false): Disables opening or selecting swatches.
+  - `onChange` ((swatch: ColorSwatch) => void): Called with the selected swatch object.
+  - `stiffness` (number, default: 420): Spring stiffness for swatch expansion and ring morph.
+  - `damping` (number, default: 28): Spring damping for swatch expansion and ring morph.
+- **Usage Example**:
+```tsx
+import { useState } from "react";
+import { ColorSwatchFan } from "@/components/ui/color-swatch-fan";
+
+export function AccentPicker() {
+  const [color, setColor] = useState("#f43f5e");
+
+  return (
+    <ColorSwatchFan
+      label="Theme accent"
+      value={color}
+      onChange={(swatch) => setColor(swatch.value)}
+      variant="row"
+    />
+  );
 }
 ```
 
@@ -1406,6 +1352,37 @@ export default function ContactPage() {
 
 ---
 
+### Copyable Secret Row (`CopyableSecretRow`)
+- **Slug**: `copyable-secret-row`
+- **Category**: Inputs
+- **Tagline**: Masked API key row with reveal toggle and zero-shift copy feedback.
+- **Description**: Masked API key or environment variable row with reveal toggle and stable-width copy confirmation feedback.
+- **Docs URL**: https://boseui.site/components/copyable-secret-row
+- **Markdown**: https://boseui.site/components/copyable-secret-row.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/copyable-secret-row.json`
+- **Registry Manifest**: https://boseui.site/r/copyable-secret-row.json
+- **Key Features**:
+  - Shows prefix and suffix while masking the middle of the token.
+  - Smooth vertical fade swap when revealing or hiding the value.
+  - Fixed-width copy button prevents layout shift when switching to Copied.
+- **Accessibility**:
+  - Clear aria-labels on both reveal and copy buttons.
+  - Respects prefers-reduced-motion on value reveal transitions.
+- **Props**:
+  - `label` (string, default: "API_KEY"): Variable or key name.
+  - `secret` (string): Secret string to mask, reveal, and copy.
+  - `hint` (string, default: "Read-only key"): Short helper text beside the label.
+- **Usage Example**:
+```tsx
+import { CopyableSecretRow } from "@/components/ui/copyable-secret-row";
+
+export function EnvSettings() {
+  return <CopyableSecretRow label="API_KEY" secret="example_secret_token_value" />;
+}
+```
+
+---
+
 ### Cursor Follower (`CursorFollower`)
 - **Slug**: `cursor-follower`
 - **Category**: Motion
@@ -1611,35 +1588,6 @@ export function BookingRangeWidget() {
 
 ---
 
-### Day Schedule Tile (`DayScheduleTile`)
-- **Slug**: `day-schedule-tile`
-- **Category**: Widgets
-- **Tagline**: Compact day-stepper calendar widget with upcoming event slots.
-- **Description**: Desk calendar hardware widget displaying a large tabular day readout, animated day-stepping transitions, and color-coded upcoming event rows.
-- **Docs URL**: https://boseui.site/components/day-schedule-tile
-- **Markdown**: https://boseui.site/components/day-schedule-tile.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/day-schedule-tile.json`
-- **Registry Manifest**: https://boseui.site/r/day-schedule-tile.json
-- **Key Features**:
-  - Previous/Next day stepper with AnimatePresence vertical transition.
-  - Color-coded event dots and tabular monospace timestamps.
-  - Respects prefers-reduced-motion.
-- **Accessibility**:
-  - Navigation stepper buttons expose descriptive aria-label and disabled states.
-- **Props**:
-  - `defaultDayIndex` (number, default: 0): Initial schedule day index (0-2).
-  - `className` (string, default: undefined): Additional outer classes.
-- **Usage Example**:
-```tsx
-import { DayScheduleTile } from "@/components/ui/day-schedule-tile";
-
-export function Example() {
-  return <DayScheduleTile defaultDayIndex={0} />;
-}
-```
-
----
-
 ### Day Selector (`DaySelector`)
 - **Slug**: `day-selector`
 - **Category**: Motion
@@ -1716,6 +1664,124 @@ export function Example() {
 
 ---
 
+### Delete With Undo Row (`DeleteWithUndoRow`)
+- **Slug**: `delete-with-undo-row`
+- **Category**: Overlays
+- **Tagline**: Row that folds away while an undo countdown bar drains.
+- **Description**: List item row that folds away into an undo banner with a draining linear countdown bar before finalizing deletion.
+- **Docs URL**: https://boseui.site/components/delete-with-undo-row
+- **Markdown**: https://boseui.site/components/delete-with-undo-row.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/delete-with-undo-row.json`
+- **Registry Manifest**: https://boseui.site/r/delete-with-undo-row.json
+- **Key Features**:
+  - Folds row smoothly into a high-contrast undo banner with a linear draining timer.
+  - Cancels the deletion timeout and restores the row cleanly when Undo is clicked.
+  - Fires onCommitDelete only after the undo window expires.
+- **Accessibility**:
+  - Announces removal via role='status' and aria-live='polite'.
+  - Supports keyboard activation and respects prefers-reduced-motion.
+- **Props**:
+  - `title` (string, default: "design-tokens-v2.json"): Primary row title.
+  - `meta` (string): Secondary metadata text.
+  - `undoDurationMs` (number, default: 5000): Undo timer duration in milliseconds.
+  - `onCommitDelete` (() => void): Called after the timer expires.
+  - `onUndo` (() => void): Called when the user restores the row.
+- **Usage Example**:
+```tsx
+import { DeleteWithUndoRow } from "@/components/ui/delete-with-undo-row";
+
+export function FileItem() {
+  return <DeleteWithUndoRow title="design-tokens-v2.json" undoDurationMs={5000} />;
+}
+```
+
+---
+
+### Detent Range Slider (`DetentRangeSlider`)
+- **Slug**: `detent-range-slider`
+- **Category**: Inputs
+- **Tagline**: Range slider with magnetic detent ticks and a velocity-tilted tooltip.
+- **Description**: Accessible range slider with magnetic detent snapping, tick indicators, clickable stop labels, and a velocity-tilted value tooltip driven by Framer Motion springs.
+- **Docs URL**: https://boseui.site/components/detent-range-slider
+- **Markdown**: https://boseui.site/components/detent-range-slider.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/detent-range-slider.json`
+- **Registry Manifest**: https://boseui.site/r/detent-range-slider.json
+- **Key Features**:
+  - Magnetic snapping to configurable detent values with subtle tick-mark feedback.
+  - Pointer-velocity tilted tooltip that leans slightly during fast drags and settles upright.
+  - Clickable detent stop labels for instant jumps to common values.
+  - Full keyboard control including Arrow keys, Shift+Arrow for 5× steps, Home, and End.
+  - Respects prefers-reduced-motion by disabling tilt and spring travel.
+- **Accessibility**:
+  - Implements role='slider' with aria-valuemin, aria-valuemax, aria-valuenow, aria-valuetext, and aria-label.
+  - Supports Arrow keys, Shift+Arrow, Home, and End navigation with visible focus ring.
+  - Disables velocity tilt and thumb scale transforms when prefers-reduced-motion is enabled.
+- **Props**:
+  - `value` (number): Controlled numeric value.
+  - `defaultValue` (number, default: 50): Initial value when uncontrolled.
+  - `min` (number, default: 0): Minimum allowed value.
+  - `max` (number, default: 100): Maximum allowed value.
+  - `step` (number, default: 1): Step increment for dragging and keyboard navigation.
+  - `detents` (number[], default: [0, 25, 50, 75, 100]): Values marked as magnetic detent ticks along the rail.
+  - `snapThreshold` (number, default: 3): Distance in value units within which pointer drags snap to a detent.
+  - `label` (string, default: "Damping"): Visible and accessible label for the slider.
+  - `unit` (string, default: "%"): Unit suffix appended to the readout and tooltip.
+  - `disabled` (boolean, default: false): Disables pointer and keyboard interaction.
+  - `onValueChange` ((nextValue: number) => void): Fired whenever the slider value updates.
+  - `stiffness` (number, default: 420): Spring stiffness for thumb movement.
+  - `damping` (number, default: 30): Spring damping for thumb movement.
+- **Usage Example**:
+```tsx
+import { useState } from "react";
+import { DetentRangeSlider } from "@/components/ui/detent-range-slider";
+
+export function SpringDampingControl() {
+  const [damping, setDamping] = useState(50);
+
+  return (
+    <DetentRangeSlider
+      label="Damping"
+      value={damping}
+      onValueChange={setDamping}
+      detents={[0, 25, 50, 75, 100]}
+      unit="%"
+    />
+  );
+}
+```
+
+---
+
+### Dissolve Skeleton (`DissolveSkeleton`)
+- **Slug**: `dissolve-skeleton`
+- **Category**: Motion
+- **Tagline**: Skeleton placeholders that dissolve into real content in reading order.
+- **Description**: Skeleton loader whose placeholders dissolve smoothly into real content in reading order (avatar, title, metadata, and body) with aria-busy status.
+- **Docs URL**: https://boseui.site/components/dissolve-skeleton
+- **Markdown**: https://boseui.site/components/dissolve-skeleton.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/dissolve-skeleton.json`
+- **Registry Manifest**: https://boseui.site/r/dissolve-skeleton.json
+- **Key Features**:
+  - Dissolves each slot in natural top-to-bottom reading order.
+  - Supports controlled loading prop or automatic demo resolution with Replay.
+  - Respects prefers-reduced-motion.
+- **Accessibility**:
+  - Exposes aria-busy and aria-live='polite' during loading transitions.
+- **Props**:
+  - `loading` (boolean): Controlled loading state.
+  - `autoResolveMs` (number, default: 1400): Delay before resolving in demo mode.
+  - `className` (string): Optional Tailwind classes.
+- **Usage Example**:
+```tsx
+import { DissolveSkeleton } from "@/components/ui/dissolve-skeleton";
+
+export function ArticleCard({ loading }: { loading: boolean }) {
+  return <DissolveSkeleton loading={loading} />;
+}
+```
+
+---
+
 ### Dither Background (`DitherBackground`)
 - **Slug**: `dither-background`
 - **Category**: Backgrounds
@@ -1759,6 +1825,38 @@ export default function DitherBackgroundDemo() {
   );
 }
 
+```
+
+---
+
+### Dither Gradient Banner (`DitherGradientBanner`)
+- **Slug**: `dither-gradient-banner`
+- **Category**: Backgrounds
+- **Tagline**: Editorial banner with a subtle animated Bayer dither horizon.
+- **Description**: Full-width editorial banner backed by an animated Bayer 4×4 dithered gradient horizon in rose, monochrome, or amber.
+- **Docs URL**: https://boseui.site/components/dither-gradient-banner
+- **Markdown**: https://boseui.site/components/dither-gradient-banner.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/dither-gradient-banner.json`
+- **Registry Manifest**: https://boseui.site/r/dither-gradient-banner.json
+- **Key Features**:
+  - Animated 4×4 ordered dither wave with tunable cell size.
+  - Three calibrated palettes: rose, mono, and amber for both light and dark themes.
+  - Keeps foreground text crisp with balanced canvas opacity.
+- **Accessibility**:
+  - Decorative canvas marked aria-hidden='true'.
+  - Renders a static frame when prefers-reduced-motion is enabled.
+- **Props**:
+  - `palette` ("rose" | "mono" | "amber", default: "rose"): Color palette for the dithered horizon.
+  - `cellSize` (number, default: 4): Pixel size of each dither cell.
+  - `title` (string, default: "Ordered Dither Horizon"): Banner heading text.
+  - `subtitle` (string): Optional supporting copy.
+- **Usage Example**:
+```tsx
+import { DitherGradientBanner } from "@/components/ui/dither-gradient-banner";
+
+export function HeroStrip() {
+  return <DitherGradientBanner palette="rose" cellSize={4} />;
+}
 ```
 
 ---
@@ -1953,6 +2051,42 @@ export function Example() {
 
 ---
 
+### Elastic Radio Group (`ElasticRadioGroup`)
+- **Slug**: `elastic-radio-group`
+- **Category**: Inputs
+- **Tagline**: Radio group with a traveling dot that stretches between options.
+- **Description**: Accessible radio group whose selected indicator dot travels between options via Framer Motion layoutId with a brief vertical stretch.
+- **Docs URL**: https://boseui.site/components/elastic-radio-group
+- **Markdown**: https://boseui.site/components/elastic-radio-group.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/elastic-radio-group.json`
+- **Registry Manifest**: https://boseui.site/r/elastic-radio-group.json
+- **Key Features**:
+  - Selected dot travels smoothly between options using shared layoutId springs.
+  - Brief vertical squash-and-stretch impulse emphasizes travel direction.
+  - Controlled/uncontrolled state plus Arrow key navigation.
+- **Accessibility**:
+  - Implements role='radiogroup' and role='radio' with aria-checked.
+  - Supports ArrowUp, ArrowDown, ArrowLeft, and ArrowRight cycling.
+  - Disables dot travel and stretch under prefers-reduced-motion.
+- **Props**:
+  - `options` (RadioOption[]): Selectable items ({ value, label, description }).
+  - `value` (string): Controlled active value.
+  - `defaultValue` (string): Initial value when uncontrolled.
+  - `onValueChange` ((value: string) => void): Called when selection changes.
+  - `label` (string, default: "Release channel"): Accessible group label.
+- **Usage Example**:
+```tsx
+import { useState } from "react";
+import { ElasticRadioGroup } from "@/components/ui/elastic-radio-group";
+
+export function ChannelPicker() {
+  const [channel, setChannel] = useState("stable");
+  return <ElasticRadioGroup value={channel} onValueChange={setChannel} />;
+}
+```
+
+---
+
 ### Elastic Swipe Slider (`ElasticSwipeSlider`)
 - **Slug**: `elastic-swipe-slider`
 - **Category**: Buttons
@@ -1988,81 +2122,6 @@ export function Example() {
       confirmedLabel="Deployed"
       onConfirm={() => console.log("Deployment initiated")}
     />
-  );
-}
-```
-
----
-
-### Elastic Tag Input (`ElasticTagInput`)
-- **Slug**: `elastic-tag-input`
-- **Category**: Inputs
-- **Tagline**: Tokenized pill input with layout springs and Backspace warning wiggle.
-- **Description**: Tokenized multi-tag input with Hooke's Law pill pop-in, FLIP layout reflow, and a two-step Backspace warning wiggle before deletion.
-- **Docs URL**: https://boseui.site/components/elastic-tag-input
-- **Markdown**: https://boseui.site/components/elastic-tag-input.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/elastic-tag-input.json`
-- **Registry Manifest**: https://boseui.site/r/elastic-tag-input.json
-- **Key Features**:
-  - Automatic FLIP layout reflow across remaining pills when a tag is inserted or removed.
-  - Two-press Backspace safety that highlights and wiggles the last tag before deleting it.
-  - Normalizes whitespace into clean kebab-case tokens automatically.
-- **Accessibility**:
-  - Each tag pill includes a dedicated button with aria-label='Remove tag X'.
-  - Supports Enter and comma keys to commit new tags and Backspace to remove.
-  - Disables scale pop-in and warning wiggle when prefers-reduced-motion is active.
-- **Props**:
-  - `defaultTags` (string[], default: ["framer-motion", "spring-physics", "shadcn-v2"]): Initial list of keyword tags rendered inside the field.
-  - `maxTags` (number, default: 8): Maximum number of tags allowed before locking the input.
-  - `stiffness` (number, default: 380): Hooke's Law spring stiffness for tag pop-in and layout reflow.
-  - `damping` (number, default: 24): Spring damping coefficient controlling pill settle.
-  - `placeholder` (string): Placeholder text displayed in the tag input field
-  - `onChange` ((tags: string[]) => void): Callback fired whenever the list of tags updates
-- **Usage Example**:
-```tsx
-import { ElasticTagInput } from "@/components/ui/elastic-tag-input";
-
-export function Example() {
-  return (
-    <ElasticTagInput
-      defaultTags={["framer-motion", "spring-physics", "shadcn-v2"]}
-      maxTags={8}
-    />
-  );
-}
-```
-
----
-
-### Elastic Wave Text (`ElasticWaveText`)
-- **Slug**: `elastic-wave-text`
-- **Category**: Text
-- **Tagline**: Transverse sinusoidal wave propagation across headline glyphs.
-- **Description**: Plucked-string kinetic typography that propagates a damped transverse wave across every character on hover or click.
-- **Docs URL**: https://boseui.site/components/elastic-wave-text
-- **Markdown**: https://boseui.site/components/elastic-wave-text.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/elastic-wave-text.json`
-- **Registry Manifest**: https://boseui.site/r/elastic-wave-text.json
-- **Key Features**:
-  - Phase-delayed vertical oscillation that ripples sequentially from the first glyph to the last.
-  - Secondary harmonic rebound (-0.45x crest) before settling at baseline.
-  - Screen-reader safe sr-only canonical string paired with aria-hidden visual glyphs.
-- **Accessibility**:
-  - Exposes a single uninterrupted sr-only string for assistive technologies.
-  - Operable as a focusable button via Enter or Space keys.
-  - Suppresses transverse wave displacement when prefers-reduced-motion is active.
-- **Props**:
-  - `text` (string, default: "Harmonic Transverse Wave"): Headline string rendered along the transverse wave.
-  - `amplitude` (number, default: -14): Peak vertical wave crest displacement in pixels.
-  - `stiffness` (number, default: 420): Spring stiffness coefficient for glyph oscillation.
-  - `damping` (number, default: 14): Damping coefficient controlling wave crest decay.
-- **Usage Example**:
-```tsx
-import { ElasticWaveText } from "@/components/ui/elastic-wave-text";
-
-export function Example() {
-  return (
-    <ElasticWaveText text="Harmonic Transverse Wave" amplitude={-14} />
   );
 }
 ```
@@ -2244,36 +2303,6 @@ export function Example() {
 
 ---
 
-### Field Mic Module (`FieldMicModule`)
-- **Slug**: `field-mic-module`
-- **Category**: Widgets
-- **Tagline**: Compact field-recorder module with stereo VU meters and gain trim.
-- **Description**: Compact field-recorder face widget featuring a glowing REC/MUTE capsule switch, dual stereo L/R VU level meters, and three preamp gain trim detents.
-- **Docs URL**: https://boseui.site/components/field-mic-module
-- **Markdown**: https://boseui.site/components/field-mic-module.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/field-mic-module.json`
-- **Registry Manifest**: https://boseui.site/r/field-mic-module.json
-- **Key Features**:
-  - One-tap REC / MUTE capsule switch with tally indicator.
-  - Spring-animated stereo L/R level bars responding to preamp gain.
-  - Three calibrated preamp trim stops (-6 dB, 0 dB, +6 dB).
-- **Accessibility**:
-  - Mute/Arm toggle and gain trim buttons expose aria-pressed states.
-  - Honors prefers-reduced-motion.
-- **Props**:
-  - `defaultArmed` (boolean, default: true): Initial armed/recording state.
-  - `className` (string, default: undefined): Additional outer classes.
-- **Usage Example**:
-```tsx
-import { FieldMicModule } from "@/components/ui/field-mic-module";
-
-export function Example() {
-  return <FieldMicModule defaultArmed />;
-}
-```
-
----
-
 ### File Drop Zone (`FileDropZone`)
 - **Slug**: `file-drop-zone`
 - **Category**: Motion
@@ -2372,6 +2401,37 @@ export function Example() {
 
 ---
 
+### Filmstrip Scrubber (`FilmstripScrubber`)
+- **Slug**: `filmstrip-scrubber`
+- **Category**: Gallery
+- **Tagline**: Frame viewer with a spring-animated thumbnail scrubber rail.
+- **Description**: Interactive frame viewer with a thumbnail strip and spring-damped active frame window supporting click, button, and arrow-key scrubbing.
+- **Docs URL**: https://boseui.site/components/filmstrip-scrubber
+- **Markdown**: https://boseui.site/components/filmstrip-scrubber.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/filmstrip-scrubber.json`
+- **Registry Manifest**: https://boseui.site/r/filmstrip-scrubber.json
+- **Key Features**:
+  - Shared layoutId selection window glides between thumbnail frames.
+  - Crossfades active frame stage with subtle scale easing and timestamps.
+  - Supports ArrowLeft, ArrowRight, Home, End, and previous/next buttons.
+- **Accessibility**:
+  - Exposes role='tablist' and role='tab' with aria-selected state.
+  - Respects prefers-reduced-motion on both frame transitions and window movement.
+- **Props**:
+  - `frames` (FilmstripFrame[]): List of frame definitions ({ id, label, timestamp, caption, tone }).
+  - `defaultIndex` (number, default: 0): Initial active frame index.
+  - `onIndexChange` ((index: number) => void): Called when the selected frame changes.
+- **Usage Example**:
+```tsx
+import { FilmstripScrubber } from "@/components/ui/filmstrip-scrubber";
+
+export function KeyframePreview() {
+  return <FilmstripScrubber defaultIndex={2} />;
+}
+```
+
+---
+
 ### Flickering Grid (`FlickeringGrid`)
 - **Slug**: `flickering-grid`
 - **Category**: Backgrounds
@@ -2457,6 +2517,41 @@ export function Example() {
       label="Apple ID or Email Address"
       helperText="Your email is used for CLI registry authentication."
     />
+  );
+}
+```
+
+---
+
+### Floating Selection Toolbar (`FloatingSelectionToolbar`)
+- **Slug**: `floating-selection-toolbar`
+- **Category**: Overlays
+- **Tagline**: Spring-anchored action toolbar that tracks highlighted text selections.
+- **Description**: Context toolbar that appears above highlighted text using DOM Range geometry and settles with Framer Motion spring motion.
+- **Docs URL**: https://boseui.site/components/floating-selection-toolbar
+- **Markdown**: https://boseui.site/components/floating-selection-toolbar.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/floating-selection-toolbar.json`
+- **Registry Manifest**: https://boseui.site/r/floating-selection-toolbar.json
+- **Key Features**:
+  - Tracks live DOM text selections inside its container and clamps horizontally to avoid clipping.
+  - Preserves the browser text selection when clicking toolbar actions via onMouseDown preventDefault.
+  - Includes Copy, Quote, and Mark actions with inline confirmation feedback.
+- **Accessibility**:
+  - Uses role='toolbar' with descriptive aria-label and visible focus rings.
+  - Disables scale and offset animations when prefers-reduced-motion is enabled.
+- **Props**:
+  - `children` (ReactNode): Selectable content inside the container.
+  - `onAction` ((action, text) => void): Fired when Copy, Quote, or Mark is pressed.
+  - `className` (string): Additional Tailwind classes.
+- **Usage Example**:
+```tsx
+import { FloatingSelectionToolbar } from "@/components/ui/floating-selection-toolbar";
+
+export function ArticleReader() {
+  return (
+    <FloatingSelectionToolbar onAction={(action, text) => console.log(action, text)}>
+      <p>Highlight any sentence here to open the floating toolbar.</p>
+    </FloatingSelectionToolbar>
   );
 }
 ```
@@ -2594,66 +2689,6 @@ import { GitHubContributionGraph } from "@/components/ui/git-hub-contribution-gr
 
 export function Example() {
   return <GitHubContributionGraph data={data} year={2026} palette="emerald" />;
-}
-```
-
----
-
-### Glide Dock (`GlideDock`)
-- **Slug**: `glide-dock`
-- **Category**: Motion
-- **Tagline**: Floating navigation with a natural glide
-- **Description**: A floating, animated navigation dock for React that intelligently hides while scrolling down and reappears when scrolling up. Features smooth spring animations, active item indicators, and a sleek glassmorphism design powered by Framer Motion and Tailwind CSS.
-- **Docs URL**: https://boseui.site/components/glide-dock
-- **Markdown**: https://boseui.site/components/glide-dock.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/glide-dock.json`
-- **Registry Manifest**: https://boseui.site/r/glide-dock.json
-- **Key Features**:
-  - Automatically hides when scrolling down and reappears when scrolling up
-  - Remains visible when the page is near the top
-  - Smooth spring-based entrance and exit animations using Framer Motion
-  - Animated active navigation indicator with shared layout transitions
-  - Responsive navigation labels that adapt to smaller screens
-  - Modern glassmorphism design with backdrop blur and subtle borders
-  - Customizable navigation items with icons and click handlers
-  - Fixed floating positioning at the bottom center of the viewport
-- **Accessibility**:
-  - Uses semantic nav and button elements for accessible navigation
-  - Provides native keyboard interaction through button elements
-  - Supports descriptive navigation labels alongside icons on larger screens
-- **Props**:
-  - `items` (GlideDockItem[], default: defaultItems): Array of navigation items, each containing a name, Lucide React icon component, and onClick handler.
-  - `className` (string, default: ""): Optional Tailwind CSS classes for customizing the floating navigation container.
-- **Usage Example**:
-```tsx
-import GlideDock, { type GlideDockItem } from "@/components/ui/GlideDock";
-import { Home, Search, LayoutGrid, User } from "lucide-react";
-
-const items: GlideDockItem[] = [
-  {
-    name: "Home",
-    icon: Home,
-    onClick: () => console.log("Home clicked"),
-  },
-  {
-    name: "Explore",
-    icon: Search,
-    onClick: () => console.log("Explore clicked"),
-  },
-  {
-    name: "Projects",
-    icon: LayoutGrid,
-    onClick: () => console.log("Projects clicked"),
-  },
-  {
-    name: "Profile",
-    icon: User,
-    onClick: () => console.log("Profile clicked"),
-  },
-];
-
-export function Demo() {
-  return <GlideDock items={items} />;
 }
 ```
 
@@ -2848,6 +2883,36 @@ export function FeaturesDemo() {
 
 ---
 
+### Guided Tour Spotlight (`GuidedTourSpotlight`)
+- **Slug**: `guided-tour-spotlight`
+- **Category**: Overlays
+- **Tagline**: Onboarding spotlight with a gliding focus ring and keyboard step navigation.
+- **Description**: Interactive onboarding spotlight that glides a shared layoutId focus ring between targets with step controls and keyboard navigation.
+- **Docs URL**: https://boseui.site/components/guided-tour-spotlight
+- **Markdown**: https://boseui.site/components/guided-tour-spotlight.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/guided-tour-spotlight.json`
+- **Registry Manifest**: https://boseui.site/r/guided-tour-spotlight.json
+- **Key Features**:
+  - Shared layoutId spotlight ring smoothly tracks each highlighted target without layout shift.
+  - Supports Next, Back, Skip, Replay, Arrow keys, and Escape.
+  - Respects prefers-reduced-motion across spotlight and step transitions.
+- **Accessibility**:
+  - Includes descriptive Previous/Next controls and keyboard shortcuts.
+  - Announces step count clearly (e.g., 1 / 3) with tabular numerals.
+- **Props**:
+  - `steps` (TourStep[]): Array of { id, title, description } steps.
+  - `className` (string): Additional Tailwind classes.
+- **Usage Example**:
+```tsx
+import { GuidedTourSpotlight } from "@/components/ui/guided-tour-spotlight";
+
+export function OnboardingDemo() {
+  return <GuidedTourSpotlight />;
+}
+```
+
+---
+
 ### Halftone Reveal (`HalftoneReveal`)
 - **Slug**: `halftone-reveal`
 - **Category**: Motion
@@ -2924,37 +2989,6 @@ export function Example() {
       onToggle={(liked, count) => console.log({ liked, count })}
     />
   );
-}
-```
-
----
-
-### Heritage Calibre Dial (`HeritageCalibreDial`)
-- **Slug**: `heritage-calibre-dial`
-- **Category**: Widgets
-- **Tagline**: Roman-numeral horology dial with 60s sub-dial and movement toggle.
-- **Description**: Classical Roman-numeral instrument timepiece with an integrated 60-second sub-dial and switchable mechanical sweep vs. 1Hz quartz tick movement.
-- **Docs URL**: https://boseui.site/components/heritage-calibre-dial
-- **Markdown**: https://boseui.site/components/heritage-calibre-dial.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/heritage-calibre-dial.json`
-- **Registry Manifest**: https://boseui.site/r/heritage-calibre-dial.json
-- **Key Features**:
-  - Roman numerals XII–XI paired with a dotted inner chapter ring.
-  - Independent 60-second amber sub-dial at the 6 o'clock position.
-  - Live toggle between mechanical sweep and 1Hz quartz step movement.
-- **Accessibility**:
-  - Movement toggle button exposes aria-pressed state and keyboard focus ring.
-  - Provides descriptive SVG aria-label and reduced-motion step fallback.
-- **Props**:
-  - `defaultMovement` ("sweep" | "quartz", default: "sweep"): Initial second-hand movement cadence.
-  - `calibreLabel` (string, default: "CAL. B-02"): Calibre badge label rendered at the top of the faceplate.
-  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
-- **Usage Example**:
-```tsx
-import { HeritageCalibreDial } from "@/components/ui/heritage-calibre-dial";
-
-export function Example() {
-  return <HeritageCalibreDial defaultMovement="sweep" />;
 }
 ```
 
@@ -3186,6 +3220,60 @@ export default function ImageFrameDemo() {
 
 ---
 
+### Inline Editable Field (`InlineEditableField`)
+- **Slug**: `inline-editable-field`
+- **Category**: Inputs
+- **Tagline**: Click-to-edit title or field with shared-layout focus ring and saved feedback.
+- **Description**: Click-to-edit text field that morphs smoothly between read and edit states using Framer Motion layoutId, with keyboard shortcuts, inline validation shake, and a brief saved confirmation.
+- **Docs URL**: https://boseui.site/components/inline-editable-field
+- **Markdown**: https://boseui.site/components/inline-editable-field.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/inline-editable-field.json`
+- **Registry Manifest**: https://boseui.site/r/inline-editable-field.json
+- **Key Features**:
+  - Shared-element layoutId frame smoothly transitions between read and edit states without shifting surrounding layout.
+  - Supports Enter to save, Escape to cancel, and optional blur commit with clean focus return.
+  - Inline validator hook with gentle horizontal shake and accessible error announcements.
+  - Controlled or uncontrolled state with four size presets (sm, md, lg, title).
+  - Respects prefers-reduced-motion across morph, shake, and status transitions.
+- **Accessibility**:
+  - Renders as a semantic button when idle and a labeled text input when editing.
+  - Returns focus to the trigger button after save or cancel.
+  - Uses aria-invalid and aria-describedby for validation errors, and aria-live='polite' for save confirmation.
+- **Props**:
+  - `value` (string): Controlled text value.
+  - `defaultValue` (string, default: "Q4 Design System Audit"): Initial value when used uncontrolled.
+  - `placeholder` (string, default: "Click to add title..."): Placeholder shown when value is empty.
+  - `label` (string, default: "Editable field"): Accessible name announced by screen readers.
+  - `size` ("sm" | "md" | "lg" | "title", default: "title"): Typography scale for the displayed text and input.
+  - `maxLength` (number): Optional maximum character count.
+  - `disabled` (boolean, default: false): Prevents entering edit mode.
+  - `saveOnBlur` (boolean, default: true): Automatically commits valid edits when the input loses focus.
+  - `validate` ((nextValue: string) => string | null): Optional synchronous validator returning an error message or null.
+  - `onSave` ((nextValue: string) => void): Called when a valid edit is committed.
+  - `onCancel` (() => void): Called when editing is cancelled with Escape or the cancel button.
+  - `stiffness` (number, default: 420): Spring stiffness for the shared border morph and status transitions.
+  - `damping` (number, default: 32): Spring damping for the shared border morph and status transitions.
+- **Usage Example**:
+```tsx
+import { useState } from "react";
+import { InlineEditableField } from "@/components/ui/inline-editable-field";
+
+export function ProjectHeader() {
+  const [title, setTitle] = useState("Q4 Design System Audit");
+
+  return (
+    <InlineEditableField
+      label="Project title"
+      value={title}
+      onSave={setTitle}
+      validate={(next) => (next.length < 3 ? "Title must be at least 3 characters." : null)}
+    />
+  );
+}
+```
+
+---
+
 ### Interactive API Endpoint Bar (`InteractiveApiEndpointBar`)
 - **Slug**: `interactive-api-endpoint-bar`
 - **Category**: Cards
@@ -3264,49 +3352,6 @@ export function Example() {
 
 ---
 
-### Isometric City (`IsometricCity`)
-- **Slug**: `isometric-city`
-- **Category**: Backgrounds
-- **Tagline**: Procedural isometric night metropolis with live avenue light streaks.
-- **Description**: Procedural 3D-projected isometric night cityscape rendered on HTML5 Canvas 2D with depth-sorted skyscrapers, flickering office windows, rooftop aviation beacons, and avenue light-streak traffic.
-- **Docs URL**: https://boseui.site/components/isometric-city
-- **Markdown**: https://boseui.site/components/isometric-city.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/isometric-city.json`
-- **Registry Manifest**: https://boseui.site/r/isometric-city.json
-- **Key Features**:
-  - True painter's-algorithm depth sorting across procedurally generated 3D isometric city blocks.
-  - Hundreds of individual perspective-aligned office windows that subtly toggle on and off alongside rooftop aviation beacons.
-  - Bi-directional headlight and taillight light-streaks gliding smoothly along the isometric avenue grid.
-- **Accessibility**:
-  - Canvas city projection is marked aria-hidden='true' to prevent screen reader noise.
-  - Interactive palette, window-flicker, and city regeneration buttons support keyboard focus and clear state labels.
-- **Props**:
-  - `gridSize` (number, default: 7): Number of city blocks generated along each isometric axis (4 to 10).
-  - `buildingDensity` (number, default: 0.78): Probability (0.3 to 1.0) that a grid parcel spawns a tower.
-  - `trafficSpeed` (number, default: 1.0): Velocity multiplier for avenue headlight and taillight streaks.
-  - `colorPalette` ("cyberpunk" | "midnight" | "amber", default: "midnight"): Color theme controlling sky gradient, facade shading, and window hues.
-  - `windowFlicker` (boolean, default: true): Enables stochastic real-time toggling of individual office windows.
-  - `children` (React.ReactNode): Optional foreground UI rendered above the cityscape.
-  - `className` (string): Additional Tailwind CSS classes for the root container.
-- **Usage Example**:
-```tsx
-import { IsometricCity } from "@/components/ui/IsometricCity";
-
-export function Example() {
-  return (
-    <IsometricCity
-      gridSize={7}
-      buildingDensity={0.8}
-      trafficSpeed={1.0}
-      colorPalette="midnight"
-      windowFlicker
-    />
-  );
-}
-```
-
----
-
 ### Keycap Deck (`KeycapDeck`)
 - **Slug**: `keycap-deck`
 - **Category**: Buttons
@@ -3351,41 +3396,6 @@ export default function KeycapDeckDemo() {
 
 ---
 
-### Kinetic Rolling Counter (`KineticRollingCounter`)
-- **Slug**: `kinetic-rolling-counter`
-- **Category**: Text
-- **Tagline**: Mechanical odometer ticker with vertical 0-9 spring reels.
-- **Description**: Mechanical odometer numeric ticker where each digit column spins independently along a vertical 0-9 reel using Hooke's Law springs.
-- **Docs URL**: https://boseui.site/components/kinetic-rolling-counter
-- **Markdown**: https://boseui.site/components/kinetic-rolling-counter.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/kinetic-rolling-counter.json`
-- **Registry Manifest**: https://boseui.site/r/kinetic-rolling-counter.json
-- **Key Features**:
-  - Independent 0–9 vertical digit reels that roll proportionally to the numeric delta in each place value.
-  - Tabular monospace geometry preventing horizontal layout jitter during high-speed increments.
-  - Screen-reader live status region paired with aria-hidden visual reels.
-- **Accessibility**:
-  - Provides an sr-only role='status' live region announcing the complete number cleanly.
-  - Marks the 0–9 vertical reel strips with aria-hidden='true' to prevent screen readers from reading all 10 digits per column.
-  - Snaps digit reels immediately without vertical travel when prefers-reduced-motion is active.
-- **Props**:
-  - `defaultValue` (number, default: 1248): Initial non-negative integer displayed on the odometer.
-  - `step` (number, default: 17): Amount added or subtracted per stepper click.
-  - `stiffness` (number, default: 340): Hooke's Law spring stiffness for vertical digit reel travel.
-  - `damping` (number, default: 26): Spring damping coefficient controlling reel settle bounce.
-- **Usage Example**:
-```tsx
-import { KineticRollingCounter } from "@/components/ui/kinetic-rolling-counter";
-
-export function Example() {
-  return (
-    <KineticRollingCounter defaultValue={1248} step={17} stiffness={340} damping={26} />
-  );
-}
-```
-
----
-
 ### Kinetic Step Indicator (`KineticStepIndicator`)
 - **Slug**: `kinetic-step-indicator`
 - **Category**: Navigation
@@ -3415,47 +3425,6 @@ import { KineticStepIndicator } from "@/components/ui/kinetic-step-indicator";
 export function Example() {
   return (
     <KineticStepIndicator defaultStep={1} stiffness={320} damping={25} />
-  );
-}
-```
-
----
-
-### Kinetic Swipe Button (`KineticSwipeButton`)
-- **Slug**: `kinetic-swipe-button`
-- **Category**: Buttons
-- **Tagline**: Slide-to-execute actuator track with elastic spring recoil.
-- **Description**: Slide-to-execute actuator switch with a spring-tethered thumb that locks upon crossing the completion threshold or recoils elastically.
-- **Docs URL**: https://boseui.site/components/kinetic-swipe-button
-- **Markdown**: https://boseui.site/components/kinetic-swipe-button.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/kinetic-swipe-button.json`
-- **Registry Manifest**: https://boseui.site/r/kinetic-swipe-button.json
-- **Key Features**:
-  - Pointer-captured horizontal actuator thumb coupled to a Hooke's Law spring.
-  - Snaps into locked confirmation when dragged past the threshold ratio or recoils smoothly to origin if released early.
-  - Includes a one-click reset state after confirmation.
-- **Accessibility**:
-  - Thumb actuator is a semantic button supporting Enter and Space keys for single-keystroke completion.
-  - Respects prefers-reduced-motion by disabling continuous spring interpolation.
-  - Maintains high-contrast focus-visible ring indicators.
-- **Props**:
-  - `label` (string, default: "Slide to Deploy Production"): Prompt label displayed along the actuator track.
-  - `completedLabel` (string, default: "Deployment Triggered"): Confirmation label displayed once the swipe completes.
-  - `threshold` (number, default: 0.78): Track fraction (0.5 to 0.95) required to lock confirmation.
-  - `stiffness` (number, default: 360): Spring stiffness coefficient for thumb travel and recoil.
-  - `damping` (number, default: 26): Spring damping coefficient controlling thumb snap-back.
-  - `onComplete` (() => void): Callback executed when the swipe handle passes completion threshold
-- **Usage Example**:
-```tsx
-import { KineticSwipeButton } from "@/components/ui/kinetic-swipe-button";
-
-export function Example() {
-  return (
-    <KineticSwipeButton
-      label="Slide to Deploy Production"
-      completedLabel="Deployment Triggered"
-      threshold={0.78}
-    />
   );
 }
 ```
@@ -3552,44 +3521,33 @@ export function Example() {
 
 ---
 
-### Liquid Pill Tabs (`LiquidPillTabs`)
-- **Slug**: `liquid-pill-tabs`
-- **Category**: Navigation
-- **Tagline**: Dual-layer spring-projected active and hover pill indicators.
-- **Description**: Segmented navigation tab bar with dual-layer spring layout projection for active and hover indicator pills and roving WAI-ARIA keyboard control.
-- **Docs URL**: https://boseui.site/components/liquid-pill-tabs
-- **Markdown**: https://boseui.site/components/liquid-pill-tabs.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/liquid-pill-tabs.json`
-- **Registry Manifest**: https://boseui.site/r/liquid-pill-tabs.json
+### Liquid Progress Bar (`LiquidProgressBar`)
+- **Slug**: `liquid-progress-bar`
+- **Category**: Motion
+- **Tagline**: Progress bar with a liquid leading edge that settles on completion.
+- **Description**: Accessible progress bar whose fill features a velocity-reactive liquid leading edge that settles cleanly into emerald completion at 100%.
+- **Docs URL**: https://boseui.site/components/liquid-progress-bar
+- **Markdown**: https://boseui.site/components/liquid-progress-bar.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/liquid-progress-bar.json`
+- **Registry Manifest**: https://boseui.site/r/liquid-progress-bar.json
 - **Key Features**:
-  - Coupled dual-layer layoutId projection separating the magnetic hover ghost pill from the active selection pill.
-  - Unique instance-scoped layout IDs via React useId so multiple tab bars on the same page never collide.
-  - Roving tabIndex and arrow-key selection following WAI-ARIA Tabs Authoring Practices.
+  - Leading edge stretches slightly based on spring velocity while advancing and flattens at rest.
+  - Transitions cleanly to emerald with an animated checkmark at 100%.
+  - Supports controlled (value) and uncontrolled demo modes.
 - **Accessibility**:
-  - Implements role='tablist' and role='tab' with aria-selected and roving tabIndex.
-  - Supports ArrowLeft, ArrowRight, Home, and End keys to cycle and activate tabs.
-  - Instantly snaps pill indicators without motion when prefers-reduced-motion is enabled.
+  - Implements role='progressbar' with aria-valuemin, aria-valuemax, aria-valuenow, and aria-label.
+  - Respects prefers-reduced-motion by disabling leading-edge stretch and spring travel.
 - **Props**:
-  - `tabs` (LiquidTabItem[]): Array of tab items containing id, label, and optional badge count.
-  - `defaultActiveTab` (string, default: "preview"): Initial active tab ID for uncontrolled usage.
-  - `stiffness` (number, default: 380): Hooke's Law spring stiffness for active pill projection.
-  - `damping` (number, default: 26): Spring damping coefficient for active pill projection.
-  - `activeTab` (string): Controlled identifier for the active tab
-  - `onChange` ((tabId: string) => void): Callback fired when active tab selection changes
+  - `value` (number): Controlled percentage (0–100).
+  - `defaultValue` (number, default: 62): Initial percentage when uncontrolled.
+  - `label` (string, default: "Uploading build"): Visible and accessible label.
+  - `showControls` (boolean, default: true): Shows preset buttons in uncontrolled mode.
 - **Usage Example**:
 ```tsx
-import { LiquidPillTabs } from "@/components/ui/liquid-pill-tabs";
+import { LiquidProgressBar } from "@/components/ui/liquid-progress-bar";
 
-export function Example() {
-  return (
-    <LiquidPillTabs
-      tabs={[
-        { id: "preview", label: "Preview" },
-        { id: "physics", label: "Spring Config", badge: "3" },
-        { id: "code", label: "Source" },
-      ]}
-    />
-  );
+export function UploadStatus({ percent }: { percent: number }) {
+  return <LiquidProgressBar value={percent} label="Uploading assets" />;
 }
 ```
 
@@ -3656,36 +3614,6 @@ export function Example() {
       <Loader variant="scramble" size={32} />
     </div>
   );
-}
-```
-
----
-
-### Lumen Beam Control (`LumenBeamControl`)
-- **Slug**: `lumen-beam-control`
-- **Category**: Widgets
-- **Tagline**: 4-step flashlight lumen controller with optical glow and power detent.
-- **Description**: Machined flashlight intensity dial widget with four stepped output detents (OFF, LOW, MED, TURBO), ambient amber optical glow, and master power toggle.
-- **Docs URL**: https://boseui.site/components/lumen-beam-control
-- **Markdown**: https://boseui.site/components/lumen-beam-control.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/lumen-beam-control.json`
-- **Registry Manifest**: https://boseui.site/r/lumen-beam-control.json
-- **Key Features**:
-  - Four tactile brightness detents from 0 lm (OFF) to 1,100 lm (TURBO).
-  - Dynamic warm amber optical bloom proportional to output intensity.
-  - Dedicated master power toggle with instant recall.
-- **Accessibility**:
-  - Power button and step buttons expose aria-pressed states.
-  - High-contrast amber and neutral focus rings for keyboard navigation.
-- **Props**:
-  - `defaultLevel` (0 | 1 | 2 | 3, default: 2): Initial brightness step (0=OFF, 1=LOW, 2=MED, 3=TURBO).
-  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
-- **Usage Example**:
-```tsx
-import { LumenBeamControl } from "@/components/ui/lumen-beam-control";
-
-export function Example() {
-  return <LumenBeamControl defaultLevel={2} />;
 }
 ```
 
@@ -3807,79 +3735,6 @@ export function Example() {
 
 ---
 
-### Magnetic Popover Menu (`MagneticPopoverMenu`)
-- **Slug**: `magnetic-popover-menu`
-- **Category**: Overlays
-- **Tagline**: Floating command popover with shared-layout magnetic row highlight.
-- **Description**: Floating command popover menu with origin-scaled spring entry, a shared-layout magnetic row highlight, and keyboard arrow navigation.
-- **Docs URL**: https://boseui.site/components/magnetic-popover-menu
-- **Markdown**: https://boseui.site/components/magnetic-popover-menu.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/magnetic-popover-menu.json`
-- **Registry Manifest**: https://boseui.site/r/magnetic-popover-menu.json
-- **Key Features**:
-  - Origin-top-left Hooke's Law spring scale and elevation entry animation.
-  - Shared layoutId highlight pill that glides smoothly between menu items on pointer hover or keyboard focus.
-  - Automatic outside-click and Escape key dismissal.
-- **Accessibility**:
-  - Implements role='menu' and role='menuitem' with aria-haspopup='menu' and aria-expanded on the trigger.
-  - Supports ArrowUp and ArrowDown keyboard navigation across menu items.
-  - Disables scale and highlight glide animations when prefers-reduced-motion is active.
-- **Props**:
-  - `triggerLabel` (string, default: "Quick Actions"): Text label displayed inside the popover trigger button.
-  - `items` (PopoverCommandItem[]): Array of command items with id, label, shortcut, and icon.
-  - `stiffness` (number, default: 380): Spring stiffness coefficient for popover entry and highlight glide.
-  - `damping` (number, default: 26): Spring damping coefficient controlling popover settle.
-  - `onSelect` ((item: MenuItem) => void): Callback fired when an action item is selected
-- **Usage Example**:
-```tsx
-import { MagneticPopoverMenu } from "@/components/ui/magnetic-popover-menu";
-
-export function Example() {
-  return (
-    <MagneticPopoverMenu triggerLabel="Quick Actions" stiffness={380} damping={26} />
-  );
-}
-```
-
----
-
-### Magnetic Scatter Text (`MagneticScatterText`)
-- **Slug**: `magnetic-scatter-text`
-- **Category**: Text
-- **Tagline**: Cursor repulsion scatter typography with spring recoil mechanics.
-- **Description**: Anti-gravity typography where characters scatter elastically away from cursor proximity, then snap back with Hooke's Law spring harmonics.
-- **Docs URL**: https://boseui.site/components/magnetic-scatter-text
-- **Markdown**: https://boseui.site/components/magnetic-scatter-text.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/magnetic-scatter-text.json`
-- **Registry Manifest**: https://boseui.site/r/magnetic-scatter-text.json
-- **Key Features**:
-  - Vector angle repulsion calculating exact cursor Euclidean distance per letter.
-  - Hooke's Law recoil springs returning glyphs to their structural baseline.
-  - Customizable dispersion radius and kinetic repulsion strength.
-  - Prefe-reduced-motion compatibility.
-- **Accessibility**:
-  - Underlying string remains continuous in DOM.
-  - Disabled physics displacement when reduced motion is preferred.
-- **Props**:
-  - `text` (string): Text phrase to animate with repulsion physics.
-  - `radius` (number, default: 100): Repulsion influence radius in pixels around pointer.
-  - `strength` (number, default: 40): Force multiplier pushing letters away.
-- **Usage Example**:
-```tsx
-import { MagneticScatterText } from "@/components/ui/magnetic-scatter-text";
-
-export function Example() {
-  return (
-    <MagneticScatterText
-      text="Hover over these letters to scatter them"
-      className="text-3xl font-bold"
-    />
-  );
-}
-```
-
----
-
 ### Mask Reveal Slide Text (`MaskRevealSlideText`)
 - **Slug**: `mask-reveal-slide-text`
 - **Category**: Text
@@ -3921,49 +3776,31 @@ export function Example() {
 
 ---
 
-### Matrix Rain (`MatrixRain`)
-- **Slug**: `matrix-rain`
-- **Category**: Backgrounds
-- **Tagline**: Incandescent phosphor glyph cascades with live character mutation.
-- **Description**: Canvas 2D digital rain cascade with incandescent white leading glyphs, phosphor trail decay, and real-time character mutation across Katakana, Binary, and Hexadecimal character sets.
-- **Docs URL**: https://boseui.site/components/matrix-rain
-- **Markdown**: https://boseui.site/components/matrix-rain.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/matrix-rain.json`
-- **Registry Manifest**: https://boseui.site/r/matrix-rain.json
+### Masonry Lightbox Grid (`MasonryLightboxGrid`)
+- **Slug**: `masonry-lightbox-grid`
+- **Category**: Gallery
+- **Tagline**: Filterable masonry grid with layout transitions and lightbox preview.
+- **Description**: Filterable masonry gallery with Framer Motion layout projection between categories and a smooth lightbox dialog with Escape dismissal.
+- **Docs URL**: https://boseui.site/components/masonry-lightbox-grid
+- **Markdown**: https://boseui.site/components/masonry-lightbox-grid.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/masonry-lightbox-grid.json`
+- **Registry Manifest**: https://boseui.site/r/masonry-lightbox-grid.json
 - **Key Features**:
-  - Incandescent white lead glyph with bloom shadow and multi-step phosphor trail attenuation.
-  - Switchable Katakana, Binary, and Hexadecimal character pools with stochastic mid-air glyph mutation.
-  - DevicePixelRatio-aware ResizeObserver loop for razor-sharp monospace typography at any viewport size.
+  - Category filter tabs with shared layoutId pill and animated grid reflow.
+  - Click any tile to open a crisp lightbox modal; press Escape or click backdrop to close.
+  - Works out of the box with zero external image dependencies.
 - **Accessibility**:
-  - Decorative <canvas> is marked aria-hidden='true' so screen readers bypass background glyph streams.
-  - Interactive HUD buttons provide explicit aria-label attributes and high-contrast focus rings.
+  - Uses role='tablist' / role='tab' for category filters and role='dialog' aria-modal for the lightbox.
+  - Closes cleanly on Escape and respects prefers-reduced-motion.
 - **Props**:
-  - `color` (string, default: "#10B981"): Primary phosphor trail color in hex format.
-  - `speed` (number, default: 1.0): Vertical stream velocity multiplier.
-  - `density` (number, default: 1.0): Multiplier controlling active column count across the viewport.
-  - `charset` ("katakana" | "binary" | "hex", default: "katakana"): Glyph character pool rendered inside falling columns.
-  - `fontSize` (number, default: 15): Monospace glyph size in pixels.
-  - `children` (React.ReactNode): Optional foreground overlay content rendered above the rain canvas.
-  - `className` (string): Additional Tailwind CSS classes for the root container.
+  - `items` (MasonryItem[]): Array of gallery items ({ id, title, category, subtitle, aspect, accent }).
+  - `className` (string): Optional Tailwind classes for the container.
 - **Usage Example**:
 ```tsx
-import { MatrixRain } from "@/components/ui/MatrixRain";
+import { MasonryLightboxGrid } from "@/components/ui/masonry-lightbox-grid";
 
-export function Example() {
-  return (
-    <MatrixRain color="#10B981" charset="katakana" speed={1.0} density={1.1}>
-      <div className="flex min-h-[520px] items-center justify-center p-8">
-        <div className="rounded-2xl border border-emerald-500/30 bg-black/75 p-8 text-center backdrop-blur-md">
-          <h2 className="font-mono text-3xl font-bold text-white">
-            NEURAL UPLINK ACTIVE
-          </h2>
-          <p className="mt-2 font-mono text-sm text-emerald-400">
-            Encrypted telemetry stream synchronized at 60Hz
-          </p>
-        </div>
-      </div>
-    </MatrixRain>
-  );
+export function GalleryExample() {
+  return <MasonryLightboxGrid />;
 }
 ```
 
@@ -4003,36 +3840,6 @@ export function Example() {
       <MegaMenu triggerLabel="Explore Products" />
     </div>
   );
-}
-```
-
----
-
-### Micro Mobility Pod (`MicroMobilityPod`)
-- **Slug**: `micro-mobility-pod`
-- **Category**: Widgets
-- **Tagline**: EV scooter telemetry widget with lock switch and drive mode selector.
-- **Description**: Electric scooter telemetry widget displaying real-time range estimation, battery charge bar, motor lock/ready toggle, and Eco/Drive/Sport speed limit selector.
-- **Docs URL**: https://boseui.site/components/micro-mobility-pod
-- **Markdown**: https://boseui.site/components/micro-mobility-pod.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/micro-mobility-pod.json`
-- **Registry Manifest**: https://boseui.site/r/micro-mobility-pod.json
-- **Key Features**:
-  - Recalculates estimated range (km) and top speed limit across Eco, Drive, and Sport modes.
-  - One-tap motor lock/ready hardware toggle.
-  - Spring-animated charge indicator bar.
-- **Accessibility**:
-  - Lock toggle and drive mode buttons expose aria-pressed states.
-- **Props**:
-  - `modelName` (string, default: "Bose S1 Glide"): Vehicle title.
-  - `batteryPct` (number, default: 82): Battery charge percentage.
-  - `className` (string, default: undefined): Additional outer classes.
-- **Usage Example**:
-```tsx
-import { MicroMobilityPod } from "@/components/ui/micro-mobility-pod";
-
-export function Example() {
-  return <MicroMobilityPod modelName="City Commuter X" batteryPct={86} />;
 }
 ```
 
@@ -4089,39 +3896,6 @@ export function AuthDemo() {
       />
     </div>
   );
-}
-```
-
----
-
-### Minimal Horology Dial (`MinimalHorologyDial`)
-- **Slug**: `minimal-horology-dial`
-- **Category**: Widgets
-- **Tagline**: Machined analog timepiece dial with live timezone tabs and sweep second hand.
-- **Description**: Hardware-bezel minimal analog timepiece widget featuring 60 calibrated index ticks, a luminous sweeping second hand, solar/lunar indicator jewel, and live timezone switching.
-- **Docs URL**: https://boseui.site/components/minimal-horology-dial
-- **Markdown**: https://boseui.site/components/minimal-horology-dial.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/minimal-horology-dial.json`
-- **Registry Manifest**: https://boseui.site/r/minimal-horology-dial.json
-- **Key Features**:
-  - Anodized instrument bezel housing a recessed 60-tick circular dial.
-  - Real-time smooth sweeping second hand with prefers-reduced-motion fallback.
-  - Interactive UTC, NYC, LON, and TYO timezone switcher with spring pill indicator.
-  - Tabular monospace telemetry readout with solar/lunar phase LED.
-- **Accessibility**:
-  - Timezone tabs expose role='tablist', role='tab', and aria-selected attributes.
-  - Dial SVG announces current formatted time and timezone via aria-label.
-  - Respects prefers-reduced-motion by stepping seconds cleanly instead of sub-second sweeping.
-- **Props**:
-  - `defaultZone` ("UTC" | "NYC" | "LON" | "TYO", default: "UTC"): Initial timezone preset displayed on the dial.
-  - `showTelemetry` (boolean, default: true): Toggles the digital time and solar/lunar readout footer.
-  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
-- **Usage Example**:
-```tsx
-import { MinimalHorologyDial } from "@/components/ui/minimal-horology-dial";
-
-export function Example() {
-  return <MinimalHorologyDial defaultZone="NYC" />;
 }
 ```
 
@@ -4295,6 +4069,43 @@ export function Example() {
       />
     </h2>
   );
+}
+```
+
+---
+
+### Morphing Select (`MorphingSelect`)
+- **Slug**: `morphing-select`
+- **Category**: Inputs
+- **Tagline**: Dropdown select where the selected option glides into the trigger.
+- **Description**: Accessible dropdown select where the chosen option glides into the trigger using Framer Motion layoutId, with scroll containment and keyboard dismissal.
+- **Docs URL**: https://boseui.site/components/morphing-select
+- **Markdown**: https://boseui.site/components/morphing-select.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/morphing-select.json`
+- **Registry Manifest**: https://boseui.site/r/morphing-select.json
+- **Key Features**:
+  - Shared layoutId transition moves the chosen option smoothly into the trigger.
+  - Scroll-contained listbox menu with optional hint labels per option.
+  - Controlled and uncontrolled modes with Escape and outside-click dismissal.
+- **Accessibility**:
+  - Implements aria-haspopup='listbox', role='listbox', and role='option' with aria-selected.
+  - Restores focus to the trigger button after selection or Escape.
+  - Respects prefers-reduced-motion.
+- **Props**:
+  - `options` (SelectOption[]): Selectable items ({ value, label, hint }).
+  - `value` (string): Controlled active value.
+  - `defaultValue` (string): Initial value when uncontrolled.
+  - `onValueChange` ((value: string) => void): Called when an option is selected.
+  - `label` (string, default: "Framework"): Visible label.
+  - `placeholder` (string, default: "Choose a framework"): Empty state text.
+- **Usage Example**:
+```tsx
+import { useState } from "react";
+import { MorphingSelect } from "@/components/ui/morphing-select";
+
+export function FrameworkSelect() {
+  const [framework, setFramework] = useState("nextjs");
+  return <MorphingSelect value={framework} onValueChange={setFramework} />;
 }
 ```
 
@@ -4515,62 +4326,49 @@ export function Example() {
 
 ---
 
-### Network Signal Tile (`NetworkSignalTile`)
-- **Slug**: `network-signal-tile`
-- **Category**: Widgets
-- **Tagline**: Wi-Fi transceiver widget with signal arcs, band selector, and radio switch.
-- **Description**: Wireless transceiver instrument widget featuring animated Wi-Fi signal arcs, WPA3 link speed telemetry, spring radio switch, and 6 GHz / 5 GHz / 2.4 GHz band selector.
-- **Docs URL**: https://boseui.site/components/network-signal-tile
-- **Markdown**: https://boseui.site/components/network-signal-tile.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/network-signal-tile.json`
-- **Registry Manifest**: https://boseui.site/r/network-signal-tile.json
+### Not Found Page (`NotFoundPage`)
+- **Slug**: `not-found-page`
+- **Category**: Motion
+- **Tagline**: Animated 404 page with spring parallax numerals and a rotating reticle.
+- **Description**: Animated 404 Not Found page featuring pointer-reactive spring parallax numerals, a rotating geometric reticle zero, clean recovery actions, and reduced-motion support.
+- **Docs URL**: https://boseui.site/components/not-found-page
+- **Markdown**: https://boseui.site/components/not-found-page.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/not-found-page.json`
+- **Registry Manifest**: https://boseui.site/r/not-found-page.json
 - **Key Features**:
-  - Animated SVG signal arc indicator synced with selected frequency band.
-  - Spring-physics Wi-Fi radio switch with offline standby state.
-  - 6 GHz, 5 GHz, and 2.4 GHz frequency band selector updating link throughput.
+  - Pointer-reactive spring parallax across the 4 · 0 · 4 display numerals.
+  - Rotating dashed geometric reticle standing in for the center zero, clickable to spin back.
+  - Supports custom links or click handlers for both primary and secondary recovery actions.
+  - Optional mono route path readout and full light/dark theme styling.
 - **Accessibility**:
-  - Radio toggle uses role='switch' and aria-checked.
-  - Band buttons expose aria-pressed and disabled state when offline.
+  - Semantic section with aria-labelledby pointing to the h1 heading.
+  - Decorative numerals and reticle are marked aria-hidden='true'.
+  - Respects prefers-reduced-motion by disabling parallax drift, rotation, and entrance transforms.
 - **Props**:
-  - `defaultConnected` (boolean, default: true): Initial connected state.
-  - `ssid` (string, default: "Studio_Mesh_6E"): SSID label displayed on tile.
-  - `className` (string, default: undefined): Additional outer classes.
+  - `title` (string, default: "Page not found"): Primary heading text.
+  - `description` (string): Short supporting explanation.
+  - `path` (string): Optional missing route path rendered in monospace.
+  - `primaryLabel` (string, default: "Back home"): Primary action button label.
+  - `primaryHref` (string, default: "/"): Primary action URL.
+  - `onPrimaryClick` (() => void): Optional handler replacing the primary link.
+  - `secondaryLabel` (string, default: "Browse components"): Secondary action label.
+  - `secondaryHref` (string, default: "/components"): Secondary action URL.
+  - `onSecondaryClick` (() => void): Optional handler replacing the secondary link.
+  - `stiffness` (number, default: 240): Spring stiffness for cursor parallax.
+  - `damping` (number, default: 24): Spring damping for cursor parallax.
 - **Usage Example**:
 ```tsx
-import { NetworkSignalTile } from "@/components/ui/network-signal-tile";
+import { NotFoundPage } from "@/components/ui/not-found-page";
 
-export function Example() {
-  return <NetworkSignalTile ssid="Lab_Fiber_6E" />;
-}
-```
-
----
-
-### Neural Voice Orb (`NeuralVoiceOrb`)
-- **Slug**: `neural-voice-orb`
-- **Category**: Widgets
-- **Tagline**: Chromatic voice assistant orb widget with interactive state transitions.
-- **Description**: Interactive AI voice assistant widget featuring a luminous chromatic orb, pulsing concentric containment ring, and Standby / Listening / Thinking / Speaking state controls.
-- **Docs URL**: https://boseui.site/components/neural-voice-orb
-- **Markdown**: https://boseui.site/components/neural-voice-orb.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/neural-voice-orb.json`
-- **Registry Manifest**: https://boseui.site/r/neural-voice-orb.json
-- **Key Features**:
-  - Color-coded chromatic orb across Standby, Listening, Thinking, and Speaking modes.
-  - Clickable central orb and segmented tab selector with spring pill transition.
-  - Reduced-motion safe fallback disabling infinite pulse loops.
-- **Accessibility**:
-  - Orb button announces current state and cycling action.
-  - State selector uses role='tablist' and role='tab' with aria-selected.
-- **Props**:
-  - `defaultState` ("Standby" | "Listening" | "Thinking" | "Speaking", default: "Listening"): Initial assistant activity state.
-  - `className` (string, default: undefined): Additional outer classes.
-- **Usage Example**:
-```tsx
-import { NeuralVoiceOrb } from "@/components/ui/neural-voice-orb";
-
-export function Example() {
-  return <NeuralVoiceOrb defaultState="Thinking" />;
+export default function NotFound() {
+  return (
+    <NotFoundPage
+      title="Page not found"
+      description="The link might be outdated, or the page may have moved."
+      primaryHref="/"
+      secondaryHref="/components"
+    />
+  );
 }
 ```
 
@@ -4808,6 +4606,41 @@ export function Example() {
       interactive
     />
   );
+}
+```
+
+---
+
+### Password Rule Checklist (`PasswordRuleChecklist`)
+- **Slug**: `password-rule-checklist`
+- **Category**: Inputs
+- **Tagline**: Password input with animated strength segments and live rule checks.
+- **Description**: Password input with a segmented strength bar, visibility toggle, and spring-animated requirement rows that check off live as criteria pass.
+- **Docs URL**: https://boseui.site/components/password-rule-checklist
+- **Markdown**: https://boseui.site/components/password-rule-checklist.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/password-rule-checklist.json`
+- **Registry Manifest**: https://boseui.site/r/password-rule-checklist.json
+- **Key Features**:
+  - Four-segment strength bar animated with scaleX springs and accessible status text.
+  - Requirement rows spring from hollow circles to emerald checkmarks as each rule passes.
+  - Supports custom validation rule arrays, controlled or uncontrolled values, and show/hide toggle.
+- **Accessibility**:
+  - Links the input to its checklist with aria-describedby.
+  - Announces strength changes via aria-live='polite'.
+  - Disables spring animations when prefers-reduced-motion is enabled.
+- **Props**:
+  - `value` (string): Controlled password string.
+  - `defaultValue` (string, default: ""): Initial password when uncontrolled.
+  - `label` (string, default: "New password"): Label rendered above the input.
+  - `placeholder` (string, default: "Enter a password"): Input placeholder text.
+  - `rules` (PasswordRule[]): Custom array of { id, label, test } rules.
+  - `onValueChange` ((nextValue: string) => void): Fired when the input changes.
+- **Usage Example**:
+```tsx
+import { PasswordRuleChecklist } from "@/components/ui/password-rule-checklist";
+
+export function ResetPasswordField() {
+  return <PasswordRuleChecklist label="Create password" />;
 }
 ```
 
@@ -5066,84 +4899,6 @@ export function Example() {
 
 ---
 
-### Postcard Newsletter (`PostcardNewsletter`)
-- **Slug**: `postcard-newsletter`
-- **Category**: Inputs
-- **Tagline**: Newsletter signup card that launches an animated postcard plane on subscribe.
-- **Description**: Animated newsletter subscription card with email validation, optimistic dispatch state, and a flying postcard plane gliding across a curved contrail on success.
-- **Docs URL**: https://boseui.site/components/postcard-newsletter
-- **Markdown**: https://boseui.site/components/postcard-newsletter.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/postcard-newsletter.json`
-- **Registry Manifest**: https://boseui.site/r/postcard-newsletter.json
-- **Key Features**:
-  - Inline email validation with subtle horizontal shake feedback on invalid submit
-  - Launches an animated postcard paper plane along a drawn dashed contrail on success
-  - Supports custom async onSubscribe callbacks with loading and error recovery
-  - Single-border card design with full light/dark theme contrast and reduced-motion support
-- **Accessibility**:
-  - Screen-reader label linked to email input and aria-invalid/role='alert' error announcements
-  - Live status region (role='status', aria-live='polite') announces subscription confirmation
-  - Respects prefers-reduced-motion by disabling flight trajectories and input shake
-- **Props**:
-  - `heading` (string, default: "Stay in the loop"): Primary heading text displayed at the top of the card.
-  - `description` (string, default: "Weekly updates on new components and releases. No spam."): Supporting copy below the heading.
-  - `placeholder` (string, default: "Enter your email"): Placeholder text inside the email input.
-  - `buttonLabel` (string, default: "Subscribe"): Submit button label text.
-  - `footnote` (string, default: "Unsubscribe anytime. We never share your email."): Privacy assurance text rendered below the form.
-  - `onSubscribe` ((email: string) => Promise<void> | void): Optional sync or async handler invoked with the validated email address.
-  - `className` (string, default: ""): Additional classes merged onto the card container.
-- **Usage Example**:
-```tsx
-import { PostcardNewsletter } from "@/components/ui/postcard-newsletter";
-
-export function UpdatesSignup() {
-  return (
-    <PostcardNewsletter
-      onSubscribe={async (email) => {
-        await fetch("/api/subscribe", {
-          method: "POST",
-          body: JSON.stringify({ email }),
-        });
-      }}
-    />
-  );
-}
-```
-
----
-
-### Power Cell Module (`PowerCellModule`)
-- **Slug**: `power-cell-module`
-- **Category**: Widgets
-- **Tagline**: Segmented hardware power cell gauge with Charging and Eco Mode toggles.
-- **Description**: 20-segment hardware battery gauge widget with spring-animated cell bars, live ETA recalculation, interactive charge level scrubber, and Charging/Eco Mode toggles.
-- **Docs URL**: https://boseui.site/components/power-cell-module
-- **Markdown**: https://boseui.site/components/power-cell-module.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/power-cell-module.json`
-- **Registry Manifest**: https://boseui.site/r/power-cell-module.json
-- **Key Features**:
-  - 20 discrete calibrated battery segments animated via Framer Motion springs.
-  - Live ETA recalculation across Charging, Eco Mode, and Idle states.
-  - Interactive charge scrubber and dual hardware rocker buttons.
-- **Accessibility**:
-  - Exposes role='meter' with aria-valuenow, aria-valuemin, and aria-valuemax.
-  - Toggle buttons use aria-pressed and high-contrast focus-visible rings.
-  - Honors prefers-reduced-motion.
-- **Props**:
-  - `initialLevel` (number, default: 78): Initial charge percentage between 5 and 100.
-  - `defaultCharging` (boolean, default: true): Whether the cell begins in active charging state.
-  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
-- **Usage Example**:
-```tsx
-import { PowerCellModule } from "@/components/ui/power-cell-module";
-
-export function Example() {
-  return <PowerCellModule initialLevel={84} defaultCharging />;
-}
-```
-
----
-
 ### Product Compare Table (`ProductCompareTable`)
 - **Slug**: `product-compare-table`
 - **Category**: Cards
@@ -5177,31 +4932,33 @@ export function Example() {
 
 ---
 
-### Pulse Telemetry Tile (`PulseTelemetryTile`)
-- **Slug**: `pulse-telemetry-tile`
-- **Category**: Widgets
-- **Tagline**: ECG waveform monitor widget with live BPM cadence and effort zone presets.
-- **Description**: Cardiovascular ECG telemetry widget with animated SVG QRS waveform sweep, BPM readout synchronized to heart-rate cadence, and Rest / Cardio / Peak effort zone presets.
-- **Docs URL**: https://boseui.site/components/pulse-telemetry-tile
-- **Markdown**: https://boseui.site/components/pulse-telemetry-tile.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/pulse-telemetry-tile.json`
-- **Registry Manifest**: https://boseui.site/r/pulse-telemetry-tile.json
+### Prompt Composer (`PromptComposer`)
+- **Slug**: `prompt-composer`
+- **Category**: Motion
+- **Tagline**: Auto-growing prompt input with animated chips and send/stop morph.
+- **Description**: Auto-growing AI prompt input with spring-animated attachment chips, mode selector, Enter-to-send, and a send button that morphs into a stop control.
+- **Docs URL**: https://boseui.site/components/prompt-composer
+- **Markdown**: https://boseui.site/components/prompt-composer.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/prompt-composer.json`
+- **Registry Manifest**: https://boseui.site/r/prompt-composer.json
 - **Key Features**:
-  - Animated SVG QRS pulse sweep whose cycle speed tracks active BPM.
-  - Tabular BPM readout paired with training zone range indicator.
-  - Three interactive intensity presets: Rest (64 BPM), Cardio (136 BPM), Peak (174 BPM).
+  - Auto-resizes cleanly up to a max height without scroll jitter.
+  - Removable attachment chips animate smoothly on enter and exit.
+  - Submit button morphs from ArrowUp to Stop square while generating.
+  - Supports Enter to submit and Shift+Enter for new lines.
 - **Accessibility**:
-  - Zone buttons expose aria-pressed states and high-contrast focus rings.
-  - Honors prefers-reduced-motion with static ECG trace.
+  - Properly labeled textarea, attachment remove buttons, and mode tablist.
+  - Respects prefers-reduced-motion across chip and icon transitions.
 - **Props**:
-  - `defaultZone` ("Rest" | "Cardio" | "Peak", default: "Rest"): Initial cardiovascular effort zone.
-  - `className` (string, default: undefined): Additional outer classes.
+  - `models` (string[], default: ["Fast", "Balanced", "Reasoning"]): Selectable mode labels.
+  - `placeholder` (string): Textarea placeholder copy.
+  - `onSubmit` ((payload) => void): Called with prompt, model, and attachments on submit.
 - **Usage Example**:
 ```tsx
-import { PulseTelemetryTile } from "@/components/ui/pulse-telemetry-tile";
+import { PromptComposer } from "@/components/ui/prompt-composer";
 
-export function Example() {
-  return <PulseTelemetryTile defaultZone="Cardio" />;
+export function ChatInput() {
+  return <PromptComposer onSubmit={(payload) => console.log(payload)} />;
 }
 ```
 
@@ -5235,36 +4992,6 @@ import { QuartzDigitalClock } from "@/components/ui/quartz-digital-clock";
 
 export function ClockWidget() {
   return <QuartzDigitalClock />;
-}
-```
-
----
-
-### Quiet Mode Switch (`QuietModeSwitch`)
-- **Slug**: `quiet-mode-switch`
-- **Category**: Widgets
-- **Tagline**: Tactile Do-Not-Disturb isolation switch with timed silence presets.
-- **Description**: Hardware isolation switch widget for Do-Not-Disturb states with a spring-tilted crescent glyph, status LED, and timed silence window presets.
-- **Docs URL**: https://boseui.site/components/quiet-mode-switch
-- **Markdown**: https://boseui.site/components/quiet-mode-switch.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/quiet-mode-switch.json`
-- **Registry Manifest**: https://boseui.site/r/quiet-mode-switch.json
-- **Key Features**:
-  - Spring-tilting moon/bell emblem with violet LED telemetry indicator.
-  - Quick duration preset chips (1h, 2h, Until 08:00) that arm quiet mode in one click.
-  - Accessible switch semantics and reduced-motion compliance.
-- **Accessibility**:
-  - Primary toggle exposes role='switch' and aria-checked.
-  - Duration preset buttons expose aria-pressed.
-- **Props**:
-  - `defaultActive` (boolean, default: true): Initial active state of Quiet Mode.
-  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
-- **Usage Example**:
-```tsx
-import { QuietModeSwitch } from "@/components/ui/quiet-mode-switch";
-
-export function Example() {
-  return <QuietModeSwitch defaultActive />;
 }
 ```
 
@@ -5342,6 +5069,36 @@ export function Example() {
       refraction={0.85}
     />
   );
+}
+```
+
+---
+
+### Reorderable Priority List (`ReorderablePriorityList`)
+- **Slug**: `reorderable-priority-list`
+- **Category**: Navigation
+- **Tagline**: Draggable vertical list with spring displacement and live rank numbers.
+- **Description**: Drag-and-drop vertical list powered by Framer Motion Reorder with elevation lift, grip handles, and live rank numbers.
+- **Docs URL**: https://boseui.site/components/reorderable-priority-list
+- **Markdown**: https://boseui.site/components/reorderable-priority-list.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/reorderable-priority-list.json`
+- **Registry Manifest**: https://boseui.site/r/reorderable-priority-list.json
+- **Key Features**:
+  - Smooth sibling displacement built directly on Framer Motion Reorder.Group.
+  - Subtle scale and shadow lift while dragging an item.
+  - Updates rank numbers live as items settle into their new order.
+- **Accessibility**:
+  - Respects prefers-reduced-motion by disabling drag scale elevation.
+  - Maintains readable contrast and clear visual ordering cues.
+- **Props**:
+  - `items` (PriorityItem[]): Initial list items ({ id, title, tag }).
+  - `onReorder` ((items: PriorityItem[]) => void): Called with the updated order after dragging.
+- **Usage Example**:
+```tsx
+import { ReorderablePriorityList } from "@/components/ui/reorderable-priority-list";
+
+export function TasksExample() {
+  return <ReorderablePriorityList onReorder={(next) => console.log(next)} />;
 }
 ```
 
@@ -5468,6 +5225,49 @@ export function Example() {
 
 ---
 
+### Rotary Detent Knob (`RotaryDetentKnob`)
+- **Slug**: `rotary-detent-knob`
+- **Category**: Inputs
+- **Tagline**: Draggable rotary dial with radial ticks and spring rotation.
+- **Description**: Hardware-inspired rotary dial with radial tick indicators, vertical pointer drag control, double-click reset, and spring-damped rotation.
+- **Docs URL**: https://boseui.site/components/rotary-detent-knob
+- **Markdown**: https://boseui.site/components/rotary-detent-knob.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/rotary-detent-knob.json`
+- **Registry Manifest**: https://boseui.site/r/rotary-detent-knob.json
+- **Key Features**:
+  - Drag vertically to rotate with Shift fine-tuning and double-click reset to defaultValue.
+  - Radial tick ring highlights progress up to the active value.
+  - Spring-damped needle rotation using Framer Motion useMotionValue and useSpring.
+  - Full keyboard control with Arrow keys, Shift+Arrow, Home, and End.
+- **Accessibility**:
+  - Uses role='slider' with aria-valuemin, aria-valuemax, aria-valuenow, and aria-valuetext.
+  - Supports Arrow keys, Shift+Arrow, Home, and End navigation.
+  - Disables spring oscillation when prefers-reduced-motion is enabled.
+- **Props**:
+  - `value` (number): Controlled numeric value.
+  - `defaultValue` (number, default: 64): Initial value when uncontrolled.
+  - `min` (number, default: 0): Minimum value.
+  - `max` (number, default: 100): Maximum value.
+  - `step` (number, default: 1): Value step increment.
+  - `ticks` (number, default: 11): Number of radial tick marks.
+  - `label` (string, default: "Output Gain"): Visible and accessible label.
+  - `unit` (string, default: "%"): Unit suffix.
+  - `size` (number, default: 96): Knob diameter in pixels.
+  - `disabled` (boolean, default: false): Disables interaction.
+  - `onValueChange` ((nextValue: number) => void): Fired when the value changes.
+- **Usage Example**:
+```tsx
+import { useState } from "react";
+import { RotaryDetentKnob } from "@/components/ui/rotary-detent-knob";
+
+export function GainControl() {
+  const [gain, setGain] = useState(64);
+  return <RotaryDetentKnob label="Output Gain" value={gain} onValueChange={setGain} />;
+}
+```
+
+---
+
 ### Scrubbable Number Input (`ScrubbableNumberInput`)
 - **Slug**: `scrubbable-number-input`
 - **Category**: Inputs
@@ -5575,6 +5375,36 @@ export function LandingPage() {
       </main>
     </div>
   );
+}
+```
+
+---
+
+### Shared Tooltip Group (`SharedTooltipGroup`)
+- **Slug**: `shared-tooltip-group`
+- **Category**: Overlays
+- **Tagline**: One shared tooltip bubble that morphs between toolbar targets.
+- **Description**: Single shared tooltip bubble that morphs smoothly in position and width as pointer or keyboard focus moves between toolbar targets.
+- **Docs URL**: https://boseui.site/components/shared-tooltip-group
+- **Markdown**: https://boseui.site/components/shared-tooltip-group.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/shared-tooltip-group.json`
+- **Registry Manifest**: https://boseui.site/r/shared-tooltip-group.json
+- **Key Features**:
+  - Renders one single tooltip node that glides smoothly across targets with layout springs.
+  - Works seamlessly with both pointer hover and keyboard focus.
+  - Respects prefers-reduced-motion.
+- **Accessibility**:
+  - Links the active button to the tooltip with aria-describedby and role='tooltip'.
+  - Every icon-only button carries a descriptive aria-label.
+- **Props**:
+  - `items` (TooltipAction[]): Toolbar actions ({ id, label, tooltip, icon }).
+  - `className` (string): Optional Tailwind classes.
+- **Usage Example**:
+```tsx
+import { SharedTooltipGroup } from "@/components/ui/shared-tooltip-group";
+
+export function ActionToolbar() {
+  return <SharedTooltipGroup />;
 }
 ```
 
@@ -5777,50 +5607,6 @@ export function Example() {
 
 ---
 
-### Solar Flare (`SolarFlare`)
-- **Slug**: `solar-flare`
-- **Category**: Backgrounds
-- **Tagline**: Real-time WebGL photosphere granulation and coronal mass ejections.
-- **Description**: Churning solar photosphere and coronal flare background powered by a custom WebGL fragment shader with domain-warped FBM plasma convection cells, magnetic sunspots, and glowing coronal prominences.
-- **Docs URL**: https://boseui.site/components/solar-flare
-- **Markdown**: https://boseui.site/components/solar-flare.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/solar-flare.json`
-- **Registry Manifest**: https://boseui.site/r/solar-flare.json
-- **Key Features**:
-  - Custom WebGL GLSL fragment shader computing spherical normal projection and limb darkening
-  - Multi-octave domain-warped Fractal Brownian Motion (FBM) for boiling plasma convection granules and sunspot umbrae
-  - Dynamic coronal magnetic loops and radial streamers erupting off the solar limb
-  - Livestellar presets (G-Type Photosphere, Blue Hypergiant, Red Magnetar) and interactive MHD controls
-- **Accessibility**:
-  - WebGL canvas is marked aria-hidden so screen readers focus on foreground hero content
-  - Includes real-time speed and eruption intensity controls for adjusting visual motion
-- **Props**:
-  - `coreColor` (string, default: "#FFF7CC"): Hex color of the hottest incandescent plasma filaments and inner limb.
-  - `flareColor` (string, default: "#FF5500"): Hex color of the chromosphere and erupting coronal prominences.
-  - `turbulence` (number, default: 1.0): Domain-warping FBM turbulence multiplier for plasma granulation.
-  - `speed` (number, default: 1.0): Animation speed multiplier for plasma convection and flare loops.
-  - `eruptionIntensity` (number, default: 1.0): Intensity multiplier for coronal arches and solar wind streamers.
-  - `children` (React.ReactNode): Optional foreground UI rendered above the solar shader.
-  - `className` (string): Additional CSS classes for the root container.
-- **Usage Example**:
-```tsx
-import { SolarFlare } from "@/components/ui/SolarFlare";
-
-export function SolarFlareDemo() {
-  return (
-    <SolarFlare
-      coreColor="#FFF7CC"
-      flareColor="#FF5500"
-      turbulence={1.0}
-      speed={1.0}
-      eruptionIntensity={1.0}
-    />
-  );
-}
-```
-
----
-
 ### Spatial Canvas Gallery (`SpatialCanvasGallery`)
 - **Slug**: `spatial-canvas-gallery`
 - **Category**: Gallery
@@ -5902,35 +5688,6 @@ export function Example() {
       ]}
     />
   );
-}
-```
-
----
-
-### Split Chronograph (`SplitChronograph`)
-- **Slug**: `split-chronograph`
-- **Category**: Widgets
-- **Tagline**: Millisecond split-lap chronograph widget with Start, Lap, and Reset controls.
-- **Description**: High-precision millisecond stopwatch widget with recessed digital readout, Start/Stop/Lap/Reset transport buttons, and live split lap capture list.
-- **Docs URL**: https://boseui.site/components/split-chronograph
-- **Markdown**: https://boseui.site/components/split-chronograph.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/split-chronograph.json`
-- **Registry Manifest**: https://boseui.site/r/split-chronograph.json
-- **Key Features**:
-  - Tabular MM:SS.cc centisecond counter with zero layout jitter.
-  - Instant Lap split capture recording up to recent splits.
-  - Clean Start/Stop/Reset hardware transport deck.
-- **Accessibility**:
-  - Start/Stop control exposes aria-pressed state.
-  - Reset button includes explicit aria-label.
-- **Props**:
-  - `className` (string, default: undefined): Additional outer classes.
-- **Usage Example**:
-```tsx
-import { SplitChronograph } from "@/components/ui/split-chronograph";
-
-export function Example() {
-  return <SplitChronograph />;
 }
 ```
 
@@ -6420,6 +6177,38 @@ export function Example() {
 
 ---
 
+### Streaming Diff Viewer (`StreamingDiffViewer`)
+- **Slug**: `streaming-diff-viewer`
+- **Category**: Motion
+- **Tagline**: Unified code diff with staggered line reveal and accept/reject controls.
+- **Description**: Unified code diff viewer with staggered line reveal, added/removed counters, and inline Accept/Reject controls for AI code review flows.
+- **Docs URL**: https://boseui.site/components/streaming-diff-viewer
+- **Markdown**: https://boseui.site/components/streaming-diff-viewer.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/streaming-diff-viewer.json`
+- **Registry Manifest**: https://boseui.site/r/streaming-diff-viewer.json
+- **Key Features**:
+  - Staggered per-line entrance with accurate old/new line numbers and +/- counts.
+  - Inline Accept/Reject hunk actions with replay button to reset state.
+  - Respects prefers-reduced-motion by rendering all lines immediately.
+- **Accessibility**:
+  - Visible focus rings on Accept, Reject, and Replay controls.
+  - Maintains readable contrast in both light and dark themes.
+- **Props**:
+  - `filename` (string, default: "src/components/SpringButton.tsx"): File path shown in the header.
+  - `lines` (DiffLine[]): Unified diff entries ({ type, oldLine, newLine, code }).
+  - `onAccept` (() => void): Called when Accept is clicked.
+  - `onReject` (() => void): Called when Reject is clicked.
+- **Usage Example**:
+```tsx
+import { StreamingDiffViewer } from "@/components/ui/streaming-diff-viewer";
+
+export function PatchReview() {
+  return <StreamingDiffViewer onAccept={() => console.log("accepted")} />;
+}
+```
+
+---
+
 ### Studio Music Player (`StudioMusicPlayer`)
 - **Slug**: `studio-music-player`
 - **Category**: Widgets
@@ -6456,31 +6245,32 @@ export function AudioWidget() {
 
 ---
 
-### Studio Tape Deck (`StudioTapeDeck`)
-- **Slug**: `studio-tape-deck`
-- **Category**: Widgets
-- **Tagline**: 22-bar hardware audio recorder with transport controls and live level meter.
-- **Description**: Tactile studio audio recorder widget with a 22-bar live reactive level meter, REC tally LED, elapsed MM:SS.t counter, and Record/Pause/Stop/Reset transport controls.
-- **Docs URL**: https://boseui.site/components/studio-tape-deck
-- **Markdown**: https://boseui.site/components/studio-tape-deck.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/studio-tape-deck.json`
-- **Registry Manifest**: https://boseui.site/r/studio-tape-deck.json
+### Swipe Dismiss Sheet (`SwipeDismissSheet`)
+- **Slug**: `swipe-dismiss-sheet`
+- **Category**: Overlays
+- **Tagline**: Draggable bottom sheet with velocity-aware swipe-to-dismiss.
+- **Description**: Bottom sheet overlay with rubber-band drag physics, velocity-aware dismissal, backdrop opacity tied to drag progress, and Escape support.
+- **Docs URL**: https://boseui.site/components/swipe-dismiss-sheet
+- **Markdown**: https://boseui.site/components/swipe-dismiss-sheet.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/swipe-dismiss-sheet.json`
+- **Registry Manifest**: https://boseui.site/r/swipe-dismiss-sheet.json
 - **Key Features**:
-  - 22 spring-animated acoustic level bars with peak rose indicators.
-  - Live 100ms elapsed time readout in MM:SS.t tabular monospace.
-  - Tactile Record/Pause, Stop, and Reset transport buttons.
+  - Vertical drag gesture with elastic top resistance and velocity-based dismissal.
+  - Backdrop opacity smoothly fades as the sheet is dragged downward.
+  - Supports Escape key, backdrop click, and close button dismissal.
 - **Accessibility**:
-  - All transport controls have descriptive aria-label attributes and focus rings.
-  - Honors prefers-reduced-motion by stabilizing level bar heights.
+  - Uses role='dialog' with aria-modal='true' and accessible close button.
+  - Disables drag translation when prefers-reduced-motion is enabled.
 - **Props**:
-  - `trackLabel` (string, default: "TAKE_04.WAV"): Take filename shown in the header.
-  - `className` (string, default: undefined): Additional outer classes.
+  - `triggerLabel` (string, default: "Open sheet"): Label for the open trigger button.
+  - `title` (string, default: "Export settings"): Heading shown inside the sheet.
+  - `children` (ReactNode): Custom body content.
 - **Usage Example**:
 ```tsx
-import { StudioTapeDeck } from "@/components/ui/studio-tape-deck";
+import { SwipeDismissSheet } from "@/components/ui/swipe-dismiss-sheet";
 
-export function Example() {
-  return <StudioTapeDeck trackLabel="VOCAL_MAIN.WAV" />;
+export function SheetDemo() {
+  return <SwipeDismissSheet triggerLabel="Open sheet" title="Export settings" />;
 }
 ```
 
@@ -6630,59 +6420,6 @@ export function HeroHeading() {
         High-performance developer tools for the next generation of cloud computing.
       </p>
     </div>
-  );
-}
-```
-
----
-
-### Thunderstorm (`Thunderstorm`)
-- **Slug**: `thunderstorm`
-- **Category**: Backgrounds
-- **Tagline**: Branching fractal lightning bolts with storm cloud illumination.
-- **Description**: Dramatic thunderstorm background featuring recursive midpoint-displacement branching lightning bolts, dark rolling cloud banks, and wind-driven rain streaks on Canvas 2D.
-- **Docs URL**: https://boseui.site/components/thunderstorm
-- **Markdown**: https://boseui.site/components/thunderstorm.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/thunderstorm.json`
-- **Registry Manifest**: https://boseui.site/r/thunderstorm.json
-- **Key Features**:
-  - Recursive midpoint-displacement lightning generator with secondary forks and multi-pass plasma bloom
-  - Dynamic cloud deck and atmospheric screen exposure flash on every strike
-  - Depth-sorted wind-driven rain streaks with adjustable angle and density
-  - Click-to-strike sky interaction plus manual Trigger Strike HUD button
-- **Accessibility**:
-  - Adjustable flashIntensity prop allows toning down screen exposure flashes for photosensitive users
-  - Interactive Trigger Strike button and range controls are keyboard accessible
-- **Props**:
-  - `rainIntensity` (number, default: 180): Number of wind-driven rain streaks rendered across the scene.
-  - `lightningFrequency` (number, default: 0.35): Rate of automatic procedural lightning strikes (0 = manual only, 1 = frequent).
-  - `windAngle` (number, default: 14): Wind tilt angle in degrees (-30 to 30) affecting rain streaks and cloud drift.
-  - `boltColor` (string, default: "#E0F2FE"): Hex color for the lightning plasma bloom and cloud deck illumination.
-  - `flashIntensity` (number, default: 0.6): Intensity of the screen and cloud illumination flash during a strike (0 to 1).
-  - `children` (React.ReactNode): Optional foreground UI rendered above the storm canvas.
-  - `className` (string): Additional Tailwind CSS classes for the root container.
-- **Usage Example**:
-```tsx
-import { Thunderstorm } from "@/components/ui/Thunderstorm";
-
-export default function ThunderstormDemo() {
-  return (
-    <Thunderstorm
-      rainIntensity={180}
-      lightningFrequency={0.35}
-      windAngle={14}
-      boltColor="#E0F2FE"
-      flashIntensity={0.6}
-    >
-      <div className="flex min-h-[520px] flex-col items-center justify-center p-8 text-center">
-        <h1 className="text-4xl font-bold tracking-tight text-white">
-          Electric Horizon
-        </h1>
-        <p className="mt-3 max-w-md text-slate-300">
-          Procedural fractal lightning and wind-driven rain powered by Canvas 2D.
-        </p>
-      </div>
-    </Thunderstorm>
   );
 }
 ```
@@ -6867,42 +6604,6 @@ export function Example() {
 
 ---
 
-### Transit Dispatch Tile (`TransitDispatchTile`)
-- **Slug**: `transit-dispatch-tile`
-- **Category**: Widgets
-- **Tagline**: Precision ride-pickup telemetry with curbside arrival state simulation.
-- **Description**: Live vehicle arrival and curbside pickup widget featuring plate badge, animated progress track, and interactive arrival stages.
-- **Docs URL**: https://boseui.site/components/transit-dispatch-tile
-- **Markdown**: https://boseui.site/components/transit-dispatch-tile.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/transit-dispatch-tile.json`
-- **Registry Manifest**: https://boseui.site/r/transit-dispatch-tile.json
-- **Key Features**:
-  - Three interactive arrival stages: Dispatched, Approaching, and At Curb
-  - Spring-animated progress track with color-coded stage state
-  - License plate badge, driver verification chip, and pickup zone readout
-  - Hardware instrument bezel supporting light and dark modes
-- **Accessibility**:
-  - Stage buttons use aria-pressed and role='group' semantics
-  - Clear tabular ETA typography and high-contrast status pills
-  - Respects prefers-reduced-motion on progress bar transitions
-- **Props**:
-  - `vehicleModel` (string, default: "Polestar 2 · Obsidian"): Make, model, and color label of the dispatched vehicle.
-  - `plateNumber` (string, default: "8XLP-409"): License plate identifier shown in the badge.
-  - `driverName` (string, default: "M. Alvarez"): Verified driver display name.
-  - `pickupSpot` (string, default: "North Terminal Curb B"): Curbside pickup zone text.
-  - `initialStage` ("Dispatched" | "Approaching" | "At Curb", default: "Approaching"): Starting dispatch stage.
-  - `className` (string, default: ""): Additional classes merged onto the outer instrument bezel.
-- **Usage Example**:
-```tsx
-import { TransitDispatchTile } from "@/components/ui/transit-dispatch-tile";
-
-export function PickupStatusCard() {
-  return <TransitDispatchTile />;
-}
-```
-
----
-
 ### Typewriter Cursor Effect (`TypewriterCursorEffect`)
 - **Slug**: `typewriter-cursor-effect`
 - **Category**: Text
@@ -7031,50 +6732,6 @@ export function Example() {
 
 ---
 
-### Warp Speed (`WarpSpeed`)
-- **Slug**: `warp-speed`
-- **Category**: Backgrounds
-- **Tagline**: 3D hyperspace tunnel with warp jump and cursor vanishing point.
-- **Description**: 3D hyperspace starfield using perspective projection (`screenX = x / z`, `screenY = y / z`), delta-time streak rendering, a cursor-following vanishing point, and a warp jump accelerator.
-- **Docs URL**: https://boseui.site/components/warp-speed
-- **Markdown**: https://boseui.site/components/warp-speed.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/warp-speed.json`
-- **Registry Manifest**: https://boseui.site/r/warp-speed.json
-- **Key Features**:
-  - Projects `(x, y, z)` coordinates each frame using `x / z` perspective division and draws velocity streaks from the previous frame.
-  - Smoothly ramps velocity 5x when `warp` mode is engaged.
-  - Vanishing point smoothly tracks the user's pointer or locks to a custom `center` coordinate.
-- **Accessibility**:
-  - Marks the `<canvas>` layer with `aria-hidden='true'`.
-  - Interactive 'Engage Warp Jump' toggle button is keyboard accessible.
-  - Maintains high-contrast text legibility over the `#03050C` space canvas.
-- **Props**:
-  - `speed` (number, default: 180): Base forward Z-axis travel speed.
-  - `starCount` (number, default: 320): Number of 3D stars inside the projection volume.
-  - `streakLength` (number, default: 1.4): Length multiplier for each star's motion-blur streak.
-  - `warp` (boolean, default: false): Ramps velocity up 5x for the hyperspace jump effect.
-  - `center` ({ x: number; y: number }, default: { x: 0.5, y: 0.5 }): Normalized vanishing point coordinates (0 to 1).
-  - `followCursor` (boolean, default: true): Steers the vanishing point toward the cursor on hover.
-  - `children` (React.ReactNode): Optional foreground content rendered above the warp tunnel.
-  - `className` (string): Additional Tailwind CSS classes for the container.
-- **Usage Example**:
-```tsx
-import { WarpSpeed } from "@/components/ui/warp-speed";
-
-export function Example() {
-  return (
-    <WarpSpeed
-      speed={180}
-      starCount={320}
-      streakLength={1.4}
-      followCursor
-    />
-  );
-}
-```
-
----
-
 ### Water Ripples (`WaterRipples`)
 - **Slug**: `water-ripples`
 - **Category**: Backgrounds
@@ -7153,68 +6810,6 @@ export function WeatherDemo() {
       <WeatherCard location="San Francisco, CA" />
     </div>
   );
-}
-```
-
----
-
-### Wireless Link Module (`WirelessLinkModule`)
-- **Slug**: `wireless-link-module`
-- **Category**: Widgets
-- **Tagline**: Bluetooth RF transceiver widget with paired device toggles and RSSI readouts.
-- **Description**: BLE 5.3 RF transceiver widget with pulsing pairing wave rings, spring-detent radio switch, and interactive paired peripheral RSSI rows.
-- **Docs URL**: https://boseui.site/components/wireless-link-module
-- **Markdown**: https://boseui.site/components/wireless-link-module.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/wireless-link-module.json`
-- **Registry Manifest**: https://boseui.site/r/wireless-link-module.json
-- **Key Features**:
-  - Animated RF pulse ring around the Bluetooth icon when radio is active.
-  - Spring-animated radio switch with full peripheral disable state.
-  - Interactive device list showing real-time dBm signal telemetry.
-- **Accessibility**:
-  - Master toggle uses role='switch' with aria-checked.
-  - Device rows expose aria-pressed and disabled state cleanly.
-  - Honors prefers-reduced-motion.
-- **Props**:
-  - `defaultEnabled` (boolean, default: true): Initial state of the Bluetooth radio switch.
-  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
-- **Usage Example**:
-```tsx
-import { WirelessLinkModule } from "@/components/ui/wireless-link-module";
-
-export function Example() {
-  return <WirelessLinkModule defaultEnabled />;
-}
-```
-
----
-
-### World Time Dial (`WorldTimeDial`)
-- **Slug**: `world-time-dial`
-- **Category**: Widgets
-- **Tagline**: Arabic-numeral world time dial with instant city switching.
-- **Description**: Numeric Arabic-numeral world clock instrument with live city switching (San Francisco, New York, London, Tokyo), cyan sweep hand, and daylight telemetry.
-- **Docs URL**: https://boseui.site/components/world-time-dial
-- **Markdown**: https://boseui.site/components/world-time-dial.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/world-time-dial.json`
-- **Registry Manifest**: https://boseui.site/r/world-time-dial.json
-- **Key Features**:
-  - Crisp 1–12 monospace numerals on a recessed hardware dial.
-  - Four-city bezel switcher with Framer Motion layoutId active pill.
-  - Automatic daylight/night badge and tabular digital readout.
-- **Accessibility**:
-  - City buttons expose aria-pressed states inside a semantic group.
-  - SVG dial includes a descriptive aria-label reflecting the selected city and time.
-  - Supports prefers-reduced-motion cleanly.
-- **Props**:
-  - `defaultCity` ("SFO" | "NYC" | "LON" | "TYO", default: "SFO"): Initial city selected on the dial.
-  - `className` (string, default: undefined): Additional Tailwind CSS classes merged onto the outer bezel.
-- **Usage Example**:
-```tsx
-import { WorldTimeDial } from "@/components/ui/world-time-dial";
-
-export function Example() {
-  return <WorldTimeDial defaultCity="TYO" />;
 }
 ```
 

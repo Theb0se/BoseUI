@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { RollingNumberTicker } from "@/components/ui/RollingNumberTicker";
-import { KineticRollingCounter } from "@/components/ui/KineticRollingCounter";
 
 export interface StatsStripBlockProps {
   /** Section eyebrow label */
@@ -181,12 +180,13 @@ export function StatsStripBlock({
                 Redundant multi-cloud failover backed by contractual financial SLA credits.
               </p>
 
-              {/* Kinetic Rolling Counter Reel */}
+              {/* Rolling Number Ticker */}
               <div className="mt-6 flex items-center gap-2">
                 <div className="flex items-baseline">
-                  <KineticRollingCounter
-                    defaultValue={9999}
-                    step={1}
+                  <RollingNumberTicker
+                    value={99.99}
+                    decimalPlaces={2}
+                    fontSize="lg"
                     className="text-white"
                   />
                   <span className="font-mono text-xl font-bold text-emerald-400 ml-1">%</span>

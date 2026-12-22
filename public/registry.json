@@ -119,6 +119,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "add-to-cart-button",
+      "type": "registry:ui",
+      "title": "Add To Cart Button",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "E-commerce Add to Cart button that arcs an item indicator into the cart icon and bumps the count badge with a spring.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/add-to-cart-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/add-to-cart-button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "agent-status-badge",
       "type": "registry:ui",
       "title": "Agent Status Badge",
@@ -142,14 +166,13 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "airspace-flight-tile",
+      "name": "animated-checkbox",
       "type": "registry:ui",
-      "title": "Airspace Flight Tile",
+      "title": "Animated Checkbox",
       "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Compact anodized flight telemetry tile with animated great-circle route arc, gate badge, and interactive multi-leg selector.",
+      "description": "Accessible checkbox whose SVG checkmark draws itself like a pen stroke with spring press feedback and reduced-motion support.",
       "dependencies": [
         "framer-motion",
-        "lucide-react",
         "clsx",
         "tailwind-merge"
       ],
@@ -158,9 +181,9 @@
       ],
       "files": [
         {
-          "path": "components/ui/airspace-flight-tile.tsx",
+          "path": "components/ui/animated-checkbox.tsx",
           "type": "registry:ui",
-          "target": "components/ui/airspace-flight-tile.tsx"
+          "target": "components/ui/animated-checkbox.tsx"
         }
       ]
     },
@@ -368,53 +391,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "azimuth-compass",
-      "type": "registry:ui",
-      "title": "Azimuth Compass",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Machined 360-degree azimuth compass instrument with spring-damped rotating dial rose, cardinal N/E/S/W snap buttons, and live bearing scrubber.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/azimuth-compass.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/azimuth-compass.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "black-hole",
-      "type": "registry:ui",
-      "title": "Black Hole",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Interstellar-inspired gravitational lensing black hole background powered by a WebGL relativistic ray-marching shader with a pitch-black event horizon, incandescent photon ring, bent upper and lower lensing arcs, and Doppler-beamed accretion plasma.",
-      "dependencies": [
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/black-hole.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/black-hole.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "blur-fade-in-text",
       "type": "registry:ui",
       "title": "Blur Fade In Text",
@@ -457,30 +433,6 @@
           "path": "components/ui/booking-slot-calendar.tsx",
           "type": "registry:ui",
           "target": "components/ui/booking-slot-calendar.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "crt-monitor-frame",
-      "type": "registry:ui",
-      "title": "CRT Monitor Frame",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Retro CRT monitor bezel with scanline overlay, curved glass vignette, channel switching with static burst, and horizontal-line power collapse animation.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/crt-monitor-frame.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/crt-monitor-frame.tsx"
         }
       ]
     },
@@ -533,29 +485,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "chromatic-aberration-glitch-text",
-      "type": "registry:ui",
-      "title": "Chromatic Aberration Glitch Text",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Sub-pixel RGB channel splitting and high-frequency twitch jitter triggered on hover or continuous loop.",
-      "dependencies": [
-        "framer-motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/chromatic-aberration-glitch-text.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/chromatic-aberration-glitch-text.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "cipher-scramble-text",
       "type": "registry:ui",
       "title": "Cipher Scramble Text",
@@ -580,11 +509,11 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "circadian-sleep-gauge",
+      "name": "citation-footnote-popover",
       "type": "registry:ui",
-      "title": "Circadian Sleep Gauge",
+      "title": "Citation Footnote Popover",
       "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Sleep telemetry instrument widget with an animated radial quality score arc, multi-stage Deep/REM/Light breakdown bar, and interactive stage inspection chips.",
+      "description": "Inline superscript citation markers that open a spring-animated source card showing the domain, title, and highlighted excerpt.",
       "dependencies": [
         "framer-motion",
         "lucide-react",
@@ -596,9 +525,33 @@
       ],
       "files": [
         {
-          "path": "components/ui/circadian-sleep-gauge.tsx",
+          "path": "components/ui/citation-footnote-popover.tsx",
           "type": "registry:ui",
-          "target": "components/ui/circadian-sleep-gauge.tsx"
+          "target": "components/ui/citation-footnote-popover.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "color-swatch-fan",
+      "type": "registry:ui",
+      "title": "Color Swatch Fan",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Compact color dot picker that fans out into a staggered row or curved arc of swatches with Framer Motion springs and a shared layoutId selection ring.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/color-swatch-fan.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/color-swatch-fan.tsx"
         }
       ]
     },
@@ -689,6 +642,30 @@
           "path": "components/ui/conversational-contact.tsx",
           "type": "registry:ui",
           "target": "components/ui/conversational-contact.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "copyable-secret-row",
+      "type": "registry:ui",
+      "title": "Copyable Secret Row",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Masked API key or environment variable row with reveal toggle and stable-width copy confirmation feedback.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/copyable-secret-row.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/copyable-secret-row.tsx"
         }
       ]
     },
@@ -788,30 +765,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "day-schedule-tile",
-      "type": "registry:ui",
-      "title": "Day Schedule Tile",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Desk calendar hardware widget displaying a large tabular day readout, animated day-stepping transitions, and color-coded upcoming event rows.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/day-schedule-tile.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/day-schedule-tile.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "day-selector",
       "type": "registry:ui",
       "title": "Day Selector",
@@ -859,6 +812,77 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "delete-with-undo-row",
+      "type": "registry:ui",
+      "title": "Delete With Undo Row",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "List item row that folds away into an undo banner with a draining linear countdown bar before finalizing deletion.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/delete-with-undo-row.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/delete-with-undo-row.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "detent-range-slider",
+      "type": "registry:ui",
+      "title": "Detent Range Slider",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Accessible range slider with magnetic detent snapping, tick indicators, clickable stop labels, and a velocity-tilted value tooltip driven by Framer Motion springs.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/detent-range-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/detent-range-slider.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dissolve-skeleton",
+      "type": "registry:ui",
+      "title": "Dissolve Skeleton",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Skeleton loader whose placeholders dissolve smoothly into real content in reading order (avatar, title, metadata, and body) with aria-busy status.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dissolve-skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dissolve-skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "dither-background",
       "type": "registry:ui",
       "title": "Dither Background",
@@ -876,6 +900,29 @@
           "path": "components/ui/dither-background.tsx",
           "type": "registry:ui",
           "target": "components/ui/dither-background.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dither-gradient-banner",
+      "type": "registry:ui",
+      "title": "Dither Gradient Banner",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Full-width editorial banner backed by an animated Bayer 4×4 dithered gradient horizon in rose, monochrome, or amber.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dither-gradient-banner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dither-gradient-banner.tsx"
         }
       ]
     },
@@ -976,6 +1023,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "elastic-radio-group",
+      "type": "registry:ui",
+      "title": "Elastic Radio Group",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Accessible radio group whose selected indicator dot travels between options via Framer Motion layoutId with a brief vertical stretch.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/elastic-radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/elastic-radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "elastic-swipe-slider",
       "type": "registry:ui",
       "title": "Elastic Swipe Slider",
@@ -995,54 +1065,6 @@
           "path": "components/ui/elastic-swipe-slider.tsx",
           "type": "registry:ui",
           "target": "components/ui/elastic-swipe-slider.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "elastic-tag-input",
-      "type": "registry:ui",
-      "title": "Elastic Tag Input",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Tokenized multi-tag input with Hooke's Law pill pop-in, FLIP layout reflow, and a two-step Backspace warning wiggle before deletion.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/elastic-tag-input.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/elastic-tag-input.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "elastic-wave-text",
-      "type": "registry:ui",
-      "title": "Elastic Wave Text",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Plucked-string kinetic typography that propagates a damped transverse wave across every character on hover or click.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/elastic-wave-text.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/elastic-wave-text.tsx"
         }
       ]
     },
@@ -1118,30 +1140,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "field-mic-module",
-      "type": "registry:ui",
-      "title": "Field Mic Module",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Compact field-recorder face widget featuring a glowing REC/MUTE capsule switch, dual stereo L/R VU level meters, and three preamp gain trim detents.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/field-mic-module.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/field-mic-module.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "file-drop-zone",
       "type": "registry:ui",
       "title": "File Drop Zone",
@@ -1179,6 +1177,30 @@
           "path": "components/ui/file-tree.tsx",
           "type": "registry:ui",
           "target": "components/ui/file-tree.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "filmstrip-scrubber",
+      "type": "registry:ui",
+      "title": "Filmstrip Scrubber",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Interactive frame viewer with a thumbnail strip and spring-damped active frame window supporting click, button, and arrow-key scrubbing.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/filmstrip-scrubber.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/filmstrip-scrubber.tsx"
         }
       ]
     },
@@ -1225,6 +1247,30 @@
           "path": "components/ui/floating-label-input.tsx",
           "type": "registry:ui",
           "target": "components/ui/floating-label-input.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "floating-selection-toolbar",
+      "type": "registry:ui",
+      "title": "Floating Selection Toolbar",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Context toolbar that appears above highlighted text using DOM Range geometry and settles with Framer Motion spring motion.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/floating-selection-toolbar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/floating-selection-toolbar.tsx"
         }
       ]
     },
@@ -1290,30 +1336,6 @@
           "path": "components/ui/git-hub-contribution-graph.tsx",
           "type": "registry:ui",
           "target": "components/ui/git-hub-contribution-graph.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "glide-dock",
-      "type": "registry:ui",
-      "title": "Glide Dock",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "A floating, animated navigation dock for React that intelligently hides while scrolling down and reappears when scrolling up. Features smooth spring animations, active item indicators, and a sleek glassmorphism design powered by Framer Motion and Tailwind CSS.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/glide-dock.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/glide-dock.tsx"
         }
       ]
     },
@@ -1390,6 +1412,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "guided-tour-spotlight",
+      "type": "registry:ui",
+      "title": "Guided Tour Spotlight",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Interactive onboarding spotlight that glides a shared layoutId focus ring between targets with step controls and keyboard navigation.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/guided-tour-spotlight.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/guided-tour-spotlight.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "halftone-reveal",
       "type": "registry:ui",
       "title": "Halftone Reveal",
@@ -1432,29 +1478,6 @@
           "path": "components/ui/heart-burst-button.tsx",
           "type": "registry:ui",
           "target": "components/ui/heart-burst-button.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "heritage-calibre-dial",
-      "type": "registry:ui",
-      "title": "Heritage Calibre Dial",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Classical Roman-numeral instrument timepiece with an integrated 60-second sub-dial and switchable mechanical sweep vs. 1Hz quartz tick movement.",
-      "dependencies": [
-        "framer-motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/heritage-calibre-dial.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/heritage-calibre-dial.tsx"
         }
       ]
     },
@@ -1577,6 +1600,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "inline-editable-field",
+      "type": "registry:ui",
+      "title": "Inline Editable Field",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Click-to-edit text field that morphs smoothly between read and edit states using Framer Motion layoutId, with keyboard shortcuts, inline validation shake, and a brief saved confirmation.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/inline-editable-field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/inline-editable-field.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "interactive-api-endpoint-bar",
       "type": "registry:ui",
       "title": "Interactive API Endpoint Bar",
@@ -1624,29 +1671,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "isometric-city",
-      "type": "registry:ui",
-      "title": "Isometric City",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Procedural 3D-projected isometric night cityscape rendered on HTML5 Canvas 2D with depth-sorted skyscrapers, flickering office windows, rooftop aviation beacons, and avenue light-streak traffic.",
-      "dependencies": [
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/isometric-city.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/isometric-city.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "keycap-deck",
       "type": "registry:ui",
       "title": "Keycap Deck",
@@ -1665,30 +1689,6 @@
           "path": "components/ui/keycap-deck.tsx",
           "type": "registry:ui",
           "target": "components/ui/keycap-deck.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "kinetic-rolling-counter",
-      "type": "registry:ui",
-      "title": "Kinetic Rolling Counter",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Mechanical odometer numeric ticker where each digit column spins independently along a vertical 0-9 reel using Hooke's Law springs.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/kinetic-rolling-counter.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/kinetic-rolling-counter.tsx"
         }
       ]
     },
@@ -1713,30 +1713,6 @@
           "path": "components/ui/kinetic-step-indicator.tsx",
           "type": "registry:ui",
           "target": "components/ui/kinetic-step-indicator.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "kinetic-swipe-button",
-      "type": "registry:ui",
-      "title": "Kinetic Swipe Button",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Slide-to-execute actuator switch with a spring-tethered thumb that locks upon crossing the completion threshold or recoils elastically.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/kinetic-swipe-button.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/kinetic-swipe-button.tsx"
         }
       ]
     },
@@ -1789,13 +1765,14 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "liquid-pill-tabs",
+      "name": "liquid-progress-bar",
       "type": "registry:ui",
-      "title": "Liquid Pill Tabs",
+      "title": "Liquid Progress Bar",
       "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Segmented navigation tab bar with dual-layer spring layout projection for active and hover indicator pills and roving WAI-ARIA keyboard control.",
+      "description": "Accessible progress bar whose fill features a velocity-reactive liquid leading edge that settles cleanly into emerald completion at 100%.",
       "dependencies": [
         "framer-motion",
+        "lucide-react",
         "clsx",
         "tailwind-merge"
       ],
@@ -1804,9 +1781,9 @@
       ],
       "files": [
         {
-          "path": "components/ui/liquid-pill-tabs.tsx",
+          "path": "components/ui/liquid-progress-bar.tsx",
           "type": "registry:ui",
-          "target": "components/ui/liquid-pill-tabs.tsx"
+          "target": "components/ui/liquid-progress-bar.tsx"
         }
       ]
     },
@@ -1830,30 +1807,6 @@
           "path": "components/ui/loader.tsx",
           "type": "registry:ui",
           "target": "components/ui/loader.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "lumen-beam-control",
-      "type": "registry:ui",
-      "title": "Lumen Beam Control",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Machined flashlight intensity dial widget with four stepped output detents (OFF, LOW, MED, TURBO), ambient amber optical glow, and master power toggle.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/lumen-beam-control.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/lumen-beam-control.tsx"
         }
       ]
     },
@@ -1929,53 +1882,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "magnetic-popover-menu",
-      "type": "registry:ui",
-      "title": "Magnetic Popover Menu",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Floating command popover menu with origin-scaled spring entry, a shared-layout magnetic row highlight, and keyboard arrow navigation.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/magnetic-popover-menu.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/magnetic-popover-menu.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "magnetic-scatter-text",
-      "type": "registry:ui",
-      "title": "Magnetic Scatter Text",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Anti-gravity typography where characters scatter elastically away from cursor proximity, then snap back with Hooke's Law spring harmonics.",
-      "dependencies": [
-        "framer-motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/magnetic-scatter-text.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/magnetic-scatter-text.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "mask-reveal-slide-text",
       "type": "registry:ui",
       "title": "Mask Reveal Slide Text",
@@ -1999,12 +1905,13 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "matrix-rain",
+      "name": "masonry-lightbox-grid",
       "type": "registry:ui",
-      "title": "Matrix Rain",
+      "title": "Masonry Lightbox Grid",
       "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Canvas 2D digital rain cascade with incandescent white leading glyphs, phosphor trail decay, and real-time character mutation across Katakana, Binary, and Hexadecimal character sets.",
+      "description": "Filterable masonry gallery with Framer Motion layout projection between categories and a smooth lightbox dialog with Escape dismissal.",
       "dependencies": [
+        "framer-motion",
         "lucide-react",
         "clsx",
         "tailwind-merge"
@@ -2014,9 +1921,9 @@
       ],
       "files": [
         {
-          "path": "components/ui/matrix-rain.tsx",
+          "path": "components/ui/masonry-lightbox-grid.tsx",
           "type": "registry:ui",
-          "target": "components/ui/matrix-rain.tsx"
+          "target": "components/ui/masonry-lightbox-grid.tsx"
         }
       ]
     },
@@ -2046,30 +1953,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "micro-mobility-pod",
-      "type": "registry:ui",
-      "title": "Micro Mobility Pod",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Electric scooter telemetry widget displaying real-time range estimation, battery charge bar, motor lock/ready toggle, and Eco/Drive/Sport speed limit selector.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/micro-mobility-pod.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/micro-mobility-pod.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "minimal-auth-card",
       "type": "registry:ui",
       "title": "Minimal Auth Card",
@@ -2089,29 +1972,6 @@
           "path": "components/ui/minimal-auth-card.tsx",
           "type": "registry:ui",
           "target": "components/ui/minimal-auth-card.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "minimal-horology-dial",
-      "type": "registry:ui",
-      "title": "Minimal Horology Dial",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Hardware-bezel minimal analog timepiece widget featuring 60 calibrated index ticks, a luminous sweeping second hand, solar/lunar indicator jewel, and live timezone switching.",
-      "dependencies": [
-        "framer-motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/minimal-horology-dial.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/minimal-horology-dial.tsx"
         }
       ]
     },
@@ -2212,6 +2072,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "morphing-select",
+      "type": "registry:ui",
+      "title": "Morphing Select",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Accessible dropdown select where the chosen option glides into the trigger using Framer Motion layoutId, with scroll containment and keyboard dismissal.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/morphing-select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/morphing-select.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "moving-grid-lines",
       "type": "registry:ui",
       "title": "Moving Grid Lines",
@@ -2305,11 +2189,11 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "network-signal-tile",
+      "name": "not-found-page",
       "type": "registry:ui",
-      "title": "Network Signal Tile",
+      "title": "Not Found Page",
       "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Wireless transceiver instrument widget featuring animated Wi-Fi signal arcs, WPA3 link speed telemetry, spring radio switch, and 6 GHz / 5 GHz / 2.4 GHz band selector.",
+      "description": "Animated 404 Not Found page featuring pointer-reactive spring parallax numerals, a rotating geometric reticle zero, clean recovery actions, and reduced-motion support.",
       "dependencies": [
         "framer-motion",
         "lucide-react",
@@ -2321,33 +2205,9 @@
       ],
       "files": [
         {
-          "path": "components/ui/network-signal-tile.tsx",
+          "path": "components/ui/not-found-page.tsx",
           "type": "registry:ui",
-          "target": "components/ui/network-signal-tile.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "neural-voice-orb",
-      "type": "registry:ui",
-      "title": "Neural Voice Orb",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Interactive AI voice assistant widget featuring a luminous chromatic orb, pulsing concentric containment ring, and Standby / Listening / Thinking / Speaking state controls.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/neural-voice-orb.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/neural-voice-orb.tsx"
+          "target": "components/ui/not-found-page.tsx"
         }
       ]
     },
@@ -2467,6 +2327,30 @@
           "path": "components/ui/particle-network.tsx",
           "type": "registry:ui",
           "target": "components/ui/particle-network.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "password-rule-checklist",
+      "type": "registry:ui",
+      "title": "Password Rule Checklist",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Password input with a segmented strength bar, visibility toggle, and spring-animated requirement rows that check off live as criteria pass.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/password-rule-checklist.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/password-rule-checklist.tsx"
         }
       ]
     },
@@ -2615,54 +2499,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "postcard-newsletter",
-      "type": "registry:ui",
-      "title": "Postcard Newsletter",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Animated newsletter subscription card with email validation, optimistic dispatch state, and a flying postcard plane gliding across a curved contrail on success.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/postcard-newsletter.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/postcard-newsletter.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "power-cell-module",
-      "type": "registry:ui",
-      "title": "Power Cell Module",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "20-segment hardware battery gauge widget with spring-animated cell bars, live ETA recalculation, interactive charge level scrubber, and Charging/Eco Mode toggles.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/power-cell-module.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/power-cell-module.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "product-compare-table",
       "type": "registry:ui",
       "title": "Product Compare Table",
@@ -2687,11 +2523,11 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "pulse-telemetry-tile",
+      "name": "prompt-composer",
       "type": "registry:ui",
-      "title": "Pulse Telemetry Tile",
+      "title": "Prompt Composer",
       "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Cardiovascular ECG telemetry widget with animated SVG QRS waveform sweep, BPM readout synchronized to heart-rate cadence, and Rest / Cardio / Peak effort zone presets.",
+      "description": "Auto-growing AI prompt input with spring-animated attachment chips, mode selector, Enter-to-send, and a send button that morphs into a stop control.",
       "dependencies": [
         "framer-motion",
         "lucide-react",
@@ -2703,9 +2539,9 @@
       ],
       "files": [
         {
-          "path": "components/ui/pulse-telemetry-tile.tsx",
+          "path": "components/ui/prompt-composer.tsx",
           "type": "registry:ui",
-          "target": "components/ui/pulse-telemetry-tile.tsx"
+          "target": "components/ui/prompt-composer.tsx"
         }
       ]
     },
@@ -2730,30 +2566,6 @@
           "path": "components/ui/quartz-digital-clock.tsx",
           "type": "registry:ui",
           "target": "components/ui/quartz-digital-clock.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "quiet-mode-switch",
-      "type": "registry:ui",
-      "title": "Quiet Mode Switch",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Hardware isolation switch widget for Do-Not-Disturb states with a spring-tilted crescent glyph, status LED, and timed silence window presets.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/quiet-mode-switch.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/quiet-mode-switch.tsx"
         }
       ]
     },
@@ -2801,6 +2613,30 @@
           "path": "components/ui/rain-on-glass.tsx",
           "type": "registry:ui",
           "target": "components/ui/rain-on-glass.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "reorderable-priority-list",
+      "type": "registry:ui",
+      "title": "Reorderable Priority List",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Drag-and-drop vertical list powered by Framer Motion Reorder with elevation lift, grip handles, and live rank numbers.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/reorderable-priority-list.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reorderable-priority-list.tsx"
         }
       ]
     },
@@ -2878,6 +2714,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "rotary-detent-knob",
+      "type": "registry:ui",
+      "title": "Rotary Detent Knob",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Hardware-inspired rotary dial with radial tick indicators, vertical pointer drag control, double-click reset, and spring-damped rotation.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/rotary-detent-knob.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rotary-detent-knob.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "scrubbable-number-input",
       "type": "registry:ui",
       "title": "Scrubbable Number Input",
@@ -2920,6 +2779,30 @@
           "path": "components/ui/section-nav.tsx",
           "type": "registry:ui",
           "target": "components/ui/section-nav.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "shared-tooltip-group",
+      "type": "registry:ui",
+      "title": "Shared Tooltip Group",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Single shared tooltip bubble that morphs smoothly in position and width as pointer or keyboard focus moves between toolbar targets.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/shared-tooltip-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shared-tooltip-group.tsx"
         }
       ]
     },
@@ -3016,28 +2899,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "solar-flare",
-      "type": "registry:ui",
-      "title": "Solar Flare",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Churning solar photosphere and coronal flare background powered by a custom WebGL fragment shader with domain-warped FBM plasma convection cells, magnetic sunspots, and glowing coronal prominences.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/solar-flare.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/solar-flare.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "spatial-canvas-gallery",
       "type": "registry:ui",
       "title": "Spatial Canvas Gallery",
@@ -3075,29 +2936,6 @@
           "path": "components/ui/split-button.tsx",
           "type": "registry:ui",
           "target": "components/ui/split-button.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "split-chronograph",
-      "type": "registry:ui",
-      "title": "Split Chronograph",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "High-precision millisecond stopwatch widget with recessed digital readout, Start/Stop/Lap/Reset transport buttons, and live split lap capture list.",
-      "dependencies": [
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/split-chronograph.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/split-chronograph.tsx"
         }
       ]
     },
@@ -3379,6 +3217,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "streaming-diff-viewer",
+      "type": "registry:ui",
+      "title": "Streaming Diff Viewer",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Unified code diff viewer with staggered line reveal, added/removed counters, and inline Accept/Reject controls for AI code review flows.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/streaming-diff-viewer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/streaming-diff-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "studio-music-player",
       "type": "registry:ui",
       "title": "Studio Music Player",
@@ -3403,11 +3265,11 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "studio-tape-deck",
+      "name": "swipe-dismiss-sheet",
       "type": "registry:ui",
-      "title": "Studio Tape Deck",
+      "title": "Swipe Dismiss Sheet",
       "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Tactile studio audio recorder widget with a 22-bar live reactive level meter, REC tally LED, elapsed MM:SS.t counter, and Record/Pause/Stop/Reset transport controls.",
+      "description": "Bottom sheet overlay with rubber-band drag physics, velocity-aware dismissal, backdrop opacity tied to drag progress, and Escape support.",
       "dependencies": [
         "framer-motion",
         "lucide-react",
@@ -3419,9 +3281,9 @@
       ],
       "files": [
         {
-          "path": "components/ui/studio-tape-deck.tsx",
+          "path": "components/ui/swipe-dismiss-sheet.tsx",
           "type": "registry:ui",
-          "target": "components/ui/studio-tape-deck.tsx"
+          "target": "components/ui/swipe-dismiss-sheet.tsx"
         }
       ]
     },
@@ -3492,28 +3354,6 @@
           "path": "components/ui/text-mask-grid.tsx",
           "type": "registry:ui",
           "target": "components/ui/text-mask-grid.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "thunderstorm",
-      "type": "registry:ui",
-      "title": "Thunderstorm",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Dramatic thunderstorm background featuring recursive midpoint-displacement branching lightning bolts, dark rolling cloud banks, and wind-driven rain streaks on Canvas 2D.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/thunderstorm.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/thunderstorm.tsx"
         }
       ]
     },
@@ -3613,30 +3453,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "transit-dispatch-tile",
-      "type": "registry:ui",
-      "title": "Transit Dispatch Tile",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Live vehicle arrival and curbside pickup widget featuring plate badge, animated progress track, and interactive arrival stages.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/transit-dispatch-tile.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/transit-dispatch-tile.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "typewriter-cursor-effect",
       "type": "registry:ui",
       "title": "Typewriter Cursor Effect",
@@ -3706,29 +3522,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "warp-speed",
-      "type": "registry:ui",
-      "title": "Warp Speed",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "3D hyperspace starfield using perspective projection (`screenX = x / z`, `screenY = y / z`), delta-time streak rendering, a cursor-following vanishing point, and a warp jump accelerator.",
-      "dependencies": [
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/warp-speed.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/warp-speed.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "water-ripples",
       "type": "registry:ui",
       "title": "Water Ripples",
@@ -3771,54 +3564,6 @@
           "path": "components/ui/weather-card.tsx",
           "type": "registry:ui",
           "target": "components/ui/weather-card.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "wireless-link-module",
-      "type": "registry:ui",
-      "title": "Wireless Link Module",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "BLE 5.3 RF transceiver widget with pulsing pairing wave rings, spring-detent radio switch, and interactive paired peripheral RSSI rows.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/wireless-link-module.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/wireless-link-module.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "world-time-dial",
-      "type": "registry:ui",
-      "title": "World Time Dial",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Numeric Arabic-numeral world clock instrument with live city switching (San Francisco, New York, London, Tokyo), cyan sweep hand, and daylight telemetry.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/world-time-dial.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/world-time-dial.tsx"
         }
       ]
     }

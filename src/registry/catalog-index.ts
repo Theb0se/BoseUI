@@ -128,6 +128,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "add-to-cart-button",
+    "slug": "add-to-cart-button",
+    "componentName": "AddToCartButton",
+    "title": "Add To Cart Button",
+    "description": "E-commerce Add to Cart button that arcs an item indicator into the cart icon and bumps the count badge with a spring.",
+    "tagline": "Add to Cart button with curved arc flight and spring count bump.",
+    "category": "Buttons",
+    "badges": [
+      "New",
+      "E-Commerce",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "add to cart button react",
+      "fly to cart animation",
+      "framer motion ecommerce button",
+      "tailwind cart button"
+    ]
+  },
+  {
     "id": "agent-status-badge",
     "slug": "agent-status-badge",
     "componentName": "AgentStatusBadge",
@@ -154,27 +177,26 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "airspace-flight-tile",
-    "slug": "airspace-flight-tile",
-    "componentName": "AirspaceFlightTile",
-    "title": "Airspace Flight Tile",
-    "description": "Compact anodized flight telemetry tile with animated great-circle route arc, gate badge, and interactive multi-leg selector.",
-    "tagline": "Luminous aviation arc readout for live flight legs and gates.",
-    "category": "Widgets",
+    "id": "animated-checkbox",
+    "slug": "animated-checkbox",
+    "componentName": "AnimatedCheckbox",
+    "title": "Animated Checkbox",
+    "description": "Accessible checkbox whose SVG checkmark draws itself like a pen stroke with spring press feedback and reduced-motion support.",
+    "tagline": "Checkbox whose tick draws itself like a pen stroke.",
+    "category": "Inputs",
     "badges": [
-      "Widget",
-      "Aviation",
-      "Telemetry"
+      "New",
+      "Inputs",
+      "Framer Motion",
+      "A11y Ready"
     ],
-    "createdAt": "2026-12-13",
-    "featured": false,
+    "createdAt": "2026-12-22",
+    "featured": true,
     "keywords": [
-      "flight",
-      "aviation",
-      "arrival",
-      "boarding pass",
-      "gate",
-      "widget"
+      "animated checkbox react",
+      "svg stroke checkbox",
+      "framer motion checkbox",
+      "tailwind checkbox"
     ]
   },
   {
@@ -402,57 +424,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "azimuth-compass",
-    "slug": "azimuth-compass",
-    "componentName": "AzimuthCompass",
-    "title": "Azimuth Compass",
-    "description": "Machined 360-degree azimuth compass instrument with spring-damped rotating dial rose, cardinal N/E/S/W snap buttons, and live bearing scrubber.",
-    "tagline": "360° hardware azimuth compass with spring rotation and bearing scrubber.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "Navigation",
-      "Interactive"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": true,
-    "keywords": [
-      "azimuth compass",
-      "compass widget react",
-      "bearing dial component",
-      "navigation instrument ui"
-    ]
-  },
-  {
-    "id": "black-hole",
-    "slug": "black-hole",
-    "componentName": "BlackHole",
-    "title": "Black Hole",
-    "description": "Interstellar-inspired gravitational lensing black hole background powered by a WebGL relativistic ray-marching shader with a pitch-black event horizon, incandescent photon ring, bent upper and lower lensing arcs, and Doppler-beamed accretion plasma.",
-    "tagline": "WebGL relativistic accretion disk with geodesic light bending.",
-    "category": "Backgrounds",
-    "badges": [
-      "WebGL",
-      "Shader",
-      "Physics",
-      "Cosmic"
-    ],
-    "createdAt": "2026-10-08",
-    "featured": true,
-    "keywords": [
-      "black hole",
-      "gargantua",
-      "interstellar",
-      "accretion disk",
-      "gravitational lensing",
-      "space background",
-      "singularity",
-      "photon ring",
-      "webgl shader"
-    ]
-  },
-  {
     "id": "blur-fade-in-text",
     "slug": "blur-fade-in-text",
     "componentName": "BlurFadeInText",
@@ -498,30 +469,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "scheduling",
       "google calendar",
       "widget"
-    ]
-  },
-  {
-    "id": "crt-monitor-frame",
-    "slug": "crt-monitor-frame",
-    "componentName": "CRTMonitorFrame",
-    "title": "CRT Monitor Frame",
-    "description": "Retro CRT monitor bezel with scanline overlay, curved glass vignette, channel switching with static burst, and horizontal-line power collapse animation.",
-    "tagline": "Retro CRT display frame with scanlines, channel switching, and power collapse.",
-    "category": "Mockups",
-    "badges": [
-      "Framer Motion",
-      "Tailwind CSS",
-      "Retro",
-      "Reduced Motion"
-    ],
-    "createdAt": "2026-12-10",
-    "featured": false,
-    "keywords": [
-      "react crt monitor frame",
-      "retro tv frame react",
-      "scanline screen mockup",
-      "crt power off animation",
-      "framer motion monitor bezel"
     ]
   },
   {
@@ -577,29 +524,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "chromatic-aberration-glitch-text",
-    "slug": "chromatic-aberration-glitch-text",
-    "componentName": "ChromaticAberrationGlitchText",
-    "title": "Chromatic Aberration Glitch Text",
-    "description": "Sub-pixel RGB channel splitting and high-frequency twitch jitter triggered on hover or continuous loop.",
-    "tagline": "Sub-pixel RGB channel glitch typography with high-frequency micro-jitter.",
-    "category": "Text",
-    "badges": [
-      "New",
-      "Glitch",
-      "Cyberpunk"
-    ],
-    "createdAt": "2026-10-10",
-    "featured": false,
-    "keywords": [
-      "glitch text",
-      "chromatic aberration",
-      "rgb split",
-      "cyberpunk text",
-      "framer motion glitch"
-    ]
-  },
-  {
     "id": "cipher-scramble-text",
     "slug": "cipher-scramble-text",
     "componentName": "CipherScrambleText",
@@ -623,26 +547,50 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "circadian-sleep-gauge",
-    "slug": "circadian-sleep-gauge",
-    "componentName": "CircadianSleepGauge",
-    "title": "Circadian Sleep Gauge",
-    "description": "Sleep telemetry instrument widget with an animated radial quality score arc, multi-stage Deep/REM/Light breakdown bar, and interactive stage inspection chips.",
-    "tagline": "Radial sleep score instrument with Deep, REM, and Light stage breakdown.",
-    "category": "Widgets",
+    "id": "citation-footnote-popover",
+    "slug": "citation-footnote-popover",
+    "componentName": "CitationFootnotePopover",
+    "title": "Citation Footnote Popover",
+    "description": "Inline superscript citation markers that open a spring-animated source card showing the domain, title, and highlighted excerpt.",
+    "tagline": "Inline citation markers with spring source preview popovers.",
+    "category": "Overlays",
     "badges": [
       "New",
-      "Widgets",
-      "Biometric",
-      "Radial"
+      "AI UI",
+      "Overlays",
+      "A11y Ready"
     ],
-    "createdAt": "2026-12-13",
+    "createdAt": "2026-12-22",
     "featured": false,
     "keywords": [
-      "circadian sleep gauge",
-      "sleep score widget",
-      "sleep stages react",
-      "radial health meter"
+      "citation popover react",
+      "ai footnote component",
+      "source preview tooltip",
+      "framer motion citation"
+    ]
+  },
+  {
+    "id": "color-swatch-fan",
+    "slug": "color-swatch-fan",
+    "componentName": "ColorSwatchFan",
+    "title": "Color Swatch Fan",
+    "description": "Compact color dot picker that fans out into a staggered row or curved arc of swatches with Framer Motion springs and a shared layoutId selection ring.",
+    "tagline": "Compact color dot that fans into a spring-animated swatch row or arc.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Inputs",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "color swatch fan",
+      "color picker react",
+      "animated swatch picker",
+      "framer motion color picker",
+      "tailwind color swatches"
     ]
   },
   {
@@ -744,6 +692,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "copyable-secret-row",
+    "slug": "copyable-secret-row",
+    "componentName": "CopyableSecretRow",
+    "title": "Copyable Secret Row",
+    "description": "Masked API key or environment variable row with reveal toggle and stable-width copy confirmation feedback.",
+    "tagline": "Masked API key row with reveal toggle and zero-shift copy feedback.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "DevTools",
+      "Inputs",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "api key input react",
+      "copyable secret row",
+      "masked token component",
+      "tailwind secret field"
+    ]
+  },
+  {
     "id": "cursor-follower",
     "slug": "cursor-follower",
     "componentName": "CursorFollower",
@@ -840,29 +811,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "day-schedule-tile",
-    "slug": "day-schedule-tile",
-    "componentName": "DayScheduleTile",
-    "title": "Day Schedule Tile",
-    "description": "Desk calendar hardware widget displaying a large tabular day readout, animated day-stepping transitions, and color-coded upcoming event rows.",
-    "tagline": "Compact day-stepper calendar widget with upcoming event slots.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "Calendar",
-      "Interactive"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "day schedule tile",
-      "calendar widget react",
-      "date card component",
-      "schedule widget ui"
-    ]
-  },
-  {
     "id": "day-selector",
     "slug": "day-selector",
     "componentName": "DaySelector",
@@ -912,6 +860,76 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "delete-with-undo-row",
+    "slug": "delete-with-undo-row",
+    "componentName": "DeleteWithUndoRow",
+    "title": "Delete With Undo Row",
+    "description": "List item row that folds away into an undo banner with a draining linear countdown bar before finalizing deletion.",
+    "tagline": "Row that folds away while an undo countdown bar drains.",
+    "category": "Overlays",
+    "badges": [
+      "New",
+      "Destructive UX",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "delete with undo react",
+      "undo delete row",
+      "framer motion undo timer",
+      "tailwind list delete"
+    ]
+  },
+  {
+    "id": "detent-range-slider",
+    "slug": "detent-range-slider",
+    "componentName": "DetentRangeSlider",
+    "title": "Detent Range Slider",
+    "description": "Accessible range slider with magnetic detent snapping, tick indicators, clickable stop labels, and a velocity-tilted value tooltip driven by Framer Motion springs.",
+    "tagline": "Range slider with magnetic detent ticks and a velocity-tilted tooltip.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Inputs",
+      "Spring Physics",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "detent range slider",
+      "magnetic slider react",
+      "range slider framer motion",
+      "velocity tooltip slider",
+      "tailwind range input"
+    ]
+  },
+  {
+    "id": "dissolve-skeleton",
+    "slug": "dissolve-skeleton",
+    "componentName": "DissolveSkeleton",
+    "title": "Dissolve Skeleton",
+    "description": "Skeleton loader whose placeholders dissolve smoothly into real content in reading order (avatar, title, metadata, and body) with aria-busy status.",
+    "tagline": "Skeleton placeholders that dissolve into real content in reading order.",
+    "category": "Motion",
+    "badges": [
+      "New",
+      "Loading",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "skeleton loader react",
+      "animated skeleton dissolve",
+      "framer motion skeleton",
+      "tailwind skeleton"
+    ]
+  },
+  {
     "id": "dither-background",
     "slug": "dither-background",
     "componentName": "DitherBackground",
@@ -935,6 +953,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "pixelated shader background",
       "fbm dither component",
       "tailwind webgl background"
+    ]
+  },
+  {
+    "id": "dither-gradient-banner",
+    "slug": "dither-gradient-banner",
+    "componentName": "DitherGradientBanner",
+    "title": "Dither Gradient Banner",
+    "description": "Full-width editorial banner backed by an animated Bayer 4×4 dithered gradient horizon in rose, monochrome, or amber.",
+    "tagline": "Editorial banner with a subtle animated Bayer dither horizon.",
+    "category": "Backgrounds",
+    "badges": [
+      "New",
+      "Dither",
+      "Canvas 2D",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "dither gradient banner",
+      "bayer horizon background",
+      "retro dither react",
+      "canvas dither wave"
     ]
   },
   {
@@ -1034,6 +1075,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "elastic-radio-group",
+    "slug": "elastic-radio-group",
+    "componentName": "ElasticRadioGroup",
+    "title": "Elastic Radio Group",
+    "description": "Accessible radio group whose selected indicator dot travels between options via Framer Motion layoutId with a brief vertical stretch.",
+    "tagline": "Radio group with a traveling dot that stretches between options.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Inputs",
+      "Spring Physics",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "elastic radio group",
+      "animated radio buttons react",
+      "framer motion radio",
+      "tailwind radio group"
+    ]
+  },
+  {
     "id": "elastic-swipe-slider",
     "slug": "elastic-swipe-slider",
     "componentName": "ElasticSwipeSlider",
@@ -1054,52 +1118,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "gesture slider",
       "elastic slider",
       "framer motion drag"
-    ]
-  },
-  {
-    "id": "elastic-tag-input",
-    "slug": "elastic-tag-input",
-    "componentName": "ElasticTagInput",
-    "title": "Elastic Tag Input",
-    "description": "Tokenized multi-tag input with Hooke's Law pill pop-in, FLIP layout reflow, and a two-step Backspace warning wiggle before deletion.",
-    "tagline": "Tokenized pill input with layout springs and Backspace warning wiggle.",
-    "category": "Inputs",
-    "badges": [
-      "New",
-      "Token Input",
-      "Layout Reflow"
-    ],
-    "createdAt": "2026-10-07",
-    "featured": false,
-    "keywords": [
-      "elastic tag input",
-      "chip input react",
-      "multi tag input tailwind",
-      "framer motion tag input",
-      "tokenized input ui"
-    ]
-  },
-  {
-    "id": "elastic-wave-text",
-    "slug": "elastic-wave-text",
-    "componentName": "ElasticWaveText",
-    "title": "Elastic Wave Text",
-    "description": "Plucked-string kinetic typography that propagates a damped transverse wave across every character on hover or click.",
-    "tagline": "Transverse sinusoidal wave propagation across headline glyphs.",
-    "category": "Text",
-    "badges": [
-      "New",
-      "Wave Physics",
-      "A11y Safe"
-    ],
-    "createdAt": "2026-10-07",
-    "featured": false,
-    "keywords": [
-      "elastic wave text",
-      "wave text animation react",
-      "plucked string typography",
-      "framer motion text wave",
-      "kinetic headline"
     ]
   },
   {
@@ -1181,29 +1199,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "field-mic-module",
-    "slug": "field-mic-module",
-    "componentName": "FieldMicModule",
-    "title": "Field Mic Module",
-    "description": "Compact field-recorder face widget featuring a glowing REC/MUTE capsule switch, dual stereo L/R VU level meters, and three preamp gain trim detents.",
-    "tagline": "Compact field-recorder module with stereo VU meters and gain trim.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "Audio",
-      "Hardware"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "field mic module",
-      "recorder face widget",
-      "stereo vu meter react",
-      "microphone preamp ui"
-    ]
-  },
-  {
     "id": "file-drop-zone",
     "slug": "file-drop-zone",
     "componentName": "FileDropZone",
@@ -1242,6 +1237,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "tree view react",
       "directory tree",
       "collapsible tree"
+    ]
+  },
+  {
+    "id": "filmstrip-scrubber",
+    "slug": "filmstrip-scrubber",
+    "componentName": "FilmstripScrubber",
+    "title": "Filmstrip Scrubber",
+    "description": "Interactive frame viewer with a thumbnail strip and spring-damped active frame window supporting click, button, and arrow-key scrubbing.",
+    "tagline": "Frame viewer with a spring-animated thumbnail scrubber rail.",
+    "category": "Gallery",
+    "badges": [
+      "New",
+      "Gallery",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "filmstrip scrubber react",
+      "frame viewer framer motion",
+      "thumbnail scrubber gallery",
+      "tailwind media scrubber"
     ]
   },
   {
@@ -1290,6 +1308,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "animated label input",
       "focus ring input",
       "form input"
+    ]
+  },
+  {
+    "id": "floating-selection-toolbar",
+    "slug": "floating-selection-toolbar",
+    "componentName": "FloatingSelectionToolbar",
+    "title": "Floating Selection Toolbar",
+    "description": "Context toolbar that appears above highlighted text using DOM Range geometry and settles with Framer Motion spring motion.",
+    "tagline": "Spring-anchored action toolbar that tracks highlighted text selections.",
+    "category": "Overlays",
+    "badges": [
+      "New",
+      "Overlays",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "selection toolbar react",
+      "floating text toolbar",
+      "medium style tooltip",
+      "framer motion overlay"
     ]
   },
   {
@@ -1364,23 +1405,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "commit graph tailwind",
       "framer motion heatmap"
     ]
-  },
-  {
-    "id": "glide-dock",
-    "slug": "glide-dock",
-    "componentName": "GlideDock",
-    "title": "Glide Dock",
-    "description": "A floating, animated navigation dock for React that intelligently hides while scrolling down and reappears when scrolling up. Features smooth spring animations, active item indicators, and a sleek glassmorphism design powered by Framer Motion and Tailwind CSS.",
-    "tagline": "Floating navigation with a natural glide",
-    "category": "Motion",
-    "badges": [
-      "Motion",
-      "Navigation",
-      "Interactive"
-    ],
-    "createdAt": "2026-11-03T08:24:28.944Z",
-    "featured": false,
-    "keywords": []
   },
   {
     "id": "glyph-trail",
@@ -1461,6 +1485,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "guided-tour-spotlight",
+    "slug": "guided-tour-spotlight",
+    "componentName": "GuidedTourSpotlight",
+    "title": "Guided Tour Spotlight",
+    "description": "Interactive onboarding spotlight that glides a shared layoutId focus ring between targets with step controls and keyboard navigation.",
+    "tagline": "Onboarding spotlight with a gliding focus ring and keyboard step navigation.",
+    "category": "Overlays",
+    "badges": [
+      "New",
+      "Overlays",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "guided tour react",
+      "onboarding spotlight framer motion",
+      "product walkthrough component",
+      "tailwind tour popover"
+    ]
+  },
+  {
     "id": "halftone-reveal",
     "slug": "halftone-reveal",
     "componentName": "HalftoneReveal",
@@ -1509,29 +1556,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "double tap like",
       "elastic pop spring",
       "like counter"
-    ]
-  },
-  {
-    "id": "heritage-calibre-dial",
-    "slug": "heritage-calibre-dial",
-    "componentName": "HeritageCalibreDial",
-    "title": "Heritage Calibre Dial",
-    "description": "Classical Roman-numeral instrument timepiece with an integrated 60-second sub-dial and switchable mechanical sweep vs. 1Hz quartz tick movement.",
-    "tagline": "Roman-numeral horology dial with 60s sub-dial and movement toggle.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "Roman Dial",
-      "Mechanical"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "heritage calibre dial",
-      "roman numeral clock",
-      "analog watch widget",
-      "sub dial clock react"
     ]
   },
   {
@@ -1657,6 +1681,30 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "inline-editable-field",
+    "slug": "inline-editable-field",
+    "componentName": "InlineEditableField",
+    "title": "Inline Editable Field",
+    "description": "Click-to-edit text field that morphs smoothly between read and edit states using Framer Motion layoutId, with keyboard shortcuts, inline validation shake, and a brief saved confirmation.",
+    "tagline": "Click-to-edit title or field with shared-layout focus ring and saved feedback.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Inputs",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "inline editable field",
+      "click to edit react",
+      "editable title component",
+      "inline input framer motion",
+      "tailwind editable text"
+    ]
+  },
+  {
     "id": "interactive-api-endpoint-bar",
     "slug": "interactive-api-endpoint-bar",
     "componentName": "InteractiveApiEndpointBar",
@@ -1705,29 +1753,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "isometric-city",
-    "slug": "isometric-city",
-    "componentName": "IsometricCity",
-    "title": "Isometric City",
-    "description": "Procedural 3D-projected isometric night cityscape rendered on HTML5 Canvas 2D with depth-sorted skyscrapers, flickering office windows, rooftop aviation beacons, and avenue light-streak traffic.",
-    "tagline": "Procedural isometric night metropolis with live avenue light streaks.",
-    "category": "Backgrounds",
-    "badges": [
-      "Canvas 2D",
-      "Isometric 3D",
-      "Procedural"
-    ],
-    "createdAt": "2026-10-08",
-    "featured": false,
-    "keywords": [
-      "isometric city",
-      "cyberpunk cityscape",
-      "procedural buildings canvas",
-      "night city background",
-      "isometric grid"
-    ]
-  },
-  {
     "id": "keycap-deck",
     "slug": "keycap-deck",
     "componentName": "KeycapDeck",
@@ -1752,29 +1777,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "kinetic-rolling-counter",
-    "slug": "kinetic-rolling-counter",
-    "componentName": "KineticRollingCounter",
-    "title": "Kinetic Rolling Counter",
-    "description": "Mechanical odometer numeric ticker where each digit column spins independently along a vertical 0-9 reel using Hooke's Law springs.",
-    "tagline": "Mechanical odometer ticker with vertical 0-9 spring reels.",
-    "category": "Text",
-    "badges": [
-      "New",
-      "Odometer Reel",
-      "Tabular Nums"
-    ],
-    "createdAt": "2026-10-07",
-    "featured": true,
-    "keywords": [
-      "kinetic rolling counter",
-      "odometer number ticker",
-      "slot machine counter react",
-      "framer motion number counter",
-      "rolling digits ui"
-    ]
-  },
-  {
     "id": "kinetic-step-indicator",
     "slug": "kinetic-step-indicator",
     "componentName": "KineticStepIndicator",
@@ -1795,29 +1797,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "multi step progress bar",
       "framer motion stepper",
       "workflow progress ui"
-    ]
-  },
-  {
-    "id": "kinetic-swipe-button",
-    "slug": "kinetic-swipe-button",
-    "componentName": "KineticSwipeButton",
-    "title": "Kinetic Swipe Button",
-    "description": "Slide-to-execute actuator switch with a spring-tethered thumb that locks upon crossing the completion threshold or recoils elastically.",
-    "tagline": "Slide-to-execute actuator track with elastic spring recoil.",
-    "category": "Buttons",
-    "badges": [
-      "New",
-      "Slide Actuator",
-      "Spring Recoil"
-    ],
-    "createdAt": "2026-10-07",
-    "featured": true,
-    "keywords": [
-      "kinetic swipe button",
-      "slide to confirm",
-      "slide to unlock react",
-      "framer motion swipe button",
-      "safety switch ui"
     ]
   },
   {
@@ -1871,26 +1850,25 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "liquid-pill-tabs",
-    "slug": "liquid-pill-tabs",
-    "componentName": "LiquidPillTabs",
-    "title": "Liquid Pill Tabs",
-    "description": "Segmented navigation tab bar with dual-layer spring layout projection for active and hover indicator pills and roving WAI-ARIA keyboard control.",
-    "tagline": "Dual-layer spring-projected active and hover pill indicators.",
-    "category": "Navigation",
+    "id": "liquid-progress-bar",
+    "slug": "liquid-progress-bar",
+    "componentName": "LiquidProgressBar",
+    "title": "Liquid Progress Bar",
+    "description": "Accessible progress bar whose fill features a velocity-reactive liquid leading edge that settles cleanly into emerald completion at 100%.",
+    "tagline": "Progress bar with a liquid leading edge that settles on completion.",
+    "category": "Motion",
     "badges": [
       "New",
-      "Shared Layout",
-      "WAI-ARIA"
+      "Feedback",
+      "Spring Physics",
+      "A11y Ready"
     ],
-    "createdAt": "2026-10-07",
-    "featured": false,
+    "createdAt": "2026-12-22",
+    "featured": true,
     "keywords": [
-      "liquid pill tabs",
-      "animated tabs",
-      "segmented control",
-      "framer motion tabs",
-      "sliding pill navigation"
+      "liquid progress bar react",
+      "animated progress bar framer motion",
+      "tailwind progress bar"
     ]
   },
   {
@@ -1926,29 +1904,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "newton cradle",
       "scramble text",
       "progress percent"
-    ]
-  },
-  {
-    "id": "lumen-beam-control",
-    "slug": "lumen-beam-control",
-    "componentName": "LumenBeamControl",
-    "title": "Lumen Beam Control",
-    "description": "Machined flashlight intensity dial widget with four stepped output detents (OFF, LOW, MED, TURBO), ambient amber optical glow, and master power toggle.",
-    "tagline": "4-step flashlight lumen controller with optical glow and power detent.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "Hardware",
-      "Utility"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "lumen beam control",
-      "flashlight widget react",
-      "torch toggle ui",
-      "brightness stepper"
     ]
   },
   {
@@ -2021,52 +1976,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "magnetic-popover-menu",
-    "slug": "magnetic-popover-menu",
-    "componentName": "MagneticPopoverMenu",
-    "title": "Magnetic Popover Menu",
-    "description": "Floating command popover menu with origin-scaled spring entry, a shared-layout magnetic row highlight, and keyboard arrow navigation.",
-    "tagline": "Floating command popover with shared-layout magnetic row highlight.",
-    "category": "Overlays",
-    "badges": [
-      "New",
-      "Command Menu",
-      "WAI-ARIA"
-    ],
-    "createdAt": "2026-10-07",
-    "featured": false,
-    "keywords": [
-      "magnetic popover menu",
-      "animated dropdown menu",
-      "command menu popover",
-      "framer motion popover",
-      "floating menu react"
-    ]
-  },
-  {
-    "id": "magnetic-scatter-text",
-    "slug": "magnetic-scatter-text",
-    "componentName": "MagneticScatterText",
-    "title": "Magnetic Scatter Text",
-    "description": "Anti-gravity typography where characters scatter elastically away from cursor proximity, then snap back with Hooke's Law spring harmonics.",
-    "tagline": "Cursor repulsion scatter typography with spring recoil mechanics.",
-    "category": "Text",
-    "badges": [
-      "New",
-      "Physics",
-      "Interactive"
-    ],
-    "createdAt": "2026-10-10",
-    "featured": false,
-    "keywords": [
-      "scatter text",
-      "magnetic text",
-      "physics text",
-      "cursor repulsion text",
-      "spring text"
-    ]
-  },
-  {
     "id": "mask-reveal-slide-text",
     "slug": "mask-reveal-slide-text",
     "componentName": "MaskRevealSlideText",
@@ -2090,27 +1999,26 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "matrix-rain",
-    "slug": "matrix-rain",
-    "componentName": "MatrixRain",
-    "title": "Matrix Rain",
-    "description": "Canvas 2D digital rain cascade with incandescent white leading glyphs, phosphor trail decay, and real-time character mutation across Katakana, Binary, and Hexadecimal character sets.",
-    "tagline": "Incandescent phosphor glyph cascades with live character mutation.",
-    "category": "Backgrounds",
+    "id": "masonry-lightbox-grid",
+    "slug": "masonry-lightbox-grid",
+    "componentName": "MasonryLightboxGrid",
+    "title": "Masonry Lightbox Grid",
+    "description": "Filterable masonry gallery with Framer Motion layout projection between categories and a smooth lightbox dialog with Escape dismissal.",
+    "tagline": "Filterable masonry grid with layout transitions and lightbox preview.",
+    "category": "Gallery",
     "badges": [
-      "Canvas 2D",
-      "Cyberpunk",
-      "60FPS"
+      "New",
+      "Gallery",
+      "Framer Motion",
+      "A11y Ready"
     ],
-    "createdAt": "2026-10-08",
+    "createdAt": "2026-12-22",
     "featured": false,
     "keywords": [
-      "matrix rain",
-      "digital rain",
-      "cyberpunk background",
-      "katakana stream",
-      "terminal background",
-      "canvas animation"
+      "masonry lightbox react",
+      "filterable gallery framer motion",
+      "layout grid animation",
+      "tailwind gallery"
     ]
   },
   {
@@ -2139,29 +2047,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "micro-mobility-pod",
-    "slug": "micro-mobility-pod",
-    "componentName": "MicroMobilityPod",
-    "title": "Micro Mobility Pod",
-    "description": "Electric scooter telemetry widget displaying real-time range estimation, battery charge bar, motor lock/ready toggle, and Eco/Drive/Sport speed limit selector.",
-    "tagline": "EV scooter telemetry widget with lock switch and drive mode selector.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "Mobility",
-      "Telemetry"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "micro mobility pod",
-      "electric scooter widget",
-      "ev dashboard widget react",
-      "battery range card"
-    ]
-  },
-  {
     "id": "minimal-auth-card",
     "slug": "minimal-auth-card",
     "componentName": "MinimalAuthCard",
@@ -2186,30 +2071,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "password strength indicator",
       "react login card",
       "minimal login form"
-    ]
-  },
-  {
-    "id": "minimal-horology-dial",
-    "slug": "minimal-horology-dial",
-    "componentName": "MinimalHorologyDial",
-    "title": "Minimal Horology Dial",
-    "description": "Hardware-bezel minimal analog timepiece widget featuring 60 calibrated index ticks, a luminous sweeping second hand, solar/lunar indicator jewel, and live timezone switching.",
-    "tagline": "Machined analog timepiece dial with live timezone tabs and sweep second hand.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "Horology",
-      "Interactive"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": true,
-    "keywords": [
-      "minimal horology dial",
-      "analog clock widget",
-      "hardware clock react",
-      "timezone dial",
-      "svg sweep clock"
     ]
   },
   {
@@ -2303,6 +2164,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "word cycler",
       "rotating headline",
       "framer motion flip"
+    ]
+  },
+  {
+    "id": "morphing-select",
+    "slug": "morphing-select",
+    "componentName": "MorphingSelect",
+    "title": "Morphing Select",
+    "description": "Accessible dropdown select where the chosen option glides into the trigger using Framer Motion layoutId, with scroll containment and keyboard dismissal.",
+    "tagline": "Dropdown select where the selected option glides into the trigger.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Inputs",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "animated select react",
+      "morphing select dropdown",
+      "framer motion select",
+      "tailwind listbox"
     ]
   },
   {
@@ -2407,49 +2291,26 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "network-signal-tile",
-    "slug": "network-signal-tile",
-    "componentName": "NetworkSignalTile",
-    "title": "Network Signal Tile",
-    "description": "Wireless transceiver instrument widget featuring animated Wi-Fi signal arcs, WPA3 link speed telemetry, spring radio switch, and 6 GHz / 5 GHz / 2.4 GHz band selector.",
-    "tagline": "Wi-Fi transceiver widget with signal arcs, band selector, and radio switch.",
-    "category": "Widgets",
+    "id": "not-found-page",
+    "slug": "not-found-page",
+    "componentName": "NotFoundPage",
+    "title": "Not Found Page",
+    "description": "Animated 404 Not Found page featuring pointer-reactive spring parallax numerals, a rotating geometric reticle zero, clean recovery actions, and reduced-motion support.",
+    "tagline": "Animated 404 page with spring parallax numerals and a rotating reticle.",
+    "category": "Motion",
     "badges": [
       "New",
-      "Widgets",
-      "Networking",
-      "Interactive"
+      "404",
+      "Framer Motion",
+      "A11y Ready"
     ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "network signal tile",
-      "wifi toggle widget",
-      "wireless band switcher",
-      "network status react"
-    ]
-  },
-  {
-    "id": "neural-voice-orb",
-    "slug": "neural-voice-orb",
-    "componentName": "NeuralVoiceOrb",
-    "title": "Neural Voice Orb",
-    "description": "Interactive AI voice assistant widget featuring a luminous chromatic orb, pulsing concentric containment ring, and Standby / Listening / Thinking / Speaking state controls.",
-    "tagline": "Chromatic voice assistant orb widget with interactive state transitions.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "AI Voice",
-      "Interactive"
-    ],
-    "createdAt": "2026-12-13",
+    "createdAt": "2026-12-22",
     "featured": true,
     "keywords": [
-      "neural voice orb",
-      "voice assistant widget",
-      "ai orb react",
-      "listening state ui"
+      "animated 404 page react",
+      "not found component framer motion",
+      "404 page tailwind css",
+      "interactive 404 page"
     ]
   },
   {
@@ -2568,6 +2429,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "connected dots background",
       "network graph animation",
       "tech hero background"
+    ]
+  },
+  {
+    "id": "password-rule-checklist",
+    "slug": "password-rule-checklist",
+    "componentName": "PasswordRuleChecklist",
+    "title": "Password Rule Checklist",
+    "description": "Password input with a segmented strength bar, visibility toggle, and spring-animated requirement rows that check off live as criteria pass.",
+    "tagline": "Password input with animated strength segments and live rule checks.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Inputs",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "password strength meter react",
+      "password checklist framer motion",
+      "password rules ui",
+      "tailwind password input"
     ]
   },
   {
@@ -2712,53 +2596,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "postcard-newsletter",
-    "slug": "postcard-newsletter",
-    "componentName": "PostcardNewsletter",
-    "title": "Postcard Newsletter",
-    "description": "Animated newsletter subscription card with email validation, optimistic dispatch state, and a flying postcard plane gliding across a curved contrail on success.",
-    "tagline": "Newsletter signup card that launches an animated postcard plane on subscribe.",
-    "category": "Inputs",
-    "badges": [
-      "New",
-      "Form",
-      "Animated"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": true,
-    "keywords": [
-      "newsletter",
-      "subscribe",
-      "email form",
-      "postcard",
-      "paper plane",
-      "animation"
-    ]
-  },
-  {
-    "id": "power-cell-module",
-    "slug": "power-cell-module",
-    "componentName": "PowerCellModule",
-    "title": "Power Cell Module",
-    "description": "20-segment hardware battery gauge widget with spring-animated cell bars, live ETA recalculation, interactive charge level scrubber, and Charging/Eco Mode toggles.",
-    "tagline": "Segmented hardware power cell gauge with Charging and Eco Mode toggles.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "Hardware",
-      "Meter"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": true,
-    "keywords": [
-      "power cell module",
-      "battery widget react",
-      "segmented energy meter",
-      "hardware battery gauge"
-    ]
-  },
-  {
     "id": "product-compare-table",
     "slug": "product-compare-table",
     "componentName": "ProductCompareTable",
@@ -2782,26 +2619,26 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "pulse-telemetry-tile",
-    "slug": "pulse-telemetry-tile",
-    "componentName": "PulseTelemetryTile",
-    "title": "Pulse Telemetry Tile",
-    "description": "Cardiovascular ECG telemetry widget with animated SVG QRS waveform sweep, BPM readout synchronized to heart-rate cadence, and Rest / Cardio / Peak effort zone presets.",
-    "tagline": "ECG waveform monitor widget with live BPM cadence and effort zone presets.",
-    "category": "Widgets",
+    "id": "prompt-composer",
+    "slug": "prompt-composer",
+    "componentName": "PromptComposer",
+    "title": "Prompt Composer",
+    "description": "Auto-growing AI prompt input with spring-animated attachment chips, mode selector, Enter-to-send, and a send button that morphs into a stop control.",
+    "tagline": "Auto-growing prompt input with animated chips and send/stop morph.",
+    "category": "Motion",
     "badges": [
       "New",
-      "Widgets",
-      "Biometric",
-      "SVG"
+      "AI UI",
+      "Framer Motion",
+      "A11y Ready"
     ],
-    "createdAt": "2026-12-13",
+    "createdAt": "2026-12-22",
     "featured": true,
     "keywords": [
-      "pulse telemetry tile",
-      "heart rate widget",
-      "ecg waveform react",
-      "bpm monitor ui"
+      "prompt composer react",
+      "ai chat input component",
+      "framer motion chatbox",
+      "tailwind prompt input"
     ]
   },
   {
@@ -2826,29 +2663,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "timezone",
       "rolling digits",
       "widget"
-    ]
-  },
-  {
-    "id": "quiet-mode-switch",
-    "slug": "quiet-mode-switch",
-    "componentName": "QuietModeSwitch",
-    "title": "Quiet Mode Switch",
-    "description": "Hardware isolation switch widget for Do-Not-Disturb states with a spring-tilted crescent glyph, status LED, and timed silence window presets.",
-    "tagline": "Tactile Do-Not-Disturb isolation switch with timed silence presets.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "Focus",
-      "Hardware"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "quiet mode switch",
-      "dnd widget react",
-      "do not disturb toggle",
-      "focus switch ui"
     ]
   },
   {
@@ -2895,6 +2709,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "rainy window effect",
       "refractive rain animation",
       "weather background"
+    ]
+  },
+  {
+    "id": "reorderable-priority-list",
+    "slug": "reorderable-priority-list",
+    "componentName": "ReorderablePriorityList",
+    "title": "Reorderable Priority List",
+    "description": "Drag-and-drop vertical list powered by Framer Motion Reorder with elevation lift, grip handles, and live rank numbers.",
+    "tagline": "Draggable vertical list with spring displacement and live rank numbers.",
+    "category": "Navigation",
+    "badges": [
+      "New",
+      "Navigation",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "reorderable list react",
+      "drag and drop list framer motion",
+      "priority queue ui",
+      "tailwind sortable list"
     ]
   },
   {
@@ -2974,6 +2811,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "rotary-detent-knob",
+    "slug": "rotary-detent-knob",
+    "componentName": "RotaryDetentKnob",
+    "title": "Rotary Detent Knob",
+    "description": "Hardware-inspired rotary dial with radial tick indicators, vertical pointer drag control, double-click reset, and spring-damped rotation.",
+    "tagline": "Draggable rotary dial with radial ticks and spring rotation.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Inputs",
+      "Spring Physics",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": false,
+    "keywords": [
+      "rotary knob react",
+      "dial control framer motion",
+      "audio knob component",
+      "detent dial tailwind"
+    ]
+  },
+  {
     "id": "scrubbable-number-input",
     "slug": "scrubbable-number-input",
     "componentName": "ScrubbableNumberInput",
@@ -3022,6 +2882,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "dash nav",
       "framer motion",
       "intersection observer"
+    ]
+  },
+  {
+    "id": "shared-tooltip-group",
+    "slug": "shared-tooltip-group",
+    "componentName": "SharedTooltipGroup",
+    "title": "Shared Tooltip Group",
+    "description": "Single shared tooltip bubble that morphs smoothly in position and width as pointer or keyboard focus moves between toolbar targets.",
+    "tagline": "One shared tooltip bubble that morphs between toolbar targets.",
+    "category": "Overlays",
+    "badges": [
+      "New",
+      "Overlays",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "shared tooltip react",
+      "morphing tooltip framer motion",
+      "toolbar tooltip group",
+      "tailwind tooltip"
     ]
   },
   {
@@ -3124,32 +3007,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "solar-flare",
-    "slug": "solar-flare",
-    "componentName": "SolarFlare",
-    "title": "Solar Flare",
-    "description": "Churning solar photosphere and coronal flare background powered by a custom WebGL fragment shader with domain-warped FBM plasma convection cells, magnetic sunspots, and glowing coronal prominences.",
-    "tagline": "Real-time WebGL photosphere granulation and coronal mass ejections.",
-    "category": "Backgrounds",
-    "badges": [
-      "WebGL",
-      "Shader",
-      "FBM",
-      "Cosmic"
-    ],
-    "createdAt": "2026-10-08",
-    "featured": true,
-    "keywords": [
-      "solar flare",
-      "sun surface",
-      "photosphere",
-      "coronal mass ejection",
-      "plasma shader",
-      "webgl background",
-      "fbm noise"
-    ]
-  },
-  {
     "id": "spatial-canvas-gallery",
     "slug": "spatial-canvas-gallery",
     "componentName": "SpatialCanvasGallery",
@@ -3189,29 +3046,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     "createdAt": "2026-09-16",
     "featured": false,
     "keywords": []
-  },
-  {
-    "id": "split-chronograph",
-    "slug": "split-chronograph",
-    "componentName": "SplitChronograph",
-    "title": "Split Chronograph",
-    "description": "High-precision millisecond stopwatch widget with recessed digital readout, Start/Stop/Lap/Reset transport buttons, and live split lap capture list.",
-    "tagline": "Millisecond split-lap chronograph widget with Start, Lap, and Reset controls.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "Timing",
-      "Interactive"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "split chronograph",
-      "stopwatch widget react",
-      "lap timer component",
-      "millisecond timer ui"
-    ]
   },
   {
     "id": "split-flap-text",
@@ -3500,6 +3334,29 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "streaming-diff-viewer",
+    "slug": "streaming-diff-viewer",
+    "componentName": "StreamingDiffViewer",
+    "title": "Streaming Diff Viewer",
+    "description": "Unified code diff viewer with staggered line reveal, added/removed counters, and inline Accept/Reject controls for AI code review flows.",
+    "tagline": "Unified code diff with staggered line reveal and accept/reject controls.",
+    "category": "Motion",
+    "badges": [
+      "New",
+      "AI UI",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-22",
+    "featured": true,
+    "keywords": [
+      "diff viewer react",
+      "ai code diff ui",
+      "streaming diff framer motion",
+      "tailwind code diff"
+    ]
+  },
+  {
     "id": "studio-music-player",
     "slug": "studio-music-player",
     "componentName": "StudioMusicPlayer",
@@ -3524,26 +3381,26 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "studio-tape-deck",
-    "slug": "studio-tape-deck",
-    "componentName": "StudioTapeDeck",
-    "title": "Studio Tape Deck",
-    "description": "Tactile studio audio recorder widget with a 22-bar live reactive level meter, REC tally LED, elapsed MM:SS.t counter, and Record/Pause/Stop/Reset transport controls.",
-    "tagline": "22-bar hardware audio recorder with transport controls and live level meter.",
-    "category": "Widgets",
+    "id": "swipe-dismiss-sheet",
+    "slug": "swipe-dismiss-sheet",
+    "componentName": "SwipeDismissSheet",
+    "title": "Swipe Dismiss Sheet",
+    "description": "Bottom sheet overlay with rubber-band drag physics, velocity-aware dismissal, backdrop opacity tied to drag progress, and Escape support.",
+    "tagline": "Draggable bottom sheet with velocity-aware swipe-to-dismiss.",
+    "category": "Overlays",
     "badges": [
       "New",
-      "Widgets",
-      "Audio",
-      "Interactive"
+      "Overlays",
+      "Spring Physics",
+      "A11y Ready"
     ],
-    "createdAt": "2026-12-13",
-    "featured": true,
+    "createdAt": "2026-12-22",
+    "featured": false,
     "keywords": [
-      "studio tape deck",
-      "audio recorder widget",
-      "waveform recorder react",
-      "vu meter widget"
+      "bottom sheet react",
+      "swipe dismiss drawer",
+      "framer motion sheet",
+      "mobile drawer tailwind"
     ]
   },
   {
@@ -3625,33 +3482,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "framer motion text",
       "letterform mask",
       "kinetic typography"
-    ]
-  },
-  {
-    "id": "thunderstorm",
-    "slug": "thunderstorm",
-    "componentName": "Thunderstorm",
-    "title": "Thunderstorm",
-    "description": "Dramatic thunderstorm background featuring recursive midpoint-displacement branching lightning bolts, dark rolling cloud banks, and wind-driven rain streaks on Canvas 2D.",
-    "tagline": "Branching fractal lightning bolts with storm cloud illumination.",
-    "category": "Backgrounds",
-    "badges": [
-      "Canvas 2D",
-      "Weather",
-      "Interactive",
-      "Procedural"
-    ],
-    "createdAt": "2026-10-08",
-    "featured": false,
-    "keywords": [
-      "thunderstorm",
-      "lightning",
-      "rain",
-      "weather",
-      "storm",
-      "clouds",
-      "fractal",
-      "canvas"
     ]
   },
   {
@@ -3753,31 +3583,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "transit-dispatch-tile",
-    "slug": "transit-dispatch-tile",
-    "componentName": "TransitDispatchTile",
-    "title": "Transit Dispatch Tile",
-    "description": "Live vehicle arrival and curbside pickup widget featuring plate badge, animated progress track, and interactive arrival stages.",
-    "tagline": "Precision ride-pickup telemetry with curbside arrival state simulation.",
-    "category": "Widgets",
-    "badges": [
-      "Widget",
-      "Mobility",
-      "ETA"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "ride",
-      "pickup",
-      "dispatch",
-      "transit",
-      "vehicle",
-      "eta",
-      "widget"
-    ]
-  },
-  {
     "id": "typewriter-cursor-effect",
     "slug": "typewriter-cursor-effect",
     "componentName": "TypewriterCursorEffect",
@@ -3847,29 +3652,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "warp-speed",
-    "slug": "warp-speed",
-    "componentName": "WarpSpeed",
-    "title": "Warp Speed",
-    "description": "3D hyperspace starfield using perspective projection (`screenX = x / z`, `screenY = y / z`), delta-time streak rendering, a cursor-following vanishing point, and a warp jump accelerator.",
-    "tagline": "3D hyperspace tunnel with warp jump and cursor vanishing point.",
-    "category": "Backgrounds",
-    "badges": [
-      "New",
-      "3D Projection",
-      "Canvas 2D"
-    ],
-    "createdAt": "2026-10-08",
-    "featured": true,
-    "keywords": [
-      "warp speed background",
-      "hyperspace starfield",
-      "star wars jump effect",
-      "3d star projection canvas",
-      "space tunnel animation"
-    ]
-  },
-  {
     "id": "water-ripples",
     "slug": "water-ripples",
     "componentName": "WaterRipples",
@@ -3917,52 +3699,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "catmull rom spline chart",
       "8 day forecast",
       "tailwind weather widget"
-    ]
-  },
-  {
-    "id": "wireless-link-module",
-    "slug": "wireless-link-module",
-    "componentName": "WirelessLinkModule",
-    "title": "Wireless Link Module",
-    "description": "BLE 5.3 RF transceiver widget with pulsing pairing wave rings, spring-detent radio switch, and interactive paired peripheral RSSI rows.",
-    "tagline": "Bluetooth RF transceiver widget with paired device toggles and RSSI readouts.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "Connectivity",
-      "Interactive"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "wireless link module",
-      "bluetooth widget react",
-      "device pairing ui",
-      "hardware toggle widget"
-    ]
-  },
-  {
-    "id": "world-time-dial",
-    "slug": "world-time-dial",
-    "componentName": "WorldTimeDial",
-    "title": "World Time Dial",
-    "description": "Numeric Arabic-numeral world clock instrument with live city switching (San Francisco, New York, London, Tokyo), cyan sweep hand, and daylight telemetry.",
-    "tagline": "Arabic-numeral world time dial with instant city switching.",
-    "category": "Widgets",
-    "badges": [
-      "New",
-      "Widgets",
-      "World Clock",
-      "Interactive"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "world time dial",
-      "numeric analog clock",
-      "world clock widget",
-      "timezone switcher react"
     ]
   }
 ];
