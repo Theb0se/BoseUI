@@ -42,73 +42,90 @@ function uniqueRoutes(routes: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // Derive real last-modified dates from catalog and blog content rather than build time.
+  const latestComponentDate = CATALOG_INDEX.reduce<Date>((latest, item) => {
+    if (!item.createdAt) return latest;
+    const d = new Date(item.createdAt);
+    return Number.isNaN(d.getTime()) || d <= latest ? latest : d;
+  }, new Date("2026-01-01"));
+
+  const latestBlogDate = BLOG_POSTS.reduce<Date>((latest, post) => {
+    const d = new Date(post.date);
+    return Number.isNaN(d.getTime()) || d <= latest ? latest : d;
+  }, new Date("2026-01-01"));
+
+  const latestSiteDate =
+    latestComponentDate > latestBlogDate ? latestComponentDate : latestBlogDate;
+
+  const categoryLatestDate = (category: string): Date => {
+    return CATALOG_INDEX.filter((c) => c.category === category).reduce<Date>(
+      (latest, item) => {
+        if (!item.createdAt) return latest;
+        const d = new Date(item.createdAt);
+        return Number.isNaN(d.getTime()) || d <= latest ? latest : d;
+      },
+      latestComponentDate,
+    );
+  };
 
   // Static website pages.
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: createUrl("/"),
-      lastModified: now,
+      lastModified: latestSiteDate,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: createUrl("/components"),
-      lastModified: now,
+      lastModified: latestComponentDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: createUrl("/hooks"),
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: createUrl("/tools"),
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: createUrl("/docs"),
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: createUrl("/docs/contributing"),
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: createUrl("/blog"),
-      lastModified: now,
+      lastModified: latestBlogDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: createUrl("/about"),
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: createUrl("/changelog"),
-      lastModified: now,
+      lastModified: latestSiteDate,
       changeFrequency: "weekly",
       priority: 0.7,
     },
     {
       url: createUrl("/privacy"),
-      lastModified: now,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: createUrl("/terms"),
-      lastModified: now,
       changeFrequency: "yearly",
       priority: 0.3,
     },
@@ -119,7 +136,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...new Set(CATALOG_INDEX.map((item) => item.category)),
   ].map((category) => ({
     url: createUrl(`/components/category/${toSlug(category)}`),
-    lastModified: now,
+    lastModified: categoryLatestDate(category),
     changeFrequency: "weekly",
     priority: 0.8,
   }));
@@ -129,7 +146,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...new Set(HOOKS_REGISTRY.map((item) => item.category)),
   ].map((category) => ({
     url: createUrl(`/hooks/category/${toSlug(category)}`),
-    lastModified: now,
     changeFrequency: "weekly",
     priority: 0.8,
   }));
@@ -138,7 +154,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const componentRoutes: MetadataRoute.Sitemap = CATALOG_INDEX.map(
     (component) => ({
       url: createUrl(`/components/${component.slug}`),
-      lastModified: component.createdAt ? new Date(component.createdAt) : now,
+      ...(component.createdAt
+        ? { lastModified: new Date(component.createdAt) }
+        : {}),
       changeFrequency: "weekly",
       priority: component.featured ? 0.9 : 0.8,
     }),
@@ -147,7 +165,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Individual hooks.
   const hookRoutes: MetadataRoute.Sitemap = HOOKS_REGISTRY.map((hook) => ({
     url: createUrl(`/hooks/${hook.slug}`),
-    lastModified: now,
     changeFrequency: "weekly",
     priority: hook.isNew ? 0.85 : 0.8,
   }));
@@ -155,7 +172,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Individual tools.
   const toolRoutes: MetadataRoute.Sitemap = TOOLS_REGISTRY.map((tool) => ({
     url: createUrl(`/tools/${tool.slug}`),
-    lastModified: now,
     changeFrequency: "weekly",
     priority: tool.isNew ? 0.85 : 0.8,
   }));

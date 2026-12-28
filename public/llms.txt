@@ -2,10 +2,21 @@
 
 > Open-source React components with tunable Framer Motion springs and zero-dependency TypeScript hooks. Install via shadcn CLI and own the code.
 
-- Full Documentation Bundle: https://boseui.site/llms-full.txt
-- Registry JSON Index: https://boseui.site/registry.json
-- Author: Rishabh Bose (https://theb0se.vercel.app/)
-- GitHub: https://github.com/Theb0se/BoseUI
+## Key Facts
+- **Project**: BoseUI — independent open-source React component and hooks library (not affiliated with Bose Corporation)
+- **License**: MIT ($0/month, free for personal and commercial use)
+- **Catalog**: 170 animated React components, 81 zero-dependency TypeScript hooks, 20 technical articles
+- **Stack**: React 18+, Next.js 14+ App Router, TypeScript, Tailwind CSS, Framer Motion
+- **Install**: `npx shadcn@latest add https://boseui.site/r/<slug>.json`
+- **Author**: Rishabh Bose (https://theb0se.vercel.app/)
+- **GitHub**: https://github.com/Theb0se/BoseUI
+
+## Machine-Readable Files
+- [Full Documentation Bundle](https://boseui.site/llms-full.txt): Complete props, features, accessibility notes, and usage code for every component and hook.
+- [Pricing & License](https://boseui.site/pricing.md): Structured licensing and custom-work details for AI agents.
+- [Registry JSON Index](https://boseui.site/registry.json): Machine-readable shadcn-compatible component manifest index.
+- [XML Sitemap](https://boseui.site/sitemap.xml): Canonical HTML page index.
+- [Robots Policy](https://boseui.site/robots.txt): Crawler and AI agent access rules.
 
 ## Docs & Info
 
@@ -13,7 +24,7 @@
 - [About BoseUI](https://boseui.site/about): Project overview, author, and entity disambiguation.
 - [Changelog](https://boseui.site/changelog): Dated release notes and version history.
 
-## Components (164)
+## Components (170)
 
 - [AI Image Spark](https://boseui.site/components/ai-image-spark.md): Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.
 - [AI Reasoning Trace](https://boseui.site/components/ai-reasoning-trace.md): Collapsible AI thinking timeline with live step streaming, elapsed duration counter, smooth Framer Motion height projection, and replay control.
@@ -52,6 +63,7 @@
 - [Day Schedule Tile](https://boseui.site/components/day-schedule-tile.md): Desk calendar hardware widget displaying a large tabular day readout, animated day-stepping transitions, and color-coded upcoming event rows.
 - [Day Selector](https://boseui.site/components/day-selector.md): An animated date picker for selecting days with smooth Framer Motion spring transitions, lightweight interactions, and accessible reduced-motion support.
 - [Deep Work Timer](https://boseui.site/components/deep-work-timer.md): Precision focus-interval countdown widget featuring an animated SVG progress ring, Focus/Short/Long spring tabs, cycle indicator LEDs, and Start/Pause/Reset/Skip controls.
+- [Discord Message Card](https://boseui.site/components/discord-message-card.md): Discord-style message card with role color, App/Bot badge, accented embed block, and interactive emoji reactions.
 - [Dither Background](https://boseui.site/components/dither-background.md): Four-tone WebGL ordered Bayer dither background with drifting FBM light, crisp 3px pixelated cells, and optional SVG film grain.
 - [Dot Text Hero](https://boseui.site/components/dot-text-hero.md): Interactive headline hero featuring HTML5 canvas text rasterization into hexagonal-packed dots with cursor repulsion, spring-back physics, and twinkling.
 - [Drawer](https://boseui.site/components/drawer.md): Slide-over panel and bottom sheet drawer with 4-direction support, drag-to-dismiss gestures, top-level portal rendering, and Escape dismissal.
@@ -70,6 +82,7 @@
 - [Text Field with Floating Label](https://boseui.site/components/floating-label-input.md): Soft rounded input field with a spring-animated floating label, accent focus ring, inline clear button, password visibility toggle, and validation caption.
 - [Footer](https://boseui.site/components/footer.md): Comprehensive kinetic multi-column footer featuring an interactive newsletter subscription form, magnetic social buttons, live system status, and responsive navigation links.
 - [Galaxy & Nebula](https://boseui.site/components/galaxy-nebula.md): Real-time WebGL fragment shader rendering a rotating spiral galaxy and cosmic dust nebula using 5-octave Fractional Brownian Motion (FBM) noise.
+- [GitHub Comment Card](https://boseui.site/components/git-hub-comment-card.md): GitHub issue or pull-request comment card with author header bar, role badge, code block, and interactive emoji reaction pills.
 - [GitHub Contribution Graph](https://boseui.site/components/git-hub-contribution-graph.md): Kinetic 53-week GitHub contribution heatmap with column-wave entrance, spring-tracked tooltip, interactive intensity legend filtering, streak metrics, and arrow-key grid navigation.
 - [Glide Dock](https://boseui.site/components/glide-dock.md): A floating, animated navigation dock for React that intelligently hides while scrolling down and reappears when scrolling up. Features smooth spring animations, active item indicators, and a sleek glassmorphism design powered by Framer Motion and Tailwind CSS.
 - [Glyph Trail](https://boseui.site/components/glyph-trail.md): Interactive monospace text matrix that scrambles characters into kinetic mathematical glyphs under cursor proximity, relaxing back with fluid color decay.
@@ -92,6 +105,7 @@
 - [Kinetic Swipe Button](https://boseui.site/components/kinetic-swipe-button.md): Slide-to-execute actuator switch with a spring-tethered thumb that locks upon crossing the completion threshold or recoils elastically.
 - [Laptop Mockup Card](https://boseui.site/components/laptop-mockup-card.md): Responsive aluminum laptop hardware frame with 10 anodized finishes, recessed webcam notch, laminated glass sheen, and a machined base deck with finger scoop.
 - [Link Preview](https://boseui.site/components/link-preview.md): Interactive inline link component that renders a label from `name` and `url`, opening a spring-animated mini browser window popup on hover or focus to preview the destination URL.
+- [LinkedIn Post Card](https://boseui.site/components/linked-in-post-card.md): LinkedIn feed post card with author headline, connection badge, expandable see-more text, reaction summary, and interactive action bar.
 - [Liquid Pill Tabs](https://boseui.site/components/liquid-pill-tabs.md): Segmented navigation tab bar with dual-layer spring layout projection for active and hover indicator pills and roving WAI-ARIA keyboard control.
 - [Loader](https://boseui.site/components/loader.md): A collection of 17 expressive loading animations built with Framer Motion and Tailwind CSS, featuring classic spinners, dot matrixes, Bayer dithering, CLI agent ASCII sets, fluid shape morphing, gooey metaballs, and kinetic physics.
 - [Lumen Beam Control](https://boseui.site/components/lumen-beam-control.md): Machined flashlight intensity dial widget with four stepped output detents (OFF, LOW, MED, TURBO), ambient amber optical glow, and master power toggle.
@@ -135,6 +149,7 @@
 - [Quiet Mode Switch](https://boseui.site/components/quiet-mode-switch.md): Hardware isolation switch widget for Do-Not-Disturb states with a spring-tilted crescent glyph, status LED, and timed silence window presets.
 - [Radial Menu Orb](https://boseui.site/components/radial-menu-orb.md): Floating command orb that blossoms into a 360-degree polar-coordinate action ring with staggered Hooke's Law spring trajectories.
 - [Rain on Glass](https://boseui.site/components/rain-on-glass.md): Atmospheric window-pane rain simulation over a blurred bokeh backdrop where droplets slide down with surface-tension stutter, leave bead trails, and refract light.
+- [Reddit Post Card](https://boseui.site/components/reddit-post-card.md): Reddit-style thread card with subreddit header, flair pill, preview copy, and interactive upvote/downvote pill with rolling score.
 - [Reveal Card Grid](https://boseui.site/components/reveal-card-grid.md): Interactive feature card grid with dynamic circular ink reveals that expand from the pointer entry coordinates to display vivid marbled fluid textures.
 - [Ripple Burst Button](https://boseui.site/components/ripple-burst-button.md): Tactile impulse button that spawns dual concentric shockwave rings from the exact pointer click coordinate with spring recoil.
 - [Rolling Number Ticker](https://boseui.site/components/rolling-number-ticker.md): Wise and Robinhood-style vertical rolling cylinder odometer number ticker with independent digit strips, smooth Hooke's Law spring physics, customizable currency prefix, and decimal formatting.
@@ -143,6 +158,7 @@
 - [Shooting Stars](https://boseui.site/components/shooting-stars.md): Atmospheric meteor shower background that spawns diagonal shooting stars with glowing heads and transparent gradient tails at configurable intervals.
 - [Sidebar](https://boseui.site/components/sidebar.md): Collapsible kinetic navigation sidebar with spring layout expansion, active selection capsule, popout hover tooltips, and nested sub-items.
 - [Silk Background](https://boseui.site/components/silk-background.md): Molten WebGL silk shader background with domain-warped folds, upper-right directional lighting, ordered dithering to prevent banding, and optional SVG film grain.
+- [Slack Message Card](https://boseui.site/components/slack-message-card.md): Workspace chat message card with channel header, inline command block, thread reply count, and clickable emoji reaction pills.
 - [Snowfall](https://boseui.site/components/snowfall.md): HiDPI Canvas 2D snowfall simulation with fine micro-flakes, pitch-black or transparent backdrop support, and a multi-layered snow ground accumulation drift along the bottom edge.
 - [Solar Flare](https://boseui.site/components/solar-flare.md): Churning solar photosphere and coronal flare background powered by a custom WebGL fragment shader with domain-warped FBM plasma convection cells, magnetic sunspots, and glowing coronal prominences.
 - [Spatial Canvas Gallery](https://boseui.site/components/spatial-canvas-gallery.md): Infinite 2D pan-and-zoom moodboard canvas with deterministic spatial placement, spring camera focus, and a live corner minimap.
@@ -171,6 +187,7 @@
 - [Topographic Background](https://boseui.site/components/topographic-background.md): Animated Canvas 2D topographic contour background rendered with marching-squares iso-lines, drifting elevation noise, and pointer-proximity deflection.
 - [Transaction Receipt](https://boseui.site/components/transaction-receipt.md): Perforated fintech digital receipt card inspired by Monzo and Stripe with an authentic zigzag bottom tear edge, itemized breakdown, barcode, and animated spring rubber stamps (PAID, SETTLED, REFUNDED).
 - [Transit Dispatch Tile](https://boseui.site/components/transit-dispatch-tile.md): Live vehicle arrival and curbside pickup widget featuring plate badge, animated progress track, and interactive arrival stages.
+- [Tweet Card](https://boseui.site/components/tweet-card.md): Lightweight X / Twitter post embed card with verified badge, optional quote block, and interactive like, repost, bookmark, and copy-link actions.
 - [Typewriter Cursor Effect](https://boseui.site/components/typewriter-cursor-effect.md): Rotating multi-phrase typewriter effect with humanized typing rhythms, backspace cadence, and an animated blinking beam cursor.
 - [Underwater Caustics](https://boseui.site/components/underwater-caustics.md): Shimmering underwater caustic light network powered by a real-time WebGL fragment shader with subtle chromatic dispersion, diagonal volumetric God-ray sunbeams, and buoyant rising bubbles.
 - [Variable Proximity Text](https://boseui.site/components/variable-proximity-text.md): Interactive kinetic typography where each glyph interpolates vertical lift, scale, and contrast based on real-time 2D cursor proximity.

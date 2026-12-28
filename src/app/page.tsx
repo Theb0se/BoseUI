@@ -42,10 +42,14 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": `${SITE_CONFIG.url}/#software`,
     name: SITE_CONFIG.brandTitle,
     operatingSystem: "Any",
     applicationCategory: "DeveloperApplication",
     url: SITE_CONFIG.url,
+    license: "https://opensource.org/licenses/MIT",
+    isAccessibleForFree: true,
+    inLanguage: "en-US",
     offers: {
       "@type": "Offer",
       price: "0",
@@ -53,8 +57,12 @@ const jsonLd = [
     },
     author: {
       "@type": "Person",
+      "@id": `${SITE_CONFIG.url}/#author`,
       name: SITE_CONFIG.author.name,
       url: SITE_CONFIG.author.portfolio,
+    },
+    publisher: {
+      "@id": `${SITE_CONFIG.url}/#organization`,
     },
     description: SITE_CONFIG.description,
   },

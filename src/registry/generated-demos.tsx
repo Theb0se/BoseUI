@@ -44,6 +44,7 @@ import { DateRangePickerCard } from "@/components/ui/DateRangePickerCard";
 import { DayScheduleTile } from "@/components/ui/DayScheduleTile";
 import { DaySelector } from "@/components/ui/DaySelector";
 import { DeepWorkTimer } from "@/components/ui/DeepWorkTimer";
+import { DiscordMessageCard } from "@/components/ui/DiscordMessageCard";
 import { DitherBackground } from "@/components/ui/DitherBackground";
 import { DotTextHero } from "@/components/ui/DotTextHero";
 import { Drawer } from "@/components/ui/Drawer";
@@ -62,6 +63,7 @@ import { FlickeringGrid } from "@/components/ui/FlickeringGrid";
 import { FloatingLabelInput } from "@/components/ui/FloatingLabelInput";
 import { Footer } from "@/components/ui/Footer";
 import { GalaxyNebula } from "@/components/ui/GalaxyNebula";
+import { GitHubCommentCard } from "@/components/ui/GitHubCommentCard";
 import { GitHubContributionGraph } from "@/components/ui/GitHubContributionGraph";
 import { GlideDock } from "@/components/ui/GlideDock";
 import { GlyphTrail } from "@/components/ui/GlyphTrail";
@@ -84,6 +86,7 @@ import { KineticStepIndicator } from "@/components/ui/KineticStepIndicator";
 import { KineticSwipeButton } from "@/components/ui/KineticSwipeButton";
 import { LaptopMockupCard } from "@/components/ui/LaptopMockupCard";
 import { LinkPreview } from "@/components/ui/LinkPreview";
+import { LinkedInPostCard } from "@/components/ui/LinkedInPostCard";
 import { LiquidPillTabs } from "@/components/ui/LiquidPillTabs";
 import { Loader } from "@/components/ui/Loader";
 import { LumenBeamControl } from "@/components/ui/LumenBeamControl";
@@ -127,6 +130,7 @@ import { QuartzDigitalClock } from "@/components/ui/QuartzDigitalClock";
 import { QuietModeSwitch } from "@/components/ui/QuietModeSwitch";
 import { RadialMenuOrb } from "@/components/ui/RadialMenuOrb";
 import { RainOnGlass } from "@/components/ui/RainOnGlass";
+import { RedditPostCard } from "@/components/ui/RedditPostCard";
 import { RevealCardGrid } from "@/components/ui/RevealCardGrid";
 import { RippleBurstButton } from "@/components/ui/RippleBurstButton";
 import { RollingNumberTicker } from "@/components/ui/RollingNumberTicker";
@@ -135,6 +139,7 @@ import { SectionNav } from "@/components/ui/SectionNav";
 import { ShootingStars } from "@/components/ui/ShootingStars";
 import { Sidebar } from "@/components/ui/Sidebar";
 import { SilkBackground } from "@/components/ui/SilkBackground";
+import { SlackMessageCard } from "@/components/ui/SlackMessageCard";
 import { Snowfall } from "@/components/ui/Snowfall";
 import { SolarFlare } from "@/components/ui/SolarFlare";
 import { SpatialCanvasGallery } from "@/components/ui/SpatialCanvasGallery";
@@ -163,6 +168,7 @@ import { ToastStack } from "@/components/ui/ToastStack";
 import { TopographicBackground } from "@/components/ui/TopographicBackground";
 import { TransactionReceipt } from "@/components/ui/TransactionReceipt";
 import { TransitDispatchTile } from "@/components/ui/TransitDispatchTile";
+import { TweetCard } from "@/components/ui/TweetCard";
 import { TypewriterCursorEffect } from "@/components/ui/TypewriterCursorEffect";
 import { UnderwaterCaustics } from "@/components/ui/UnderwaterCaustics";
 import { VariableProximityText } from "@/components/ui/VariableProximityText";
@@ -210,6 +216,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "day-schedule-tile": createComponentDemo("day-schedule-tile", DayScheduleTile),
   "day-selector": createComponentDemo("day-selector", DaySelector),
   "deep-work-timer": createComponentDemo("deep-work-timer", DeepWorkTimer),
+  "discord-message-card": createComponentDemo("discord-message-card", DiscordMessageCard),
   "dither-background": createComponentDemo("dither-background", DitherBackground),
   "dot-text-hero": createComponentDemo("dot-text-hero", DotTextHero),
   "drawer": createComponentDemo("drawer", Drawer),
@@ -228,6 +235,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "floating-label-input": createComponentDemo("floating-label-input", FloatingLabelInput),
   "footer": createComponentDemo("footer", Footer),
   "galaxy-nebula": createComponentDemo("galaxy-nebula", GalaxyNebula),
+  "git-hub-comment-card": createComponentDemo("git-hub-comment-card", GitHubCommentCard),
   "git-hub-contribution-graph": createComponentDemo("git-hub-contribution-graph", GitHubContributionGraph),
   "glide-dock": createComponentDemo("glide-dock", GlideDock),
   "glyph-trail": createComponentDemo("glyph-trail", GlyphTrail),
@@ -250,6 +258,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "kinetic-swipe-button": createComponentDemo("kinetic-swipe-button", KineticSwipeButton),
   "laptop-mockup-card": createComponentDemo("laptop-mockup-card", LaptopMockupCard),
   "link-preview": createComponentDemo("link-preview", LinkPreview),
+  "linked-in-post-card": createComponentDemo("linked-in-post-card", LinkedInPostCard),
   "liquid-pill-tabs": createComponentDemo("liquid-pill-tabs", LiquidPillTabs),
   "loader": createComponentDemo("loader", Loader),
   "lumen-beam-control": createComponentDemo("lumen-beam-control", LumenBeamControl),
@@ -293,6 +302,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "quiet-mode-switch": createComponentDemo("quiet-mode-switch", QuietModeSwitch),
   "radial-menu-orb": createComponentDemo("radial-menu-orb", RadialMenuOrb),
   "rain-on-glass": createComponentDemo("rain-on-glass", RainOnGlass),
+  "reddit-post-card": createComponentDemo("reddit-post-card", RedditPostCard),
   "reveal-card-grid": createComponentDemo("reveal-card-grid", RevealCardGrid),
   "ripple-burst-button": createComponentDemo("ripple-burst-button", RippleBurstButton),
   "rolling-number-ticker": createComponentDemo("rolling-number-ticker", RollingNumberTicker),
@@ -301,6 +311,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "shooting-stars": createComponentDemo("shooting-stars", ShootingStars),
   "sidebar": createComponentDemo("sidebar", Sidebar),
   "silk-background": createComponentDemo("silk-background", SilkBackground),
+  "slack-message-card": createComponentDemo("slack-message-card", SlackMessageCard),
   "snowfall": createComponentDemo("snowfall", Snowfall),
   "solar-flare": createComponentDemo("solar-flare", SolarFlare),
   "spatial-canvas-gallery": createComponentDemo("spatial-canvas-gallery", SpatialCanvasGallery),
@@ -329,6 +340,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "topographic-background": createComponentDemo("topographic-background", TopographicBackground),
   "transaction-receipt": createComponentDemo("transaction-receipt", TransactionReceipt),
   "transit-dispatch-tile": createComponentDemo("transit-dispatch-tile", TransitDispatchTile),
+  "tweet-card": createComponentDemo("tweet-card", TweetCard),
   "typewriter-cursor-effect": createComponentDemo("typewriter-cursor-effect", TypewriterCursorEffect),
   "underwater-caustics": createComponentDemo("underwater-caustics", UnderwaterCaustics),
   "variable-proximity-text": createComponentDemo("variable-proximity-text", VariableProximityText),

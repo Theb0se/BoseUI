@@ -51,10 +51,28 @@ const nextConfig = {
         ],
       },
       {
+        source: "/pricing.md",
+        headers: [
+          { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Access-Control-Allow-Methods", value: "GET, OPTIONS" },
+        ],
+      },
+      {
         source: "/api/md/:path*",
         headers: [
           { key: "Access-Control-Allow-Origin", value: "*" },
           { key: "Access-Control-Allow-Methods", value: "GET, OPTIONS" },
+        ],
+      },
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value:
+              '<https://boseui.site/llms.txt>; rel="describedby"; type="text/plain", <https://boseui.site/llms-full.txt>; rel="alternate"; type="text/plain"',
+          },
         ],
       },
     ];

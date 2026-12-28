@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (164)
+## Kinetic Components (170)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -1716,6 +1716,36 @@ export function Example() {
 
 ---
 
+### Discord Message Card (`DiscordMessageCard`)
+- **Slug**: `discord-message-card`
+- **Category**: Cards
+- **Tagline**: Discord message card with embed block and reaction toggles.
+- **Description**: Discord-style message card with role color, App/Bot badge, accented embed block, and interactive emoji reactions.
+- **Docs URL**: https://boseui.site/components/discord-message-card
+- **Markdown**: https://boseui.site/components/discord-message-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/discord-message-card.json`
+- **Registry Manifest**: https://boseui.site/r/discord-message-card.json
+- **Key Features**:
+  - Left-accented embed block matching Discord dark and light styling.
+  - Clickable reaction chips with live tabular counts.
+- **Accessibility**:
+  - Reaction toggles expose aria-pressed and accessible count labels.
+- **Props**:
+  - `author` (string, default: "BoseUI Bot"): Sender display name.
+  - `isBot` (boolean, default: true): Shows App badge.
+  - `embedTitle` (string, default: ...): Optional embed heading.
+  - `embedDescription` (string, default: ...): Optional embed body.
+- **Usage Example**:
+```tsx
+import { DiscordMessageCard } from "@/components/ui/discord-message-card";
+
+export function DiscordDemo() {
+  return <DiscordMessageCard author="BoseUI Bot" />;
+}
+```
+
+---
+
 ### Dither Background (`DitherBackground`)
 - **Slug**: `dither-background`
 - **Category**: Backgrounds
@@ -2547,6 +2577,36 @@ export function Example() {
       secondaryColor="#06B6D4"
     />
   );
+}
+```
+
+---
+
+### GitHub Comment Card (`GitHubCommentCard`)
+- **Slug**: `git-hub-comment-card`
+- **Category**: Cards
+- **Tagline**: GitHub PR/issue comment card with code block and reactions.
+- **Description**: GitHub issue or pull-request comment card with author header bar, role badge, code block, and interactive emoji reaction pills.
+- **Docs URL**: https://boseui.site/components/git-hub-comment-card
+- **Markdown**: https://boseui.site/components/git-hub-comment-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/git-hub-comment-card.json`
+- **Registry Manifest**: https://boseui.site/r/git-hub-comment-card.json
+- **Key Features**:
+  - Matches GitHub light and dark comment chrome.
+  - Interactive emoji reaction pills with tabular counts.
+- **Accessibility**:
+  - Each reaction button exposes aria-pressed and a readable label.
+- **Props**:
+  - `author` (string, default: "theb0se"): Comment author username.
+  - `badge` (string, default: "Owner"): Role badge text.
+  - `body` (string, default: ...): Comment text.
+  - `codeBlock` (string, default: ...): Optional code snippet.
+- **Usage Example**:
+```tsx
+import { GitHubCommentCard } from "@/components/ui/git-hub-comment-card";
+
+export function GitHubCommentDemo() {
+  return <GitHubCommentCard author="theb0se" badge="Owner" />;
 }
 ```
 
@@ -3547,6 +3607,36 @@ export function Example() {
       <LinkPreview name="Framer Motion" url="https://www.framer.com/motion" />.
     </p>
   );
+}
+```
+
+---
+
+### LinkedIn Post Card (`LinkedInPostCard`)
+- **Slug**: `linked-in-post-card`
+- **Category**: Cards
+- **Tagline**: LinkedIn post card with expandable copy and live reactions.
+- **Description**: LinkedIn feed post card with author headline, connection badge, expandable see-more text, reaction summary, and interactive action bar.
+- **Docs URL**: https://boseui.site/components/linked-in-post-card
+- **Markdown**: https://boseui.site/components/linked-in-post-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/linked-in-post-card.json`
+- **Registry Manifest**: https://boseui.site/r/linked-in-post-card.json
+- **Key Features**:
+  - Smooth expandable see-more / show-less transition.
+  - Interactive Like, Repost, and Send feedback with tabular counts.
+- **Accessibility**:
+  - Toggle controls use aria-pressed with high-contrast focus outlines.
+- **Props**:
+  - `name` (string, default: "Ananya Rao"): Author full name.
+  - `headline` (string, default: ...): Author role or tagline.
+  - `content` (string, default: ...): Visible post preview text.
+  - `moreContent` (string, default: ...): Optional expandable text.
+- **Usage Example**:
+```tsx
+import { LinkedInPostCard } from "@/components/ui/linked-in-post-card";
+
+export function LinkedInDemo() {
+  return <LinkedInPostCard name="Ananya Rao" />;
 }
 ```
 
@@ -5347,6 +5437,36 @@ export function Example() {
 
 ---
 
+### Reddit Post Card (`RedditPostCard`)
+- **Slug**: `reddit-post-card`
+- **Category**: Cards
+- **Tagline**: Reddit post card with upvote/downvote rolling counter.
+- **Description**: Reddit-style thread card with subreddit header, flair pill, preview copy, and interactive upvote/downvote pill with rolling score.
+- **Docs URL**: https://boseui.site/components/reddit-post-card
+- **Markdown**: https://boseui.site/components/reddit-post-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/reddit-post-card.json`
+- **Registry Manifest**: https://boseui.site/r/reddit-post-card.json
+- **Key Features**:
+  - Interactive upvote/downvote toggle with rolling score.
+  - Includes flair pill, comment counter, and copy-link share feedback.
+- **Accessibility**:
+  - Upvote and downvote buttons expose aria-pressed and descriptive labels.
+- **Props**:
+  - `subreddit` (string, default: "reactjs"): Subreddit name without r/.
+  - `title` (string, default: ...): Post title.
+  - `score` (number, default: 418): Initial vote score.
+  - `comments` (number, default: 63): Comment count.
+- **Usage Example**:
+```tsx
+import { RedditPostCard } from "@/components/ui/reddit-post-card";
+
+export function RedditDemo() {
+  return <RedditPostCard subreddit="reactjs" score={418} />;
+}
+```
+
+---
+
 ### Reveal Card Grid (`RevealCardGrid`)
 - **Slug**: `reveal-card-grid`
 - **Category**: Cards
@@ -5727,6 +5847,37 @@ export default function SilkBackgroundDemo() {
   );
 }
 
+```
+
+---
+
+### Slack Message Card (`SlackMessageCard`)
+- **Slug**: `slack-message-card`
+- **Category**: Cards
+- **Tagline**: Slack message card with interactive emoji reactions.
+- **Description**: Workspace chat message card with channel header, inline command block, thread reply count, and clickable emoji reaction pills.
+- **Docs URL**: https://boseui.site/components/slack-message-card
+- **Markdown**: https://boseui.site/components/slack-message-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/slack-message-card.json`
+- **Registry Manifest**: https://boseui.site/r/slack-message-card.json
+- **Key Features**:
+  - Interactive emoji reaction chips with live count toggle.
+  - Includes channel bar, code snippet block, and thread summary.
+- **Accessibility**:
+  - Each reaction chip exposes aria-pressed and accessible count label.
+- **Props**:
+  - `channel` (string, default: "design-eng"): Channel name without #.
+  - `author` (string, default: "Marcus Chen"): Message author.
+  - `message` (string, default: ...): Message body.
+  - `codeSnippet` (string, default: ...): Optional monospace code line.
+  - `reactions` (SlackReaction[], default: DEFAULT_REACTIONS): Emoji reactions list.
+- **Usage Example**:
+```tsx
+import { SlackMessageCard } from "@/components/ui/slack-message-card";
+
+export function SlackDemo() {
+  return <SlackMessageCard channel="design-eng" author="Marcus Chen" />;
+}
 ```
 
 ---
@@ -6898,6 +7049,37 @@ import { TransitDispatchTile } from "@/components/ui/transit-dispatch-tile";
 
 export function PickupStatusCard() {
   return <TransitDispatchTile />;
+}
+```
+
+---
+
+### Tweet Card (`TweetCard`)
+- **Slug**: `tweet-card`
+- **Category**: Cards
+- **Tagline**: X / Twitter post card with interactive like, repost, and bookmark.
+- **Description**: Lightweight X / Twitter post embed card with verified badge, optional quote block, and interactive like, repost, bookmark, and copy-link actions.
+- **Docs URL**: https://boseui.site/components/tweet-card
+- **Markdown**: https://boseui.site/components/tweet-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/tweet-card.json`
+- **Registry Manifest**: https://boseui.site/r/tweet-card.json
+- **Key Features**:
+  - Zero-iframe X post card with dark mode support.
+  - Rolling tabular like and repost counters with spring heart pop.
+- **Accessibility**:
+  - Toggle buttons expose aria-pressed and descriptive labels with visible focus rings.
+- **Props**:
+  - `name` (string, default: "Rishabh Bose"): Display name.
+  - `handle` (string, default: "RishabhBose31"): Username without @.
+  - `content` (string, default: ...): Post text body.
+  - `verified` (boolean, default: true): Shows verified check icon.
+  - `quotedTweet` (object, default: undefined): Optional nested quoted post.
+- **Usage Example**:
+```tsx
+import { TweetCard } from "@/components/ui/tweet-card";
+
+export function TweetDemo() {
+  return <TweetCard name="Rishabh Bose" handle="RishabhBose31" />;
 }
 ```
 

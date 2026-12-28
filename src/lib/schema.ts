@@ -10,18 +10,28 @@ export interface FaqEntry {
   answer: string;
 }
 
+const ORG_ID = `${SITE_CONFIG.url}/#organization`;
+const WEBSITE_ID = `${SITE_CONFIG.url}/#website`;
+const PERSON_ID = `${SITE_CONFIG.url}/#author`;
+const SOFTWARE_ID = `${SITE_CONFIG.url}/#software`;
+
 export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORG_ID,
     name: SITE_CONFIG.name,
     alternateName: "Bose UI",
     description: SITE_CONFIG.brandTitle,
     url: SITE_CONFIG.url,
-    logo: `${SITE_CONFIG.url}${SITE_CONFIG.logo}`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_CONFIG.url}${SITE_CONFIG.logo}`,
+    },
     email: SITE_CONFIG.author.email,
     founder: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: SITE_CONFIG.author.name,
       url: SITE_CONFIG.author.portfolio,
       sameAs: [
@@ -44,14 +54,14 @@ export function buildWebSiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: SITE_CONFIG.name,
     alternateName: "Bose UI",
-    description: SITE_CONFIG.brandTitle,
+    description: SITE_CONFIG.description,
     url: SITE_CONFIG.url,
+    inLanguage: "en-US",
     publisher: {
-      "@type": "Person",
-      name: SITE_CONFIG.author.name,
-      url: SITE_CONFIG.author.portfolio,
+      "@id": ORG_ID,
     },
   };
 }
@@ -90,15 +100,19 @@ export function buildSoftwareSourceCodeSchema(params: {
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Any",
     license: "https://opensource.org/licenses/MIT",
+    isAccessibleForFree: true,
+    inLanguage: "en-US",
     ...(params.dateModified ? { dateModified: params.dateModified } : {}),
     ...(params.keywords?.length ? { keywords: params.keywords.join(", ") } : {}),
     author: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: SITE_CONFIG.author.name,
       url: SITE_CONFIG.author.portfolio,
     },
     isPartOf: {
       "@type": "SoftwareApplication",
+      "@id": SOFTWARE_ID,
       name: SITE_CONFIG.brandTitle,
       url: SITE_CONFIG.url,
     },

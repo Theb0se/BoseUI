@@ -25,17 +25,27 @@ export default function robots(): MetadataRoute.Robots {
     "GrokBot",
   ];
 
+  const allowPaths = [
+    "/",
+    "/llms.txt",
+    "/llms-full.txt",
+    "/pricing.md",
+    "/api/md/",
+    "/r/",
+    "/registry.json",
+  ];
+
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/llms.txt", "/llms-full.txt", "/r/", "/registry.json"],
-        disallow: ["/_next/"],
+        allow: allowPaths,
+        disallow: ["/api/"],
       },
       ...aiCrawlers.map((userAgent) => ({
         userAgent,
-        allow: ["/", "/llms.txt", "/llms-full.txt", "/r/", "/registry.json"],
-        disallow: ["/_next/"],
+        allow: allowPaths,
+        disallow: ["/api/"],
       })),
     ],
     sitemap: `${SITE_CONFIG.url}/sitemap.xml`,

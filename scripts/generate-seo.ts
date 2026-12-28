@@ -77,10 +77,21 @@ export async function generateSeo() {
 
 > ${SITE_CONFIG.description}
 
-- Full Documentation Bundle: ${SITE_CONFIG.url}/llms-full.txt
-- Registry JSON Index: ${SITE_CONFIG.url}/registry.json
-- Author: ${SITE_CONFIG.author.name} (${SITE_CONFIG.author.portfolio})
-- GitHub: ${SITE_CONFIG.author.repo}
+## Key Facts
+- **Project**: ${SITE_CONFIG.name} — independent open-source React component and hooks library (not affiliated with Bose Corporation)
+- **License**: ${SITE_CONFIG.license} ($0/month, free for personal and commercial use)
+- **Catalog**: ${discovered.length} animated React components, ${HOOKS_REGISTRY.length} zero-dependency TypeScript hooks, ${BLOG_POSTS.length} technical articles
+- **Stack**: React 18+, Next.js 14+ App Router, TypeScript, Tailwind CSS, Framer Motion
+- **Install**: \`npx shadcn@latest add ${SITE_CONFIG.url}/r/<slug>.json\`
+- **Author**: ${SITE_CONFIG.author.name} (${SITE_CONFIG.author.portfolio})
+- **GitHub**: ${SITE_CONFIG.author.repo}
+
+## Machine-Readable Files
+- [Full Documentation Bundle](${SITE_CONFIG.url}/llms-full.txt): Complete props, features, accessibility notes, and usage code for every component and hook.
+- [Pricing & License](${SITE_CONFIG.url}/pricing.md): Structured licensing and custom-work details for AI agents.
+- [Registry JSON Index](${SITE_CONFIG.url}/registry.json): Machine-readable shadcn-compatible component manifest index.
+- [XML Sitemap](${SITE_CONFIG.url}/sitemap.xml): Canonical HTML page index.
+- [Robots Policy](${SITE_CONFIG.url}/robots.txt): Crawler and AI agent access rules.
 
 ## Docs & Info
 
@@ -102,6 +113,26 @@ ${blogSections}
 `;
 
   await writeWithRetry(path.join(publicDir, "llms.txt"), llmsTxt);
+
+  // 1b. Generate accurate public/pricing.md from live registry counts
+  const pricingMd = `# Pricing — ${SITE_CONFIG.name}
+
+> ${SITE_CONFIG.name} is an open-source React UI library licensed under ${SITE_CONFIG.license}.
+
+## Open Source (MIT)
+- **Price**: $0/month
+- **Limits**: Unlimited personal and commercial projects
+- **Includes**: ${discovered.length} animated React components, ${HOOKS_REGISTRY.length} zero-dependency TypeScript hooks, shadcn CLI registry (\`/r/*.json\`), full TypeScript source ownership
+- **Stack**: React 18+, Next.js 14+ App Router, TypeScript, Tailwind CSS, Framer Motion
+- **Install**: \`npx shadcn@latest add ${SITE_CONFIG.url}/r/<component-slug>.json\`
+
+## Custom Development
+- **Price**: Custom quote
+- **Details**: Bespoke animated React components or design systems built with ${SITE_CONFIG.name} patterns
+- **Contact**: ${SITE_CONFIG.author.name} (${SITE_CONFIG.author.linkedin}) or ${SITE_CONFIG.author.email}
+`;
+
+  await writeWithRetry(path.join(publicDir, "pricing.md"), pricingMd);
 
   // 2. Generate complete public/llms-full.txt
   const llmsSections = discovered
@@ -181,6 +212,9 @@ ${hookFullSections}
   console.log(`\x1b[32m✔ SEO/AEO Artifacts Generated:\x1b[0m`);
   console.log(
     `  ├─ \x1b[36mpublic/llms.txt\x1b[0m (concise index: ${discovered.length} components, ${HOOKS_REGISTRY.length} hooks)`,
+  );
+  console.log(
+    `  ├─ \x1b[36mpublic/pricing.md\x1b[0m (live MIT pricing & catalog counts)`,
   );
   console.log(
     `  └─ \x1b[36mpublic/llms-full.txt\x1b[0m (full AEO documentation bundle)\n`,

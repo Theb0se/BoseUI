@@ -859,6 +859,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "discord-message-card",
+      "type": "registry:ui",
+      "title": "Discord Message Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Discord-style message card with role color, App/Bot badge, accented embed block, and interactive emoji reactions.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/discord-message-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/discord-message-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "dither-background",
       "type": "registry:ui",
       "title": "Dither Background",
@@ -1272,6 +1296,29 @@
           "path": "components/ui/galaxy-nebula.tsx",
           "type": "registry:ui",
           "target": "components/ui/galaxy-nebula.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "git-hub-comment-card",
+      "type": "registry:ui",
+      "title": "GitHub Comment Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "GitHub issue or pull-request comment card with author header bar, role badge, code block, and interactive emoji reaction pills.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/git-hub-comment-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/git-hub-comment-card.tsx"
         }
       ]
     },
@@ -1784,6 +1831,30 @@
           "path": "components/ui/link-preview.tsx",
           "type": "registry:ui",
           "target": "components/ui/link-preview.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "linked-in-post-card",
+      "type": "registry:ui",
+      "title": "LinkedIn Post Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "LinkedIn feed post card with author headline, connection badge, expandable see-more text, reaction summary, and interactive action bar.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/linked-in-post-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/linked-in-post-card.tsx"
         }
       ]
     },
@@ -2806,6 +2877,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "reddit-post-card",
+      "type": "registry:ui",
+      "title": "Reddit Post Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Reddit-style thread card with subreddit header, flair pill, preview copy, and interactive upvote/downvote pill with rolling score.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/reddit-post-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reddit-post-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "reveal-card-grid",
       "type": "registry:ui",
       "title": "Reveal Card Grid",
@@ -2989,6 +3084,30 @@
           "path": "components/ui/silk-background.tsx",
           "type": "registry:ui",
           "target": "components/ui/silk-background.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "slack-message-card",
+      "type": "registry:ui",
+      "title": "Slack Message Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Workspace chat message card with channel header, inline command block, thread reply count, and clickable emoji reaction pills.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slack-message-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slack-message-card.tsx"
         }
       ]
     },
@@ -3632,6 +3751,30 @@
           "path": "components/ui/transit-dispatch-tile.tsx",
           "type": "registry:ui",
           "target": "components/ui/transit-dispatch-tile.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tweet-card",
+      "type": "registry:ui",
+      "title": "Tweet Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Lightweight X / Twitter post embed card with verified badge, optional quote block, and interactive like, repost, bookmark, and copy-link actions.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tweet-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tweet-card.tsx"
         }
       ]
     },

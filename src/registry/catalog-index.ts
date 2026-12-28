@@ -912,6 +912,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "discord-message-card",
+    "slug": "discord-message-card",
+    "componentName": "DiscordMessageCard",
+    "title": "Discord Message Card",
+    "description": "Discord-style message card with role color, App/Bot badge, accented embed block, and interactive emoji reactions.",
+    "tagline": "Discord message card with embed block and reaction toggles.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": false,
+    "keywords": [
+      "discord message card react",
+      "discord embed tailwind",
+      "bot notification card"
+    ]
+  },
+  {
     "id": "dither-background",
     "slug": "dither-background",
     "componentName": "DitherBackground",
@@ -1339,6 +1361,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "fractal noise nebula",
       "cosmic space shader",
       "rotating galaxy background"
+    ]
+  },
+  {
+    "id": "git-hub-comment-card",
+    "slug": "git-hub-comment-card",
+    "componentName": "GitHubCommentCard",
+    "title": "GitHub Comment Card",
+    "description": "GitHub issue or pull-request comment card with author header bar, role badge, code block, and interactive emoji reaction pills.",
+    "tagline": "GitHub PR/issue comment card with code block and reactions.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": false,
+    "keywords": [
+      "github comment card react",
+      "issue comment tailwind",
+      "pr comment component"
     ]
   },
   {
@@ -1868,6 +1912,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "tooltip preview",
       "mini browser",
       "link popover"
+    ]
+  },
+  {
+    "id": "linked-in-post-card",
+    "slug": "linked-in-post-card",
+    "componentName": "LinkedInPostCard",
+    "title": "LinkedIn Post Card",
+    "description": "LinkedIn feed post card with author headline, connection badge, expandable see-more text, reaction summary, and interactive action bar.",
+    "tagline": "LinkedIn post card with expandable copy and live reactions.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": true,
+    "keywords": [
+      "linkedin post card react",
+      "linkedin embed tailwind",
+      "social feed card component"
     ]
   },
   {
@@ -2898,6 +2964,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "reddit-post-card",
+    "slug": "reddit-post-card",
+    "componentName": "RedditPostCard",
+    "title": "Reddit Post Card",
+    "description": "Reddit-style thread card with subreddit header, flair pill, preview copy, and interactive upvote/downvote pill with rolling score.",
+    "tagline": "Reddit post card with upvote/downvote rolling counter.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": false,
+    "keywords": [
+      "reddit post card react",
+      "upvote downvote card tailwind",
+      "forum card component"
+    ]
+  },
+  {
     "id": "reveal-card-grid",
     "slug": "reveal-card-grid",
     "componentName": "RevealCardGrid",
@@ -3097,6 +3185,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "react shader component",
       "film grain background",
       "tailwind webgl background"
+    ]
+  },
+  {
+    "id": "slack-message-card",
+    "slug": "slack-message-card",
+    "componentName": "SlackMessageCard",
+    "title": "Slack Message Card",
+    "description": "Workspace chat message card with channel header, inline command block, thread reply count, and clickable emoji reaction pills.",
+    "tagline": "Slack message card with interactive emoji reactions.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": true,
+    "keywords": [
+      "slack message card react",
+      "slack chat ui tailwind",
+      "reaction pills component"
     ]
   },
   {
@@ -3775,6 +3885,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "vehicle",
       "eta",
       "widget"
+    ]
+  },
+  {
+    "id": "tweet-card",
+    "slug": "tweet-card",
+    "componentName": "TweetCard",
+    "title": "Tweet Card",
+    "description": "Lightweight X / Twitter post embed card with verified badge, optional quote block, and interactive like, repost, bookmark, and copy-link actions.",
+    "tagline": "X / Twitter post card with interactive like, repost, and bookmark.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": true,
+    "keywords": [
+      "tweet card react",
+      "x post embed tailwind",
+      "social media card component"
     ]
   },
   {
