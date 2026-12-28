@@ -1602,6 +1602,28 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "grain-wave-background",
+      "type": "registry:ui",
+      "title": "Grain Wave Background",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Canvas 2D animated silk wave background layered with subtle analog film grain, gentle pointer parallax, six color presets, and automatic offscreen pausing.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/grain-wave-background.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/grain-wave-background.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "grid-card",
       "type": "registry:ui",
       "title": "Grid Card",
@@ -2547,6 +2569,29 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "particle-morph",
+      "type": "registry:ui",
+      "title": "Particle Morph",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Canvas dot-matrix morph that sends particles swirling smoothly between words and SVG path icons, with pointer scatter and click burst physics.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/particle-morph.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/particle-morph.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "particle-network",
       "type": "registry:ui",
       "title": "Particle Network",
@@ -2660,6 +2705,30 @@
           "path": "components/ui/perspective-tilt-text.tsx",
           "type": "registry:ui",
           "target": "components/ui/perspective-tilt-text.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone Input",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Animated international phone input with searchable country code dropdown, per-country min/max digit validation, live progress bar, and boundary shake feedback.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/phone-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/phone-input.tsx"
         }
       ]
     },
@@ -2876,6 +2945,30 @@
           "path": "components/ui/radial-menu-orb.tsx",
           "type": "registry:ui",
           "target": "components/ui/radial-menu-orb.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radial-share-menu",
+      "type": "registry:ui",
+      "title": "Radial Share Menu",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Circular send/share button that expands into an animated radial ring of sharing options: WhatsApp, X, LinkedIn, SMS, Email, Bluetooth/Native Share, and Copy Link.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radial-share-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/radial-share-menu.tsx"
         }
       ]
     },
@@ -3546,6 +3639,29 @@
           "path": "components/ui/stack-deck-gallery.tsx",
           "type": "registry:ui",
           "target": "components/ui/stack-deck-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stacked-deck-tabs",
+      "type": "registry:ui",
+      "title": "Stacked Deck Tabs",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "3D stacked card tabs with GPU-composited depth fanning, subtle perspective tilt on hover, scoped layoutId pill indicator, and keyboard arrow navigation.",
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/stacked-deck-tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stacked-deck-tabs.tsx"
         }
       ]
     },

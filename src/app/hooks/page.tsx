@@ -169,10 +169,6 @@ export default function HooksDirectoryPage() {
             </span>
 
             <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-1 font-mono text-[11px] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
-              <span>{HOOKS_REGISTRY.length} Hooks</span>
-            </span>
-
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-1 font-mono text-[11px] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
               <span>SSR Safe · Strict TS</span>
             </span>
           </div>
@@ -251,7 +247,7 @@ export default function HooksDirectoryPage() {
             )}
           >
             <Webhook className="h-3 w-3 opacity-75" />
-            <span>All ({HOOKS_REGISTRY.length})</span>
+            <span>All</span>
           </button>
 
           {HOOK_CATEGORIES.map((category) => {

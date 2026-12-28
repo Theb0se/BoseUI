@@ -399,4 +399,116 @@ html [data-icon-preset="soft"],
   .scrollbar-hide::-webkit-scrollbar {
     display: none; /* Chrome, Safari and Opera */
   }
+
+  .marquee-mask-y {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+  }
+
+  .marquee-mask-edges {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 13%,
+      black 87%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 13%,
+      black 87%,
+      transparent 100%
+    );
+  }
+
+  @media (min-width: 1024px) {
+    .marquee-mask-edges {
+      -webkit-mask-image:
+        linear-gradient(
+          to bottom,
+          transparent 0%,
+          black 14%,
+          black 86%,
+          transparent 100%
+        ),
+        linear-gradient(
+          to right,
+          transparent 0%,
+          black 18%,
+          black 100%
+        );
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(
+          to bottom,
+          transparent 0%,
+          black 14%,
+          black 86%,
+          transparent 100%
+        ),
+        linear-gradient(
+          to right,
+          transparent 0%,
+          black 18%,
+          black 100%
+        );
+      mask-composite: intersect;
+    }
+  }
+}
+
+@keyframes marquee-vertical-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes marquee-vertical-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.animate-marquee-down {
+  animation: marquee-vertical-down 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-up {
+  animation: marquee-vertical-up 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-column:hover .animate-marquee-down,
+.marquee-column:hover .animate-marquee-up,
+.marquee-column:focus-within .animate-marquee-down,
+.marquee-column:focus-within .animate-marquee-up {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-down,
+  .animate-marquee-up {
+    animation: none;
+    transform: none;
+  }
 }

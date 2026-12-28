@@ -1659,6 +1659,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "grain-wave-background",
+    "slug": "grain-wave-background",
+    "componentName": "GrainWaveBackground",
+    "title": "Grain Wave Background",
+    "description": "Canvas 2D animated silk wave background layered with subtle analog film grain, gentle pointer parallax, six color presets, and automatic offscreen pausing.",
+    "tagline": "Flowing silk waves with analog film grain on Canvas 2D.",
+    "category": "Backgrounds",
+    "badges": [
+      "New",
+      "Backgrounds",
+      "Canvas",
+      "Reduced Motion"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": true,
+    "keywords": [
+      "grain wave background react",
+      "silk wave animation tailwind",
+      "animated grain background canvas"
+    ]
+  },
+  {
     "id": "grid-card",
     "slug": "grid-card",
     "componentName": "GridCard",
@@ -2631,6 +2653,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "particle-morph",
+    "slug": "particle-morph",
+    "componentName": "ParticleMorph",
+    "title": "Particle Morph",
+    "description": "Canvas dot-matrix morph that sends particles swirling smoothly between words and SVG path icons, with pointer scatter and click burst physics.",
+    "tagline": "Swirling canvas particle morph between words and SVG icons.",
+    "category": "Motion",
+    "badges": [
+      "New",
+      "Canvas",
+      "Framer Motion",
+      "Reduced Motion"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": true,
+    "keywords": [
+      "particle morph react",
+      "canvas particle text animation",
+      "svg particle morph tailwind"
+    ]
+  },
+  {
     "id": "particle-network",
     "slug": "particle-network",
     "componentName": "ParticleNetwork",
@@ -2745,6 +2789,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "parallax text",
       "perspective text",
       "framer motion tilt"
+    ]
+  },
+  {
+    "id": "phone-input",
+    "slug": "phone-input",
+    "componentName": "PhoneInput",
+    "title": "Phone Input",
+    "description": "Animated international phone input with searchable country code dropdown, per-country min/max digit validation, live progress bar, and boundary shake feedback.",
+    "tagline": "Phone input with country selector and live min/max length validator.",
+    "category": "Inputs",
+    "badges": [
+      "New",
+      "Inputs",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": true,
+    "keywords": [
+      "phone input react",
+      "country code selector tailwind",
+      "phone number validator component"
     ]
   },
   {
@@ -2953,6 +3019,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "floating action button menu",
       "polar coordinate navigation",
       "framer motion radial menu"
+    ]
+  },
+  {
+    "id": "radial-share-menu",
+    "slug": "radial-share-menu",
+    "componentName": "RadialShareMenu",
+    "title": "Radial Share Menu",
+    "description": "Circular send/share button that expands into an animated radial ring of sharing options: WhatsApp, X, LinkedIn, SMS, Email, Bluetooth/Native Share, and Copy Link.",
+    "tagline": "Animated circular share ring with WhatsApp, X, LinkedIn, SMS, Email & Bluetooth.",
+    "category": "Buttons",
+    "badges": [
+      "New",
+      "Buttons",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": true,
+    "keywords": [
+      "radial share menu react",
+      "circular share button tailwind",
+      "animated share ring framer motion"
     ]
   },
   {
@@ -3637,6 +3725,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "tinder card gallery",
       "polaroid stack",
       "framer motion stack"
+    ]
+  },
+  {
+    "id": "stacked-deck-tabs",
+    "slug": "stacked-deck-tabs",
+    "componentName": "StackedDeckTabs",
+    "title": "Stacked Deck Tabs",
+    "description": "3D stacked card tabs with GPU-composited depth fanning, subtle perspective tilt on hover, scoped layoutId pill indicator, and keyboard arrow navigation.",
+    "tagline": "Stacked 3D deck tabs with smooth depth fanning and spring tilt.",
+    "category": "Navigation",
+    "badges": [
+      "New",
+      "Navigation",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": true,
+    "keywords": [
+      "stacked deck tabs react",
+      "3d animated tabs framer motion",
+      "card stack tabs tailwind"
     ]
   },
   {

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import { copyToClipboard } from "@/lib/utils";
 import { SITE_CONFIG } from "@/config/site";
-import { HOOKS_REGISTRY } from "@/hooks-lib/registry";
 
 type PackageManager = "npm" | "pnpm" | "bun";
 
@@ -27,7 +26,7 @@ const SPECS = [
   { label: "Styling", value: "Tailwind CSS utility classes, no extra CSS runtime" },
   { label: "Types", value: "Strict TypeScript props included in each file" },
   { label: "Reduced motion", value: "Respects prefers-reduced-motion via useReducedMotion()" },
-  { label: "Hooks", value: `${HOOKS_REGISTRY.length} standalone hooks with zero extra dependencies` },
+  { label: "Hooks", value: "Standalone hooks with zero extra dependencies" },
   { label: "License", value: "MIT — free for personal and commercial codebases" },
 ] as const;
 

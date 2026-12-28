@@ -456,10 +456,10 @@ export function Sidebar() {
             onChange={(e) => setFilter(e.target.value)}
             placeholder={
               isHooksRoute
-                ? `Filter ${HOOKS_REGISTRY.length} hooks...`
+                ? "Filter hooks..."
                 : isToolsRoute
-                  ? `Filter ${TOOLS_REGISTRY.length} tools...`
-                  : `Filter ${PULSE_COMPONENTS.length} components...`
+                  ? "Filter tools..."
+                  : "Filter components..."
             }
             aria-label={
               isHooksRoute
@@ -568,9 +568,6 @@ export function Sidebar() {
                       Hooks
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] tabular-nums text-neutral-300 dark:text-neutral-600">
-                    {HOOKS_REGISTRY.length}
-                  </span>
                 </Link>
               </li>
               <li>
@@ -1073,12 +1070,8 @@ export function Sidebar() {
           </span>
         </button>
 
-        <span className="font-mono text-[10px] tabular-nums text-neutral-400 dark:text-neutral-500">
-          {isHooksRoute
-            ? `${HOOKS_REGISTRY.length} Hooks`
-            : isToolsRoute
-              ? `${TOOLS_REGISTRY.length} Tools`
-              : `${PULSE_COMPONENTS.length} Components`}
+        <span className="font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
+          {isHooksRoute ? "Hooks" : isToolsRoute ? "Tools" : "Components"}
         </span>
       </div>
 

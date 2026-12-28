@@ -5,7 +5,7 @@
 ## Open Source (MIT)
 - **Price**: $0/month
 - **Limits**: Unlimited personal and commercial projects
-- **Includes**: 177 animated React components, 81 zero-dependency TypeScript hooks, shadcn CLI registry (`/r/*.json`), full TypeScript source ownership
+- **Includes**: 182 animated React components, 81 zero-dependency TypeScript hooks, shadcn CLI registry (`/r/*.json`), full TypeScript source ownership
 - **Stack**: React 18+, Next.js 14+ App Router, TypeScript, Tailwind CSS, Framer Motion
 - **Install**: `npx shadcn@latest add https://boseui.site/r/<component-slug>.json`
 

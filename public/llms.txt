@@ -5,7 +5,7 @@
 ## Key Facts
 - **Project**: BoseUI — independent open-source React component and hooks library (not affiliated with Bose Corporation)
 - **License**: MIT ($0/month, free for personal and commercial use)
-- **Catalog**: 177 animated React components, 81 zero-dependency TypeScript hooks, 20 technical articles
+- **Catalog**: 182 animated React components, 81 zero-dependency TypeScript hooks, 20 technical articles
 - **Stack**: React 18+, Next.js 14+ App Router, TypeScript, Tailwind CSS, Framer Motion
 - **Install**: `npx shadcn@latest add https://boseui.site/r/<slug>.json`
 - **Author**: Rishabh Bose (https://theb0se.vercel.app/)
@@ -24,7 +24,7 @@
 - [About BoseUI](https://boseui.site/about): Project overview, author, and entity disambiguation.
 - [Changelog](https://boseui.site/changelog): Dated release notes and version history.
 
-## Components (177)
+## Components (182)
 
 - [AI Image Spark](https://boseui.site/components/ai-image-spark.md): Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.
 - [AI Reasoning Trace](https://boseui.site/components/ai-reasoning-trace.md): Collapsible AI thinking timeline with live step streaming, elapsed duration counter, smooth Framer Motion height projection, and replay control.
@@ -95,6 +95,7 @@
 - [GitHub Contribution Graph](https://boseui.site/components/git-hub-contribution-graph.md): Kinetic 53-week GitHub contribution heatmap with column-wave entrance, spring-tracked tooltip, interactive intensity legend filtering, streak metrics, and arrow-key grid navigation.
 - [Glyph Trail](https://boseui.site/components/glyph-trail.md): Interactive monospace text matrix that scrambles characters into kinetic mathematical glyphs under cursor proximity, relaxing back with fluid color decay.
 - [Gooey Input](https://boseui.site/components/gooey-input.md): Liquid search input that dynamically detaches a viscous gooey bubble containing the search icon using an SVG feColorMatrix filter.
+- [Grain Wave Background](https://boseui.site/components/grain-wave-background.md): Canvas 2D animated silk wave background layered with subtle analog film grain, gentle pointer parallax, six color presets, and automatic offscreen pausing.
 - [Grid Card](https://boseui.site/components/grid-card.md): Interactive feature card and section featuring a top-right flickering canvas grid corner accent with diagonal mask fading, spring hover physics, icon scale/rotation variants, and dynamic hover-accelerated flicker rates.
 - [Guided Tour Spotlight](https://boseui.site/components/guided-tour-spotlight.md): Interactive onboarding spotlight that glides a shared layoutId focus ring between targets with step controls and keyboard navigation.
 - [Halftone Reveal](https://boseui.site/components/halftone-reveal.md): Monochrome Canvas 2D halftone dot screen that samples an image into luminance-scaled dots with a diagonal reveal sweep and pointer-proximity magnification.
@@ -135,11 +136,13 @@
 - [Organic Presence Card](https://boseui.site/components/organic-presence-card.md): Identity presence widget with a smoothly morphing organic avatar silhouette, live status indicator dot, and interactive Active / Focus / Away availability selector.
 - [Pagination](https://boseui.site/components/pagination.md): Kinetic spring-animated pagination component featuring a sliding active selection capsule, smart ellipsis windowing, jump-to-page input, and full arrow-key keyboard navigation.
 - [Parallax Tilt Card](https://boseui.site/components/parallax-tilt-card.md): Multi-depth 3D spatial card featuring three independent Z-planes that shift at graduated parallax ratios under pointer movement.
+- [Particle Morph](https://boseui.site/components/particle-morph.md): Canvas dot-matrix morph that sends particles swirling smoothly between words and SVG path icons, with pointer scatter and click burst physics.
 - [Particle Network](https://boseui.site/components/particle-network.md): Interactive Canvas 2D proximity graph where drifting nodes dynamically connect with distance-attenuated lines whenever they pass within a threshold radius.
 - [Password Rule Checklist](https://boseui.site/components/password-rule-checklist.md): Password input with a segmented strength bar, visibility toggle, and spring-animated requirement rows that check off live as criteria pass.
 - [Peel Reveal Card](https://boseui.site/components/peel-reveal-card.md): Dual-layer vault card with a spring-hinged top cover that peels upward on hover or keyboard activation to reveal sensitive credentials.
 - [Permission Switch](https://boseui.site/components/permission-switch.md): Tactile segmented control where the selected option expands to reveal its label while others collapse to icon-only, with a sliding pill and blur transitions.
 - [Perspective Tilt Text](https://boseui.site/components/perspective-tilt-text.md): Large display typography that tilts in 3D perspective with realistic depth layer separation and parallax extrusion shadow.
+- [Phone Input](https://boseui.site/components/phone-input.md): Animated international phone input with searchable country code dropdown, per-country min/max digit validation, live progress bar, and boundary shake feedback.
 - [Phone Mockup Card](https://boseui.site/components/phone-mockup-card.md): Precision mobile device hardware mockup built to 70.6 × 146.6 mm proportions with 6 anodized chassis finishes, cropped-viewport mode, glass sheen, and an interactive Dynamic Island.
 - [Picker Wheel](https://boseui.site/components/picker-wheel.md): iOS-inspired 3D cylindrical scrolling drum picker for dates, times, and custom option columns with wheel, drag, and click-to-snap physics.
 - [Popover Card](https://boseui.site/components/popover-card.md): Floating anchored popover card with configurable side and alignment, spring scale-in physics, outside-click dismissal, and interactive toggle controls.
@@ -149,6 +152,7 @@
 - [Quantity Stepper](https://boseui.site/components/quantity-stepper.md): Compact e-commerce quantity stepper with directional vertical digit ticks and a subtle horizontal shake when hitting min or max bounds.
 - [Quartz Digital Clock](https://boseui.site/components/quartz-digital-clock.md): Animated hardware-instrument digital clock with spring-rolling digit drums, 60-second sweep bar, 12H/24H toggle, and multi-timezone switcher.
 - [Radial Menu Orb](https://boseui.site/components/radial-menu-orb.md): Floating command orb that blossoms into a 360-degree polar-coordinate action ring with staggered Hooke's Law spring trajectories.
+- [Radial Share Menu](https://boseui.site/components/radial-share-menu.md): Circular send/share button that expands into an animated radial ring of sharing options: WhatsApp, X, LinkedIn, SMS, Email, Bluetooth/Native Share, and Copy Link.
 - [Rain on Glass](https://boseui.site/components/rain-on-glass.md): Atmospheric window-pane rain simulation over a blurred bokeh backdrop where droplets slide down with surface-tension stutter, leave bead trails, and refract light.
 - [Reading Progress Bar](https://boseui.site/components/reading-progress-bar.md): Compositor-only scroll progress bar driven by useScroll and useSpring, supporting both full-page fixed mode and contained scroll panels.
 - [Reddit Post Card](https://boseui.site/components/reddit-post-card.md): Reddit-style thread card with subreddit header, flair pill, preview copy, and interactive upvote/downvote pill with rolling score.
@@ -178,6 +182,7 @@
 - [Sprint Agenda Card](https://boseui.site/components/sprint-agenda-card.md): Interactive task agenda slate widget with spring-detent checkboxes, live completion fraction counter, and scheduled time slots.
 - [SQL Data Grid](https://boseui.site/components/sql-data-grid.md): Supabase and Neon inspired keyboard-navigable micro data table with SQL column type badges (UUID, VARCHAR, BOOLEAN, TIMESTAMPTZ, JSONB), double-click inline cell editing, and SQL INSERT export.
 - [Stack Deck Gallery](https://boseui.site/components/stack-deck-gallery.md): Tactile overlapping photo pile with velocity-based flick gestures, natural tilt offsets, and a shared-layout Spread Grid toggle.
+- [Stacked Deck Tabs](https://boseui.site/components/stacked-deck-tabs.md): 3D stacked card tabs with GPU-composited depth fanning, subtle perspective tilt on hover, scoped layoutId pill indicator, and keyboard arrow navigation.
 - [Star Rating](https://boseui.site/components/star-rating.md): Accessible star rating control with hover preview, spring tap pop, tabular score readout, and keyboard arrow navigation.
 - [Starry Night](https://boseui.site/components/starry-night.md): Canvas 2D night sky rendering 100 to 350 depth-layered stars that twinkle via independent sine-wave phases and shift smoothly on pointer move.
 - [Stats Card](https://boseui.site/components/stats-card.md): Clean KPI statistics card featuring tabular numerals, trend delta indicator, comparison window label, and a self-drawing SVG sparkline.

@@ -63,16 +63,16 @@ export default function AboutPage() {
         </p>
         <ul className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
           <li className="rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-950">
-            <div className="font-mono text-2xl font-bold text-neutral-950 dark:text-white">
-              {CATALOG_INDEX.length}
+            <div className="text-sm font-semibold text-neutral-950 dark:text-white">
+              Components
             </div>
             <div className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
-              React UI &amp; motion components with tunable spring physics
+              React UI &amp; motion components built with Framer Motion and Tailwind CSS
             </div>
           </li>
           <li className="rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-950">
-            <div className="font-mono text-2xl font-bold text-neutral-950 dark:text-white">
-              {HOOKS_REGISTRY.length}
+            <div className="text-sm font-semibold text-neutral-950 dark:text-white">
+              Hooks
             </div>
             <div className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
               Zero-dependency, SSR-safe TypeScript React hooks

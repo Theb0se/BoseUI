@@ -32,7 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-## Kinetic Components (177)
+## Kinetic Components (182)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -3074,6 +3074,39 @@ export function Example() {
 
 ---
 
+### Grain Wave Background (`GrainWaveBackground`)
+- **Slug**: `grain-wave-background`
+- **Category**: Backgrounds
+- **Tagline**: Flowing silk waves with analog film grain on Canvas 2D.
+- **Description**: Canvas 2D animated silk wave background layered with subtle analog film grain, gentle pointer parallax, six color presets, and automatic offscreen pausing.
+- **Docs URL**: https://boseui.site/components/grain-wave-background
+- **Markdown**: https://boseui.site/components/grain-wave-background.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/grain-wave-background.json`
+- **Registry Manifest**: https://boseui.site/r/grain-wave-background.json
+- **Key Features**:
+  - Lightweight Canvas 2D silk ribbons with tileable film grain.
+  - Six color presets plus custom 4-color palette support.
+  - Automatic IntersectionObserver pause when scrolled offscreen.
+- **Accessibility**:
+  - Decorative canvas marked aria-hidden and falls back to a calm static frame under prefers-reduced-motion.
+- **Props**:
+  - `preset` ("obsidian" | "amber" | "ocean" | "rose" | "aurora" | "paper", default: "obsidian"): Built-in color palette preset.
+  - `colors` ([string, string, string, string], default: undefined): Custom 4-color palette override.
+  - `speed` (number, default: 1): Animation speed multiplier.
+  - `grainOpacity` (number, default: 0.14): Analog film grain strength (0–0.35).
+  - `waveCount` (number, default: 5): Number of flowing silk layers (3–8).
+  - `interactive` (boolean, default: true): Enables subtle pointer parallax.
+- **Usage Example**:
+```tsx
+import { GrainWaveBackground } from "@/components/ui/grain-wave-background";
+
+export function GrainWaveDemo() {
+  return <GrainWaveBackground preset="amber" className="h-[340px]" />;
+}
+```
+
+---
+
 ### Grid Card (`GridCard`)
 - **Slug**: `grid-card`
 - **Category**: Cards
@@ -4877,6 +4910,39 @@ export function Example() {
 
 ---
 
+### Particle Morph (`ParticleMorph`)
+- **Slug**: `particle-morph`
+- **Category**: Motion
+- **Tagline**: Swirling canvas particle morph between words and SVG icons.
+- **Description**: Canvas dot-matrix morph that sends particles swirling smoothly between words and SVG path icons, with pointer scatter and click burst physics.
+- **Docs URL**: https://boseui.site/components/particle-morph
+- **Markdown**: https://boseui.site/components/particle-morph.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/particle-morph.json`
+- **Registry Manifest**: https://boseui.site/r/particle-morph.json
+- **Key Features**:
+  - Swirling damped spring physics up to 5,000 dots with single-path rendering.
+  - Supports both text strings and SVG path icon objects.
+  - Pointer scatter repulsion, click burst impulse, and automatic sleep at rest.
+- **Accessibility**:
+  - Canvas exposes role=img with aria-label and cross-fades cleanly under prefers-reduced-motion.
+- **Props**:
+  - `shape` (string | ParticleIcon, default: interactive demo): Word string or SVG path icon object.
+  - `gap` (number, default: 4): Distance between dots in pixels.
+  - `dotSize` (number, default: gap * 0.75): Diameter of each dot in pixels.
+  - `duration` (number, default: 0.9): Approximate morph duration in seconds.
+  - `scatterRadius` (number, default: 48): Pointer repulsion radius in pixels (0 disables).
+  - `onSettled` (() => void, default: undefined): Called once dots come to rest in the new shape.
+- **Usage Example**:
+```tsx
+import { ParticleMorph } from "@/components/ui/particle-morph";
+
+export function ParticleMorphDemo() {
+  return <ParticleMorph shape="BoseUI" className="h-44" />;
+}
+```
+
+---
+
 ### Particle Network (`ParticleNetwork`)
 - **Slug**: `particle-network`
 - **Category**: Backgrounds
@@ -5079,6 +5145,38 @@ export function Example() {
       className="text-6xl uppercase"
     />
   );
+}
+```
+
+---
+
+### Phone Input (`PhoneInput`)
+- **Slug**: `phone-input`
+- **Category**: Inputs
+- **Tagline**: Phone input with country selector and live min/max length validator.
+- **Description**: Animated international phone input with searchable country code dropdown, per-country min/max digit validation, live progress bar, and boundary shake feedback.
+- **Docs URL**: https://boseui.site/components/phone-input
+- **Markdown**: https://boseui.site/components/phone-input.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/phone-input.json`
+- **Registry Manifest**: https://boseui.site/r/phone-input.json
+- **Key Features**:
+  - Searchable country selector with 15 built-in countries and flags.
+  - Per-country min/max digit enforcement with shake feedback at max length.
+  - Smooth scaleX progress bar and live E.164 validity readout.
+- **Accessibility**:
+  - Uses aria-expanded, listbox/option roles, aria-invalid, and aria-live validation hints.
+- **Props**:
+  - `label` (string, default: "Phone number"): Visible field label.
+  - `defaultCountry` (string, default: "IN"): Default ISO country code.
+  - `minLength` (number, default: country.minLength): Optional minimum digit override.
+  - `maxLength` (number, default: country.maxLength): Optional maximum digit override.
+  - `onChange` ((val: PhoneInputChangeValue) => void, default: undefined): Receives country, dialCode, nationalNumber, e164, and isValid.
+- **Usage Example**:
+```tsx
+import { PhoneInput } from "@/components/ui/phone-input";
+
+export function PhoneInputDemo() {
+  return <PhoneInput defaultCountry="IN" />;
 }
 ```
 
@@ -5423,6 +5521,37 @@ export function Example() {
   return (
     <RadialMenuOrb radius={78} stiffness={340} damping={22} />
   );
+}
+```
+
+---
+
+### Radial Share Menu (`RadialShareMenu`)
+- **Slug**: `radial-share-menu`
+- **Category**: Buttons
+- **Tagline**: Animated circular share ring with WhatsApp, X, LinkedIn, SMS, Email & Bluetooth.
+- **Description**: Circular send/share button that expands into an animated radial ring of sharing options: WhatsApp, X, LinkedIn, SMS, Email, Bluetooth/Native Share, and Copy Link.
+- **Docs URL**: https://boseui.site/components/radial-share-menu
+- **Markdown**: https://boseui.site/components/radial-share-menu.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/radial-share-menu.json`
+- **Registry Manifest**: https://boseui.site/r/radial-share-menu.json
+- **Key Features**:
+  - Staggered spring radial expansion with dashed orbit ring.
+  - Includes WhatsApp, X, LinkedIn, SMS, Email, Web Share / Bluetooth, and Copy Link.
+  - Closes cleanly on Escape or outside click with live copy confirmation toast.
+- **Accessibility**:
+  - Exposes aria-expanded, labeled action links/buttons, Escape dismissal, and reduced-motion fallback.
+- **Props**:
+  - `url` (string, default: "https://boseui.site"): Destination URL to share.
+  - `title` (string, default: "Check out BoseUI — animated React components"): Share message text.
+  - `radius` (number, default: 88): Orbit radius in pixels.
+  - `onShare` ((channel: string) => void, default: undefined): Called when a share channel is clicked.
+- **Usage Example**:
+```tsx
+import { RadialShareMenu } from "@/components/ui/radial-share-menu";
+
+export function RadialShareDemo() {
+  return <RadialShareMenu url="https://boseui.site" title="Check out BoseUI" />;
 }
 ```
 
@@ -6611,6 +6740,38 @@ import { StackDeckGallery } from "@/components/ui/stack-deck-gallery";
 
 export function Example() {
   return <StackDeckGallery items={items} />;
+}
+```
+
+---
+
+### Stacked Deck Tabs (`StackedDeckTabs`)
+- **Slug**: `stacked-deck-tabs`
+- **Category**: Navigation
+- **Tagline**: Stacked 3D deck tabs with smooth depth fanning and spring tilt.
+- **Description**: 3D stacked card tabs with GPU-composited depth fanning, subtle perspective tilt on hover, scoped layoutId pill indicator, and keyboard arrow navigation.
+- **Docs URL**: https://boseui.site/components/stacked-deck-tabs
+- **Markdown**: https://boseui.site/components/stacked-deck-tabs.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/stacked-deck-tabs.json`
+- **Registry Manifest**: https://boseui.site/r/stacked-deck-tabs.json
+- **Key Features**:
+  - GPU-only transform/opacity fanning with subtle rotateX tilt.
+  - Scoped layoutId pill prevents collisions across multiple instances.
+  - Click peeking cards or use Arrow Left/Right keys to switch tabs.
+- **Accessibility**:
+  - Full tablist/tab/tabpanel semantics with keyboard arrow support and prefers-reduced-motion fallback.
+- **Props**:
+  - `tabs` (StackedTabItem[], default: DEFAULT_TABS): Array of tabs with title, value, and card content.
+  - `defaultValue` (string, default: first tab): Initial active tab value.
+  - `containerClassName` (string, default: undefined): Extra classes for the tab bar.
+  - `activeTabClassName` (string, default: undefined): Extra classes for the active indicator pill.
+  - `contentClassName` (string, default: undefined): Extra classes for the deck container.
+- **Usage Example**:
+```tsx
+import { StackedDeckTabs } from "@/components/ui/stacked-deck-tabs";
+
+export function StackedTabsDemo() {
+  return <StackedDeckTabs />;
 }
 ```
 

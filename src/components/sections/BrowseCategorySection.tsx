@@ -27,7 +27,7 @@ export function BrowseCategorySection() {
             Browse by category
           </h2>
           <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-            {CATALOG_INDEX.length} components organized across {categories.length} categories.
+            Explore components organized by category.
           </p>
         </div>
 
@@ -41,7 +41,7 @@ export function BrowseCategorySection() {
 
       {/* Hairline-ruled directory grid instead of repetitive rounded cards */}
       <ul className="mt-2 grid grid-cols-1 divide-y divide-neutral-200/70 border-b border-neutral-200/70 dark:divide-neutral-800/80 dark:border-neutral-800/80 sm:grid-cols-2 sm:gap-x-10 sm:divide-y-0 lg:grid-cols-3 lg:gap-x-12">
-        {categories.map(({ name, count }) => (
+        {categories.map(({ name }) => (
           <li
             key={name}
             className="sm:border-b sm:border-neutral-200/70 sm:dark:border-neutral-800/80"
@@ -53,12 +53,7 @@ export function BrowseCategorySection() {
               <span className="font-medium text-neutral-900 transition-colors group-hover:text-rose-600 dark:text-neutral-100 dark:group-hover:text-rose-400">
                 {name}
               </span>
-              <span className="flex items-center gap-2">
-                <span className="font-mono text-xs tabular-nums text-neutral-500 dark:text-neutral-400">
-                  {count}
-                </span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-rose-600 dark:text-neutral-500 dark:group-hover:text-rose-400" />
-              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-rose-600 dark:text-neutral-500 dark:group-hover:text-rose-400" />
             </Link>
           </li>
         ))}

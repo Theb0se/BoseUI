@@ -76,6 +76,7 @@ import { GitHubCommentCard } from "@/components/ui/GitHubCommentCard";
 import { GitHubContributionGraph } from "@/components/ui/GitHubContributionGraph";
 import { GlyphTrail } from "@/components/ui/GlyphTrail";
 import { GooeyInput } from "@/components/ui/GooeyInput";
+import { GrainWaveBackground } from "@/components/ui/GrainWaveBackground";
 import { GridCard } from "@/components/ui/GridCard";
 import { GuidedTourSpotlight } from "@/components/ui/GuidedTourSpotlight";
 import { HalftoneReveal } from "@/components/ui/HalftoneReveal";
@@ -116,11 +117,13 @@ import { NotchNotification } from "@/components/ui/NotchNotification";
 import { OrganicPresenceCard } from "@/components/ui/OrganicPresenceCard";
 import { Pagination } from "@/components/ui/Pagination";
 import { ParallaxTiltCard } from "@/components/ui/ParallaxTiltCard";
+import { ParticleMorph } from "@/components/ui/ParticleMorph";
 import { ParticleNetwork } from "@/components/ui/ParticleNetwork";
 import { PasswordRuleChecklist } from "@/components/ui/PasswordRuleChecklist";
 import { PeelRevealCard } from "@/components/ui/PeelRevealCard";
 import { PermissionSwitch } from "@/components/ui/PermissionSwitch";
 import { PerspectiveTiltText } from "@/components/ui/PerspectiveTiltText";
+import { PhoneInput } from "@/components/ui/PhoneInput";
 import { PhoneMockupCard } from "@/components/ui/PhoneMockupCard";
 import { PickerWheel } from "@/components/ui/PickerWheel";
 import { PopoverCard } from "@/components/ui/PopoverCard";
@@ -130,6 +133,7 @@ import { PromptComposer } from "@/components/ui/PromptComposer";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { QuartzDigitalClock } from "@/components/ui/QuartzDigitalClock";
 import { RadialMenuOrb } from "@/components/ui/RadialMenuOrb";
+import { RadialShareMenu } from "@/components/ui/RadialShareMenu";
 import { RainOnGlass } from "@/components/ui/RainOnGlass";
 import { ReadingProgressBar } from "@/components/ui/ReadingProgressBar";
 import { RedditPostCard } from "@/components/ui/RedditPostCard";
@@ -159,6 +163,7 @@ import { SpringToggleSwitch } from "@/components/ui/SpringToggleSwitch";
 import { SprintAgendaCard } from "@/components/ui/SprintAgendaCard";
 import { SqlDataGrid } from "@/components/ui/SqlDataGrid";
 import { StackDeckGallery } from "@/components/ui/StackDeckGallery";
+import { StackedDeckTabs } from "@/components/ui/StackedDeckTabs";
 import { StarRating } from "@/components/ui/StarRating";
 import { StarryNight } from "@/components/ui/StarryNight";
 import { StatsCard } from "@/components/ui/StatsCard";
@@ -255,6 +260,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "git-hub-contribution-graph": createComponentDemo("git-hub-contribution-graph", GitHubContributionGraph),
   "glyph-trail": createComponentDemo("glyph-trail", GlyphTrail),
   "gooey-input": createComponentDemo("gooey-input", GooeyInput),
+  "grain-wave-background": createComponentDemo("grain-wave-background", GrainWaveBackground),
   "grid-card": createComponentDemo("grid-card", GridCard),
   "guided-tour-spotlight": createComponentDemo("guided-tour-spotlight", GuidedTourSpotlight),
   "halftone-reveal": createComponentDemo("halftone-reveal", HalftoneReveal),
@@ -295,11 +301,13 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "organic-presence-card": createComponentDemo("organic-presence-card", OrganicPresenceCard),
   "pagination": createComponentDemo("pagination", Pagination),
   "parallax-tilt-card": createComponentDemo("parallax-tilt-card", ParallaxTiltCard),
+  "particle-morph": createComponentDemo("particle-morph", ParticleMorph),
   "particle-network": createComponentDemo("particle-network", ParticleNetwork),
   "password-rule-checklist": createComponentDemo("password-rule-checklist", PasswordRuleChecklist),
   "peel-reveal-card": createComponentDemo("peel-reveal-card", PeelRevealCard),
   "permission-switch": createComponentDemo("permission-switch", PermissionSwitch),
   "perspective-tilt-text": createComponentDemo("perspective-tilt-text", PerspectiveTiltText),
+  "phone-input": createComponentDemo("phone-input", PhoneInput),
   "phone-mockup-card": createComponentDemo("phone-mockup-card", PhoneMockupCard),
   "picker-wheel": createComponentDemo("picker-wheel", PickerWheel),
   "popover-card": createComponentDemo("popover-card", PopoverCard),
@@ -309,6 +317,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "quantity-stepper": createComponentDemo("quantity-stepper", QuantityStepper),
   "quartz-digital-clock": createComponentDemo("quartz-digital-clock", QuartzDigitalClock),
   "radial-menu-orb": createComponentDemo("radial-menu-orb", RadialMenuOrb),
+  "radial-share-menu": createComponentDemo("radial-share-menu", RadialShareMenu),
   "rain-on-glass": createComponentDemo("rain-on-glass", RainOnGlass),
   "reading-progress-bar": createComponentDemo("reading-progress-bar", ReadingProgressBar),
   "reddit-post-card": createComponentDemo("reddit-post-card", RedditPostCard),
@@ -338,6 +347,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "sprint-agenda-card": createComponentDemo("sprint-agenda-card", SprintAgendaCard),
   "sql-data-grid": createComponentDemo("sql-data-grid", SqlDataGrid),
   "stack-deck-gallery": createComponentDemo("stack-deck-gallery", StackDeckGallery),
+  "stacked-deck-tabs": createComponentDemo("stacked-deck-tabs", StackedDeckTabs),
   "star-rating": createComponentDemo("star-rating", StarRating),
   "starry-night": createComponentDemo("starry-night", StarryNight),
   "stats-card": createComponentDemo("stats-card", StatsCard),
