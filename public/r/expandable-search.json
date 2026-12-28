@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expandable-search",
+  "type": "registry:ui",
+  "title": "Expandable Search",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Compact toolbar search icon that morphs smoothly into a pill search field on click and collapses on Escape.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/expandable-search.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useRef, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Search, X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ExpandableSearchProps {\n  placeholder?: string;\n  onSearch?: (query: string) => void;\n  className?: string;\n}\n\nexport function ExpandableSearch({\n  placeholder = \"Search…\",\n  onSearch,\n  className,\n}: ExpandableSearchProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const inputRef = useRef<HTMLInputElement>(null);\n  const [open, setOpen] = useState(false);\n  const [query, setQuery] = useState(\"\");\n\n  useEffect(() => {\n    if (open) inputRef.current?.focus();\n  }, [open]);\n\n  const close = () => {\n    setQuery(\"\");\n    onSearch?.(\"\");\n    setOpen(false);\n  };\n\n  return (\n    <motion.div\n      layout\n      transition={\n        shouldReduceMotion\n          ? { duration: 0 }\n          : { type: \"spring\", stiffness: 420, damping: 32 }\n      }\n      className={cn(\n        \"inline-flex h-9 items-center overflow-hidden rounded-full border border-neutral-200 bg-white px-2.5 shadow-xs dark:border-neutral-800 dark:bg-[#0d0d0f]\",\n        open ? \"w-64 border-neutral-400 dark:border-neutral-600\" : \"w-9 justify-center px-0\",\n        className\n      )}\n    >\n      <button\n        type=\"button\"\n        onClick={() => setOpen(true)}\n        aria-label=\"Open search\"\n        className=\"flex shrink-0 items-center justify-center text-neutral-600 transition-colors hover:text-neutral-950 focus-visible:outline-none dark:text-neutral-400 dark:hover:text-white\"\n      >\n        <Search className=\"h-4 w-4\" />\n      </button>\n\n      <AnimatePresence initial={false}>\n        {open && (\n          <motion.div\n            initial={{ opacity: 0 }}\n            animate={{ opacity: 1 }}\n            exit={{ opacity: 0 }}\n            transition={{ duration: 0.14 }}\n            className=\"ml-2 flex min-w-0 flex-1 items-center gap-1.5\"\n          >\n            <input\n              ref={inputRef}\n              type=\"search\"\n              value={query}\n              onChange={(e) => {\n                setQuery(e.target.value);\n                onSearch?.(e.target.value);\n              }}\n              onKeyDown={(e) => {\n                if (e.key === \"Escape\") close();\n              }}\n              placeholder={placeholder}\n              aria-label={placeholder}\n              className=\"w-full min-w-0 bg-transparent text-xs text-neutral-950 placeholder:text-neutral-400 focus:outline-none dark:text-white dark:placeholder:text-neutral-500\"\n            />\n            <button\n              type=\"button\"\n              onClick={close}\n              aria-label=\"Close search\"\n              className=\"rounded-full p-0.5 text-neutral-400 hover:text-neutral-950 dark:hover:text-white\"\n            >\n              <X className=\"h-3.5 w-3.5\" />\n            </button>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </motion.div>\n  );\n}\n\nexport default ExpandableSearch;\n",
+      "type": "registry:ui",
+      "target": "components/ui/expandable-search.tsx"
+    }
+  ]
+}

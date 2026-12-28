@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quantity-stepper",
+  "type": "registry:ui",
+  "title": "Quantity Stepper",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Compact e-commerce quantity stepper with directional vertical digit ticks and a subtle horizontal shake when hitting min or max bounds.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/quantity-stepper.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Minus, Plus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface QuantityStepperProps {\n  /** Controlled integer quantity. */\n  value?: number;\n  /** Initial quantity when uncontrolled. Default: 1 */\n  defaultValue?: number;\n  /** Minimum value. Default: 1 */\n  min?: number;\n  /** Maximum value. Default: 10 */\n  max?: number;\n  /** Accessible label. Default: \"Quantity\" */\n  label?: string;\n  /** Called whenever quantity changes. */\n  onValueChange?: (value: number) => void;\n  className?: string;\n}\n\nexport function QuantityStepper({\n  value: controlledValue,\n  defaultValue = 1,\n  min = 1,\n  max = 10,\n  label = \"Quantity\",\n  onValueChange,\n  className,\n}: QuantityStepperProps) {\n  const isControlled = controlledValue !== undefined;\n  const shouldReduceMotion = useReducedMotion() ?? false;\n\n  const [internalValue, setInternalValue] = useState(\n    Math.min(max, Math.max(min, defaultValue))\n  );\n  const [direction, setDirection] = useState<1 | -1>(1);\n  const [shakeKey, setShakeKey] = useState(0);\n\n  const count = Math.min(max, Math.max(min, isControlled ? controlledValue : internalValue));\n\n  const update = (delta: 1 | -1) => {\n    const next = count + delta;\n    if (next < min || next > max) {\n      setShakeKey((k) => k + 1);\n      return;\n    }\n    setDirection(delta);\n    if (!isControlled) setInternalValue(next);\n    onValueChange?.(next);\n  };\n\n  return (\n    <motion.div\n      key={shakeKey}\n      initial={false}\n      animate={\n        shakeKey > 0 && !shouldReduceMotion\n          ? { x: [0, -4, 4, -2, 2, 0] }\n          : { x: 0 }\n      }\n      transition={{ duration: 0.24, ease: \"easeOut\" }}\n      role=\"group\"\n      aria-label={label}\n      className={cn(\n        \"inline-flex items-center rounded-xl border border-neutral-200 bg-white p-1 dark:border-neutral-800 dark:bg-[#0d0d0f]\",\n        className\n      )}\n    >\n      <button\n        type=\"button\"\n        onClick={() => update(-1)}\n        aria-label={`Decrease ${label}`}\n        aria-disabled={count <= min}\n        className={cn(\n          \"flex h-8 w-8 items-center justify-center rounded-lg text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white\",\n          count <= min && \"opacity-40\"\n        )}\n      >\n        <Minus className=\"h-3.5 w-3.5\" />\n      </button>\n\n      <div\n        aria-live=\"polite\"\n        className=\"relative flex h-8 w-11 items-center justify-center overflow-hidden font-mono text-sm font-semibold tabular-nums text-neutral-950 dark:text-white\"\n      >\n        <AnimatePresence mode=\"popLayout\" initial={false} custom={direction}>\n          <motion.span\n            key={count}\n            custom={direction}\n            initial={\n              shouldReduceMotion ? { opacity: 0 } : { y: direction * 16, opacity: 0 }\n            }\n            animate={{ y: 0, opacity: 1 }}\n            exit={\n              shouldReduceMotion ? { opacity: 0 } : { y: direction * -16, opacity: 0 }\n            }\n            transition={{ type: \"spring\", stiffness: 520, damping: 32 }}\n            className=\"inline-block\"\n          >\n            {count}\n          </motion.span>\n        </AnimatePresence>\n      </div>\n\n      <button\n        type=\"button\"\n        onClick={() => update(1)}\n        aria-label={`Increase ${label}`}\n        aria-disabled={count >= max}\n        className={cn(\n          \"flex h-8 w-8 items-center justify-center rounded-lg text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white\",\n          count >= max && \"opacity-40\"\n        )}\n      >\n        <Plus className=\"h-3.5 w-3.5\" />\n      </button>\n    </motion.div>\n  );\n}\n\nexport default QuantityStepper;\n",
+      "type": "registry:ui",
+      "target": "components/ui/quantity-stepper.tsx"
+    }
+  ]
+}

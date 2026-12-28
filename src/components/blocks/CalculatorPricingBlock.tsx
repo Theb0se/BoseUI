@@ -14,7 +14,6 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { LiquidPillTabs, type LiquidTabItem } from "@/components/ui/LiquidPillTabs";
 import { RollingNumberTicker } from "@/components/ui/RollingNumberTicker";
 
 export interface CalculatorPricingBlockProps {
@@ -29,7 +28,7 @@ export interface CalculatorPricingBlockProps {
   className?: string;
 }
 
-const BILLING_TABS: LiquidTabItem[] = [
+const BILLING_TABS = [
   { id: "monthly", label: "Monthly" },
   { id: "annual", label: "Annual", badge: "Save 20%" },
 ];
@@ -143,14 +142,39 @@ export function CalculatorPricingBlock({
           {description}
         </p>
 
-        {/* Liquid Pill Tabs Toggle */}
+        {/* Billing Cycle Toggle */}
         <div className="pt-2">
-          <LiquidPillTabs
-            tabs={BILLING_TABS}
-            activeTab={billingCycle}
-            onChange={(tabId: string) => setBillingCycle(tabId)}
-            className="shadow-sm"
-          />
+          <div
+            role="tablist"
+            aria-label="Billing cycle"
+            className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-100 p-1 shadow-sm dark:border-neutral-800 dark:bg-neutral-900"
+          >
+            {BILLING_TABS.map((tab) => {
+              const active = billingCycle === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setBillingCycle(tab.id as "monthly" | "annual")}
+                  className={cn(
+                    "relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
+                    active
+                      ? "bg-white text-neutral-950 shadow-xs dark:bg-neutral-800 dark:text-white"
+                      : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                  )}
+                >
+                  <span>{tab.label}</span>
+                  {tab.badge && (
+                    <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                      {tab.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 

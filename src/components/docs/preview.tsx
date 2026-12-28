@@ -8,14 +8,9 @@ import { COMPONENT_DEMOS } from "@/registry/generated-demos";
 import { BLOCK_COMPONENTS } from "@/components/blocks/registry";
 
 // Backgrounds & simulations
-import { BlackHole } from "@/components/ui/BlackHole";
-import { SolarFlare } from "@/components/ui/SolarFlare";
 import { UnderwaterCaustics } from "@/components/ui/UnderwaterCaustics";
 import { WaterRipples } from "@/components/ui/WaterRipples";
-import { Thunderstorm } from "@/components/ui/Thunderstorm";
 import { AtmosphericFog } from "@/components/ui/AtmosphericFog";
-import { MatrixRain } from "@/components/ui/MatrixRain";
-import { IsometricCity } from "@/components/ui/IsometricCity";
 import { DotTextHero } from "@/components/ui/DotTextHero";
 import { CylinderCarousel, type CylinderCardItem } from "@/components/ui/CylinderCarousel";
 import { PermissionSwitch, type PermissionOption } from "@/components/ui/PermissionSwitch";
@@ -79,146 +74,6 @@ import { InteractiveApiEndpointBar } from "@/components/ui/InteractiveApiEndpoin
 import { SqlDataGrid } from "@/components/ui/SqlDataGrid";
 import { ConversationalContactPreviewStage } from "@/components/docs/ConversationalContactDocs";
 import { NotchNotificationPreviewStage } from "@/components/docs/NotchNotificationDocs";
-
-/**
- * Interactive preview wrapper for Black Hole
- */
-function BlackHolePreviewStage({ className }: { className?: string }) {
-  const [size, setSize] = useState(105);
-  const [diskColor, setDiskColor] = useState("#FF7A18");
-  const [spinSpeed, setSpinSpeed] = useState(1.2);
-  const [pull, setPull] = useState(0.35);
-  const [lensing, setLensing] = useState(true);
-
-  const presets = [
-    { name: "Gargantua", color: "#FF7A18", size: 105, spin: 1.2, pull: 0.35 },
-    { name: "Cygnus X-1", color: "#38BDF8", size: 85, spin: 2.0, pull: 0.5 },
-    { name: "Sagittarius A*", color: "#F59E0B", size: 125, spin: 0.8, pull: 0.28 },
-    { name: "Ultraviolet Void", color: "#A855F7", size: 95, spin: 1.5, pull: 0.42 },
-  ];
-
-  return (
-    <div className="relative w-full flex flex-col">
-      <BlackHole
-        size={size}
-        diskColor={diskColor}
-        spinSpeed={spinSpeed}
-        pull={pull}
-        lensing={lensing}
-        className={className}
-      >
-        <div className="relative z-10 flex min-h-[460px] flex-col justify-between p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-xs font-medium text-amber-300">
-                <Sparkles className="h-3 w-3" /> Relativistic Singularity
-              </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Event Horizon
-              </h2>
-              <p className="text-xs text-neutral-400">
-                Kerr spacetime curvature with gravitational lensing
-              </p>
-            </div>
-
-            {/* Presets */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {presets.map((p) => (
-                <button
-                  key={p.name}
-                  onClick={() => {
-                    setDiskColor(p.color);
-                    setSize(p.size);
-                    setSpinSpeed(p.spin);
-                    setPull(p.pull);
-                  }}
-                  className={cn(
-                    "rounded-lg border px-2.5 py-1 text-xs font-mono transition-colors",
-                    diskColor === p.color
-                      ? "border-white/40 bg-white/20 text-white"
-                      : "border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10"
-                  )}
-                >
-                  {p.name}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </BlackHole>
-
-      {/* Preview Playground Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200/80 bg-neutral-50/50 p-4 text-xs dark:border-neutral-800/80 dark:bg-neutral-900/40">
-        <div className="flex flex-wrap items-center gap-4">
-          <label className="flex items-center gap-2 font-mono text-neutral-600 dark:text-neutral-400">
-            <span>Size:</span>
-            <input
-              type="range"
-              min="60"
-              max="160"
-              value={size}
-              onChange={(e) => setSize(Number(e.target.value))}
-              className="w-24 accent-amber-500"
-            />
-            <span className="w-8">{size}px</span>
-          </label>
-
-          <label className="flex items-center gap-2 font-mono text-neutral-600 dark:text-neutral-400">
-            <span>Spin:</span>
-            <input
-              type="range"
-              min="0.2"
-              max="3"
-              step="0.1"
-              value={spinSpeed}
-              onChange={(e) => setSpinSpeed(Number(e.target.value))}
-              className="w-20 accent-amber-500"
-            />
-            <span className="w-8">{spinSpeed.toFixed(1)}x</span>
-          </label>
-
-          <label className="flex items-center gap-2 font-mono text-neutral-600 dark:text-neutral-400">
-            <span>Pull:</span>
-            <input
-              type="range"
-              min="0.1"
-              max="0.8"
-              step="0.05"
-              value={pull}
-              onChange={(e) => setPull(Number(e.target.value))}
-              className="w-20 accent-amber-500"
-            />
-            <span className="w-8">{pull.toFixed(2)}</span>
-          </label>
-
-          <label className="flex items-center gap-1.5 font-mono text-neutral-600 dark:text-neutral-400">
-            <input
-              type="checkbox"
-              checked={lensing}
-              onChange={(e) => setLensing(e.target.checked)}
-              className="rounded accent-amber-500"
-            />
-            <span>Lensing</span>
-          </label>
-        </div>
-
-        <button
-          onClick={() => {
-            setSize(105);
-            setDiskColor("#FF7A18");
-            setSpinSpeed(1.2);
-            setPull(0.35);
-            setLensing(true);
-          }}
-          className="flex items-center gap-1 font-mono text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
-        >
-          <RotateCcw className="h-3 w-3" /> Reset
-        </button>
-      </div>
-    </div>
-  );
-}
-
 
 function RollingNumberTickerPreviewStage({ className }: { className?: string }) {
   const [value, setValue] = useState(48290);
@@ -1024,26 +879,6 @@ export function ComponentPreview({
 }) {
   const springProps = useSpringPreview();
   switch (slug) {
-    // ── Space & Cosmic Backgrounds ──
-    case "black-hole":
-      return <BlackHolePreviewStage className={className} />;
-
-    case "solar-flare":
-      return (
-        <SolarFlare turbulence={1.2} speed={1.0} eruptionIntensity={1.1} className={className}>
-          <div className="relative z-10 flex min-h-[460px] flex-col justify-between p-8">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/30 bg-orange-400/10 px-2.5 py-0.5 text-xs font-medium text-orange-300">
-                <Sparkles className="h-3 w-3" /> Photosphere Convection
-              </span>
-              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                Solar Flare
-              </h2>
-            </div>
-          </div>
-        </SolarFlare>
-      );
-
     // ── Water & Fluid Backgrounds ──
 
     case "underwater-caustics":
@@ -1079,21 +914,6 @@ export function ComponentPreview({
       );
 
 
-    case "thunderstorm":
-      return (
-        <Thunderstorm rainIntensity={180} lightningFrequency={0.35} windAngle={14} className={className}>
-          <div className="relative z-10 flex min-h-[460px] flex-col justify-between p-8">
-            <div>
-              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                Thunderstorm
-              </h2>
-            </div>
-          </div>
-        </Thunderstorm>
-      );
-
-
-
     case "atmospheric-fog":
       return (
         <AtmosphericFog density={0.7} speed={1.0} layers={4} className={className}>
@@ -1108,40 +928,6 @@ export function ComponentPreview({
             </div>
           </div>
         </AtmosphericFog>
-      );
-
-    case "matrix-rain":
-      return (
-        <MatrixRain color="#10B981" speed={1.0} charset="katakana" fontSize={15} className={className}>
-          <div className="relative z-10 flex min-h-[460px] flex-col justify-between p-8">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
-                <Sparkles className="h-3 w-3" /> Phosphor Terminal Streams
-              </span>
-              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                Matrix Rain
-              </h2>
-            </div>
-          </div>
-        </MatrixRain>
-      );
-
-
-
-    case "isometric-city":
-      return (
-        <IsometricCity gridSize={7} buildingDensity={0.78} trafficSpeed={1.0} className={className}>
-          <div className="relative z-10 flex min-h-[460px] flex-col justify-between p-8">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-400/10 px-2.5 py-0.5 text-xs font-medium text-indigo-300">
-                <Sparkles className="h-3 w-3" /> 3D Avenue Grid & Traffic
-              </span>
-              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                Isometric City
-              </h2>
-            </div>
-          </div>
-        </IsometricCity>
       );
 
     // ── Stripe & Fintech Inspired ──

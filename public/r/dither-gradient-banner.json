@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dither-gradient-banner",
+  "type": "registry:ui",
+  "title": "Dither Gradient Banner",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Full-width editorial banner backed by an animated Bayer 4×4 dithered gradient horizon in rose, monochrome, or amber.",
+  "dependencies": [
+    "framer-motion",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/dither-gradient-banner.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useRef } from \"react\";\nimport { useReducedMotion } from \"framer-motion\";\nimport { cn } from \"@/lib/utils\";\n\nconst BAYER_4X4 = [\n  [0, 8, 2, 10],\n  [12, 4, 14, 6],\n  [3, 11, 1, 9],\n  [15, 7, 13, 5],\n];\n\nexport interface DitherGradientBannerProps {\n  /** Accent palette for the dithered horizon. Default: \"rose\" */\n  palette?: \"rose\" | \"mono\" | \"amber\";\n  /** Cell size in pixels. Default: 4 */\n  cellSize?: number;\n  /** Banner heading text. Default: \"Ordered Dither Horizon\" */\n  title?: string;\n  /** Short subtitle text. */\n  subtitle?: string;\n  className?: string;\n}\n\nconst PALETTES = {\n  rose: { light: \"#f43f5e\", dark: \"#fb7185\" },\n  mono: { light: \"#18181b\", dark: \"#e4e4e7\" },\n  amber: { light: \"#d97706\", dark: \"#fbbf24\" },\n} as const;\n\nexport function DitherGradientBanner({\n  palette = \"rose\",\n  cellSize = 4,\n  title = \"Ordered Dither Horizon\",\n  subtitle = \"Lightweight Canvas 2D band using a 4×4 Bayer threshold matrix.\",\n  className,\n}: DitherGradientBannerProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext(\"2d\");\n    if (!ctx) return;\n\n    let rafId = 0;\n    let t = 0;\n\n    const draw = () => {\n      const rect = canvas.getBoundingClientRect();\n      const w = Math.max(1, Math.floor(rect.width));\n      const h = Math.max(1, Math.floor(rect.height));\n\n      if (canvas.width !== w || canvas.height !== h) {\n        canvas.width = w;\n        canvas.height = h;\n      }\n\n      const isDark = document.documentElement.classList.contains(\"dark\");\n      ctx.clearRect(0, 0, w, h);\n      ctx.fillStyle = isDark ? PALETTES[palette].dark : PALETTES[palette].light;\n\n      const step = Math.max(2, cellSize);\n      const cols = Math.ceil(w / step);\n      const rows = Math.ceil(h / step);\n\n      for (let y = 0; y < rows; y++) {\n        const ny = y / rows;\n        for (let x = 0; x < cols; x++) {\n          const nx = x / cols;\n          const ridge = Math.sin(nx * 6 + t) * 0.08 + Math.cos(nx * 3.1 - t * 0.6) * 0.05;\n          const gradient = Math.max(0, Math.min(1, (ny - 0.18 + ridge) * 1.15));\n          const threshold = BAYER_4X4[y % 4][x % 4] / 16;\n\n          if (gradient > threshold) {\n            ctx.fillRect(x * step, y * step, step, step);\n          }\n        }\n      }\n\n      if (!shouldReduceMotion) {\n        t += 0.018;\n        rafId = requestAnimationFrame(draw);\n      }\n    };\n\n    draw();\n    return () => cancelAnimationFrame(rafId);\n  }, [cellSize, palette, shouldReduceMotion]);\n\n  return (\n    <div\n      className={cn(\n        \"relative flex h-56 w-full max-w-2xl flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-[#0b0b0d]\",\n        className\n      )}\n    >\n      <canvas\n        ref={canvasRef}\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 h-full w-full opacity-35 dark:opacity-45\"\n      />\n      <div className=\"relative z-10 max-w-md space-y-1.5\">\n        <h3 className=\"text-xl font-semibold tracking-tight text-neutral-950 dark:text-white\">\n          {title}\n        </h3>\n        <p className=\"text-sm text-neutral-600 dark:text-neutral-300\">{subtitle}</p>\n      </div>\n    </div>\n  );\n}\n\nexport default DitherGradientBanner;\n",
+      "type": "registry:ui",
+      "target": "components/ui/dither-gradient-banner.tsx"
+    }
+  ]
+}

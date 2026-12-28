@@ -7,6 +7,7 @@ import { SITE_CONFIG } from "@/config/site";
 describe("BuyMeAChaiPopup", () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    window.sessionStorage.clear();
   });
 
   afterEach(() => {
@@ -14,10 +15,8 @@ describe("BuyMeAChaiPopup", () => {
     vi.restoreAllMocks();
   });
 
-  it("opens on first load and links to Buy Me a Coffee", () => {
-    render(
-      <BuyMeAChaiPopup initialDelayMs={1500} minDelayMs={5000} maxDelayMs={5000} />
-    );
+  it("stays hidden initially, shows after delay, and links to Buy Me a Coffee", () => {
+    render(<BuyMeAChaiPopup initialDelayMs={1500} defaultExpanded />);
 
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
 
@@ -30,31 +29,31 @@ describe("BuyMeAChaiPopup", () => {
     expect(cta).toHaveAttribute("target", "_blank");
   });
 
-  it("dismisses on Later click and reappears randomly after the configured interval", () => {
-    render(
-      <BuyMeAChaiPopup initialDelayMs={500} minDelayMs={3000} maxDelayMs={3000} />
-    );
+  it("dismisses permanently for the session when Dismiss is clicked", () => {
+    render(<BuyMeAChaiPopup initialDelayMs={500} defaultExpanded />);
 
-    // First load popup
     act(() => {
       vi.advanceTimersByTime(500);
     });
     expect(screen.getByRole("link", { name: /buy me a coffee/i })).toBeInTheDocument();
 
-    // Dismiss
-    fireEvent.click(screen.getByRole("button", { name: "Later" }));
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
     expect(screen.queryByRole("link", { name: /buy me a coffee/i })).not.toBeInTheDocument();
 
-    // Before interval completes, still hidden
+    // Does not reappear even after a long wait
     act(() => {
-      vi.advanceTimersByTime(2000);
+      vi.advanceTimersByTime(300000);
     });
     expect(screen.queryByRole("link", { name: /buy me a coffee/i })).not.toBeInTheDocument();
+  });
 
-    // After interval completes, reappears
+  it("stays hidden on subsequent mounts once dismissed in the session", () => {
+    window.sessionStorage.setItem("boseui-coffee-dismissed", "1");
+    render(<BuyMeAChaiPopup initialDelayMs={500} defaultExpanded />);
+
     act(() => {
-      vi.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(5000);
     });
-    expect(screen.getByRole("link", { name: /buy me a coffee/i })).toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 });

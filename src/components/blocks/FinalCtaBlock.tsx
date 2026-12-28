@@ -12,8 +12,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { BlackHole } from "@/components/ui/BlackHole";
-import { KineticSwipeButton } from "@/components/ui/KineticSwipeButton";
+import { ElasticSwipeSlider } from "@/components/ui/ElasticSwipeSlider";
 import { HoldToConfirmButton } from "@/components/ui/HoldToConfirmButton";
 
 export interface FinalCtaBlockProps {
@@ -74,16 +73,8 @@ export function FinalCtaBlock({
         className
       )}
     >
-      {/* Relativistic cosmic singularity backdrop */}
-      <BlackHole
-        size={110}
-        diskColor="#FF7A18"
-        spinSpeed={1.4}
-        particleCount={240}
-        pull={0.4}
-        lensing={true}
-        className="min-h-[540px] w-full"
-      >
+      {/* Subtle ambient backdrop */}
+      <div className="relative min-h-[540px] w-full bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.16),transparent_60%)]">
         <div className="relative z-10 flex min-h-[540px] flex-col justify-between p-6 sm:p-10 lg:p-12">
           {/* Top telemetry and badge pill */}
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -130,10 +121,10 @@ export function FinalCtaBlock({
             {/* Live conversion action controls */}
             <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center">
               <div className="w-full sm:max-w-xs">
-                <KineticSwipeButton
+                <ElasticSwipeSlider
                   label={swipeLabel}
-                  completedLabel="Production Deployed"
-                  onComplete={handleSwipeComplete}
+                  confirmedLabel="Production Deployed"
+                  onConfirm={handleSwipeComplete}
                   className="w-full shadow-lg"
                 />
               </div>
@@ -191,7 +182,7 @@ export function FinalCtaBlock({
             })}
           </div>
         </div>
-      </BlackHole>
+      </div>
     </div>
   );
 }

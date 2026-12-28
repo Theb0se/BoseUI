@@ -937,20 +937,23 @@ export function Sidebar() {
                     </div>
 
                     <div className="flex shrink-0 items-center gap-1.5">
-                      <span className="font-mono text-[10px] tabular-nums text-neutral-300 dark:text-neutral-600">
+                      <span className="font-mono text-[10px] tabular-nums text-neutral-500 dark:text-neutral-400">
                         {category.items.length}
                       </span>
                       <ChevronRight
+                        size={14}
+                        strokeWidth={1.75}
+                        absoluteStrokeWidth
                         className={cn(
-                          "h-3.5 w-3.5 text-neutral-300 transition-transform duration-150 dark:text-neutral-600",
-                          isOpen && "rotate-90 text-neutral-500 dark:text-neutral-400"
+                          "text-neutral-400 transition-transform duration-150 dark:text-neutral-500 rtl:-scale-x-100",
+                          isOpen && "rotate-90 text-neutral-700 dark:text-neutral-300"
                         )}
                       />
                     </div>
                   </button>
 
                   {isOpen && (
-                    <ul className="ml-2.5 space-y-0.5 border-l border-neutral-100 pl-3 dark:border-neutral-800/80">
+                    <ul className="ml-2.5 space-y-0.5 border-l border-neutral-200/80 pl-3 dark:border-neutral-800">
                       {category.items.map((comp) => {
                         const href = `/components/${comp.slug}`;
                         const isActive =
@@ -968,8 +971,8 @@ export function Sidebar() {
                               className={cn(
                                 "group relative flex h-8 items-center justify-between rounded-md px-2 text-[13px] leading-snug transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500",
                                 isActive
-                                  ? "font-medium text-neutral-950 dark:text-white"
-                                  : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                                  ? "bg-neutral-100/90 font-medium text-neutral-950 dark:bg-neutral-900/90 dark:text-white"
+                                  : "text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-900/50 dark:hover:text-white"
                               )}
                             >
                               {isActive && (
@@ -994,13 +997,13 @@ export function Sidebar() {
 
                               <div className="ml-1.5 flex shrink-0 items-center gap-1">
                                 {compIsBlock && (
-                                  <span className="inline-flex h-[14px] items-center justify-center rounded-sm border border-neutral-200 bg-neutral-50 px-1 font-mono text-[8px] font-medium uppercase leading-none tracking-wide text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+                                  <span className="inline-flex h-[16px] items-center justify-center rounded border border-neutral-200 bg-neutral-50 px-1 font-mono text-[9px] font-medium uppercase leading-none tracking-wide text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
                                     Block
                                   </span>
                                 )}
 
                                 {isNew && (
-                                  <span className="inline-flex h-[14px] items-center justify-center rounded-sm bg-rose-500 px-1.5 font-sans text-[8px] font-semibold uppercase leading-none tracking-wide text-white">
+                                  <span className="inline-flex h-[16px] items-center justify-center rounded bg-rose-500/12 px-1.5 font-sans text-[9px] font-semibold leading-none text-rose-600 dark:bg-rose-400/15 dark:text-rose-300">
                                     New
                                   </span>
                                 )}
@@ -1017,44 +1020,30 @@ export function Sidebar() {
         </div>
       </nav>
 
-      {/* Sticky Sidebar Footer (Craft Bench pattern) */}
-      <div className="shrink-0 border-t border-neutral-100 bg-white px-5 py-4 dark:border-neutral-800/80 dark:bg-[#0a0a0a]">
-        <p className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
-          {SITE_CONFIG.license} licensed for personal &amp; commercial projects. By{" "}
-          <a
-            href={SITE_CONFIG.author.portfolio}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline decoration-neutral-300 underline-offset-2 hover:text-neutral-950 dark:decoration-neutral-700 dark:hover:text-white"
-          >
-            {SITE_CONFIG.author.name}
-          </a>
-          .
-        </p>
-
-        <div className="mt-3 grid grid-cols-2 gap-2">
+      {/* Compact Sticky Sidebar Footer */}
+      <div className="shrink-0 border-t border-neutral-200/70 bg-white px-4 py-3.5 dark:border-neutral-800/80 dark:bg-[#0a0a0a]">
+        <div className="grid grid-cols-2 gap-2">
           <Link
             href="/docs"
             onClick={() => setMobileOpen(false)}
-            className="inline-flex items-center justify-center rounded-md border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 shadow-xs transition-colors hover:border-neutral-300 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-200 dark:hover:border-neutral-700 dark:hover:bg-neutral-900"
+            className="surface-elevated surface-elevated-interactive inline-flex h-8 items-center justify-center rounded-lg bg-white px-2.5 text-xs font-medium text-neutral-800 dark:bg-neutral-950 dark:text-neutral-200"
           >
-            Docs &amp; CLI &rsaquo;
+            Docs &amp; CLI
           </Link>
           <a
             href={SITE_CONFIG.author.repo}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-neutral-900 bg-neutral-800 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-neutral-900 dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+            className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg bg-neutral-950 px-2.5 text-xs font-medium text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
           >
             <span>GitHub</span>
             <GitHubStarsCount showIcon className="text-[11px] opacity-90" />
           </a>
         </div>
 
-        <BuyMeAChai variant="sidebar" className="mt-2" />
-
-        <p className="mt-2.5 text-[11px] text-neutral-400 dark:text-neutral-500">
-          © 2026 {SITE_CONFIG.name}
+        <p className="mt-2.5 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
+          <span>{SITE_CONFIG.license} license</span>
+          <span>© 2026 {SITE_CONFIG.name}</span>
         </p>
       </div>
     </div>

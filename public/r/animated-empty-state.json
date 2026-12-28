@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-empty-state",
+  "type": "registry:ui",
+  "title": "Animated Empty State",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Restrained empty state panel with a spring-revealed icon tile, concise guidance copy, and a clear primary action.",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/animated-empty-state.tsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { FolderOpen, Plus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface AnimatedEmptyStateProps {\n  title?: string;\n  description?: string;\n  actionLabel?: string;\n  onAction?: () => void;\n  icon?: React.ReactNode;\n  className?: string;\n}\n\nexport function AnimatedEmptyState({\n  title = \"No projects yet\",\n  description = \"Create your first project to start organizing components and preview deployments.\",\n  actionLabel = \"New project\",\n  onAction,\n  icon,\n  className,\n}: AnimatedEmptyStateProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n\n  return (\n    <div\n      className={cn(\n        \"flex w-full max-w-md flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-neutral-50/50 px-6 py-12 text-center dark:border-neutral-800 dark:bg-[#0c0c0e]\",\n        className\n      )}\n    >\n      <motion.div\n        initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9, y: 6 }}\n        animate={{ opacity: 1, scale: 1, y: 0 }}\n        transition={{ type: \"spring\", stiffness: 360, damping: 28 }}\n        className=\"flex h-12 w-12 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-600 shadow-xs dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300\"\n      >\n        {icon ?? <FolderOpen className=\"h-5 w-5\" />}\n      </motion.div>\n\n      <h3 className=\"mt-4 text-sm font-semibold text-neutral-950 dark:text-white\">\n        {title}\n      </h3>\n      <p className=\"mt-1.5 max-w-[36ch] text-xs leading-relaxed text-neutral-500 dark:text-neutral-400\">\n        {description}\n      </p>\n\n      {actionLabel && (\n        <button\n          type=\"button\"\n          onClick={onAction}\n          className=\"mt-5 inline-flex h-9 items-center gap-1.5 rounded-lg bg-neutral-950 ps-3 pe-3.5 text-xs font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200\"\n        >\n          <Plus size={14} strokeWidth={2} absoluteStrokeWidth />\n          <span>{actionLabel}</span>\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default AnimatedEmptyState;\n",
+      "type": "registry:ui",
+      "target": "components/ui/animated-empty-state.tsx"
+    }
+  ]
+}

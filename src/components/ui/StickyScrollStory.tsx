@@ -25,30 +25,30 @@ export interface StickyScrollStoryProps {
 const DEFAULT_SECTIONS: StorySection[] = [
   {
     id: "design",
-    badge: "01 · Design System",
-    title: "Machined from a single block of tokens.",
+    badge: "Design System",
+    title: "Shared color and spacing tokens.",
     description:
-      "Every border, surface, and shadow shares a unified monochrome scale that adapts seamlessly between daylight and OLED dark mode.",
+      "Every border, surface, and shadow shares one monochrome scale that switches cleanly between light and dark mode.",
     metricLabel: "Contrast Ratio",
     metricValue: "18.4 : 1 AAA",
   },
   {
     id: "motion",
-    badge: "02 · Spring Physics",
-    title: "Interruptible motion that respects momentum.",
+    badge: "Spring Physics",
+    title: "Interruptible motion that keeps momentum.",
     description:
-      "Unlike fixed-duration CSS curves, spring animations preserve velocity when redirected mid-flight for natural tactile feedback.",
+      "Unlike fixed-duration CSS curves, spring animations preserve velocity when redirected mid-flight.",
     metricLabel: "Response Latency",
     metricValue: "< 1.2 ms",
   },
   {
     id: "shipping",
-    badge: "03 · Zero Lock-In",
-    title: "Own every line of code in your repository.",
+    badge: "Zero Lock-In",
+    title: "Own every line of code in your repo.",
     description:
-      "Install via CLI or copy the TypeScript file directly. No black-box npm wrapper, no CSS conflicts, and full control over markup.",
-    metricLabel: "Runtime Overhead",
-    metricValue: "0 KB External",
+      "Install via CLI or copy the TypeScript file directly. No black-box wrapper, no CSS conflicts, and full control over markup.",
+    metricLabel: "Extra Runtime",
+    metricValue: "0 KB",
   },
 ];
 

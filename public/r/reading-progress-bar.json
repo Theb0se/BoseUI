@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reading-progress-bar",
+  "type": "registry:ui",
+  "title": "Reading Progress Bar",
+  "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+  "description": "Compositor-only scroll progress bar driven by useScroll and useSpring, supporting both full-page fixed mode and contained scroll panels.",
+  "dependencies": [
+    "framer-motion",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/reading-progress-bar.tsx",
+      "content": "\"use client\";\n\nimport React, { useRef } from \"react\";\nimport { motion, useReducedMotion, useScroll, useSpring } from \"framer-motion\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ReadingProgressBarProps {\n  /** Use scrollable preview box (true) or full page viewport scroll (false). Default: true */\n  contained?: boolean;\n  /** Bar color class. Default: \"bg-rose-500\" */\n  colorClassName?: string;\n  className?: string;\n}\n\nexport function ReadingProgressBar({\n  contained = true,\n  colorClassName = \"bg-rose-500\",\n  className,\n}: ReadingProgressBarProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const scrollRef = useRef<HTMLDivElement>(null);\n\n  const { scrollYProgress } = useScroll(\n    contained ? { container: scrollRef } : undefined\n  );\n\n  const scaleX = useSpring(scrollYProgress, {\n    stiffness: shouldReduceMotion ? 10000 : 280,\n    damping: shouldReduceMotion ? 1000 : 32,\n    restDelta: 0.001,\n  });\n\n  if (!contained) {\n    return (\n      <motion.div\n        aria-hidden=\"true\"\n        style={{ scaleX, transformOrigin: \"0% 50%\" }}\n        className={cn(\n          \"fixed left-0 right-0 top-0 z-50 h-0.5\",\n          colorClassName,\n          className\n        )}\n      />\n    );\n  }\n\n  return (\n    <div\n      className={cn(\n        \"relative w-full max-w-md overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0f]\",\n        className\n      )}\n    >\n      <div className=\"h-1 w-full bg-neutral-100 dark:bg-neutral-900\">\n        <motion.div\n          aria-hidden=\"true\"\n          style={{ scaleX, transformOrigin: \"0% 50%\" }}\n          className={cn(\"h-full w-full\", colorClassName)}\n        />\n      </div>\n\n      <div\n        ref={scrollRef}\n        className=\"h-44 overflow-y-auto overscroll-contain p-4 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400\"\n      >\n        <p className=\"font-semibold text-neutral-950 dark:text-white\">\n          Scroll inside this panel\n        </p>\n        <p className=\"mt-2\">\n          A reading progress bar gives readers a quiet sense of where they are in long docs, changelogs, and engineering notes.\n        </p>\n        <p className=\"mt-3\">\n          Driving scaleX from Framer Motion’s useScroll and useSpring keeps updates on the compositor thread without triggering layout recalculation.\n        </p>\n        <p className=\"mt-3\">\n          In production, pass <code className=\"font-mono\">contained=&#123;false&#125;</code> to pin a crisp 2px progress line along the top edge of the browser window.\n        </p>\n        <p className=\"mt-3\">\n          When reduced motion is preferred, spring lag is disabled so the bar tracks scroll position immediately.\n        </p>\n        <p className=\"mt-3 pb-4 font-medium text-neutral-900 dark:text-neutral-200\">\n          End of preview article.\n        </p>\n      </div>\n    </div>\n  );\n}\n\nexport default ReadingProgressBar;\n",
+      "type": "registry:ui",
+      "target": "components/ui/reading-progress-bar.tsx"
+    }
+  ]
+}

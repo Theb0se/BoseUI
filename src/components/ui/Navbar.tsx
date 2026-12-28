@@ -202,7 +202,7 @@ export function Navbar({
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-900 text-white shadow-sm transition-transform group-hover:scale-105 dark:bg-white dark:text-neutral-950">
                   <span className="font-mono text-sm font-black">B</span>
                 </div>
-                <span className="bg-gradient-to-r from-neutral-900 to-neutral-700 bg-clip-text text-transparent dark:from-white dark:to-neutral-300">
+                <span className="text-neutral-900 dark:text-white">
                   BoseUI
                 </span>
               </a>

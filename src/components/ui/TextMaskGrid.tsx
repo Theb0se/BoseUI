@@ -446,7 +446,7 @@ export const TextMaskGrid: React.FC<TextMaskGridProps> = ({
             /* Fallback when mask-image is unsupported */
             <h1
               style={{ fontSize, fontWeight }}
-              className="bg-gradient-to-b from-neutral-900 to-neutral-700 bg-clip-text text-center text-transparent dark:from-white dark:to-neutral-400"
+              className="text-center text-neutral-900 dark:text-white"
             >
               {text}
             </h1>
