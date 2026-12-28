@@ -10,6 +10,348 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "prefers-reduced-motion-react-framer-motion-guide",
+    title: "Designing Accessible Motion in React: A Practical Guide to prefers-reduced-motion",
+    description: "A practical engineering guide to implementing prefers-reduced-motion across CSS, Framer Motion, and HTML5 Canvas without stripping useful interface feedback.",
+    date: "2026-12-28",
+    author: "Rishabh Bose",
+    keywords: [
+      "prefers-reduced-motion react",
+      "accessible animations framer motion",
+      "wcag motion accessibility",
+      "useReducedMotion hook",
+      "reduced motion canvas",
+      "react accessibility",
+    ],
+    content: `
+      <h2>Why Reduced Motion Matters More Than You Think</h2>
+      <p>Animation is useful when it clarifies change: showing where a drawer came from, confirming a button press, or keeping spatial context when a list reorders. For people with vestibular disorders, motion sickness, or certain migraine triggers, large sweeping transforms and parallax shifts can cause real physical discomfort.</p>
+      <p>Respecting <code>prefers-reduced-motion</code> does not mean turning your entire app into a static spreadsheet. It means swapping <strong>spatial movement</strong> (slides, zooms, rotations, parallax, infinite loops) for <strong>calm state changes</strong> (short opacity cross-fades, instant layout placement, color shifts).</p>
+
+      <h2>What to Remove vs. What to Keep</h2>
+      <p>A helpful rule of thumb is to judge every animation by how much of the viewport it moves and whether it runs continuously:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Animation Type</th>
+            <th>Default Behavior</th>
+            <th>Reduced-Motion Fallback</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Drawer / modal slide</td>
+            <td>Translate + scale + spring</td>
+            <td>Short opacity fade (120–160ms)</td>
+          </tr>
+          <tr>
+            <td>Continuous marquee / ticker</td>
+            <td>Infinite CSS transform loop</td>
+            <td>Static, user-scrollable stack</td>
+          </tr>
+          <tr>
+            <td>Parallax &amp; scroll-linked shifts</td>
+            <td>Multi-layer Y/X transform</td>
+            <td>Disable scroll offset completely</td>
+          </tr>
+          <tr>
+            <td>Particle / canvas animations</td>
+            <td>Spring swirl &amp; pointer scatter</td>
+            <td>Render final static frame + opacity fade</td>
+          </tr>
+          <tr>
+            <td>Progress bars &amp; focus rings</td>
+            <td>Smooth scaleX / transition</td>
+            <td>Instant or subtle opacity/color update</td>
+          </tr>
+          <tr>
+            <td>Hover color / border feedback</td>
+            <td>150ms transition</td>
+            <td>Keep as-is (safe and helpful)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Pattern 1: CSS Baseline for Every Project</h2>
+      <p>Start with a global CSS safeguard for standard CSS animations and keyframes. Avoid a blanket <code>* { transition: none !important; }</code> if you still want clean focus-ring and color transitions—instead, target specific heavy animations or use Tailwind's <code>motion-safe:</code> and <code>motion-reduce:</code> variants.</p>
+
+      <pre><code class="language-css">@keyframes marquee-vertical-up {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, -50%, 0); }
+}
+
+.animate-marquee-up {
+  animation: marquee-vertical-up 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-up {
+    animation: none;
+    transform: none;
+  }
+}</code></pre>
+
+      <h2>Pattern 2: Using useReducedMotion in Framer Motion</h2>
+      <p>In Framer Motion, <code>useReducedMotion()</code> returns <code>true</code>, <code>false</code>, or <code>null</code> during server rendering. Always coalesce with <code>?? false</code> so TypeScript and hydration stay predictable.</p>
+
+      <pre><code class="language-tsx">"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+
+export function AccessibleBanner({ open, message }: { open: boolean; message: string }) {
+  const shouldReduceMotion = useReducedMotion() ?? false;
+
+  return (
+    &lt;AnimatePresence&gt;
+      {open &amp;&amp; (
+        &lt;motion.div
+          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0.14 }
+              : { type: "spring", stiffness: 360, damping: 30 }
+          }
+          className="rounded-lg border px-4 py-2 text-sm"
+        &gt;
+          {message}
+        &lt;/motion.div&gt;
+      )}
+    &lt;/AnimatePresence&gt;
+  );
+}</code></pre>
+
+      <h3>Do Not Forget layoutId Indicators</h3>
+      <p>Shared-element transitions like sliding tab pills still translate across the screen. When <code>shouldReduceMotion</code> is enabled, pass <code>transition={{ duration: 0 }}</code> to the <code>layoutId</code> indicator so the active highlight snaps cleanly instead of gliding horizontally.</p>
+
+      <h2>Pattern 3: Canvas 2D and WebGL Backgrounds</h2>
+      <p>Framer Motion's hook does not automatically pause custom <code>requestAnimationFrame</code> loops. For Canvas 2D or WebGL components—such as <a href="/components/grain-wave-background">Grain Wave Background</a> or <a href="/components/particle-morph">Particle Morph</a>—check <code>window.matchMedia("(prefers-reduced-motion: reduce)")</code> inside your effect and render a single crisp static frame.</p>
+
+      <pre><code class="language-ts">const reducedMotion =
+  typeof window !== "undefined" &amp;&amp;
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+drawFrame(0); // Always paint the initial composition
+if (!reducedMotion) {
+  rafId = requestAnimationFrame(loop);
+}</code></pre>
+
+      <h2>Pattern 4: App-Wide MotionConfig</h2>
+      <p>If you want a safety net across third-party or shared UI code, wrap your app root in <code>&lt;MotionConfig reducedMotion="user"&gt;</code>. Framer Motion will automatically skip transform and layout animations for users who opt out while leaving opacity and color transitions intact. Still, keep explicit checks inside custom keyframe arrays and Canvas loops—<code>MotionConfig</code> only governs Framer Motion's own props.</p>
+
+      <h2>How to Test Without Changing OS Settings</h2>
+      <ol>
+        <li>Open Chrome DevTools and press <code>Ctrl+Shift+P</code> (or <code>Cmd+Shift+P</code> on macOS).</li>
+        <li>Type <strong>Show Rendering</strong> and press Enter.</li>
+        <li>Scroll to <strong>Emulate CSS media feature prefers-reduced-motion</strong> and choose <code>reduce</code>.</li>
+        <li>Verify that modals still fade clearly, tab indicators snap immediately, continuous marquees stop, and Canvas scenes render cleanly without blank boxes.</li>
+      </ol>
+
+      <h2>Pre-Ship Checklist</h2>
+      <ul>
+        <li>No element auto-loops continuously when reduced motion is active.</li>
+        <li>Large slide/zoom entrances degrade to short opacity fades.</li>
+        <li><code>layoutId</code> transitions set <code>duration: 0</code> under reduced motion.</li>
+        <li>Canvas/WebGL scenes draw a complete static frame instead of staying blank.</li>
+        <li>Keyboard focus outlines and semantic state changes remain clearly visible.</li>
+      </ul>
+    `,
+  },
+  {
+    slug: "copy-paste-component-libraries-vs-npm-packages",
+    title: "Copy-Paste React Component Libraries vs. npm UI Packages: The Real Trade-offs",
+    description: "An honest breakdown of owning component source code via the shadcn CLI registry versus installing a versioned npm UI package—bundle size, upgrades, and customization.",
+    date: "2026-12-20",
+    author: "Rishabh Bose",
+    keywords: [
+      "copy paste react components",
+      "shadcn registry vs npm",
+      "react ui library architecture",
+      "component ownership",
+      "tailwind css components",
+      "framer motion components",
+    ],
+    content: `
+      <h2>Two Different Distribution Models</h2>
+      <p>For years, picking a React UI library meant running <code>npm install some-ui-kit</code> and importing compiled components from <code>node_modules</code>. Over the last couple of years, the shadcn registry model popularized a second approach: copying typed, readable source files directly into your repository.</p>
+      <p>Neither model is universally better. Each one optimizes for a different set of engineering problems, and knowing the trade-off upfront prevents months of CSS override frustration.</p>
+
+      <h2>Side-by-Side Comparison</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Copy-Paste Registry</th>
+            <th>Traditional npm Package</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Source ownership</td>
+            <td>Full ownership in your repo</td>
+            <td>Locked inside <code>node_modules</code></td>
+          </tr>
+          <tr>
+            <td>Styling &amp; motion tweaks</td>
+            <td>Edit the JSX/Tailwind directly</td>
+            <td>Override props, tokens, or CSS selectors</td>
+          </tr>
+          <tr>
+            <td>Bundle footprint</td>
+            <td>Only the exact files you add</td>
+            <td>Risk of pulling shared runtime helpers</td>
+          </tr>
+          <tr>
+            <td>Upstream bug fixes</td>
+            <td>Manual diff/re-add per component</td>
+            <td>Single <code>npm update</code> command</td>
+          </tr>
+          <tr>
+            <td>Onboarding new devs</td>
+            <td>Standard local React components</td>
+            <td>Must learn the library's API surface</td>
+          </tr>
+          <tr>
+            <td>Best fit</td>
+            <td>Custom brand UI &amp; interactive polish</td>
+            <td>Large enterprise suites with uniform specs</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Where Copy-Paste Actually Shines</h2>
+      <p>Most teams eventually outgrow a generic component's default layout or transition curve. With a compiled package, that moment forces awkward workarounds: wrapping internal DOM nodes, fighting specificity battles, or duplicating styles outside the library.</p>
+      <p>When a component like <a href="/components/radial-share-menu">Radial Share Menu</a> or <a href="/components/phone-input">Phone Input</a> lives directly in <code>src/components/ui/</code>, changing the orbit radius, adding a company-specific country list, or swapping the focus ring color is a two-line edit in your own PR.</p>
+
+      <h3>Zero-Config vs. Namespaced Registry Install</h3>
+      <p>Modern shadcn CLIs support two install styles for external registries like BoseUI. The direct URL works in any project with no configuration:</p>
+
+      <pre><code class="language-bash">npx shadcn@latest add https://boseui.site/r/particle-morph.json</code></pre>
+
+      <p>If your team installs components regularly, add the namespace once in <code>components.json</code> to unlock shorter commands:</p>
+
+      <pre><code class="language-json">{
+  "registries": {
+    "@boseui": "https://boseui.site/r/{name}.json"
+  }
+}
+
+# Then anywhere in your project:
+npx shadcn@latest add @boseui/particle-morph</code></pre>
+
+      <h2>The Honest Downside: Upgrades</h2>
+      <p>The biggest cost of source ownership is maintenance. When an upstream library fixes a keyboard-navigation edge case or improves reduced-motion handling, an npm package gives you that fix with a version bump. A copy-paste file requires you to inspect the updated file and merge the change intentionally.</p>
+      <p>In practice, this works best when you treat copied components as <strong>your own code</strong> the moment they enter the repository:</p>
+      <ul>
+        <li>Keep a clean separation between third-party base primitives (e.g., Radix/Aria focus behavior) and your styled UI layer.</li>
+        <li>Write a lightweight test around critical interactions like form validation, dialog dismissal, and keyboard selection.</li>
+        <li>Avoid copying 50 components "just in case." Add only what the current feature actually uses.</li>
+      </ul>
+
+      <h2>When an npm Package Is Still the Right Choice</h2>
+      <p>If you maintain a complex data grid with column pinning, cell virtualization, and spreadsheet keyboard navigation—or you're shipping 15 internal admin apps that must stay visually identical via a single version bump—a maintained npm package will save far more time than copying source files.</p>
+      <p>For everything focused on product personality, motion details, and brand-specific Tailwind styling, owning the source code keeps your repository simpler, smaller, and easier to change.</p>
+    `,
+  },
+  {
+    slug: "canvas-2d-vs-webgl-react-animations",
+    title: "Canvas 2D vs. WebGL vs. CSS Transforms for React UI Animations",
+    description: "How to choose between CSS transforms, Framer Motion, HTML5 Canvas 2D, and WebGL shaders in React apps—with practical frame-budget rules and real code patterns.",
+    date: "2026-12-12",
+    author: "Rishabh Bose",
+    keywords: [
+      "canvas 2d vs webgl",
+      "react animation performance",
+      "requestAnimationFrame react",
+      "devicePixelRatio canvas",
+      "60fps web animations",
+      "css transforms gpu",
+    ],
+    content: `
+      <h2>Start With the Frame Budget</h2>
+      <p>Smooth UI animation comes down to predictable frame timing. At 60Hz, the browser gives you <strong>16.6ms</strong> per frame to run JavaScript, calculate layout, paint pixels, and composite layers. On modern 120Hz displays, that budget drops to <strong>8.3ms</strong>.</p>
+      <p>Choosing the wrong rendering layer is the fastest way to miss that budget—either by pushing too many DOM nodes through layout/paint, or by spinning up a heavy WebGL context for an effect that Canvas 2D or pure CSS could run effortlessly.</p>
+
+      <h2>Comparison: Picking the Right Layer</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Sweet Spot</th>
+            <th>Context Limit</th>
+            <th>Battery / Memory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CSS Transforms &amp; Opacity</td>
+            <td>Buttons, tabs, cards, marquees, simple hovers</td>
+            <td>None</td>
+            <td>Lowest</td>
+          </tr>
+          <tr>
+            <td>Framer Motion</td>
+            <td>Springs, exit animations, shared <code>layoutId</code></td>
+            <td>None</td>
+            <td>Low–Medium</td>
+          </tr>
+          <tr>
+            <td>HTML5 Canvas 2D</td>
+            <td>100–5,000 dots, silk waves, grain, charts</td>
+            <td>None</td>
+            <td>Medium</td>
+          </tr>
+          <tr>
+            <td>WebGL / GLSL Shaders</td>
+            <td>Full-screen noise, lighting, distortion, 3D</td>
+            <td>~8–16 per tab</td>
+            <td>Highest</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>When CSS and Framer Motion Win</h2>
+      <p>For standard UI elements, keep them in the DOM so screen readers, keyboard navigation, text selection, and responsive wrapping all work natively. Stick to <code>transform</code> and <code>opacity</code> wherever possible—avoid animating <code>top</code>, <code>left</code>, <code>width</code>, or <code>height</code> during high-frequency interactions.</p>
+
+      <h2>When Canvas 2D Is the Sweet Spot</h2>
+      <p>Suppose you want 3,000 dots swirling smoothly between a word and an SVG icon—like <a href="/components/particle-morph">Particle Morph</a>. Rendering 3,000 <code>&lt;motion.div&gt;</code> elements would overwhelm React reconciliation and browser compositing. Rendering them inside one Canvas 2D path takes a single <code>ctx.fill()</code> call per frame.</p>
+
+      <pre><code class="language-ts">// One path and one fill call for the entire particle field
+ctx.beginPath();
+for (const dot of dots) {
+  ctx.moveTo(dot.x + radius, dot.y);
+  ctx.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
+}
+ctx.fill();</code></pre>
+
+      <h3>Three Rules for Reliable Canvas Components in React</h3>
+      <ol>
+        <li><strong>Scale for Retina, but cap DPR at 2:</strong> On 3x or 4x displays, multiplying canvas dimensions by raw <code>devicePixelRatio</code> quadruples pixel fill work with almost no visible gain. Use <code>Math.min(window.devicePixelRatio || 1, 2)</code>.</li>
+        <li><strong>Keep animation state in refs, not <code>useState</code>:</strong> Updating React state inside <code>requestAnimationFrame</code> triggers a full component re-render 60 times a second. Store dot arrays, pointer positions, and timers inside <code>useRef</code>.</li>
+        <li><strong>Pause when offscreen or at rest:</strong> Wire an <code>IntersectionObserver</code> so animations stop burning CPU when scrolled out of view, and clamp frame delta (<code>Math.min(dt, 1 / 30)</code>) so switching back to a background tab doesn't teleport particles.</li>
+      </ol>
+
+      <pre><code class="language-ts">const io = new IntersectionObserver(
+  ([entry]) =&gt; {
+    isVisible = entry.isIntersecting;
+    if (isVisible &amp;&amp; !reducedMotion &amp;&amp; rafId === null) {
+      rafId = requestAnimationFrame(loop);
+    }
+  },
+  { threshold: 0 }
+);
+io.observe(container);</code></pre>
+
+      <h2>When to Reach for WebGL</h2>
+      <p>Save WebGL for pixel-level optical effects that CPU drawing genuinely cannot match: domain-warped FBM fog, chromatic dispersion, ray-marched lighting, or smooth multi-octave gradients across a 4K screen. Keep in mind that browsers strictly cap active WebGL contexts—never place ten independent WebGL cards in a single scrollable grid.</p>
+
+      <h2>The Practical Takeaway</h2>
+      <p>Use the lightest tool that delivers the visual quality you need: CSS for continuous UI rhythm and hovers, Framer Motion for stateful interactive transitions, Canvas 2D for particle systems and silk waves like <a href="/components/grain-wave-background">Grain Wave Background</a>, and WebGL sparingly for true shader hero visuals.</p>
+    `,
+  },
+  {
     slug: "future-of-frontend-development-kinetic-ui",
     title: "The Future of Frontend Development: Kinetic UI & Micro-interactions",
     description: "Discover how kinetic UI and fluid micro-interactions are shaping the future of frontend development, improving user engagement and conversion rates.",

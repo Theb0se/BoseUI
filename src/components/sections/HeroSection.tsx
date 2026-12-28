@@ -34,7 +34,6 @@ const HERO_SHAPES: { label: string; shape: ParticleShape }[] = [
 ];
 
 const INSTALL_CMD = `npx shadcn@latest add ${SITE_CONFIG.url}/r/particle-morph.json`;
-const SHOW_SPONSORS = false;
 
 export function HeroSection() {
   const shouldReduceMotion = useReducedMotion() ?? false;
@@ -126,39 +125,6 @@ export function HeroSection() {
           <p className="mt-5 font-mono text-[11px] text-neutral-500 dark:text-[#8E8E96]">
             React · TypeScript · Tailwind CSS · MIT
           </p>
-
-          {/* 4 minimal sponsor spots (toggle SHOW_SPONSORS to display) */}
-          {SHOW_SPONSORS && (
-            <div className="mx-auto mt-8 max-w-2xl">
-              <p className="mb-2.5 text-[11px] font-medium text-neutral-400 dark:text-[#8E8E96]/70">
-                Sponsors
-              </p>
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <a
-                  href="https://hisably.site"
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="group flex h-11 items-center justify-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-xs font-semibold tracking-tight text-neutral-900 transition-colors hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:border-white/[0.12] dark:bg-[#111113] dark:text-[#EDEDEF] dark:hover:border-white/[0.24] dark:hover:bg-white/[0.04] dark:focus-visible:ring-white"
-                >
-                  <span>Hisably</span>
-                  <ArrowUpRight
-                    className="h-3 w-3 text-neutral-400 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-700 dark:group-hover:text-white"
-                    aria-hidden="true"
-                  />
-                </a>
-
-                {[2, 3, 4].map((slot) => (
-                  <a
-                    key={slot}
-                    href={`mailto:${SITE_CONFIG.author.email}?subject=${encodeURIComponent(`BoseUI Sponsor Slot #${slot}`)}`}
-                    className="flex h-11 items-center justify-center rounded-lg border border-dashed border-neutral-200 bg-transparent px-3 text-[11px] font-medium text-neutral-400 transition-colors hover:border-neutral-400 hover:text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:border-white/[0.1] dark:text-[#8E8E96]/70 dark:hover:border-white/[0.25] dark:hover:text-[#EDEDEF] dark:focus-visible:ring-white"
-                  >
-                    Email for slot
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Minimal interactive ParticleMorph showcase stage */}

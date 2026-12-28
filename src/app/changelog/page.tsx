@@ -29,10 +29,10 @@ const RELEASES = [
   {
     version: "2.0.0",
     date: "2026-10-10",
-    title: `BoseUI v2 — ${CATALOG_INDEX.length} Components & ${HOOKS_REGISTRY.length} Zero-Dependency Hooks`,
+    title: "BoseUI v2 — Components & Zero-Dependency Hooks",
     items: [
-      `Launched ${CATALOG_INDEX.length} copy-paste React components with Framer Motion spring physics and Tailwind CSS.`,
-      `Added ${HOOKS_REGISTRY.length} SSR-safe, zero-dependency TypeScript React hooks under /hooks.`,
+      "Launched copy-paste React components with Framer Motion spring physics and Tailwind CSS.",
+      "Added SSR-safe, zero-dependency TypeScript React hooks under /hooks.",
       "Added shadcn-compatible registry manifests at /r/[slug].json and /registry.json.",
     ],
   },

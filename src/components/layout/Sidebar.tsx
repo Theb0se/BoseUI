@@ -527,9 +527,6 @@ export function Sidebar() {
                       Components
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] tabular-nums text-neutral-300 dark:text-neutral-600">
-                    {PULSE_COMPONENTS.length}
-                  </span>
                 </Link>
               </li>
               <li>
@@ -602,9 +599,6 @@ export function Sidebar() {
                       Tools
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] tabular-nums text-neutral-300 dark:text-neutral-600">
-                    {TOOLS_REGISTRY.length}
-                  </span>
                 </Link>
               </li>
               <li>

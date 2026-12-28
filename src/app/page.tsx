@@ -1,5 +1,6 @@
 import React from "react";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { SponsorsSection } from "@/components/sections/SponsorsSection";
 import { FeaturedComponentsSection } from "@/components/sections/RecentlyAddedSection";
 import { BrowseCategorySection } from "@/components/sections/BrowseCategorySection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
@@ -77,6 +78,7 @@ export default function HomePage() {
 
       <div className="mx-auto max-w-[1140px] px-4 sm:px-6">
         <div className="space-y-24 py-16 sm:space-y-32 sm:py-24">
+          <SponsorsSection />
           <div id="featured-components" className="scroll-mt-20">
             <span id="recently-added" className="sr-only" />
             <FeaturedComponentsSection />

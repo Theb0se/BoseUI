@@ -10,7 +10,10 @@
 - **Stack**: Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion
 - **Registry Index**: https://boseui.site/registry.json
 
-## Blog & Articles (20)
+## Blog & Articles (23)
+- [Designing Accessible Motion in React: A Practical Guide to prefers-reduced-motion](https://boseui.site/blog/prefers-reduced-motion-react-framer-motion-guide): A practical engineering guide to implementing prefers-reduced-motion across CSS, Framer Motion, and HTML5 Canvas without stripping useful interface feedback.
+- [Copy-Paste React Component Libraries vs. npm UI Packages: The Real Trade-offs](https://boseui.site/blog/copy-paste-component-libraries-vs-npm-packages): An honest breakdown of owning component source code via the shadcn CLI registry versus installing a versioned npm UI package—bundle size, upgrades, and customization.
+- [Canvas 2D vs. WebGL vs. CSS Transforms for React UI Animations](https://boseui.site/blog/canvas-2d-vs-webgl-react-animations): How to choose between CSS transforms, Framer Motion, HTML5 Canvas 2D, and WebGL shaders in React apps—with practical frame-budget rules and real code patterns.
 - [The Future of Frontend Development: Kinetic UI & Micro-interactions](https://boseui.site/blog/future-of-frontend-development-kinetic-ui): Discover how kinetic UI and fluid micro-interactions are shaping the future of frontend development, improving user engagement and conversion rates.
 - [A Deep Dive into React Server Components](https://boseui.site/blog/react-server-components-guide): Understand the paradigm shift in React architecture. How Server Components reduce bundle size and improve data fetching.
 - [Mastering Framer Motion: Magic with layoutId](https://boseui.site/blog/mastering-framer-motion-layoutid): Learn how to create seamless shared element transitions across completely different DOM branches using Framer Motion's layoutId.
