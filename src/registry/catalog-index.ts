@@ -994,27 +994,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-<<<<<<< HEAD
-    "id": "discord-message-card",
-    "slug": "discord-message-card",
-    "componentName": "DiscordMessageCard",
-    "title": "Discord Message Card",
-    "description": "Discord-style message card with role color, App/Bot badge, accented embed block, and interactive emoji reactions.",
-    "tagline": "Discord message card with embed block and reaction toggles.",
-    "category": "Cards",
-    "badges": [
-      "New",
-      "Cards",
-      "Framer Motion",
-      "A11y Ready"
-    ],
-    "createdAt": "2026-12-28",
-    "featured": false,
-    "keywords": [
-      "discord message card react",
-      "discord embed tailwind",
-      "bot notification card"
-=======
     "id": "delete-with-undo-row",
     "slug": "delete-with-undo-row",
     "componentName": "DeleteWithUndoRow",
@@ -1062,6 +1041,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
+    "id": "discord-message-card",
+    "slug": "discord-message-card",
+    "componentName": "DiscordMessageCard",
+    "title": "Discord Message Card",
+    "description": "Discord-style message card with role color, App/Bot badge, accented embed block, and interactive emoji reactions.",
+    "tagline": "Discord message card with embed block and reaction toggles.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": false,
+    "keywords": [
+      "discord message card react",
+      "discord embed tailwind",
+      "bot notification card"
+    ]
+  },
+  {
     "id": "dissolve-skeleton",
     "slug": "dissolve-skeleton",
     "componentName": "DissolveSkeleton",
@@ -1082,7 +1083,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "animated skeleton dissolve",
       "framer motion skeleton",
       "tailwind skeleton"
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
     ]
   },
   {
@@ -2050,7 +2050,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-<<<<<<< HEAD
     "id": "linked-in-post-card",
     "slug": "linked-in-post-card",
     "componentName": "LinkedInPostCard",
@@ -2073,14 +2072,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-    "id": "liquid-pill-tabs",
-    "slug": "liquid-pill-tabs",
-    "componentName": "LiquidPillTabs",
-    "title": "Liquid Pill Tabs",
-    "description": "Segmented navigation tab bar with dual-layer spring layout projection for active and hover indicator pills and roving WAI-ARIA keyboard control.",
-    "tagline": "Dual-layer spring-projected active and hover pill indicators.",
-    "category": "Navigation",
-=======
     "id": "liquid-progress-bar",
     "slug": "liquid-progress-bar",
     "componentName": "LiquidProgressBar",
@@ -2088,7 +2079,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     "description": "Accessible progress bar whose fill features a velocity-reactive liquid leading edge that settles cleanly into emerald completion at 100%.",
     "tagline": "Progress bar with a liquid leading edge that settles on completion.",
     "category": "Motion",
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
     "badges": [
       "New",
       "Feedback",
@@ -2989,27 +2979,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-<<<<<<< HEAD
-    "id": "reddit-post-card",
-    "slug": "reddit-post-card",
-    "componentName": "RedditPostCard",
-    "title": "Reddit Post Card",
-    "description": "Reddit-style thread card with subreddit header, flair pill, preview copy, and interactive upvote/downvote pill with rolling score.",
-    "tagline": "Reddit post card with upvote/downvote rolling counter.",
-    "category": "Cards",
-    "badges": [
-      "New",
-      "Cards",
-      "Framer Motion",
-      "A11y Ready"
-    ],
-    "createdAt": "2026-12-28",
-    "featured": false,
-    "keywords": [
-      "reddit post card react",
-      "upvote downvote card tailwind",
-      "forum card component"
-=======
     "id": "reading-progress-bar",
     "slug": "reading-progress-bar",
     "componentName": "ReadingProgressBar",
@@ -3029,6 +2998,28 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "reading progress bar react",
       "scroll progress framer motion",
       "blog progress bar"
+    ]
+  },
+  {
+    "id": "reddit-post-card",
+    "slug": "reddit-post-card",
+    "componentName": "RedditPostCard",
+    "title": "Reddit Post Card",
+    "description": "Reddit-style thread card with subreddit header, flair pill, preview copy, and interactive upvote/downvote pill with rolling score.",
+    "tagline": "Reddit post card with upvote/downvote rolling counter.",
+    "category": "Cards",
+    "badges": [
+      "New",
+      "Cards",
+      "Framer Motion",
+      "A11y Ready"
+    ],
+    "createdAt": "2026-12-28",
+    "featured": false,
+    "keywords": [
+      "reddit post card react",
+      "upvote downvote card tailwind",
+      "forum card component"
     ]
   },
   {
@@ -3052,7 +3043,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
       "drag and drop list framer motion",
       "priority queue ui",
       "tailwind sortable list"
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
     ]
   },
   {
@@ -4061,32 +4051,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-<<<<<<< HEAD
-    "id": "transit-dispatch-tile",
-    "slug": "transit-dispatch-tile",
-    "componentName": "TransitDispatchTile",
-    "title": "Transit Dispatch Tile",
-    "description": "Live vehicle arrival and curbside pickup widget featuring plate badge, animated progress track, and interactive arrival stages.",
-    "tagline": "Precision ride-pickup telemetry with curbside arrival state simulation.",
-    "category": "Widgets",
-    "badges": [
-      "Widget",
-      "Mobility",
-      "ETA"
-    ],
-    "createdAt": "2026-12-13",
-    "featured": false,
-    "keywords": [
-      "ride",
-      "pickup",
-      "dispatch",
-      "transit",
-      "vehicle",
-      "eta",
-      "widget"
-    ]
-  },
-  {
     "id": "tweet-card",
     "slug": "tweet-card",
     "componentName": "TweetCard",
@@ -4109,8 +4073,6 @@ export const CATALOG_INDEX: CatalogIndexEntry[] = [
     ]
   },
   {
-=======
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
     "id": "typewriter-cursor-effect",
     "slug": "typewriter-cursor-effect",
     "componentName": "TypewriterCursorEffect",

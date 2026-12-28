@@ -5,7 +5,7 @@
 ## Key Facts
 - **Project**: BoseUI — independent open-source React component and hooks library (not affiliated with Bose Corporation)
 - **License**: MIT ($0/month, free for personal and commercial use)
-- **Catalog**: 170 animated React components, 81 zero-dependency TypeScript hooks, 20 technical articles
+- **Catalog**: 177 animated React components, 81 zero-dependency TypeScript hooks, 20 technical articles
 - **Stack**: React 18+, Next.js 14+ App Router, TypeScript, Tailwind CSS, Framer Motion
 - **Install**: `npx shadcn@latest add https://boseui.site/r/<slug>.json`
 - **Author**: Rishabh Bose (https://theb0se.vercel.app/)
@@ -24,11 +24,7 @@
 - [About BoseUI](https://boseui.site/about): Project overview, author, and entity disambiguation.
 - [Changelog](https://boseui.site/changelog): Dated release notes and version history.
 
-<<<<<<< HEAD
-## Components (170)
-=======
-## Components (171)
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
+## Components (177)
 
 - [AI Image Spark](https://boseui.site/components/ai-image-spark.md): Particle-ignition reveal component for AI-generated images. Renders a jittered field of twinkling dots while the model works, samples the incoming image's RGB cells, ignites particles in an organic flickering wave, and crossfades to the sharp photograph.
 - [AI Reasoning Trace](https://boseui.site/components/ai-reasoning-trace.md): Collapsible AI thinking timeline with live step streaming, elapsed duration counter, smooth Framer Motion height projection, and replay control.
@@ -71,13 +67,10 @@
 - [Date Range Picker Card](https://boseui.site/components/date-range-picker-card.md): Interactive calendar date range picker widget where the first tap sets the start date, the second sets the end date, and days between highlight cleanly.
 - [Day Selector](https://boseui.site/components/day-selector.md): An animated date picker for selecting days with smooth Framer Motion spring transitions, lightweight interactions, and accessible reduced-motion support.
 - [Deep Work Timer](https://boseui.site/components/deep-work-timer.md): Precision focus-interval countdown widget featuring an animated SVG progress ring, Focus/Short/Long spring tabs, cycle indicator LEDs, and Start/Pause/Reset/Skip controls.
-<<<<<<< HEAD
-- [Discord Message Card](https://boseui.site/components/discord-message-card.md): Discord-style message card with role color, App/Bot badge, accented embed block, and interactive emoji reactions.
-=======
 - [Delete With Undo Row](https://boseui.site/components/delete-with-undo-row.md): List item row that folds away into an undo banner with a draining linear countdown bar before finalizing deletion.
 - [Detent Range Slider](https://boseui.site/components/detent-range-slider.md): Accessible range slider with magnetic detent snapping, tick indicators, clickable stop labels, and a velocity-tilted value tooltip driven by Framer Motion springs.
+- [Discord Message Card](https://boseui.site/components/discord-message-card.md): Discord-style message card with role color, App/Bot badge, accented embed block, and interactive emoji reactions.
 - [Dissolve Skeleton](https://boseui.site/components/dissolve-skeleton.md): Skeleton loader whose placeholders dissolve smoothly into real content in reading order (avatar, title, metadata, and body) with aria-busy status.
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
 - [Dither Background](https://boseui.site/components/dither-background.md): Four-tone WebGL ordered Bayer dither background with drifting FBM light, crisp 3px pixelated cells, and optional SVG film grain.
 - [Dither Gradient Banner](https://boseui.site/components/dither-gradient-banner.md): Full-width editorial banner backed by an animated Bayer 4×4 dithered gradient horizon in rose, monochrome, or amber.
 - [Dot Text Hero](https://boseui.site/components/dot-text-hero.md): Interactive headline hero featuring HTML5 canvas text rasterization into hexagonal-packed dots with cursor repulsion, spring-back physics, and twinkling.
@@ -118,12 +111,8 @@
 - [Kinetic Step Indicator](https://boseui.site/components/kinetic-step-indicator.md): Multi-step workflow progress bar with spring-filled liquid connector tubes, elastic checkmark badges, and direct step jumping.
 - [Laptop Mockup Card](https://boseui.site/components/laptop-mockup-card.md): Responsive aluminum laptop hardware frame with 10 anodized finishes, recessed webcam notch, laminated glass sheen, and a machined base deck with finger scoop.
 - [Link Preview](https://boseui.site/components/link-preview.md): Interactive inline link component that renders a label from `name` and `url`, opening a spring-animated mini browser window popup on hover or focus to preview the destination URL.
-<<<<<<< HEAD
 - [LinkedIn Post Card](https://boseui.site/components/linked-in-post-card.md): LinkedIn feed post card with author headline, connection badge, expandable see-more text, reaction summary, and interactive action bar.
-- [Liquid Pill Tabs](https://boseui.site/components/liquid-pill-tabs.md): Segmented navigation tab bar with dual-layer spring layout projection for active and hover indicator pills and roving WAI-ARIA keyboard control.
-=======
 - [Liquid Progress Bar](https://boseui.site/components/liquid-progress-bar.md): Accessible progress bar whose fill features a velocity-reactive liquid leading edge that settles cleanly into emerald completion at 100%.
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
 - [Loader](https://boseui.site/components/loader.md): A collection of 17 expressive loading animations built with Framer Motion and Tailwind CSS, featuring classic spinners, dot matrixes, Bayer dithering, CLI agent ASCII sets, fluid shape morphing, gooey metaballs, and kinetic physics.
 - [Magnetic Avatar Stack](https://boseui.site/components/magnetic-avatar-stack.md): Overlapping user avatar stack with dynamic proximity spreading, spring lift on hover, and an animated floating tooltip.
 - [Magnetic Breadcrumb](https://boseui.site/components/magnetic-breadcrumb.md): Hierarchical breadcrumb navigation trail with a spring-projected hover capsule and subtle vertical lift across path segments.
@@ -161,12 +150,9 @@
 - [Quartz Digital Clock](https://boseui.site/components/quartz-digital-clock.md): Animated hardware-instrument digital clock with spring-rolling digit drums, 60-second sweep bar, 12H/24H toggle, and multi-timezone switcher.
 - [Radial Menu Orb](https://boseui.site/components/radial-menu-orb.md): Floating command orb that blossoms into a 360-degree polar-coordinate action ring with staggered Hooke's Law spring trajectories.
 - [Rain on Glass](https://boseui.site/components/rain-on-glass.md): Atmospheric window-pane rain simulation over a blurred bokeh backdrop where droplets slide down with surface-tension stutter, leave bead trails, and refract light.
-<<<<<<< HEAD
-- [Reddit Post Card](https://boseui.site/components/reddit-post-card.md): Reddit-style thread card with subreddit header, flair pill, preview copy, and interactive upvote/downvote pill with rolling score.
-=======
 - [Reading Progress Bar](https://boseui.site/components/reading-progress-bar.md): Compositor-only scroll progress bar driven by useScroll and useSpring, supporting both full-page fixed mode and contained scroll panels.
+- [Reddit Post Card](https://boseui.site/components/reddit-post-card.md): Reddit-style thread card with subreddit header, flair pill, preview copy, and interactive upvote/downvote pill with rolling score.
 - [Reorderable Priority List](https://boseui.site/components/reorderable-priority-list.md): Drag-and-drop vertical list powered by Framer Motion Reorder with elevation lift, grip handles, and live rank numbers.
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
 - [Reveal Card Grid](https://boseui.site/components/reveal-card-grid.md): Interactive feature card grid with dynamic circular ink reveals that expand from the pointer entry coordinates to display vivid marbled fluid textures.
 - [Ripple Burst Button](https://boseui.site/components/ripple-burst-button.md): Tactile impulse button that spawns dual concentric shockwave rings from the exact pointer click coordinate with spring recoil.
 - [Rolling Number Ticker](https://boseui.site/components/rolling-number-ticker.md): Wise and Robinhood-style vertical rolling cylinder odometer number ticker with independent digit strips, smooth Hooke's Law spring physics, customizable currency prefix, and decimal formatting.
@@ -209,11 +195,7 @@
 - [Toast Stack](https://boseui.site/components/toast-stack.md): Stacked viewport notification toasts supporting 6 viewport positions (top/bottom + left/center/right), hover fan-out, and auto-dismiss.
 - [Topographic Background](https://boseui.site/components/topographic-background.md): Animated Canvas 2D topographic contour background rendered with marching-squares iso-lines, drifting elevation noise, and pointer-proximity deflection.
 - [Transaction Receipt](https://boseui.site/components/transaction-receipt.md): Perforated fintech digital receipt card inspired by Monzo and Stripe with an authentic zigzag bottom tear edge, itemized breakdown, barcode, and animated spring rubber stamps (PAID, SETTLED, REFUNDED).
-<<<<<<< HEAD
-- [Transit Dispatch Tile](https://boseui.site/components/transit-dispatch-tile.md): Live vehicle arrival and curbside pickup widget featuring plate badge, animated progress track, and interactive arrival stages.
 - [Tweet Card](https://boseui.site/components/tweet-card.md): Lightweight X / Twitter post embed card with verified badge, optional quote block, and interactive like, repost, bookmark, and copy-link actions.
-=======
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
 - [Typewriter Cursor Effect](https://boseui.site/components/typewriter-cursor-effect.md): Rotating multi-phrase typewriter effect with humanized typing rhythms, backspace cadence, and an animated blinking beam cursor.
 - [Underwater Caustics](https://boseui.site/components/underwater-caustics.md): Shimmering underwater caustic light network powered by a real-time WebGL fragment shader with subtle chromatic dispersion, diagonal volumetric God-ray sunbeams, and buoyant rising bubbles.
 - [Unsaved Changes Bar](https://boseui.site/components/unsaved-changes-bar.md): Settings save bar that springs into view when a form is dirty, featuring Discard, Save loading morph, and saved confirmation.

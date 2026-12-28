@@ -48,13 +48,10 @@ import { DateFieldInput } from "@/components/ui/DateFieldInput";
 import { DateRangePickerCard } from "@/components/ui/DateRangePickerCard";
 import { DaySelector } from "@/components/ui/DaySelector";
 import { DeepWorkTimer } from "@/components/ui/DeepWorkTimer";
-<<<<<<< HEAD
-import { DiscordMessageCard } from "@/components/ui/DiscordMessageCard";
-=======
 import { DeleteWithUndoRow } from "@/components/ui/DeleteWithUndoRow";
 import { DetentRangeSlider } from "@/components/ui/DetentRangeSlider";
+import { DiscordMessageCard } from "@/components/ui/DiscordMessageCard";
 import { DissolveSkeleton } from "@/components/ui/DissolveSkeleton";
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
 import { DitherBackground } from "@/components/ui/DitherBackground";
 import { DitherGradientBanner } from "@/components/ui/DitherGradientBanner";
 import { DotTextHero } from "@/components/ui/DotTextHero";
@@ -95,12 +92,8 @@ import { KeycapDeck } from "@/components/ui/KeycapDeck";
 import { KineticStepIndicator } from "@/components/ui/KineticStepIndicator";
 import { LaptopMockupCard } from "@/components/ui/LaptopMockupCard";
 import { LinkPreview } from "@/components/ui/LinkPreview";
-<<<<<<< HEAD
 import { LinkedInPostCard } from "@/components/ui/LinkedInPostCard";
-import { LiquidPillTabs } from "@/components/ui/LiquidPillTabs";
-=======
 import { LiquidProgressBar } from "@/components/ui/LiquidProgressBar";
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
 import { Loader } from "@/components/ui/Loader";
 import { MagneticAvatarStack } from "@/components/ui/MagneticAvatarStack";
 import { MagneticBreadcrumb } from "@/components/ui/MagneticBreadcrumb";
@@ -138,12 +131,9 @@ import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { QuartzDigitalClock } from "@/components/ui/QuartzDigitalClock";
 import { RadialMenuOrb } from "@/components/ui/RadialMenuOrb";
 import { RainOnGlass } from "@/components/ui/RainOnGlass";
-<<<<<<< HEAD
-import { RedditPostCard } from "@/components/ui/RedditPostCard";
-=======
 import { ReadingProgressBar } from "@/components/ui/ReadingProgressBar";
+import { RedditPostCard } from "@/components/ui/RedditPostCard";
 import { ReorderablePriorityList } from "@/components/ui/ReorderablePriorityList";
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
 import { RevealCardGrid } from "@/components/ui/RevealCardGrid";
 import { RippleBurstButton } from "@/components/ui/RippleBurstButton";
 import { RollingNumberTicker } from "@/components/ui/RollingNumberTicker";
@@ -186,11 +176,7 @@ import { TiltCreditCard3D } from "@/components/ui/TiltCreditCard3D";
 import { ToastStack } from "@/components/ui/ToastStack";
 import { TopographicBackground } from "@/components/ui/TopographicBackground";
 import { TransactionReceipt } from "@/components/ui/TransactionReceipt";
-<<<<<<< HEAD
-import { TransitDispatchTile } from "@/components/ui/TransitDispatchTile";
 import { TweetCard } from "@/components/ui/TweetCard";
-=======
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
 import { TypewriterCursorEffect } from "@/components/ui/TypewriterCursorEffect";
 import { UnderwaterCaustics } from "@/components/ui/UnderwaterCaustics";
 import { UnsavedChangesBar } from "@/components/ui/UnsavedChangesBar";
@@ -241,13 +227,10 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "date-range-picker-card": createComponentDemo("date-range-picker-card", DateRangePickerCard),
   "day-selector": createComponentDemo("day-selector", DaySelector),
   "deep-work-timer": createComponentDemo("deep-work-timer", DeepWorkTimer),
-<<<<<<< HEAD
-  "discord-message-card": createComponentDemo("discord-message-card", DiscordMessageCard),
-=======
   "delete-with-undo-row": createComponentDemo("delete-with-undo-row", DeleteWithUndoRow),
   "detent-range-slider": createComponentDemo("detent-range-slider", DetentRangeSlider),
+  "discord-message-card": createComponentDemo("discord-message-card", DiscordMessageCard),
   "dissolve-skeleton": createComponentDemo("dissolve-skeleton", DissolveSkeleton),
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
   "dither-background": createComponentDemo("dither-background", DitherBackground),
   "dither-gradient-banner": createComponentDemo("dither-gradient-banner", DitherGradientBanner),
   "dot-text-hero": createComponentDemo("dot-text-hero", DotTextHero),
@@ -288,12 +271,8 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "kinetic-step-indicator": createComponentDemo("kinetic-step-indicator", KineticStepIndicator),
   "laptop-mockup-card": createComponentDemo("laptop-mockup-card", LaptopMockupCard),
   "link-preview": createComponentDemo("link-preview", LinkPreview),
-<<<<<<< HEAD
   "linked-in-post-card": createComponentDemo("linked-in-post-card", LinkedInPostCard),
-  "liquid-pill-tabs": createComponentDemo("liquid-pill-tabs", LiquidPillTabs),
-=======
   "liquid-progress-bar": createComponentDemo("liquid-progress-bar", LiquidProgressBar),
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
   "loader": createComponentDemo("loader", Loader),
   "magnetic-avatar-stack": createComponentDemo("magnetic-avatar-stack", MagneticAvatarStack),
   "magnetic-breadcrumb": createComponentDemo("magnetic-breadcrumb", MagneticBreadcrumb),
@@ -331,12 +310,9 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "quartz-digital-clock": createComponentDemo("quartz-digital-clock", QuartzDigitalClock),
   "radial-menu-orb": createComponentDemo("radial-menu-orb", RadialMenuOrb),
   "rain-on-glass": createComponentDemo("rain-on-glass", RainOnGlass),
-<<<<<<< HEAD
-  "reddit-post-card": createComponentDemo("reddit-post-card", RedditPostCard),
-=======
   "reading-progress-bar": createComponentDemo("reading-progress-bar", ReadingProgressBar),
+  "reddit-post-card": createComponentDemo("reddit-post-card", RedditPostCard),
   "reorderable-priority-list": createComponentDemo("reorderable-priority-list", ReorderablePriorityList),
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
   "reveal-card-grid": createComponentDemo("reveal-card-grid", RevealCardGrid),
   "ripple-burst-button": createComponentDemo("ripple-burst-button", RippleBurstButton),
   "rolling-number-ticker": createComponentDemo("rolling-number-ticker", RollingNumberTicker),
@@ -379,11 +355,7 @@ export const COMPONENT_DEMOS: Record<string, React.ComponentType> = {
   "toast-stack": createComponentDemo("toast-stack", ToastStack),
   "topographic-background": createComponentDemo("topographic-background", TopographicBackground),
   "transaction-receipt": createComponentDemo("transaction-receipt", TransactionReceipt),
-<<<<<<< HEAD
-  "transit-dispatch-tile": createComponentDemo("transit-dispatch-tile", TransitDispatchTile),
   "tweet-card": createComponentDemo("tweet-card", TweetCard),
-=======
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
   "typewriter-cursor-effect": createComponentDemo("typewriter-cursor-effect", TypewriterCursorEffect),
   "underwater-caustics": createComponentDemo("underwater-caustics", UnderwaterCaustics),
   "unsaved-changes-bar": createComponentDemo("unsaved-changes-bar", UnsavedChangesBar),

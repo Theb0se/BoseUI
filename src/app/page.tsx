@@ -38,16 +38,11 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-<<<<<<< HEAD
     "@id": `${SITE_CONFIG.url}/#software`,
-    name: SITE_CONFIG.brandTitle,
-=======
     name: SITE_CONFIG.name,
     alternateName: "Bose UI",
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
     operatingSystem: "Any",
     applicationCategory: "DeveloperApplication",
-    license: "https://opensource.org/licenses/MIT",
     url: SITE_CONFIG.url,
     license: "https://opensource.org/licenses/MIT",
     isAccessibleForFree: true,

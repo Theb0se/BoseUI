@@ -955,19 +955,11 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-<<<<<<< HEAD
-      "name": "discord-message-card",
-      "type": "registry:ui",
-      "title": "Discord Message Card",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Discord-style message card with role color, App/Bot badge, accented embed block, and interactive emoji reactions.",
-=======
       "name": "delete-with-undo-row",
       "type": "registry:ui",
       "title": "Delete With Undo Row",
       "author": "Rishabh Bose <https://theb0se.vercel.app/>",
       "description": "List item row that folds away into an undo banner with a draining linear countdown bar before finalizing deletion.",
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
       "dependencies": [
         "framer-motion",
         "lucide-react",
@@ -979,11 +971,6 @@
       ],
       "files": [
         {
-<<<<<<< HEAD
-          "path": "components/ui/discord-message-card.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/discord-message-card.tsx"
-=======
           "path": "components/ui/delete-with-undo-row.tsx",
           "type": "registry:ui",
           "target": "components/ui/delete-with-undo-row.tsx"
@@ -1015,6 +1002,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "discord-message-card",
+      "type": "registry:ui",
+      "title": "Discord Message Card",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Discord-style message card with role color, App/Bot badge, accented embed block, and interactive emoji reactions.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/discord-message-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/discord-message-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "dissolve-skeleton",
       "type": "registry:ui",
       "title": "Dissolve Skeleton",
@@ -1034,7 +1045,6 @@
           "path": "components/ui/dissolve-skeleton.tsx",
           "type": "registry:ui",
           "target": "components/ui/dissolve-skeleton.tsx"
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
         }
       ]
     },
@@ -1969,7 +1979,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-<<<<<<< HEAD
       "name": "linked-in-post-card",
       "type": "registry:ui",
       "title": "LinkedIn Post Card",
@@ -1994,10 +2003,7 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "liquid-pill-tabs",
-=======
       "name": "liquid-progress-bar",
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
       "type": "registry:ui",
       "title": "Liquid Progress Bar",
       "author": "Rishabh Bose <https://theb0se.vercel.app/>",
@@ -2898,13 +2904,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-<<<<<<< HEAD
-      "name": "reddit-post-card",
-      "type": "registry:ui",
-      "title": "Reddit Post Card",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Reddit-style thread card with subreddit header, flair pill, preview copy, and interactive upvote/downvote pill with rolling score.",
-=======
       "name": "reading-progress-bar",
       "type": "registry:ui",
       "title": "Reading Progress Bar",
@@ -2928,12 +2927,11 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "reorderable-priority-list",
+      "name": "reddit-post-card",
       "type": "registry:ui",
-      "title": "Reorderable Priority List",
+      "title": "Reddit Post Card",
       "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Drag-and-drop vertical list powered by Framer Motion Reorder with elevation lift, grip handles, and live rank numbers.",
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
+      "description": "Reddit-style thread card with subreddit header, flair pill, preview copy, and interactive upvote/downvote pill with rolling score.",
       "dependencies": [
         "framer-motion",
         "lucide-react",
@@ -2945,15 +2943,33 @@
       ],
       "files": [
         {
-<<<<<<< HEAD
           "path": "components/ui/reddit-post-card.tsx",
           "type": "registry:ui",
           "target": "components/ui/reddit-post-card.tsx"
-=======
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "reorderable-priority-list",
+      "type": "registry:ui",
+      "title": "Reorderable Priority List",
+      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
+      "description": "Drag-and-drop vertical list powered by Framer Motion Reorder with elevation lift, grip handles, and live rank numbers.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
           "path": "components/ui/reorderable-priority-list.tsx",
           "type": "registry:ui",
           "target": "components/ui/reorderable-priority-list.tsx"
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
         }
       ]
     },
@@ -3937,31 +3953,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-<<<<<<< HEAD
-      "name": "transit-dispatch-tile",
-      "type": "registry:ui",
-      "title": "Transit Dispatch Tile",
-      "author": "Rishabh Bose <https://theb0se.vercel.app/>",
-      "description": "Live vehicle arrival and curbside pickup widget featuring plate badge, animated progress track, and interactive arrival stages.",
-      "dependencies": [
-        "framer-motion",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/ui/transit-dispatch-tile.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/transit-dispatch-tile.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "tweet-card",
       "type": "registry:ui",
       "title": "Tweet Card",
@@ -3986,8 +3977,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-=======
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
       "name": "typewriter-cursor-effect",
       "type": "registry:ui",
       "title": "Typewriter Cursor Effect",

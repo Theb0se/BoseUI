@@ -32,11 +32,7 @@
 - [Building High-Performance Data Tables](https://boseui.site/blog/building-high-performance-data-tables): Techniques for rendering thousands of rows using virtualization, windowing, and efficient DOM updates.
 - [The State of WebAssembly in UI Development](https://boseui.site/blog/state-of-webassembly-ui): How Rust, Go, and C++ are being compiled to Wasm to power compute-heavy frontend features.
 
-<<<<<<< HEAD
-## Kinetic Components (170)
-=======
-## Kinetic Components (171)
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
+## Kinetic Components (177)
 
 ### AI Image Spark (`AIImageSpark`)
 - **Slug**: `ai-image-spark`
@@ -1858,33 +1854,6 @@ export function Example() {
 
 ---
 
-<<<<<<< HEAD
-### Discord Message Card (`DiscordMessageCard`)
-- **Slug**: `discord-message-card`
-- **Category**: Cards
-- **Tagline**: Discord message card with embed block and reaction toggles.
-- **Description**: Discord-style message card with role color, App/Bot badge, accented embed block, and interactive emoji reactions.
-- **Docs URL**: https://boseui.site/components/discord-message-card
-- **Markdown**: https://boseui.site/components/discord-message-card.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/discord-message-card.json`
-- **Registry Manifest**: https://boseui.site/r/discord-message-card.json
-- **Key Features**:
-  - Left-accented embed block matching Discord dark and light styling.
-  - Clickable reaction chips with live tabular counts.
-- **Accessibility**:
-  - Reaction toggles expose aria-pressed and accessible count labels.
-- **Props**:
-  - `author` (string, default: "BoseUI Bot"): Sender display name.
-  - `isBot` (boolean, default: true): Shows App badge.
-  - `embedTitle` (string, default: ...): Optional embed heading.
-  - `embedDescription` (string, default: ...): Optional embed body.
-- **Usage Example**:
-```tsx
-import { DiscordMessageCard } from "@/components/ui/discord-message-card";
-
-export function DiscordDemo() {
-  return <DiscordMessageCard author="BoseUI Bot" />;
-=======
 ### Delete With Undo Row (`DeleteWithUndoRow`)
 - **Slug**: `delete-with-undo-row`
 - **Category**: Overlays
@@ -1973,6 +1942,36 @@ export function SpringDampingControl() {
 
 ---
 
+### Discord Message Card (`DiscordMessageCard`)
+- **Slug**: `discord-message-card`
+- **Category**: Cards
+- **Tagline**: Discord message card with embed block and reaction toggles.
+- **Description**: Discord-style message card with role color, App/Bot badge, accented embed block, and interactive emoji reactions.
+- **Docs URL**: https://boseui.site/components/discord-message-card
+- **Markdown**: https://boseui.site/components/discord-message-card.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/discord-message-card.json`
+- **Registry Manifest**: https://boseui.site/r/discord-message-card.json
+- **Key Features**:
+  - Left-accented embed block matching Discord dark and light styling.
+  - Clickable reaction chips with live tabular counts.
+- **Accessibility**:
+  - Reaction toggles expose aria-pressed and accessible count labels.
+- **Props**:
+  - `author` (string, default: "BoseUI Bot"): Sender display name.
+  - `isBot` (boolean, default: true): Shows App badge.
+  - `embedTitle` (string, default: ...): Optional embed heading.
+  - `embedDescription` (string, default: ...): Optional embed body.
+- **Usage Example**:
+```tsx
+import { DiscordMessageCard } from "@/components/ui/discord-message-card";
+
+export function DiscordDemo() {
+  return <DiscordMessageCard author="BoseUI Bot" />;
+}
+```
+
+---
+
 ### Dissolve Skeleton (`DissolveSkeleton`)
 - **Slug**: `dissolve-skeleton`
 - **Category**: Motion
@@ -1998,7 +1997,6 @@ import { DissolveSkeleton } from "@/components/ui/dissolve-skeleton";
 
 export function ArticleCard({ loading }: { loading: boolean }) {
   return <DissolveSkeleton loading={loading} />;
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
 }
 ```
 
@@ -3801,7 +3799,6 @@ export function Example() {
 
 ---
 
-<<<<<<< HEAD
 ### LinkedIn Post Card (`LinkedInPostCard`)
 - **Slug**: `linked-in-post-card`
 - **Category**: Cards
@@ -3832,16 +3829,6 @@ export function LinkedInDemo() {
 
 ---
 
-### Liquid Pill Tabs (`LiquidPillTabs`)
-- **Slug**: `liquid-pill-tabs`
-- **Category**: Navigation
-- **Tagline**: Dual-layer spring-projected active and hover pill indicators.
-- **Description**: Segmented navigation tab bar with dual-layer spring layout projection for active and hover indicator pills and roving WAI-ARIA keyboard control.
-- **Docs URL**: https://boseui.site/components/liquid-pill-tabs
-- **Markdown**: https://boseui.site/components/liquid-pill-tabs.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/liquid-pill-tabs.json`
-- **Registry Manifest**: https://boseui.site/r/liquid-pill-tabs.json
-=======
 ### Liquid Progress Bar (`LiquidProgressBar`)
 - **Slug**: `liquid-progress-bar`
 - **Category**: Motion
@@ -3851,7 +3838,6 @@ export function LinkedInDemo() {
 - **Markdown**: https://boseui.site/components/liquid-progress-bar.md
 - **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/liquid-progress-bar.json`
 - **Registry Manifest**: https://boseui.site/r/liquid-progress-bar.json
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
 - **Key Features**:
   - Leading edge stretches slightly based on spring velocity while advancing and flattens at rest.
   - Transitions cleanly to emerald with an animated checkmark at 100%.
@@ -5483,7 +5469,34 @@ export function Example() {
 
 ---
 
-<<<<<<< HEAD
+### Reading Progress Bar (`ReadingProgressBar`)
+- **Slug**: `reading-progress-bar`
+- **Category**: Navigation
+- **Tagline**: Sticky scroll progress indicator powered by useScroll and useSpring.
+- **Description**: Compositor-only scroll progress bar driven by useScroll and useSpring, supporting both full-page fixed mode and contained scroll panels.
+- **Docs URL**: https://boseui.site/components/reading-progress-bar
+- **Markdown**: https://boseui.site/components/reading-progress-bar.md
+- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/reading-progress-bar.json`
+- **Registry Manifest**: https://boseui.site/r/reading-progress-bar.json
+- **Key Features**:
+  - Animates GPU-friendly scaleX from transformOrigin left.
+  - Supports contained preview mode or fixed viewport-top mode.
+- **Accessibility**:
+  - Marked aria-hidden='true' and disables spring lag under prefers-reduced-motion.
+- **Props**:
+  - `contained` (boolean, default: true): Track a preview box vs full page scroll.
+  - `colorClassName` (string, default: "bg-rose-500"): Tailwind fill color class.
+- **Usage Example**:
+```tsx
+import { ReadingProgressBar } from "@/components/ui/reading-progress-bar";
+
+export function ArticleLayout() {
+  return <ReadingProgressBar contained={false} />;
+}
+```
+
+---
+
 ### Reddit Post Card (`RedditPostCard`)
 - **Slug**: `reddit-post-card`
 - **Category**: Cards
@@ -5509,30 +5522,6 @@ import { RedditPostCard } from "@/components/ui/reddit-post-card";
 
 export function RedditDemo() {
   return <RedditPostCard subreddit="reactjs" score={418} />;
-=======
-### Reading Progress Bar (`ReadingProgressBar`)
-- **Slug**: `reading-progress-bar`
-- **Category**: Navigation
-- **Tagline**: Sticky scroll progress indicator powered by useScroll and useSpring.
-- **Description**: Compositor-only scroll progress bar driven by useScroll and useSpring, supporting both full-page fixed mode and contained scroll panels.
-- **Docs URL**: https://boseui.site/components/reading-progress-bar
-- **Markdown**: https://boseui.site/components/reading-progress-bar.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/reading-progress-bar.json`
-- **Registry Manifest**: https://boseui.site/r/reading-progress-bar.json
-- **Key Features**:
-  - Animates GPU-friendly scaleX from transformOrigin left.
-  - Supports contained preview mode or fixed viewport-top mode.
-- **Accessibility**:
-  - Marked aria-hidden='true' and disables spring lag under prefers-reduced-motion.
-- **Props**:
-  - `contained` (boolean, default: true): Track a preview box vs full page scroll.
-  - `colorClassName` (string, default: "bg-rose-500"): Tailwind fill color class.
-- **Usage Example**:
-```tsx
-import { ReadingProgressBar } from "@/components/ui/reading-progress-bar";
-
-export function ArticleLayout() {
-  return <ReadingProgressBar contained={false} />;
 }
 ```
 
@@ -5563,7 +5552,6 @@ import { ReorderablePriorityList } from "@/components/ui/reorderable-priority-li
 
 export function TasksExample() {
   return <ReorderablePriorityList onReorder={(next) => console.log(next)} />;
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
 }
 ```
 
@@ -7327,43 +7315,6 @@ export function Example() {
 
 ---
 
-<<<<<<< HEAD
-### Transit Dispatch Tile (`TransitDispatchTile`)
-- **Slug**: `transit-dispatch-tile`
-- **Category**: Widgets
-- **Tagline**: Precision ride-pickup telemetry with curbside arrival state simulation.
-- **Description**: Live vehicle arrival and curbside pickup widget featuring plate badge, animated progress track, and interactive arrival stages.
-- **Docs URL**: https://boseui.site/components/transit-dispatch-tile
-- **Markdown**: https://boseui.site/components/transit-dispatch-tile.md
-- **shadcn CLI Install**: `npx shadcn@latest add https://boseui.site/r/transit-dispatch-tile.json`
-- **Registry Manifest**: https://boseui.site/r/transit-dispatch-tile.json
-- **Key Features**:
-  - Three interactive arrival stages: Dispatched, Approaching, and At Curb
-  - Spring-animated progress track with color-coded stage state
-  - License plate badge, driver verification chip, and pickup zone readout
-  - Hardware instrument bezel supporting light and dark modes
-- **Accessibility**:
-  - Stage buttons use aria-pressed and role='group' semantics
-  - Clear tabular ETA typography and high-contrast status pills
-  - Respects prefers-reduced-motion on progress bar transitions
-- **Props**:
-  - `vehicleModel` (string, default: "Polestar 2 · Obsidian"): Make, model, and color label of the dispatched vehicle.
-  - `plateNumber` (string, default: "8XLP-409"): License plate identifier shown in the badge.
-  - `driverName` (string, default: "M. Alvarez"): Verified driver display name.
-  - `pickupSpot` (string, default: "North Terminal Curb B"): Curbside pickup zone text.
-  - `initialStage` ("Dispatched" | "Approaching" | "At Curb", default: "Approaching"): Starting dispatch stage.
-  - `className` (string, default: ""): Additional classes merged onto the outer instrument bezel.
-- **Usage Example**:
-```tsx
-import { TransitDispatchTile } from "@/components/ui/transit-dispatch-tile";
-
-export function PickupStatusCard() {
-  return <TransitDispatchTile />;
-}
-```
-
----
-
 ### Tweet Card (`TweetCard`)
 - **Slug**: `tweet-card`
 - **Category**: Cards
@@ -7395,8 +7346,6 @@ export function TweetDemo() {
 
 ---
 
-=======
->>>>>>> 257f5149362b82a620bea0956b41916c9aa29407
 ### Typewriter Cursor Effect (`TypewriterCursorEffect`)
 - **Slug**: `typewriter-cursor-effect`
 - **Category**: Text
