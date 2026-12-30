@@ -11,6 +11,8 @@ import {
 } from "@/components/ui/ParticleMorph";
 import { copyToClipboard, SITE_CONFIG } from "@/lib/utils";
 
+
+
 const HERO_SHAPES: { label: string; shape: ParticleShape }[] = [
   { label: "BoseUI", shape: "BoseUI" },
   { label: "Motion", shape: "Motion" },
@@ -59,7 +61,7 @@ export function HeroSection() {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-balance font-sans text-[clamp(2.5rem,5.4vw,4.5rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-neutral-950 dark:text-[#EDEDEF]"
           >
-            Interfaces with a little more motion.
+            React Components with a little more motion.
           </motion.h1>
 
           <motion.p
@@ -122,9 +124,9 @@ export function HeroSection() {
             </button>
           </motion.div>
 
-          <p className="mt-5 font-mono text-[11px] text-neutral-500 dark:text-[#8E8E96]">
+          <motion.p initial={shouldReduceMotion ? false : { opacity: 0 }} transition={{ duration: 0.35, delay: 0.18 }} className="mt-5 font-mono text-[11px] text-neutral-500 dark:text-[#8E8E96]">
             React · TypeScript · Tailwind CSS · MIT
-          </p>
+          </motion.p>
         </div>
 
         {/* Minimal interactive ParticleMorph showcase stage */}
@@ -150,11 +152,10 @@ export function HeroSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setShapeIdx(i)}
-                    className={`relative shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
-                      isActive
-                        ? "text-neutral-950 dark:text-[#EDEDEF]"
-                        : "text-neutral-500 hover:text-neutral-900 dark:text-[#8E8E96] dark:hover:text-[#EDEDEF]"
-                    }`}
+                    className={`relative shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${isActive
+                      ? "text-neutral-950 dark:text-[#EDEDEF]"
+                      : "text-neutral-500 hover:text-neutral-900 dark:text-[#8E8E96] dark:hover:text-[#EDEDEF]"
+                      }`}
                   >
                     {isActive && (
                       <motion.span
@@ -196,6 +197,6 @@ export function HeroSection() {
           </div>
         </motion.div>
       </div>
-    </section>
+    </section >
   );
 }

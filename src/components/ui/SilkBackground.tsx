@@ -295,27 +295,27 @@ export function SilkBackground({
     const resizeObserver =
       typeof ResizeObserver !== "undefined"
         ? new ResizeObserver(() => {
-            resize();
-            wake();
-          })
+          resize();
+          wake();
+        })
         : null;
     resizeObserver?.observe(el);
 
     const intersectionObserver =
       typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(([entry]) => {
-            visible = entry?.isIntersecting ?? true;
-            if (visible) wake();
-          })
+          visible = entry?.isIntersecting ?? true;
+          if (visible) wake();
+        })
         : null;
     intersectionObserver?.observe(el);
 
     const mutationObserver =
       typeof MutationObserver !== "undefined"
         ? new MutationObserver(() => {
-            targetRef.current = resolveColors(el, colorsRef.current);
-            wake();
-          })
+          targetRef.current = resolveColors(el, colorsRef.current);
+          wake();
+        })
         : null;
     mutationObserver?.observe(document.head, {
       childList: true,
@@ -351,9 +351,8 @@ export function SilkBackground({
     <div
       {...rest}
       ref={hostRef}
-      style={{ backgroundColor: fallbackBg, ...style }}
       className={cn(
-        "relative isolate min-h-[360px] w-full overflow-hidden rounded-2xl",
+        "relative isolate min-h-[360px] w-full overflow-hidden",
         className
       )}
     >
@@ -363,22 +362,6 @@ export function SilkBackground({
         className="pointer-events-none absolute inset-0 h-full w-full"
       />
       {grain && <SilkGrain id={`silk-grain-${grainId}`} />}
-      <div className="relative z-10 flex h-full min-h-[360px] w-full flex-col items-center justify-center p-8 text-center text-white">
-        {children ?? (
-          <div className="max-w-md space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
-              Release 2.4
-            </p>
-            <h3 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-              Crafted for teams that ship.
-            </h3>
-            <p className="text-xs leading-relaxed text-white/65 sm:text-sm">
-              A focused workspace where design, engineering, and docs stay in
-              sync without the noise.
-            </p>
-          </div>
-        )}
-      </div>
     </div>
   );
 }

@@ -39,9 +39,12 @@ export function ExpandableSearch({
           ? { duration: 0 }
           : { type: "spring", stiffness: 420, damping: 32 }
       }
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
       className={cn(
         "inline-flex h-9 items-center overflow-hidden rounded-full border border-neutral-200 bg-white px-2.5 shadow-xs dark:border-neutral-800 dark:bg-[#0d0d0f]",
-        open ? "w-64 border-neutral-400 dark:border-neutral-600" : "w-9 justify-center px-0",
+        open ? "border-neutral-400 dark:border-neutral-600" : "w-9 justify-center px-0",
         className
       )}
     >
@@ -57,7 +60,7 @@ export function ExpandableSearch({
       <AnimatePresence initial={false}>
         {open && (
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 0, }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14 }}

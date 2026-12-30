@@ -163,37 +163,6 @@ export function ParticleNetwork({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full"
       />
-
-      <div className="relative z-10 flex flex-1 flex-col justify-between">
-        {children ?? (
-          <>
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
-                <Network className="h-3.5 w-3.5 text-neutral-300" />
-                Particle Network · {particleCount} Nodes
-              </span>
-              <span className="font-mono text-[11px] text-white/50">
-                Radius: {connectDistance}px
-              </span>
-            </div>
-
-            <div className="my-auto max-w-md py-8">
-              <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Proximity Graph Topology
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-white/75 sm:text-sm">
-                Drifting nodes dynamically form edges whenever their Euclidean
-                distance falls below {connectDistance}px, with line opacity
-                scaling inversely with distance.
-              </p>
-            </div>
-
-            <div className="font-mono text-[11px] text-white/50">
-              Hover anywhere to attract proximity edges
-            </div>
-          </>
-        )}
-      </div>
     </div>
   );
 }

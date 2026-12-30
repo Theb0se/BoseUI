@@ -1,8 +1,22 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, useReducedMotion, type PanInfo } from "framer-motion";
-import { Calendar, Clock } from "lucide-react";
+import React, {
+  memo,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
+import { Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface PickerColumn {
@@ -13,219 +27,356 @@ export interface PickerColumn {
 }
 
 export interface PickerWheelProps {
-  /** Columns rendered side-by-side inside the drum wheel */
+  /** Columns rendered side by side inside the drum */
   columns?: PickerColumn[];
-  /** Callback fired whenever any column selection changes */
+  /** Fired when the user changes any column */
   onChange?: (selectedValues: Record<string, string>) => void;
-  /** Title shown in the header bar */
+  /** Title shown above the drum */
   title?: string;
   className?: string;
 }
 
-const DEFAULT_COLUMNS: PickerColumn[] = [
-  {
-    id: "day",
-    options: [
-      "Mon, Oct 5",
-      "Tue, Oct 6",
-      "Wed, Oct 7",
-      "Today",
-      "Fri, Oct 9",
-      "Sat, Oct 10",
-      "Sun, Oct 11",
-    ],
-    defaultIndex: 3,
-  },
+const ITEM_HEIGHT = 36;
+const WHEEL_HEIGHT = 180;
+const PADDING = (WHEEL_HEIGHT - ITEM_HEIGHT) / 2;
+const SPRING = { type: "spring", stiffness: 420, damping: 38 } as const;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const clamp = (n: number, min: number, max: number) =>
+  Math.max(min, Math.min(max, n));
+
+const DAY_COUNT = 14;
+const PLACEHOLDER_DAYS = Array.from({ length: DAY_COUNT }, (_, i) =>
+  i === 0 ? "Today" : `In ${i} day${i > 1 ? "s" : ""}`
+);
+
+const TIME_COLUMNS: PickerColumn[] = [
   {
     id: "hour",
-    options: ["07", "08", "09", "10", "11", "12", "01", "02", "03"],
-    defaultIndex: 2,
+    label: "Hour",
+    options: Array.from({ length: 12 }, (_, i) => pad(i + 1)),
+    defaultIndex: 8,
   },
-  {
-    id: "minute",
-    options: ["00", "15", "30", "45"],
-    defaultIndex: 2,
-  },
-  {
-    id: "period",
-    options: ["AM", "PM"],
-    defaultIndex: 0,
-  },
+  { id: "minute", label: "Minute", options: ["00", "15", "30", "45"], defaultIndex: 2 },
+  { id: "period", label: "AM or PM", options: ["AM", "PM"] },
 ];
 
-const ITEM_HEIGHT = 36;
+/** Real dates are filled in after mount, so server and client markup match. */
+function useDefaultColumns(): PickerColumn[] {
+  const [days, setDays] = useState(PLACEHOLDER_DAYS);
 
-export function PickerWheel({
-  columns = DEFAULT_COLUMNS,
-  onChange,
-  title = "Schedule Deployment",
-  className,
-}: PickerWheelProps) {
-  const shouldReduceMotion = useReducedMotion() ?? false;
+  useEffect(() => {
+    const format = new Intl.DateTimeFormat("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    });
+    setDays(
+      PLACEHOLDER_DAYS.map((_, i) => {
+        if (i === 0) return "Today";
+        const date = new Date();
+        date.setDate(date.getDate() + i);
+        return format.format(date);
+      })
+    );
+  }, []);
 
-  const [selectedIndices, setSelectedIndices] = useState<Record<string, number>>(
-    () => {
-      const initial: Record<string, number> = {};
-      columns.forEach((col) => {
-        initial[col.id] = col.defaultIndex ?? 0;
-      });
-      return initial;
-    }
+  return [{ id: "day", label: "Day", options: days }, ...TIME_COLUMNS];
+}
+
+interface ItemProps {
+  id: string;
+  text: string;
+  index: number;
+  selected: boolean;
+  y: MotionValue<number>;
+  flat: boolean;
+  onPick: (index: number) => void;
+}
+
+function Item({ id, text, index, selected, y, flat, onPick }: ItemProps) {
+  // Distance from the centre in rows, updated live while dragging
+  const distance = useTransform(y, (v) => index + v / ITEM_HEIGHT);
+  const rotateX = useTransform(distance, (d) => clamp(d * -20, -70, 70));
+  const scale = useTransform(distance, (d) => Math.max(0.82, 1 - Math.abs(d) * 0.07));
+  const opacity = useTransform(distance, (d) => Math.max(0.2, 1 - Math.abs(d) * 0.35));
+
+  return (
+    <motion.div
+      id={id}
+      role="option"
+      aria-selected={selected}
+      onClick={() => onPick(index)}
+      style={{
+        height: ITEM_HEIGHT,
+        opacity,
+        ...(flat ? {} : { rotateX, scale, transformPerspective: 300 }),
+      }}
+      className={cn(
+        "flex items-center justify-center px-1 text-sm tabular-nums transition-colors",
+        selected
+          ? "font-semibold text-neutral-950 dark:text-white"
+          : "font-medium text-neutral-500 dark:text-neutral-400"
+      )}
+    >
+      <span className="truncate">{text}</span>
+    </motion.div>
+  );
+}
+
+interface ColumnProps {
+  column: PickerColumn;
+  selected: number;
+  flat: boolean;
+  onSelect: (columnId: string, index: number) => void;
+}
+
+const Column = memo(function Column({ column, selected, flat, onSelect }: ColumnProps) {
+  const baseId = useId();
+  const ref = useRef<HTMLDivElement>(null);
+  const y = useMotionValue(-selected * ITEM_HEIGHT);
+  const last = column.options.length - 1;
+
+  // Updated synchronously so rapid wheel or key events never read a stale index
+  const current = useRef(selected);
+  current.current = selected;
+
+  const drag = useRef<{
+    startY: number;
+    origin: number;
+    lastY: number;
+    lastTime: number;
+    velocity: number;
+  } | null>(null);
+  const dragged = useRef(false);
+
+  const snap = useCallback(
+    (index: number) =>
+      animate(y, -index * ITEM_HEIGHT, flat ? { duration: 0 } : SPRING),
+    [y, flat]
   );
 
-  const selectOption = (colId: string, nextIdx: number, maxLen: number) => {
-    const clamped = Math.max(0, Math.min(maxLen - 1, nextIdx));
-    setSelectedIndices((prev) => {
-      const next = { ...prev, [colId]: clamped };
-      if (onChange) {
-        const result: Record<string, string> = {};
-        columns.forEach((c) => {
-          result[c.id] = c.options[next[c.id] ?? 0] ?? "";
-        });
-        onChange(result);
+  useEffect(() => {
+    const controls = snap(selected);
+    return () => controls.stop();
+  }, [selected, snap]);
+
+  const pick = useCallback(
+    (index: number) => {
+      const next = clamp(index, 0, last);
+      current.current = next;
+      onSelect(column.id, next);
+      snap(next);
+    },
+    [column.id, last, onSelect, snap]
+  );
+
+  // React's onWheel is passive, so preventDefault needs a native listener
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    let total = 0;
+    let lastTime = 0;
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (e.timeStamp - lastTime > 150) total = 0;
+      lastTime = e.timeStamp;
+      const delta = e.deltaY * (e.deltaMode === 1 ? ITEM_HEIGHT : 1);
+      // Cap each event at one row, so a mouse notch never skips
+      total += clamp(delta, -ITEM_HEIGHT, ITEM_HEIGHT);
+      // Accumulate so trackpads don't race through the list
+      const steps = Math.trunc(total / ITEM_HEIGHT);
+      if (steps) {
+        total -= steps * ITEM_HEIGHT;
+        pick(current.current + steps);
       }
-      return next;
-    });
+    };
+
+    node.addEventListener("wheel", handleWheel, { passive: false });
+    return () => node.removeEventListener("wheel", handleWheel);
+  }, [pick]);
+
+  const handlePointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0) return;
+    y.stop();
+    dragged.current = false;
+    drag.current = {
+      startY: e.clientY,
+      origin: y.get(),
+      lastY: e.clientY,
+      lastTime: e.timeStamp,
+      velocity: 0,
+    };
   };
 
-  const formattedSummary = columns
-    .map((col) => col.options[selectedIndices[col.id] ?? 0])
-    .join(" · ");
+  const handlePointerMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    const offset = e.clientY - d.startY;
+    // Capture only once it's clearly a drag, so plain clicks still work
+    if (!dragged.current) {
+      if (Math.abs(offset) < 4) return;
+      dragged.current = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    d.velocity = (e.clientY - d.lastY) / Math.max(1, e.timeStamp - d.lastTime);
+    d.lastY = e.clientY;
+    d.lastTime = e.timeStamp;
+
+    const raw = d.origin + offset;
+    const bounded = clamp(raw, -last * ITEM_HEIGHT, 0);
+    y.set(bounded + (raw - bounded) * 0.25); // rubber band past the ends
+  };
+
+  const handlePointerEnd = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    drag.current = null;
+    // A pause before release means no flick
+    const velocity = e.timeStamp - d.lastTime > 80 ? 0 : d.velocity;
+    const projected = y.get() + velocity * 120;
+    if (dragged.current) pick(Math.round(-projected / ITEM_HEIGHT));
+    else snap(current.current);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    const targets: Record<string, number> = {
+      ArrowUp: current.current - 1,
+      ArrowDown: current.current + 1,
+      PageUp: current.current - 5,
+      PageDown: current.current + 5,
+      Home: 0,
+      End: last,
+    };
+    if (!(e.key in targets)) return;
+    e.preventDefault();
+    pick(targets[e.key]);
+  };
+
+  return (
+    <div
+      ref={ref}
+      role="listbox"
+      tabIndex={0}
+      aria-label={column.label ?? column.id}
+      aria-activedescendant={`${baseId}-${selected}`}
+      onKeyDown={handleKeyDown}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerEnd}
+      onPointerCancel={handlePointerEnd}
+      onPointerLeave={(e) => {
+        if (!dragged.current) handlePointerEnd(e);
+      }}
+      className={cn(
+        "relative h-full min-w-0 flex-1 cursor-grab touch-none overflow-hidden rounded-lg outline-none",
+        "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500 active:cursor-grabbing",
+        column.id === "day" && "flex-[2.4]"
+      )}
+    >
+      <motion.div style={{ y, paddingTop: PADDING }}>
+        {column.options.map((text, index) => (
+          <Item
+            key={index}
+            id={`${baseId}-${index}`}
+            text={text}
+            index={index}
+            selected={index === selected}
+            y={y}
+            flat={flat}
+            onPick={(i) => {
+              if (!dragged.current) pick(i);
+            }}
+          />
+        ))}
+      </motion.div>
+    </div>
+  );
+});
+
+export function PickerWheel({
+  columns: customColumns,
+  onChange,
+  title = "Schedule deployment",
+  className,
+}: PickerWheelProps) {
+  const defaultColumns = useDefaultColumns();
+  const columns = customColumns ?? defaultColumns;
+  const flat = useReducedMotion() ?? false;
+
+  const [indices, setIndices] = useState<Record<string, number>>({});
+  const indicesRef = useRef(indices);
+  const columnsRef = useRef(columns);
+  const onChangeRef = useRef(onChange);
+  columnsRef.current = columns;
+  onChangeRef.current = onChange;
+
+  // Falls back to the default and stays in range if `columns` changes
+  const indexOf = (col: PickerColumn, state: Record<string, number>) =>
+    clamp(state[col.id] ?? col.defaultIndex ?? 0, 0, Math.max(0, col.options.length - 1));
+
+  const select = useCallback((columnId: string, index: number) => {
+    const column = columnsRef.current.find((c) => c.id === columnId);
+    if (!column || indexOf(column, indicesRef.current) === index) return;
+
+    const next = { ...indicesRef.current, [columnId]: index };
+    indicesRef.current = next;
+    setIndices(next);
+    // Called outside the state updater so it never double-fires in Strict Mode
+    onChangeRef.current?.(
+      Object.fromEntries(
+        columnsRef.current.map((c) => [c.id, c.options[indexOf(c, next)] ?? ""])
+      )
+    );
+  }, []);
+
+  const summary = columns
+    .map((col) => col.options[indexOf(col, indices)])
+    .join(" ");
 
   return (
     <div
       className={cn(
-        "w-full max-w-md overflow-hidden rounded-3xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-[#0A0A0A]",
+        "w-full max-w-md rounded-3xl border border-neutral-200 bg-white p-4 shadow-sm",
+        "dark:border-neutral-800 dark:bg-neutral-950",
         className
       )}
     >
-      {/* Top Header */}
-      <div className="mb-3 flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-950 dark:text-white">
-          <Clock className="h-3.5 w-3.5 text-neutral-400" />
+      <div className="mb-3 px-1">
+        <h3 className="flex items-center gap-1.5 text-sm font-medium text-neutral-500 dark:text-neutral-400">
+          <Clock aria-hidden="true" className="h-4 w-4" />
           {title}
-        </span>
-        <span className="rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
-          {formattedSummary}
-        </span>
+        </h3>
+        <p
+          aria-live="polite"
+          className="mt-1 text-xl font-semibold tabular-nums tracking-tight text-neutral-950 dark:text-white"
+        >
+          {summary}
+        </p>
       </div>
 
-      {/* Drum Wheel Container */}
-      <div className="relative flex h-[180px] select-none items-center justify-center overflow-hidden rounded-2xl border border-neutral-200/80 bg-neutral-50/60 px-3 dark:border-neutral-800/80 dark:bg-[#111111]">
-        {/* Top & Bottom Fade Masks */}
+      <div
+        style={{ height: WHEEL_HEIGHT }}
+        className="relative select-none rounded-2xl bg-neutral-100/70 px-2 dark:bg-neutral-900"
+      >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-14 bg-gradient-to-b from-neutral-50 via-neutral-50/80 to-transparent dark:from-[#111111] dark:via-[#111111]/80"
+          style={{ top: PADDING, height: ITEM_HEIGHT }}
+          className="pointer-events-none absolute inset-x-2 rounded-xl bg-white shadow-sm ring-1 ring-neutral-200 dark:bg-neutral-800 dark:ring-neutral-700"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 bg-gradient-to-t from-neutral-50 via-neutral-50/80 to-transparent dark:from-[#111111] dark:via-[#111111]/80"
-        />
-
-        {/* Center Highlight Selection Bar */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-2.5 top-1/2 z-10 h-9 -translate-y-1/2 rounded-xl border border-neutral-300/80 bg-white/90 shadow-2xs dark:border-neutral-700/80 dark:bg-neutral-900/90"
-        />
-
-        {/* Columns */}
-        <div className="relative z-20 flex w-full items-center justify-around">
-          {columns.map((col) => {
-            const activeIdx = selectedIndices[col.id] ?? 0;
-            const offsetY = (2 - activeIdx) * ITEM_HEIGHT;
-
-            return (
-              <div
-                key={col.id}
-                role="listbox"
-                tabIndex={0}
-                aria-label={col.label ?? col.id}
-                onWheel={(e) => {
-                  e.preventDefault();
-                  const delta = e.deltaY > 0 ? 1 : -1;
-                  selectOption(col.id, activeIdx + delta, col.options.length);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowDown") {
-                    e.preventDefault();
-                    selectOption(col.id, activeIdx + 1, col.options.length);
-                  } else if (e.key === "ArrowUp") {
-                    e.preventDefault();
-                    selectOption(col.id, activeIdx - 1, col.options.length);
-                  }
-                }}
-                className="relative h-[180px] flex-1 overflow-hidden focus-visible:outline-none"
-              >
-                <motion.div
-                  drag="y"
-                  dragConstraints={{ top: 0, bottom: 0 }}
-                  dragElastic={0.2}
-                  onDragEnd={(
-                    _: MouseEvent | TouchEvent | PointerEvent,
-                    info: PanInfo
-                  ) => {
-                    const stepsMoved = Math.round(
-                      -info.offset.y / (ITEM_HEIGHT * 0.75)
-                    );
-                    if (stepsMoved !== 0) {
-                      selectOption(
-                        col.id,
-                        activeIdx + stepsMoved,
-                        col.options.length
-                      );
-                    }
-                  }}
-                  animate={{ y: offsetY }}
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0 }
-                      : { type: "spring", stiffness: 380, damping: 32 }
-                  }
-                  className="cursor-grab active:cursor-grabbing"
-                >
-                  {col.options.map((opt, idx) => {
-                    const distance = idx - activeIdx;
-                    const absDist = Math.abs(distance);
-                    const isSelected = distance === 0;
-
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        role="option"
-                        aria-selected={isSelected}
-                        onClick={() =>
-                          selectOption(col.id, idx, col.options.length)
-                        }
-                        style={{
-                          height: ITEM_HEIGHT,
-                          transform: shouldReduceMotion
-                            ? undefined
-                            : `perspective(300px) rotateX(${distance * -18}deg) scale(${Math.max(0.82, 1 - absDist * 0.08)})`,
-                        }}
-                        className={cn(
-                          "flex w-full items-center justify-center px-1 text-center font-mono text-xs transition-opacity",
-                          isSelected
-                            ? "font-bold text-neutral-950 opacity-100 dark:text-white"
-                            : absDist === 1
-                              ? "font-medium text-neutral-500 opacity-70 dark:text-neutral-400"
-                              : "text-neutral-400 opacity-35 dark:text-neutral-600"
-                        )}
-                      >
-                        <span className="truncate">{opt}</span>
-                      </button>
-                    );
-                  })}
-                </motion.div>
-              </div>
-            );
-          })}
+        <div className="relative flex h-full gap-1 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]">
+          {columns.map((col) => (
+            <Column
+              key={col.id}
+              column={col}
+              selected={indexOf(col, indices)}
+              flat={flat}
+              onSelect={select}
+            />
+          ))}
         </div>
       </div>
-
-      <p className="mt-2.5 text-center text-[11px] text-neutral-400 dark:text-neutral-500">
-        Scroll wheel, drag vertically, or click any row to snap
-      </p>
     </div>
   );
 }
